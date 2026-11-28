@@ -521,11 +521,11 @@ def test_format_groups_table_empty_has_header_only() -> None:
 
 
 def test_load_notes_counts_and_order(notes: list[Note]) -> None:
-    assert len(notes) == 3138
-    assert [n.family for n in notes[:369]] == ["immutable"] * 369
-    assert [n.note_type for n in notes[348:369]] == [variant_pairs.NOTE_TYPE_NAME] * 21
-    assert {n.family for n in notes[369:]} == {"mutable"}
-    mutable_sections = list(dict.fromkeys(n.section for n in notes[369:]))
+    assert len(notes) == 3139
+    assert [n.family for n in notes[:370]] == ["immutable"] * 370
+    assert [n.note_type for n in notes[349:370]] == [variant_pairs.NOTE_TYPE_NAME] * 21
+    assert {n.family for n in notes[370:]} == {"mutable"}
+    mutable_sections = list(dict.fromkeys(n.section for n in notes[370:]))
     assert mutable_sections == [
         "Nouns",
         "Verbs",
@@ -534,7 +534,7 @@ def test_load_notes_counts_and_order(notes: list[Note]) -> None:
         "Pronouns",
         "Numerals",
     ]
-    counts = Counter(n.section for n in notes[227:])
+    counts = Counter(n.section for n in notes[228:])
     assert [counts[s] for s in mutable_sections] == [2121, 223, 193, 147, 30, 55]
 
 
@@ -554,7 +554,7 @@ def test_load_notes_fields(notes: list[Note]) -> None:
         assert note.english_distinction == ENGLISH_DISTINCTIONS.get(note.headword, "")
         if note.family == "mutable":
             assert note.note_type == mutable_words_plan.NOTE_TYPE_NAMES[note.section]
-    assert len({n.guid for n in notes}) == 3138
+    assert len({n.guid for n in notes}) == 3139
 
 
 def test_every_english_distinction_key_matches_a_headword(notes: list[Note]) -> None:
@@ -613,7 +613,7 @@ def test_collision_totals(groups: list[collisions.CollisionGroup]) -> None:
 
 def test_immutable_only_collisions(notes: list[Note]) -> None:
     immutable = [n for n in notes if n.family == "immutable"]
-    assert len(immutable) == 369
+    assert len(immutable) == 370
     result = collisions.find_collisions(immutable)
     assert len(result) == 109
     assert len({m.guid for g in result for m in g.members}) == 197

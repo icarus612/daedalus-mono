@@ -147,6 +147,7 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 39 | хоть (particle) | at least / even | Lowers the bar to the least one would accept | Позвони́ хоть раз |
 | 40 | угодно | -ever / any … at all | After кто/что/где/когда́: что уго́дно = anything at all | Бери́ что уго́дно |
 | 41 | якобы | supposedly / allegedly | Signals doubt about someone's claim | Он я́кобы бо́лен |
+| 42 | может быть | maybe |  | — |
 
 ### Indeclinable Nouns (Несклоняемые существительные)
 Foreign loan words that are frozen in their base form.

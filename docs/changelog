@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — anki-tools: мо́жет быть is a particle card
+
+- мо́жет быть (maybe) moves from Russian Phrases into Immutable Words › Particles, keeping the live note's GUID (`Jo$KcaRiTc`) so its card ids, review history and due dates carry over. New recordings `может-быть_f1/f2/m1/m2.mp3`, gap- and speech-checked.
+- Live apply converts the note type in place (`change_notetype`), which forces a one-way full upload; the phone must be synced first.
+
 ## 2026-11-27 — anki-tools: top-2000 nouns live, ordered new queue, gender-aware audio flags
 
 - 1,514 new Mutable notes went live (the top-2000 noun batch plus 35 nouns for days, months, food, household items and kids' things, and 4 colour adjectives), with 2,996 recordings checked for gaps and confirmed on AnkiWeb.

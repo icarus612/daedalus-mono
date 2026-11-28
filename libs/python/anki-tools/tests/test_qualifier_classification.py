@@ -112,6 +112,7 @@ NEW_HEADWORDS = {
     "рюкзак",
     "коляска",
     "мультфильм",
+    "может быть",
 }
 CUE_SUPERSEDED_BY_CLASSIFICATION = {
     "по",

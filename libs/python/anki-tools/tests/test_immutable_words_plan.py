@@ -70,7 +70,7 @@ REAL_SOURCE_PATH = Path(__file__).resolve().parent / "data" / "source-word-list.
 EXPECTED_SECTION_COUNTS = [
     ("Prepositions", 49),
     ("Conjunctions", 35),
-    ("Particles", 41),
+    ("Particles", 42),
     ("Indeclinable Nouns", 42),
     ("Base Adverbs", 181),
 ]
@@ -185,7 +185,7 @@ def _remove_section(text, heading_name):
 
 
 def test_parse_real_document_total_row_count(real_rows):
-    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 348
+    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 349
 
 
 def test_parse_real_document_section_order_counts_and_ranks(real_rows):
@@ -230,7 +230,7 @@ def test_parse_real_document_part_two_produces_no_spurious_rows(real_rows):
     AwesomeTTS / HyperTTS / add-on-install subsections) has no tables and
     must not contribute rows or raise.
     """
-    assert len(real_rows) == 348
+    assert len(real_rows) == 349
     assert all(row.pos in SUBDECK_LEAVES for row in real_rows)
 
 
@@ -1242,7 +1242,7 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
 EXPECTED_INFO_COUNTS = {
     "Prepositions": (49, 49),
     "Conjunctions": (35, 21),
-    "Particles": (41, 31),
+    "Particles": (42, 31),
     "Indeclinable Nouns": (42, 42),
     "Base Adverbs": (181, 159),
 }
@@ -1754,7 +1754,7 @@ def test_every_source_row_carrying_a_qualifier_is_in_the_table(real_rows):
 
 
 def test_no_russian_field_in_the_real_document_carries_a_parenthetical(real_rows):
-    assert len(real_rows) == 348
+    assert len(real_rows) == 349
     assert len(QUALIFIED_ROWS) == 25
     offenders = [row.russian for row in real_rows if "(" in row.fields()[RUSSIAN_INDEX]]
     assert offenders == []

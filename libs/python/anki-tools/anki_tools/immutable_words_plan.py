@@ -221,6 +221,7 @@ GUID_PINS: dict[tuple[str, str], str] = {
     ("Particles", "во (particle)"): "yl>Di.+#$H",
     ("Particles", "ничего (particle)"): "d:/Oppcf(9",
     ("Particles", "это (particle)"): "wl)uQ86OIg",
+    ("Particles", "может быть"): "Jo$KcaRiTc",
     ("Base Adverbs", "надо (adverb)"): "QT*;XCgS!i",
     ("Base Adverbs", "пора (adverb)"): "QWHvqQ[-a~",
 }
