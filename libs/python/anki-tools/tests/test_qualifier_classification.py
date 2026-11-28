@@ -113,6 +113,7 @@ NEW_HEADWORDS = {
     "коляска",
     "мультфильм",
     "может быть",
+    "пока (particle)",
 }
 CUE_SUPERSEDED_BY_CLASSIFICATION = {
     "по",

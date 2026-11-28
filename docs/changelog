@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — anki-tools: Particles & Interjections; пока́ "bye" is its own card
+
+- The Immutable Words subdeck `c. Particles` is renamed `c. Particles & Interjections`, so greetings and exclamations (приве́т, спаси́бо, во …) sit under a name that fits them. Cards keep their ids and history.
+- пока́ (adverb) is "for now / so far" again; "bye" moves to a new card, пока́ (particle), in that subdeck, sharing the existing пока́ recordings.
+
 ## 2026-11-28 — anki-tools: мо́жет быть is a particle card
 
 - мо́жет быть (maybe) moves from Russian Phrases into Immutable Words › Particles, keeping the live note's GUID (`Jo$KcaRiTc`) so its card ids, review history and due dates carry over. New recordings `может-быть_f1/f2/m1/m2.mp3`, gap- and speech-checked.

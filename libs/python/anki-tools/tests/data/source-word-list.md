@@ -148,6 +148,7 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 40 | угодно | -ever / any … at all | After кто/что/где/когда́: что уго́дно = anything at all | Бери́ что уго́дно |
 | 41 | якобы | supposedly / allegedly | Signals doubt about someone's claim | Он я́кобы бо́лен |
 | 42 | может быть | maybe |  | — |
+| 43 | пока (particle) | bye |  | — |
 
 ### Indeclinable Nouns (Несклоняемые существительные)
 Foreign loan words that are frozen in their base form.
@@ -235,7 +236,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 27 | никогда | never | Requires a negative verb (не) | — |
 | 28 | уже | already | Marks a completed status | — |
 | 29 | ещё | still / yet (ongoing)<br>more (asking for more) | — | — |
-| 30 | пока (adverb) | for now / so far / bye |  | — |
+| 30 | пока (adverb) | for now / so far |  | — |
 | 31 | опять | again | — | — |
 | 32 | снова | again / anew | Repeating, often implying a fresh start | — |
 | 33 | вдруг | suddenly | — | — |

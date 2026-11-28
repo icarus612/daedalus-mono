@@ -212,8 +212,8 @@ immutable	Russian - Immutable Words (Ellis Version)	ещё	q%D_>XJ0Z:	Translatio
 immutable	Russian - Immutable Words (Ellis Version)	ещё	q%D_>XJ0Z:	Translation	asking for more	sense 3 of 3	keep-inline	still / yet (ongoing)<br>more (asking for more)	Not over yet		qualifies one sense of several	
 immutable	Russian - Immutable Words (Ellis Version)	ещё	q%D_>XJ0Z:	English Distinction	still going on; or more of it	whole word	keep	still / yet (ongoing)<br>more (asking for more)	Not over yet		serves no pair (covered)	
 immutable	Russian - Immutable Words (Ellis Version)	ещё	q%D_>XJ0Z:	Additional Info	Marks an ongoing status or asks for more	whole word	drop-duplicate	still / yet (ongoing)<br>more (asking for more)	Not over yet		3/5 stems restate qualifiers; leftover: mark, statu	
-immutable	Russian - Immutable Words (Ellis Version)	пока (adverb)	d/(bEQ_U/Y	Russian Distinction	adverb	whole word	keep	for now / so far / bye			shares the bare headword with пока (conjunction)	
-immutable	Russian - Immutable Words (Ellis Version)	пока (adverb)	d/(bEQ_U/Y	English Distinction	for the time being	whole word	keep	for now / so far / bye			serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	пока (adverb)	d/(bEQ_U/Y	Russian Distinction	adverb	whole word	keep	for now / so far			shares the bare headword with пока (conjunction)	
+immutable	Russian - Immutable Words (Ellis Version)	пока (adverb)	d/(bEQ_U/Y	English Distinction	for the time being	whole word	keep	for now / so far			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	опять	y6*:x+GMxL	Translation	the same action repeating	whole word	move-to-distinction	again	the same action repeating		single sense; qualifies the whole word	
 immutable	Russian - Immutable Words (Ellis Version)	опять	y6*:x+GMxL	English Distinction	the same action repeating	whole word	drop-duplicate	again	the same action repeating		restates the Translation	
 immutable	Russian - Immutable Words (Ellis Version)	опять	y6*:x+GMxL	Additional Info	An action repeating itself	whole word	drop-duplicate	again	the same action repeating		2/3 stems restate qualifiers; leftover: itsel	

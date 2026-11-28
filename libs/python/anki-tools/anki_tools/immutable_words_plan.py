@@ -51,7 +51,7 @@ STRESS_PATH = (
 SUBDECK_LEAVES = {
     "Prepositions": "Prepositions",
     "Conjunctions": "Conjunctions",
-    "Particles": "Particles",
+    "Particles": "Particles & Interjections",
     "Indeclinable Nouns": "Indeclinable Nouns",
     "Base Adverbs": "Base Adverbs",
 }
