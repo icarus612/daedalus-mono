@@ -26,7 +26,10 @@ own field sets (see `mutable_words_plan.py`'s `FIELD_NAMES["Pronouns"]` /
 ## Stress marks
 
 Every Russian word displayed on a card carries its stress mark (combining
-acute, U+0301); one-syllable words and words with ё carry none. The headword
+acute, U+0301). In the stressed headword columns that includes one-syllable
+words (то́, го́д, бы́ть; `audio_naming.mark_single_vowel_words`); only words
+with ё, words with no vowel (в, с) and suffix particles (-то, -ка) carry
+none. A test fails on any unmarked one-syllable word. The headword
 columns (`Russian`, `Russian (m)`, `Adverb`, `Imperfective`, `Perfective`, and
 the word list's Russian cell) hold the plain word. The stressed headword lives
 in its own column: `Russian Stressed` (nouns, adjectives, adverbs, pronouns,

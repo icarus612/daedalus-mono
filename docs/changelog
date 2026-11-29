@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — anki-tools: one-syllable words carry a stress mark in the Stressed fields
+
+- Every one-syllable word in a `... Stressed` field now carries U+0301 (то́, го́д, мо́жет бы́ть): 357 cells in the vocabulary TSVs and 62 in `immutable-stress.tsv`. Words with ё, vowelless words and suffix particles stay unmarked; plain headwords, GUIDs and audio are unchanged.
+
 ## 2026-11-29 — anki-tools: every English look-alike gets a cue
 
 - Similarity groups now also form around any English word two cards share, not only an identical meaning, and a different deck header or case pill no longer stands in for a cue; only adjective ↔ derived-adverb pairs are exempt.

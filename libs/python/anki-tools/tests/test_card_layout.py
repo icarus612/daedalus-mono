@@ -597,7 +597,7 @@ def test_rendered_sides_have_no_duplicate_ids(real_sides):
 def test_tem_back_shows_the_masculine_and_plural_forms(fresh_page, real_sides):
     sides, css, fields = real_sides
     words = [
-        "тот",
+        f"то{ACUTE}т",
         "то",
         "те",
         f"того{ACUTE}",

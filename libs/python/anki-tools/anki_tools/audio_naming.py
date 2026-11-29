@@ -88,6 +88,27 @@ def strip_stress(text: str) -> str:
     return text.replace(STRESS_MARK, "")
 
 
+_VOWELS = "аеиоуыэюяАЕИОУЫЭЮЯ"
+_CYRILLIC_RUN = re.compile(r"(?<![-\w])[А-Яа-яЁё\u0301]+(?:-[А-Яа-яЁё\u0301]+)*")
+
+
+def mark_single_vowel_words(text: str) -> str:
+    """`text` with a stress mark on every word (a hyphenated word counts as
+    one) that has exactly one vowel and none yet. Words with ё, marked words,
+    vowelless words and suffix particles such as -то are left as they are."""
+
+    def mark(match: re.Match[str]) -> str:
+        word = match.group(0)
+        if STRESS_MARK in word or "ё" in word or "Ё" in word:
+            return word
+        vowels = [i for i, ch in enumerate(word) if ch in _VOWELS]
+        if len(vowels) != 1:
+            return word
+        return word[: vowels[0] + 1] + STRESS_MARK + word[vowels[0] + 1 :]
+
+    return _CYRILLIC_RUN.sub(mark, text)
+
+
 def stressed_headword(plain: str, stressed: str) -> str:
     """`plain` with its word replaced by `stressed`, keeping any qualifier
     suffix. Falls back to `plain` when `stressed` is blank or spells a

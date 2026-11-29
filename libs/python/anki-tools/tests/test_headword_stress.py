@@ -10,6 +10,7 @@ from anki_tools.anki_identity import guid_for_row
 from anki_tools.audio_naming import (
     STRESS_MARK,
     build_filename,
+    mark_single_vowel_words,
     parse_audio_filenames,
     spoken_text_for,
     stressed_headword,
@@ -238,3 +239,43 @@ def test_variant_pair_stress_coverage():
 def test_live_stressed_headwords_resolve_to_plain_audio_words():
     assert clean_headwords(["де́лать", "сде́лать", "—"]) == ["делать", "сделать"]
     assert mwp.pronoun_audio_word("са́мый", "са́мого") == "самого-самый"
+
+
+def _built_stressed_values():
+    stressed_names = set(STRESSED_FIELDS.values())
+    for sheet in MUTABLE_SHEETS:
+        names = mwp.FIELD_NAMES[sheet]
+        for row in _mutable_rows(sheet):
+            yield from (v for n, v in zip(names, row.fields()) if n in stressed_names)
+    for row in _immutable_rows():
+        yield from (
+            v for n, v in zip(iwp.FIELD_NAMES, row.fields()) if n in stressed_names
+        )
+    for pair in variant_pairs.load_pairs():
+        yield from (
+            v
+            for n, v in zip(variant_pairs.FIELD_NAMES, pair.fields())
+            if n in stressed_names
+        )
+
+
+def test_every_single_vowel_word_in_a_stressed_field_is_marked():
+    values = [v for v in _built_stressed_values() if v]
+    assert len(values) > 3000
+    unmarked = sorted({v for v in values if mark_single_vowel_words(v) != v})
+    assert unmarked == []
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("то", "то́"),
+        ("мо́жет быть", "мо́жет бы́ть"),
+        ("по-но́вому", "по-но́вому"),
+        ("-то", "-то"),
+        ("всё", "всё"),
+        ("в / во", "в / во́"),
+    ],
+)
+def test_mark_single_vowel_words(text, expected):
+    assert mark_single_vowel_words(text) == expected
