@@ -34,6 +34,25 @@ A grab-bag of small standalone scripts for working with the Anki spaced-repetiti
 - `anki_sync_and_restore.py` (package root) — the staged AnkiWeb sync. See [`anki_sync_and_restore.py`](#anki_sync_and_restorepy).
 - `package.json` `bin` entries: `anki-build-deck`, `anki-get-deck-info`, `anki-mp3-filename-update`, `anki-rebalance-due`, `anki-due-stats`, `anki-immutable-words`, `anki-elevenlabs-tts`, `anki-mutable-words`, `anki-mutable-words-audio`, `anki-renumber-russian-decks`, `anki-word-audio`, `anki-source-drift`, `anki-grammar-deck`.
 - `tests/test_due_plan.py`, `tests/test_rebalance_due.py`, `tests/test_due_stats.py`, `tests/test_followup_fixes.py` — pytest suites, 192 tests total. See [`mutable-words.md`](mutable-words.md#testing) for the mutable/immutable-words test suites.
+- `anki_tools/stressed_field.py` — the plain/stressed headword split. See [Headword fields](#headword-fields-plain-and-stressed).
+
+## Headword fields: plain and stressed
+
+Every Russian note type keeps its headword plain and puts the stressed form in a field of its own:
+
+| Note type | Plain headword field | Stressed field |
+|---|---|---|
+| Mutable Nouns, Adjectives, Adverbs, Pronouns, Numerals | `Russian` / `Russian (m)` / `Adverb` | `Russian Stressed` (third field, where `Stress` used to be) |
+| Mutable Verbs | `Imperfective`, `Perfective` | `Imperfective Stressed`, `Perfective Stressed` (blank when that aspect is blank) |
+| Immutable Words | `Russian` | `Russian Stressed`, right after `Russian` |
+| Variant Pairs | `Russian`, `Variant` | `Russian Stressed`, `Variant Stressed`, each right after its word |
+
+The plain field differs from the stressed one only by the removed U+0301 marks; й and ё are never
+touched. Templates show the stressed field and fall back to the plain one when it is empty
+(`stressed_field.shown`); conditional guards and the browser column stay on the plain field. GUIDs,
+audio filenames, TTS text and cue/case keys are all built from the plain word, so the split changed
+none of them. The source columns are described in the vocabulary
+[README](../../../../libs/python/anki-tools/anki_tools/data/russian-vocabulary/README.md#stress-marks).
 
 ## `anki-rebalance-due`
 

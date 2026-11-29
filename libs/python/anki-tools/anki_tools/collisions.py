@@ -403,12 +403,14 @@ def cue_residual(cue: str, deck: str) -> str:
     return residual if leading is None else leading
 
 
+CUE_EXEMPT_DECKS = frozenset({"Adjectives", "Derived Adverbs"})
+
+
 def pair_separator(a: Note, b: Note) -> str:
-    """What tells two notes apart on the card: `header`, `pill` or `none`."""
-    if deck_label(a.deck) != deck_label(b.deck):
+    """`header` for an adjective and its derived adverb, which need no cue;
+    `none` for every other pair, which a cue must tell apart."""
+    if {deck_label(a.deck), deck_label(b.deck)} == CUE_EXEMPT_DECKS:
         return "header"
-    if a.cases and b.cases and a.cases != b.cases:
-        return "pill"
     return "none"
 
 
@@ -420,29 +422,45 @@ class CollisionGroup:
     unseparated: tuple[tuple[str, str], ...]
 
 
+_GROUP_FILLER = frozenset(
+    "a an the of to or and in on at for by with as is it be from into not also "
+    "one one's oneself someone something somebody sb sth".split()
+)
+
+
+def sense_words(translation: str) -> tuple[str, ...]:
+    """Every English word of a Translation's senses, filler words left out."""
+    words: dict[str, None] = {}
+    for sense in senses(translation):
+        for word in re.findall(r"[a-z][a-z'-]*[a-z]", sense):
+            if word not in _GROUP_FILLER:
+                words[word] = None
+    return tuple(words)
+
+
 def find_collisions(notes: Sequence[Note]) -> list[CollisionGroup]:
-    """Every English sense held by two or more notes, with what separates them."""
+    """Every English sense or English word held by two or more notes, with
+    what separates them; a word group with the same members as another
+    group is dropped."""
     holders: dict[str, list[int]] = {}
     for index, note in enumerate(notes):
-        for sense in senses(note.translation):
-            holders.setdefault(sense, []).append(index)
+        for key in dict.fromkeys(
+            (*senses(note.translation), *sense_words(note.translation))
+        ):
+            holders.setdefault(key, []).append(index)
     groups: list[CollisionGroup] = []
-    for sense in sorted(holders):
-        if len(holders[sense]) < 2:
+    seen: dict[tuple[int, ...], str] = {}
+    for sense in sorted(holders, key=lambda key: (" " not in key, key)):
+        if len(holders[sense]) < 2 or tuple(holders[sense]) in seen:
             continue
+        seen[tuple(holders[sense])] = sense
+    for sense in sorted(seen.values()):
         members = tuple(notes[index] for index in holders[sense])
         separators = {
             (a.guid, b.guid): pair_separator(a, b) for a, b in combinations(members, 2)
         }
         kinds = set(separators.values())
-        if "none" in kinds:
-            mechanism = "cue"
-        elif kinds == {"header"}:
-            mechanism = "header"
-        elif kinds == {"pill"}:
-            mechanism = "pill"
-        else:
-            mechanism = "header+pill"
+        mechanism = "cue" if "none" in kinds else "header"
         unseparated = tuple(pair for pair, kind in separators.items() if kind == "none")
         groups.append(CollisionGroup(sense, members, mechanism, unseparated))
     return groups

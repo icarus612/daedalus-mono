@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-11-29 — anki-tools: every English look-alike gets a cue
+
+- Similarity groups now also form around any English word two cards share, not only an identical meaning, and a different deck header or case pill no longer stands in for a cue; only adjective ↔ derived-adverb pairs are exempt.
+- 161 new English Distinction cues (e.g. то "After an if-clause"); 366 grouped cards whose English already names one word are listed in `cue-not-needed.tsv` with the reason. A test fails while any grouped card has neither.
+- ехать / везти share the cue "by vehicle, one way" and now meet in the "drive" group; parked in `tests/data/pending-cue-pairs.tsv` until reworded.
+
+## 2026-11-29 — anki-tools: headwords are plain, stress moves to its own field
+
+- Headword fields (`Russian`, `Russian (m)`, `Adverb`, `Imperfective`, `Perfective`, `Variant`) now hold the plain word: only the stress mark U+0301 is removed, й and ё stay as they are.
+- The stressed form moves to a `... Stressed` field: the mutable `Stress` field is renamed `Russian Stressed`; verbs get `Imperfective Stressed` and `Perfective Stressed`; Immutable Words and Variant Pairs gain `Russian Stressed` (and `Variant Stressed`) beside the word. Cards display the stressed field, so they look the same.
+- Source tables follow: the `Stress` column is `Russian Stressed`, verbs' combined `Stress` splits into `Imperfective Stressed` / `Perfective Stressed`, and `immutable-stress.tsv`'s `stressed` column is `Russian Stressed`.
+- GUIDs, audio filenames, TTS text and scheduling are unchanged. Applying it to the live collection is a schema change and needs a one-way full upload.
+
 ## 2026-11-28 — anki-tools: grammar card titles carry the category; pronoun grammar rows removed
 
 - The grammar card title reads `Russian Grammar - <subdeck>` (Singular Noun Endings, Plural Noun Endings, Adjective Endings, Particles, Verb Endings), so the question drops its `Singular Nouns: ` / `Plural Nouns: ` / `Adjectives: ` prefix and fits on one line. Verb questions keep their tense.

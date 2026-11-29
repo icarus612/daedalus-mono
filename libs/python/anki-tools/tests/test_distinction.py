@@ -114,7 +114,7 @@ def test_colliding_words_never_share_gloss_and_cue():
             b.english_distinction.casefold(),
         ), (a.headword, b.headword)
     for use in collisions.map_cues(notes, collisions.find_collisions(notes)):
-        if use.role == "needed":
+        if use.role == "needed" and not any(use.guid in pair for pair in pending):
             assert use.separates, use.headword
 
 

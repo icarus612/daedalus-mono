@@ -38,7 +38,7 @@ own field, so only the cards for the aspect that exists are generated, and the a
 **Adverbs split two slash-joined rows into four.** The source's `направо / справа` and `налево /
 слева` rows each name two distinct adverbs, not one with a shorthand slash. `mutable_words_plan.py`'s
 `ROW_SPLITS` table splits each into two independent notes (each getting its own GUID, its own audio),
-sharing everything except `Adverb`/`Translation`/`Stress`. 130 real rows split into 132 notes.
+sharing everything except `Adverb`/`Translation`/`Russian Stressed`. 130 real rows split into 132 notes.
 
 **Field sets are the original column headers, verbatim, with three departures**:
 

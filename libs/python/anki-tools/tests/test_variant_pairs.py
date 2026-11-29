@@ -2,6 +2,7 @@ from pathlib import Path
 
 from anki_tools import immutable_words_plan, variant_pairs
 from anki_tools.audio_naming import strip_stress
+from anki_tools.stressed_field import shown
 
 SOURCE = Path(__file__).parent / "data" / "source-word-list.md"
 
@@ -91,8 +92,8 @@ def test_pair_words_left_the_immutable_list():
 def test_english_card_lists_each_word_on_its_own_line():
     _, back = variant_pairs.TEMPLATES["English"]
     assert back.count('class="pair-line ') == 2
-    assert '{{Russian}}</span> <span class="pair-label">(default)' in back
-    assert '{{Variant}}</span> <span class="pair-label">({{Register}})' in back
+    assert shown("Russian") + '</span> <span class="pair-label">(default)' in back
+    assert shown("Variant") + '</span> <span class="pair-label">({{Register}})' in back
     assert "pair-default-slot-player" in back
 
 
@@ -101,28 +102,23 @@ def test_templates_reference_only_real_fields():
 
     names = set(variant_pairs.FIELD_NAMES) | {"FrontSide", "Deck"}
     for front, back in variant_pairs.TEMPLATES.values():
-        for ref in re.findall(r"\{\{[#/]?(?:text:|hint:)?([^}]+)\}\}", front + back):
+        for ref in re.findall(r"\{\{[#/^]?(?:text:|hint:)?([^}]+)\}\}", front + back):
             assert ref in names, ref
 
 
 def test_play_button_comes_before_the_word():
     _, back = variant_pairs.TEMPLATES["English"]
     for slug, field in (("default", "Russian"), ("variant", "Variant")):
-        assert back.index(f'id="pair-{slug}-slot"') < back.index(
-            f"{{{{{field}}}}}</span>"
-        )
+        assert back.index(f'id="pair-{slug}-slot"') < back.index(shown(field))
 
 
 def test_russian_backs_show_only_the_other_word_under_a_heading():
-    for name, shown, other in (
-        ("Russian", "{{Russian}}", "{{Variant}}"),
-        ("Variant", "{{Variant}}", "{{Russian}}"),
-    ):
+    for name, other in (("Russian", "Variant"), ("Variant", "Russian")):
         back = variant_pairs.TEMPLATES[name][1]
         assert "Alternative Russian:" in back
         assert back.count('class="pair-line ') == 1
-        assert f"{other}</span>" in back
-        assert f'class="pair-word">{shown}' not in back
+        assert f'class="pair-word">{shown(other)}</span>' in back
+        assert f'class="pair-word">{shown(name)}' not in back
         assert "display: none" not in back
     assert "Alternative Russian:" not in variant_pairs.TEMPLATES["English"][1]
 

@@ -401,28 +401,19 @@ DAT = ("Dative",)
     ("first", "second", "expected"),
     [
         (
-            make_note("a", deck=ADJECTIVES, cases=GEN),
-            make_note("b", deck=NOUNS, cases=DAT),
+            make_note("a", deck=ADJECTIVES),
+            make_note("b", deck=DERIVED_ADVERBS),
             "header",
         ),
         (
-            make_note("a", deck=ADJECTIVES),
-            make_note("b", deck=NOUNS),
-            "header",
+            make_note("a", deck=ADJECTIVES, cases=GEN),
+            make_note("b", deck=NOUNS, cases=DAT),
+            "none",
         ),
+        (make_note("a", deck=CONJUNCTIONS), make_note("b", deck=NOUNS), "none"),
         (
             make_note("a", deck=PREPOSITIONS, cases=GEN),
             make_note("b", deck=PREPOSITIONS, cases=DAT),
-            "pill",
-        ),
-        (
-            make_note("a", deck=PREPOSITIONS, cases=GEN),
-            make_note("b", deck=PREPOSITIONS, cases=GEN),
-            "none",
-        ),
-        (
-            make_note("a", deck=PREPOSITIONS, cases=GEN),
-            make_note("b", deck=PREPOSITIONS),
             "none",
         ),
         (make_note("a", deck=NOUNS), make_note("b", deck=NOUNS), "none"),
@@ -432,9 +423,9 @@ def test_pair_separator(first: Note, second: Note, expected: str) -> None:
     assert collisions.pair_separator(first, second) == expected
 
 
-def test_find_collisions_header_only_group() -> None:
+def test_find_collisions_adjective_adverb_pair_needs_no_cue() -> None:
     first = make_note("a", translation="cold", deck=ADJECTIVES)
-    second = make_note("b", translation="cold", deck=NOUNS)
+    second = make_note("b", translation="cold", deck=DERIVED_ADVERBS)
     [group] = collisions.find_collisions([first, second])
     assert group.sense == "cold"
     assert group.mechanism == "header"
@@ -442,21 +433,42 @@ def test_find_collisions_header_only_group() -> None:
     assert group.unseparated == ()
 
 
-def test_find_collisions_pill_only_group() -> None:
-    first = make_note("a", translation="near", deck=PREPOSITIONS, cases=GEN)
-    second = make_note("b", translation="near", deck=PREPOSITIONS, cases=DAT)
-    [group] = collisions.find_collisions([first, second])
-    assert group.mechanism == "pill"
-    assert group.unseparated == ()
-
-
-def test_find_collisions_mixed_group() -> None:
-    first = make_note("a", translation="near", deck=PREPOSITIONS, cases=GEN)
-    second = make_note("b", translation="near", deck=PREPOSITIONS, cases=DAT)
-    third = make_note("c", translation="near", deck=CONJUNCTIONS)
+def test_find_collisions_groups_cards_sharing_an_english_word() -> None:
+    first = make_note("a", translation="then", deck=CONJUNCTIONS)
+    second = make_note("b", translation="well then / alright", deck=NOUNS)
+    third = make_note("c", translation="occasionally", deck=NOUNS)
     [group] = collisions.find_collisions([first, second, third])
-    assert group.mechanism == "header+pill"
-    assert group.unseparated == ()
+    assert group.sense == "then"
+    assert group.members == (first, second)
+
+
+def test_find_collisions_other_decks_still_need_a_cue() -> None:
+    first = make_note("a", translation="then", deck=CONJUNCTIONS)
+    second = make_note("b", translation="then", deck=DERIVED_ADVERBS)
+    [group] = collisions.find_collisions([first, second])
+    assert group.mechanism == "cue"
+    assert group.unseparated == ((first.guid, second.guid),)
+
+
+def test_every_look_alike_has_a_cue_or_an_approved_waiver() -> None:
+    lines = collisions.SIMILARITY_TABLE.read_text(encoding="utf-8").splitlines()
+    header = lines[0].split("\t")
+    rows = [dict(zip(header, line.split("\t"))) for line in lines[1:]]
+    waived_path = collisions.SIMILARITY_TABLE.with_name("cue-not-needed.tsv")
+    waived = set()
+    if waived_path.exists():
+        for line in waived_path.read_text(encoding="utf-8").splitlines()[1:]:
+            word, deck, *_ = line.split("\t")
+            waived.add((word, deck))
+    missing = sorted(
+        {
+            (row["word"], row["deck"])
+            for row in rows
+            if row["told apart by"] == "cue" and not row["cue"].strip()
+        }
+        - waived
+    )
+    assert missing == []
 
 
 def test_find_collisions_cue_group_lists_unseparated_pairs() -> None:
@@ -465,19 +477,18 @@ def test_find_collisions_cue_group_lists_unseparated_pairs() -> None:
     third = make_note("c", translation="shore", guid="g3", deck=ADJECTIVES)
     [group] = collisions.find_collisions([first, second, third])
     assert group.mechanism == "cue"
-    assert group.unseparated == (("g1", "g2"),)
+    assert group.unseparated == (("g1", "g2"), ("g1", "g3"), ("g2", "g3"))
 
 
-def test_find_collisions_cue_wins_over_other_pairs() -> None:
+def test_find_collisions_cue_wins_over_an_adjective_adverb_pair() -> None:
     notes = [
-        make_note("a", translation="x", deck=PREPOSITIONS, cases=GEN, guid="g1"),
-        make_note("b", translation="x", deck=PREPOSITIONS, cases=DAT, guid="g2"),
-        make_note("c", translation="x", deck=PREPOSITIONS, cases=DAT, guid="g3"),
-        make_note("d", translation="x", deck=CONJUNCTIONS, guid="g4"),
+        make_note("a", translation="x", deck=ADJECTIVES, guid="g1"),
+        make_note("b", translation="x", deck=DERIVED_ADVERBS, guid="g2"),
+        make_note("c", translation="x", deck=NOUNS, guid="g3"),
     ]
     [group] = collisions.find_collisions(notes)
     assert group.mechanism == "cue"
-    assert group.unseparated == (("g2", "g3"),)
+    assert group.unseparated == (("g1", "g3"), ("g2", "g3"))
 
 
 def test_find_collisions_indexes_each_sense_and_sorts() -> None:
@@ -503,8 +514,8 @@ def test_find_collisions_positive_control_for_repeated_sense() -> None:
 
 
 def test_format_groups_table_layout() -> None:
-    first = make_note("а", translation="near", deck=PREPOSITIONS, cases=GEN)
-    second = make_note("б", translation="near", deck=CONJUNCTIONS)
+    first = make_note("а", translation="near", deck=ADJECTIVES, cases=GEN)
+    second = make_note("б", translation="near", deck=DERIVED_ADVERBS)
     table = collisions.format_groups_table(collisions.find_collisions([first, second]))
     lines = table.splitlines()
     assert lines[0].split("\t")[:3] == ["sense", "mechanism", "members"]
@@ -512,7 +523,7 @@ def test_format_groups_table_layout() -> None:
     assert lines[1].split("\t") == [
         "near",
         "header",
-        "а [Prepositions; Genitive] | б [Conjunctions; -]",
+        "а [Adjectives; Genitive] | б [Derived Adverbs; -]",
     ]
 
 
@@ -559,9 +570,9 @@ def test_load_notes_fields(notes: list[Note]) -> None:
 
 def test_every_english_distinction_key_matches_a_headword(notes: list[Note]) -> None:
     headwords = {n.headword for n in notes}
-    assert len(ENGLISH_DISTINCTIONS) == 1081
+    assert len(ENGLISH_DISTINCTIONS) == 1241
     assert set(ENGLISH_DISTINCTIONS) <= headwords
-    assert sum(1 for n in notes if n.english_distinction) == 1096
+    assert sum(1 for n in notes if n.english_distinction) == 1257
 
 
 def test_provisional_cases(notes: list[Note], governed_notes: list[Note]) -> None:
@@ -599,14 +610,12 @@ def test_government_overrides_cases_for_any_section(notes: list[Note]) -> None:
 
 
 def test_collision_totals(groups: list[collisions.CollisionGroup]) -> None:
-    assert len(groups) == 689
-    assert sum(len(g.members) for g in groups) == 1601
-    assert len({m.guid for g in groups for m in g.members}) == 1306
+    assert len(groups) == 862
+    assert sum(len(g.members) for g in groups) == 2400
+    assert len({m.guid for g in groups for m in g.members}) == 1671
     assert Counter(g.mechanism for g in groups) == {
-        "cue": 537,
-        "header": 147,
-        "pill": 4,
-        "header+pill": 1,
+        "cue": 829,
+        "header": 33,
     }
     assert [g.sense for g in groups] == sorted(g.sense for g in groups)
 
@@ -615,9 +624,9 @@ def test_immutable_only_collisions(notes: list[Note]) -> None:
     immutable = [n for n in notes if n.family == "immutable"]
     assert len(immutable) == 371
     result = collisions.find_collisions(immutable)
-    assert len(result) == 109
-    assert len({m.guid for g in result for m in g.members}) == 197
-    assert sum(1 for g in result if g.mechanism == "pill") == 4
+    assert len(result) == 159
+    assert len({m.guid for g in result for m in g.members}) == 278
+    assert all(g.mechanism == "cue" for g in result)
 
 
 def group_for(
@@ -679,9 +688,9 @@ def test_map_cues_roles_and_separation() -> None:
     covered_a = make_note(
         "e", translation="cold", deck=ADJECTIVES, english_distinction="weather"
     )
-    covered_b = make_note("f", translation="cold", deck=NOUNS)
+    covered_b = make_note("f", translation="cold", deck=DERIVED_ADVERBS)
     lone = make_note("g", translation="solo", english_distinction="the only one")
-    no_cue = make_note("h", translation="solo2")
+    no_cue = make_note("h", translation="alone")
     everything = [
         needed_a,
         needed_b,
@@ -720,7 +729,7 @@ def test_map_cues_separates_needs_one_side_nonempty() -> None:
 def test_map_cues_real_entry_count(
     notes: list[Note], groups: list[collisions.CollisionGroup]
 ) -> None:
-    assert len(collisions.map_cues(notes, groups)) == 1096
+    assert len(collisions.map_cues(notes, groups)) == 1257
 
 
 def test_classify_row_columns_are_declared() -> None:
@@ -1217,7 +1226,7 @@ def test_cli_groups_prints_table(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert code == 0
     assert out.splitlines()[0].split("\t")[:3] == ["sense", "mechanism", "members"]
-    assert len(out.splitlines()) == 690
+    assert len(out.splitlines()) == 863
 
 
 def test_cli_pos_counts_prints_fields(capsys: pytest.CaptureFixture[str]) -> None:

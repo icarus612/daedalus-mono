@@ -17,6 +17,7 @@ from anki_tools.audio_naming import (
     strip_stress,
 )
 from anki_tools.flagged_audio import clean_headwords
+from anki_tools.stressed_field import STRESSED_FIELDS
 
 PACKAGE = Path(__file__).resolve().parents[1]
 VOCABULARY = PACKAGE / "anki_tools" / "data" / "russian-vocabulary"
@@ -31,6 +32,15 @@ MUTABLE_SHEETS = {
     "Numerals": ("numerals.tsv", mwp.parse_numerals, ("Russian",)),
 }
 
+_HEADWORD_ATTRS = {
+    "Nouns": ("russian",),
+    "Verbs": ("imperfective", "perfective"),
+    "Adjectives": ("russian_m",),
+    "Adverbs": ("adverb",),
+    "Pronouns": ("russian",),
+    "Numerals": ("russian",),
+}
+
 
 def _mutable_rows(sheet):
     file_name, parse, _ = MUTABLE_SHEETS[sheet]
@@ -41,15 +51,35 @@ def _immutable_rows():
     return iwp.parse_word_list(SOURCE_MD.read_text(encoding="utf-8"))
 
 
-def _assert_only_stress_differs(names, before, after, headword_fields):
+def _plain_row(row):
+    if isinstance(row, mwp.VerbRow):
+        return dataclasses.replace(
+            row, imperfective_stressed="", perfective_stressed=""
+        )
+    return dataclasses.replace(row, stress="")
+
+
+def _stress_cells(row):
+    if isinstance(row, mwp.VerbRow):
+        return (row.imperfective_stressed, row.perfective_stressed)
+    return (row.stress,)
+
+
+def _assert_headwords_split(names, before, after, headword_fields, stored_words):
+    """`after` holds the plain word in each headword field and what the field
+    used to display in its stressed partner; every other field is unchanged."""
+    stressed_names = {STRESSED_FIELDS[field] for field in headword_fields}
     for name, old, new in zip(names, before, after, strict=True):
-        if name == "Stress":
+        if name in stressed_names:
             continue
-        if name in headword_fields:
-            parts = {part.strip() for part in strip_stress(new).split(" / ")}
-            assert (parts.pop() if len(parts) == 1 else strip_stress(new)) == old, name
-        else:
-            assert new == old, name
+        assert new == old, name
+    for field, stored, displayed in zip(headword_fields, *stored_words, strict=True):
+        plain = after[names.index(field)]
+        stressed = after[names.index(STRESSED_FIELDS[field])]
+        assert STRESS_MARK not in plain, (field, plain)
+        assert plain == strip_qualifier(stored), (field, plain)
+        assert stressed == displayed, (field, stressed)
+        assert strip_stress(stressed) == plain, (field, stressed)
 
 
 def test_strip_stress_removes_only_the_acute():
@@ -78,39 +108,46 @@ def test_mutable_identity_is_byte_identical(sheet):
     _, _, headword_fields = MUTABLE_SHEETS[sheet]
     names = mwp.FIELD_NAMES[sheet]
     for row in _mutable_rows(sheet):
-        plain_row = dataclasses.replace(row, stress="")
+        plain_row = _plain_row(row)
         before, after = plain_row.fields(), row.fields()
-        _assert_only_stress_differs(names, before, after, headword_fields)
+        stored = [getattr(row, attr) for attr in _HEADWORD_ATTRS[sheet]]
+        displayed = [
+            mwp.headword_text(word, cell)
+            for word, cell in zip(stored, _stress_cells(row), strict=True)
+        ]
+        _assert_headwords_split(
+            names, before, after, headword_fields, (stored, displayed)
+        )
         source = row.base_words[0]
         assert row.guid == plain_row.guid
         assert row.guid == (
             mwp.GUID_PINS.get((sheet, source)) or guid_for_row(source, sheet)
         )
-        for index, field in enumerate(headword_fields):
-            displayed = after[names.index(field)]
-            if not displayed:
+        for field, word in zip(headword_fields, stored, strict=True):
+            plain = after[names.index(field)]
+            if not plain:
                 continue
-            displayed = clean_headwords([displayed])[0]
-            stored = (
-                row.base_words[index]
-                if index < len(row.base_words)
-                else before[names.index(field)]
-            )
+            stressed = clean_headwords([after[names.index(STRESSED_FIELDS[field])]])[0]
             for slot in mwp.VOICE_SLOTS:
-                assert build_filename(displayed, slot) == build_filename(stored, slot)
-            assert spoken_text_for(displayed) == spoken_text_for(stored)
+                assert build_filename(stressed, slot) == build_filename(word, slot)
+            assert spoken_text_for(stressed) == spoken_text_for(word)
 
 
 def test_immutable_identity_is_byte_identical():
     names = iwp.FIELD_NAMES
+    stress = iwp.default_stress()
     for row in _immutable_rows():
         before = row.fields(stress={})
         after = row.fields()
-        _assert_only_stress_differs(names, before, after, ("Russian",))
-        displayed = after[names.index("Russian")]
+        displayed = stressed_headword(
+            strip_qualifier(row.russian), stress.get((row.pos, row.russian), "")
+        )
+        _assert_headwords_split(
+            names, before, after, ("Russian",), ([row.russian], [displayed])
+        )
         audio = parse_audio_filenames(after[names.index("Audio")])
         assert audio == [
-            build_filename(strip_stress(displayed), slot) for slot in iwp.SLOTS
+            build_filename(after[names.index("Russian")], slot) for slot in iwp.SLOTS
         ]
         assert row.guid == (
             iwp.GUID_PINS.get((row.pos, row.russian))
@@ -122,31 +159,51 @@ def test_variant_pair_identity_is_byte_identical():
     names = variant_pairs.FIELD_NAMES
     for pair in variant_pairs.load_pairs():
         plain_pair = dataclasses.replace(pair, russian_stressed="", variant_stressed="")
-        _assert_only_stress_differs(
-            names, plain_pair.fields(), pair.fields(), ("Russian", "Variant")
+        displayed = [
+            stressed_headword(pair.russian, pair.russian_stressed),
+            stressed_headword(pair.variant, pair.variant_stressed),
+        ]
+        _assert_headwords_split(
+            names,
+            plain_pair.fields(),
+            pair.fields(),
+            ("Russian", "Variant"),
+            ([pair.russian, pair.variant], displayed),
         )
 
 
-def test_mutable_headwords_carry_the_stress_cell():
+def test_mutable_stressed_fields_carry_the_stress_cell():
     for sheet in MUTABLE_SHEETS:
         _, _, headword_fields = MUTABLE_SHEETS[sheet]
         names = mwp.FIELD_NAMES[sheet]
         for row in _mutable_rows(sheet):
             fields = row.fields()
             for field in headword_fields:
-                displayed = fields[names.index(field)]
-                stressed = [
+                stressed = fields[names.index(STRESSED_FIELDS[field])]
+                matches = [
                     part.strip()
-                    for part in row.stress.split(" / ")
-                    if strip_stress(part.strip()) == displayed.replace(STRESS_MARK, "")
+                    for cell in _stress_cells(row)
+                    for part in cell.split(" / ")
+                    if strip_stress(part.strip()) == fields[names.index(field)]
                 ]
-                if displayed and stressed:
-                    assert displayed == stressed[0], (sheet, displayed)
+                if stressed and matches:
+                    assert stressed == matches[0], (sheet, stressed)
+
+
+def test_verb_stress_columns_spell_their_own_aspect():
+    for row in _mutable_rows("Verbs"):
+        for word, stressed in (
+            (row.imperfective, row.imperfective_stressed),
+            (row.perfective, row.perfective_stressed),
+        ):
+            assert not stressed or strip_stress(stressed) == strip_qualifier(word)
+            assert " / " not in stressed
 
 
 def test_a_missing_immutable_stress_row_falls_back_to_plain():
     row = _immutable_rows()[0]
-    assert row.fields(stress={})[0] == strip_qualifier(row.russian)
+    plain, stressed = row.fields(stress={})[:2]
+    assert plain == stressed == strip_qualifier(row.russian)
 
 
 def test_immutable_stress_file_matches_the_word_list():

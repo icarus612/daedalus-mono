@@ -26,6 +26,7 @@ from anki_tools.audio_naming import (
     stressed_headword,
 )
 from anki_tools.immutable_words_plan import SLOTS
+from anki_tools.stressed_field import headword_pair, shown
 
 NOTE_TYPE_NAME = "Russian - Variant Pairs (Ellis Version)"
 NOTE_TYPE_ID = notetype_id_for_name(NOTE_TYPE_NAME)
@@ -34,7 +35,9 @@ DEFAULT_LABEL = "default"
 
 FIELD_NAMES = (
     "Russian",
+    "Russian Stressed",
     "Variant",
+    "Variant Stressed",
     "Register",
     "Translation",
     "Pronunciation",
@@ -90,8 +93,8 @@ class VariantPair:
             else self.translation
         )
         return [
-            stressed_headword(self.russian, self.russian_stressed),
-            stressed_headword(self.variant, self.variant_stressed),
+            *headword_pair(stressed_headword(self.russian, self.russian_stressed)),
+            *headword_pair(stressed_headword(self.variant, self.variant_stressed)),
             self.register,
             translation,
             "",
@@ -185,7 +188,7 @@ def _pair_line(
         f'<div id="{line_id}" class="pair-line {card_audio.TAPPABLE_CLASS}" '
         f'onclick="{play_fn}(event)">'
         + card_audio.audio_line_block(audio_field, f"{line_id}-slot", line_id, play_fn)
-        + f' <span class="pair-word">{{{{{word_field}}}}}</span> '
+        + f' <span class="pair-word">{shown(word_field)}</span> '
         f'<span class="pair-label">({label})</span>'
         "</div>"
     )
@@ -219,7 +222,7 @@ def _russian_front(word_field: str, audio_field: str) -> str:
         + _HEADER
         + "\n"
         + card_audio.audio_block(audio_field, "audio", "__variantPairsAudioChoice")
-        + f'<div class="cue-row"><span id="russian">{{{{{word_field}}}}}</span>\n'
+        + f'<div class="cue-row"><span id="russian">{shown(word_field)}</span>\n'
         + _RUSSIAN_HINT
         + "</div>\n</div>\n"
         + _HEADER_SCRIPT

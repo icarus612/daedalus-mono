@@ -783,7 +783,7 @@ def test_a_question_showing_the_headword_cues_it(sheet, card_index):
     if RUSSIAN_CUE not in qfmt:
         return
     assert re.search(
-        r'<span id="russian">\{\{[^{}]+\}\}</span>\n' + re.escape(RUSSIAN_CUE), qfmt
+        r'<span id="russian">(\{\{[^{}]+\}\})+</span>\n' + re.escape(RUSSIAN_CUE), qfmt
     ), (sheet, card_index)
     field = distinction.RUSSIAN_FIELD
     assert f"{{{{#{field}}}}}" in qfmt
@@ -1625,7 +1625,7 @@ def test_pronoun_field_names_layout():
     assert tuple(names[:12]) == (
         "Russian",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "Pronoun Type",
         "Additional Info",
         "Examples",

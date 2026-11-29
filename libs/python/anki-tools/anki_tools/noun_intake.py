@@ -29,7 +29,7 @@ NOUN_COLUMNS = (
     "#",
     "Russian",
     "English",
-    "Stress",
+    "Russian Stressed",
     "Gender",
     "Plural",
     "Genitive Sg",
@@ -257,9 +257,9 @@ def skeleton_row(
 
     accented = _or_column(or_rows, "accented")
     if accented:
-        row["Stress"] = house_stress(accented.replace("'", _ACUTE))
+        row["Russian Stressed"] = house_stress(accented.replace("'", _ACUTE))
     else:
-        problems.append("Stress:missing")
+        problems.append("Russian Stressed:missing")
 
     or_gender = _OR_GENDERS.get(_or_column(or_rows, "gender") or "")
     gender = _kaikki_gender(tags) or or_gender or ""
@@ -355,12 +355,12 @@ def validate_fragment(
             continue
         row = dict(zip(expected, cells, strict=True))
         problems = _violations_common(row)
-        stress = row["Stress"]
+        stress = row["Russian Stressed"]
         if stress != house_stress(stress):
-            problems.append("Stress is not in house format")
+            problems.append("Russian Stressed is not in house format")
         headword = _QUALIFIER.sub("", cells[1])
         if stress.replace(_ACUTE, "") != unicodedata.normalize("NFC", headword):
-            problems.append("Stress does not match the headword")
+            problems.append("Russian Stressed does not match the headword")
         if sheet == "Nouns":
             problems += _noun_violations(row, categories, genders, animates)
         violations += [f"row {number}: {problem}" for problem in problems]

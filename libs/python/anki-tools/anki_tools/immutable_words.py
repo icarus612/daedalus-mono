@@ -29,6 +29,7 @@ from anki_tools import (
     distinction,
     examples_field,
     prompt_hint,
+    stressed_field,
     word_qualifier,
     word_stack,
 )
@@ -71,7 +72,9 @@ def clone_note_type(
     `.models.copy(nt, add=False)` on it, nothing else, ever. Applies
     `strip_part_of_speech`, `rewrite_audio_playback` then `add_examples_block`
     (in that order) to every template's `qfmt` and `afmt` -- 4 sides total
-    across the note type's 2 templates. Appends `Examples` and `Case`,
+    across the note type's 2 templates, and shows `Russian Stressed` (falling
+    back to `Russian`) wherever the headword is displayed. Inserts `Russian
+    Stressed` right after `Russian`. Appends `Examples` and `Case`,
     invented here (not copied from the source) via
     `build_col.models.new_field`, matching
     `immutable_words_plan.FIELD_NAMES`.
@@ -107,6 +110,7 @@ def clone_note_type(
                 prompt_hint.RUSSIAN_HINT_ID,
                 prompt_hint.RUSSIAN_ANCHOR,
             )
+            html = stressed_field.show_stressed(html, "Russian")
             template[side] = word_qualifier.add_qualifier_script(html)
 
     cloned["css"] = (
@@ -134,6 +138,9 @@ def clone_note_type(
     # `notetype/merge.rs`: both ids present and non-None -> compare by id;
     # otherwise -> compare by name. Leaving new_field()'s random id in
     # place would make these fields never match themselves across builds.
+    stressed = build_col.models.new_field(stressed_field.RUSSIAN_STRESSED)
+    stressed["id"] = None
+    cloned["flds"].insert(1, stressed)
     for appended_name in (
         examples_field.EXAMPLES_FIELD,
         case_field.CASE_FIELD,
@@ -141,8 +148,9 @@ def clone_note_type(
     ):
         appended_field = build_col.models.new_field(appended_name)
         appended_field["id"] = None
-        appended_field["ord"] = len(cloned["flds"])
         cloned["flds"].append(appended_field)
+    for ord_, field in enumerate(cloned["flds"]):
+        field["ord"] = ord_
 
     cloned["id"] = NEW_NOTE_TYPE_ID
     # Bump the modification time to "now" on every build. Anki's own

@@ -22,6 +22,7 @@ from anki_tools.audio_naming import (
     strip_stress,
 )
 from anki_tools.examples_field import EXAMPLES_FIELD
+from anki_tools.stressed_field import STRESSED_FIELDS, headword_pair, shown
 
 DECK_ROOT = "Languages::Russian::4. Mutable Words"
 
@@ -139,7 +140,7 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
     "Nouns": (
         "Russian",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "Gender",
         "Plural",
         "Genitive Sg",
@@ -157,7 +158,8 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
         "Imperfective",
         "Perfective",
         "Translation",
-        "Stress",
+        "Imperfective Stressed",
+        "Perfective Stressed",
         "Conjugation",
         "я (1sg)",
         "ты (2sg)",
@@ -176,7 +178,7 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
     "Adjectives": (
         "Russian (m)",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "Feminine",
         "Neuter",
         "Plural",
@@ -194,7 +196,7 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
     "Adverbs": (
         "Adverb",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "From Adjective",
         "Formation",
         "Comparative",
@@ -209,7 +211,7 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
     "Pronouns": (
         "Russian",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "Pronoun Type",
         "Additional Info",
         "Examples",
@@ -222,7 +224,7 @@ FIELD_NAMES: dict[str, tuple[str, ...]] = {
     "Numerals": (
         "Russian",
         "Translation",
-        "Stress",
+        "Russian Stressed",
         "Numeral Type",
         "Case Governed",
         "Gender Forms",
@@ -310,11 +312,12 @@ class NounRow:
         return subdeck_name(self.SHEET)
 
     def fields(self) -> list[str]:
+        plain, stressed = headword_pair(headword_text(self.russian, self.stress))
         names = audio_names(self.russian)
         return [
-            headword_text(self.russian, self.stress),
+            plain,
             self.translation,
-            self.stress,
+            stressed,
             self.gender,
             self.plural,
             self.genitive_sg,
@@ -336,7 +339,8 @@ class VerbRow:
     imperfective: str
     perfective: str
     translation: str
-    stress: str
+    imperfective_stressed: str
+    perfective_stressed: str
     conjugation: str
     ya_1sg: str
     ty_2sg: str
@@ -376,11 +380,18 @@ class VerbRow:
     def fields(self) -> list[str]:
         imperfective_names = audio_names(self.imperfective)
         perfective_names = audio_names(self.perfective)
+        imperfective, imperfective_stressed = headword_pair(
+            headword_text(self.imperfective, self.imperfective_stressed)
+        )
+        perfective, perfective_stressed = headword_pair(
+            headword_text(self.perfective, self.perfective_stressed)
+        )
         return [
-            headword_text(self.imperfective, self.stress),
-            headword_text(self.perfective, self.stress),
+            imperfective,
+            perfective,
             self.translation,
-            self.stress,
+            imperfective_stressed,
+            perfective_stressed,
             self.conjugation,
             self.ya_1sg,
             self.ty_2sg,
@@ -432,11 +443,12 @@ class AdjectiveRow:
         return subdeck_name(self.SHEET)
 
     def fields(self) -> list[str]:
+        plain, stressed = headword_pair(headword_text(self.russian_m, self.stress))
         names = audio_names(self.russian_m)
         return [
-            headword_text(self.russian_m, self.stress),
+            plain,
             self.translation,
-            self.stress,
+            stressed,
             self.feminine,
             self.neuter,
             self.plural,
@@ -484,11 +496,12 @@ class AdverbRow:
         return subdeck_name(self.SHEET)
 
     def fields(self) -> list[str]:
+        plain, stressed = headword_pair(headword_text(self.adverb, self.stress))
         names = audio_names(self.adverb)
         return [
-            headword_text(self.adverb, self.stress),
+            plain,
             self.translation,
-            self.stress,
+            stressed,
             self.from_adjective,
             self.formation,
             self.comparative,
@@ -709,6 +722,7 @@ class PronounRow:
         return subdeck_name(self.SHEET)
 
     def fields(self) -> list[str]:
+        plain, stressed = headword_pair(headword_text(self.russian, self.stress))
         names = audio_names(self.russian)
         cue = distinction.english_distinction(self.russian)
         base_tag, base_cases = _tag_and_cases(self.base_rows())
@@ -727,9 +741,9 @@ class PronounRow:
             else:
                 form_fields += ["", "", "", ""]
         return [
-            headword_text(self.russian, self.stress),
+            plain,
             self.translation,
-            self.stress,
+            stressed,
             _pronoun_type_shown(self.russian, self.pronoun_type, cue),
             self.additional_info,
             self.examples,
@@ -774,11 +788,12 @@ class NumeralRow:
         return subdeck_name(self.SHEET)
 
     def fields(self) -> list[str]:
+        plain, stressed = headword_pair(headword_text(self.russian, self.stress))
         names = audio_names(self.russian)
         return [
-            headword_text(self.russian, self.stress),
+            plain,
             self.translation,
-            self.stress,
+            stressed,
             self.numeral_type,
             self.case_governed,
             self.gender_forms,
@@ -821,7 +836,7 @@ def audio_names(base_word: str) -> list[str]:
 
 
 def headword_text(stored: str, stress: str = "") -> str:
-    """The headword as a note displays it: stressed from the row's `Stress`
+    """The headword as a card displays it: stressed from the row's stressed
     cell, with the editorial qualifier carried by `Russian Distinction`
     instead of printed twice.
 
@@ -852,7 +867,7 @@ def parse_nouns(tsv_path: str) -> list[NounRow]:
                     rank=int(row["#"]),
                     russian=row["Russian"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    stress=row["Russian Stressed"],
                     gender=row["Gender"],
                     plural=row["Plural"],
                     genitive_sg=row["Genitive Sg"],
@@ -877,7 +892,8 @@ def parse_verbs(tsv_path: str) -> list[VerbRow]:
                     imperfective=row["Imperfective"],
                     perfective=row["Perfective"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    imperfective_stressed=row["Imperfective Stressed"],
+                    perfective_stressed=row["Perfective Stressed"],
                     conjugation=row["Conjugation"],
                     ya_1sg=row["я (1sg)"],
                     ty_2sg=row["ты (2sg)"],
@@ -902,7 +918,7 @@ def parse_adjectives(tsv_path: str) -> list[AdjectiveRow]:
                     rank=int(row["#"]),
                     russian_m=row["Russian (m)"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    stress=row["Russian Stressed"],
                     feminine=row["Feminine"],
                     neuter=row["Neuter"],
                     plural=row["Plural"],
@@ -963,7 +979,7 @@ def parse_adverbs(tsv_path: str) -> list[AdverbRow]:
                     rank=0,
                     adverb=row["Adverb"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    stress=row["Russian Stressed"],
                     from_adjective=row["From Adjective"],
                     formation=row["Formation"],
                     comparative=row["Comparative"],
@@ -1000,7 +1016,7 @@ def parse_pronouns(tsv_path: str) -> list[PronounRow]:
                     rank=int(row["#"]),
                     russian=row["Russian"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    stress=row["Russian Stressed"],
                     pronoun_type=row["Pronoun Type"],
                     additional_info=row["Additional Info"],
                     examples=row["Examples"],
@@ -1020,7 +1036,7 @@ def parse_numerals(tsv_path: str) -> list[NumeralRow]:
                     rank=int(row["#"]),
                     russian=row["Russian"],
                     translation=row["English"],
-                    stress=row["Stress"],
+                    stress=row["Russian Stressed"],
                     numeral_type=row["Numeral Type"],
                     case_governed=row["Case Governed"],
                     gender_forms=row["Gender Forms"],
@@ -1143,7 +1159,9 @@ def _form_line(slot: int) -> str:
                 card_audio.audio_line_block(
                     audio, f"{line_id}-audio", line_id, play_fn
                 ),
-                _wrap(f"{line_id}-word", f"{{{{{word}}}}}"),
+                _wrap(
+                    f"{line_id}-word", shown(word) if slot == 0 else f"{{{{{word}}}}}"
+                ),
                 "</div>",
             ]
         ),
@@ -1288,16 +1306,16 @@ def _detail_id_and_title(field_name: str) -> tuple[str, str]:
 
 def _detail_fields(sheet: str, primary_field: str) -> list[str]:
     """`FIELD_NAMES[sheet]` entries that become detail sections, in field
-    order -- everything but the primary word, its translation, Stress (never
-    shown on the card), the audio fields, `Rank`, the two distinction cues and
-    `Case`, which render elsewhere.
+    order -- everything but the primary word, its translation, its stressed
+    partner (shown in the primary word's place), the audio fields, `Rank`, the
+    two distinction cues and `Case`, which render elsewhere.
     """
     excluded = {
         "Audio",
         "Audio Imperfective",
         "Audio Perfective",
         "Rank",
-        "Stress",
+        *STRESSED_FIELDS.values(),
         primary_field,
         "Translation",
         distinction.RUSSIAN_FIELD,
@@ -1694,7 +1712,7 @@ def build_template(sheet: str, card_index: int) -> tuple[str, str]:
             card_audio.audio_line_block(
                 counterpart_audio, ASPECT_AUDIO_SLOT_ID, aspect_id, ASPECT_PLAY_FN
             ),
-            _wrap(word_id, f"{{{{{counterpart}}}}}"),
+            _wrap(word_id, shown(counterpart)),
             attrs=(
                 f'class="{card_audio.TAPPABLE_CLASS}" onclick="{ASPECT_PLAY_FN}(event)"'
             ),
@@ -1717,7 +1735,7 @@ def build_template(sheet: str, card_index: int) -> tuple[str, str]:
     details_html, standalone_html, detail_script = _detail_block(
         sheet, primary_field, extra_titles, extra_script
     )
-    russian_div = f'<div id="russian">{{{{{primary_field}}}}}</div>'
+    russian_div = f'<div id="russian">{shown(primary_field)}</div>'
     translation_div = _translation_div(sheet, primary_field, translation_tag)
     has_case = "Case" in FIELD_NAMES[sheet]
 

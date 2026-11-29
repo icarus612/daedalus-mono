@@ -102,6 +102,7 @@ from anki_tools.immutable_words_plan import (
     guid_for_row,
     subdeck_name,
 )
+from anki_tools.stressed_field import shown
 
 # The real source note type's own name has a trailing-space typo (see
 # immutable_words.py's SOURCE_NOTETYPE_ID comment, "look it up by id, never
@@ -529,6 +530,7 @@ def test_clone_note_type_field_list_matches_field_names_in_order(cloned):
     assert field_names == list(FIELD_NAMES)
     assert field_names == [
         "Russian",
+        "Russian Stressed",
         "Translation",
         "Pronunciation",
         "Part of Speech",
@@ -544,6 +546,14 @@ def test_clone_note_type_field_list_matches_field_names_in_order(cloned):
     # would autoplay all four recordings back to back.
     for side in _template_sides(note_type):
         assert "[sound:" not in side
+
+
+def test_clone_note_type_shows_the_stressed_headword(cloned):
+    note_type, _ = cloned
+    sides = list(_template_sides(note_type))
+    assert any(shown("Russian") in side for side in sides)
+    for side in sides:
+        assert "{{Russian}}" not in side.replace(shown("Russian"), "")
 
 
 def test_clone_note_type_css_extends_source_with_audio_button_css(cloned):
@@ -1555,7 +1565,9 @@ def test_e2e_real_document_round_trip_import_asserts_on_imported_result(
             assert len(note_ids) == len(classes), (
                 f"{word}: expected {sorted(classes)}, found {len(note_ids)}"
             )
-            assert {strip_stress(fresh_col.get_note(nid)["Russian"]) for nid in note_ids} == {word}
+            assert {
+                strip_stress(fresh_col.get_note(nid)["Russian"]) for nid in note_ids
+            } == {word}
             assert {
                 fresh_col.get_note(nid)["Russian Distinction"] for nid in note_ids
             } == classes
@@ -2365,22 +2377,25 @@ def test_clone_note_type_two_fresh_builds_pin_identical_id_and_fields(
         assert note_type_a["flds"] == note_type_b["flds"]
 
         for note_type in (note_type_a, note_type_b):
-            assert len(note_type["flds"]) == 10
-            examples_fld = note_type["flds"][6]
+            assert len(note_type["flds"]) == 11
+            stressed_fld = note_type["flds"][1]
+            assert stressed_fld["name"] == "Russian Stressed"
+            assert stressed_fld["id"] is None
+            examples_fld = note_type["flds"][7]
             assert examples_fld["name"] == "Examples"
             assert examples_fld["id"] is None
-            case_fld = note_type["flds"][7]
+            case_fld = note_type["flds"][8]
             assert case_fld["name"] == "Case"
             assert case_fld["id"] is None
-            russian_distinction_fld = note_type["flds"][8]
+            russian_distinction_fld = note_type["flds"][9]
             assert russian_distinction_fld["name"] == "Russian Distinction"
             assert russian_distinction_fld["id"] is None
-            english_distinction_fld = note_type["flds"][9]
+            english_distinction_fld = note_type["flds"][10]
             assert english_distinction_fld["name"] == "English Distinction"
             assert english_distinction_fld["id"] is None
 
-            cloned_field_ids = [f["id"] for f in note_type["flds"][:6]]
-            assert cloned_field_ids == source_field_ids
+            cloned_fields = note_type["flds"][:1] + note_type["flds"][2:7]
+            assert [f["id"] for f in cloned_fields] == source_field_ids
 
             # -- tmpls: match the source's own actual ids, both builds --
             assert [t["id"] for t in note_type["tmpls"]] == source_tmpl_ids

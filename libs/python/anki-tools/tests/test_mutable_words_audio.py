@@ -83,7 +83,7 @@ NOUN_TSV_HEADER = "\t".join(
         "#",
         "Russian",
         "English",
-        "Stress",
+        "Russian Stressed",
         "Gender",
         "Plural",
         "Genitive Sg",

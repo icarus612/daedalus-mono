@@ -1,63 +1,104 @@
 group	word	deck	English	cue	told apart by	also in
-about	насчёт	Prepositions	about / regarding (whom/what)	Colloquial	header+pill	regarding
-about	про	Prepositions	about (whom/what)		header+pill	
-about	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	header	somewhere
-about	о / об	Prepositions	about (whom/what)	Neutral	header+pill	
-above	наверху	Base Adverbs	above / upstairs	being up there	header	upstairs
-above	над / надо	Prepositions	above / over (where/what/whom)	Not touching	header	over
+about	насчёт	Prepositions	about / regarding (whom/what)	Colloquial	cue	regarding
+about	про	Prepositions	about (whom/what)	Spoken, a story's subject	cue	
+about	вот-вот	Base Adverbs	any moment now / just about to		cue	any | just | moment | now
+about	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	somewhere
+about	о / об	Prepositions	about (whom/what)	Neutral	cue	
+above	наверху	Base Adverbs	above / upstairs	being up there	cue	upstairs
+above	сверху	Base Adverbs	from above / on top	Upper side, or coming down	cue	top
+above	над / надо	Prepositions	above / over (where/what/whom)	Not touching	cue	over
 accident	случайность	Nouns	chance / accident	a coincidence	cue	chance
 accident	авария	Nouns	accident / crash	a technical mishap with damage	cue	
-according to	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	header+pill	along | around
-according to	согласно (preposition)	Prepositions	according to (what/whom)	Formal	header+pill	
-according to	согласно (adverb)	Derived Adverbs	according to		header	
-act	действие	Nouns	action / act	doing, a process in progress	cue	
+according to	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	along | around
+according to	согласно (preposition)	Prepositions	according to (what/whom)	Formal	cue	
+according to	согласно (adverb)	Derived Adverbs	according to	In harmony, together	cue	
+acquainted	знакомство	Nouns	getting acquainted / introduction	meeting someone for the first time	cue	introduction
+acquainted	знакомиться	Verbs	get acquainted / meet	for the first time	cue	get | meet
+act	действие	Nouns	action / act	doing, a process in progress	cue	action
 act	акт	Nouns	act	formal document or stage of a play	cue	
-act	поступок	Nouns	act / deed	seen as a mark of character	cue	
+act	поступок	Nouns	act / deed	seen as a mark of character	cue	deed
+action	действие	Nouns	action / act	doing, a process in progress	cue	act
+action	боевик	Nouns	militant / action movie		cue	movie
 activity	деятельность	Nouns	activity	ongoing work in a field	cue	
 activity	занятие	Nouns	activity / class	a pastime or a lesson	cue	class
 activity	активность	Nouns	activity	level of energetic action	cue	
-actually	вообще-то	Particles & Interjections	actually / as a matter of fact		header	
-actually	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	header	indeed | really
+actually	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	fact | matter
+actually	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	indeed | really
 address	адрес	Nouns	address	the postal kind	cue	
 address	обращение	Nouns	appeal / address	a plea to authorities; a salutation	cue	appeal
-address	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)		header	treat
+address	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)	Seeking a person out; conduct, not medicine	cue	treat | turn
 administration	управление	Nouns	management / administration	the act of directing; also a department	cue	management
 administration	администрация	Nouns	administration	the executive body of an institution	cue	
-adult	взрослый (noun)	Nouns	adult		header	
-adult	взрослый (adjective)	Adjectives	adult / grown-up		header	
-after	после	Prepositions	after (whom/what/when)		pill	
-after	спустя	Prepositions	later / after (how long)		pill	later
-after all	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	
-after all	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	nevertheless
-after all	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	but | then
+adult	взрослый (noun)	Nouns	adult	As opposed to children	cue	
+adult	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	cue	grown-up
+adult	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	grown-up | like | way
+advance	заранее	Base Adverbs	in advance / beforehand		cue	
+advance	наступление	Nouns	offensive / advance		cue	
+after	после	Prepositions	after (whom/what/when)	Following an event or moment	cue	
+after	спустя	Prepositions	later / after (how long)	Once a span has passed	cue	later
+after	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after all | all | see | you
+after	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after all | all | nevertheless
+after	затем	Base Adverbs	then / after that	Next, formal	cue	that | then
+after	вскоре	Base Adverbs	soon after / before long		cue	before | long | soon
+after	следом	Base Adverbs	right after / close behind		cue	behind | close | right
+after	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after all | all | but | then
+after all	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | all | see | you
+after all	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after | all | nevertheless
+after all	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after | all | but | then
 again	опять	Base Adverbs	again	the same action repeating	cue	
 again	снова	Base Adverbs	again / anew	afresh, a new start	cue	anew
+again	впрочем	Base Adverbs	however / then again	on second thought	cue	however | then | then again
+again	заново	Base Adverbs	anew / all over again	redo from scratch	cue	all | anew | over
+again	опять-таки	Base Adverbs	then again / what's more	and once more	cue	more | then | then again | what's
 age	век	Nouns	century / age	An era	cue	century
 age	возраст	Nouns	age	how old someone is	cue	
+age	старость	Nouns	old age		cue	old
 agency	орган	Nouns	organ / agency	an organ, or any official body	cue	
 agency	ведомство	Nouns	department / agency	government department running a field	cue	department
 agency	агентство	Nouns	agency	a business acting for clients	cue	
 agreement	договор	Nouns	agreement / contract	a treaty or accord	cue	contract
 agreement	соглашение	Nouns	agreement	an understanding reached by parties	cue	
 agreement	согласие	Nouns	consent / agreement	giving the go-ahead, or harmony	cue	
+agreement	согласный	Adjectives	agreeing / in agreement		cue	
+air	воздух	Nouns	air		cue	
+air	кондиционер	Nouns	air conditioner		cue	
+all	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | after all | see | you
+all	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after | after all | nevertheless
+all	ладно	Particles & Interjections	OK / all right	Agreeing	cue	ok | right
+all	угодно	Particles & Interjections	-ever / any … at all		cue	any | ever
+all	вовсе	Base Adverbs	at all	Colloquial, negatives only	cue	at all
+all	вообще	Base Adverbs	in general / at all (generally speaking)	Neutral	cue	at all | general
+all	вовсю	Base Adverbs	with all one's might / in full swing		cue	full | swing
+all	заново	Base Adverbs	anew / all over again	redo from scratch	cue	again | anew | over
+all	кругом	Base Adverbs	around / all around	On every side, everywhere	cue	around
+all	нисколько	Base Adverbs	not at all / not in the least	Degree; works as a reply	cue	least
+all	разом	Base Adverbs	all at once / at the same time	all in one go	cue	at the same time | once | same | time
+all	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	but | completely | nothing | over
+all	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after | after all | but | then
+all	никакой	Pronouns	no kind of / none at all		cue	kind | no
+all	весь	Pronouns	all / the whole / everything	determinative	cue	whole
 almost	почти	Base Adverbs	almost	nearly all the way	cue	
 almost	чуть	Base Adverbs	slightly / barely / almost	by a tiny amount	cue	barely | slightly
-along	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	pill	according to | around
-along	вдоль	Prepositions	along (what/where)	Lengthwise	pill	
+along	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	according to | around
+along	вдоль	Prepositions	along (what/where)	Lengthwise	cue	
 also	тоже	Conjunctions	also / too	same action, different subject	cue	too
 also	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	cue	in addition
 although	хотя	Conjunctions	although	Neutral	cue	
-although	хоть (conjunction)	Conjunctions	although / even if	casual	cue	even if
-among	между	Prepositions	between / among (whom/what)	Between two	pill	
-among	среди	Prepositions	among (whom/what)	Surrounded by	pill	
+although	хоть (conjunction)	Conjunctions	although / even if	casual	cue	even | even if | if
+among	между	Prepositions	between / among (whom/what)	Between two	cue	
+among	среди	Prepositions	among (whom/what)	Surrounded by	cue	
 and	и	Conjunctions	and	Joins equal items	cue	
 and	а	Conjunctions	but / and	Side by side	cue	but
 anew	снова	Base Adverbs	again / anew	afresh, a new start	cue	again
-anew	заново	Base Adverbs	anew / all over again	redo from scratch	cue	
+anew	заново	Base Adverbs	anew / all over again	redo from scratch	cue	again | all | over
 anger	гнев	Nouns	anger / wrath	fury	cue	
 anger	злость	Nouns	anger / spite	malice	cue	
-answer	ответ	Nouns	answer		header	
-answer	отвечать	Verbs	to answer		header	
+animal	животное	Nouns	animal		cue	
+animal	самец	Nouns	male animal		cue	male
+answer	ответ	Nouns	answer	What comes back	cue	
+answer	отвечать	Verbs	to answer		cue	
+any	угодно	Particles & Interjections	-ever / any … at all		cue	all | ever
+any	вот-вот	Base Adverbs	any moment now / just about to		cue	about | just | moment | now
 anywhere	где-нибудь	Base Adverbs	somewhere / anywhere	any place at all	cue	somewhere
 anywhere	куда-нибудь	Base Adverbs	somewhere / anywhere	to any place	cue	somewhere
 appeal	обращение	Nouns	appeal / address	a plea to authorities; a salutation	cue	address
@@ -70,22 +111,22 @@ application	применение	Nouns	application / use	putting a method to wor
 application	заявление	Nouns	statement / application	formal written submission	cue	statement
 application	приложение	Nouns	appendix / application	an attached extra	cue	
 appointment	приём	Nouns	reception / appointment	being received by a doctor or official	cue	
-appointment	назначение	Nouns	appointment / purpose	assignment to a post; intended role	cue	
-approach	подход	Nouns	approach		header	
-approach	подходить	Verbs	to approach / come up to		header	
+appointment	назначение	Nouns	appointment / purpose	assignment to a post; intended role	cue	purpose
+approach	подход	Nouns	approach	Method or attitude	cue	
+approach	подходить	Verbs	to approach / come up to		cue	come | up
 area	площадь	Nouns	square / area	an open city space, or size of a surface	cue	
 area	местность	Nouns	area / terrain	a stretch of countryside	cue	
 army	армия	Nouns	army	a whole national military	cue	
 army	войско	Nouns	army / troops	a historic or field force	cue	
-around	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	header+pill	according to | along
+around	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	according to | along
 around	вокруг	Prepositions	around (whom/what/where)	all the way round	cue	
 around	около	Prepositions	near / around (whom/what/where/when)	Roughly	cue	near
-around	кругом	Base Adverbs	around / all around		header	
+around	кругом	Base Adverbs	around / all around	On every side, everywhere	cue	all
 arrival	прибытие	Nouns	arrival	official: reaching the destination	cue	
 arrival	приход	Nouns	arrival / income	coming on foot; money received	cue	income
 arrival	приезд	Nouns	arrival	everyday: coming by vehicle	cue	
-arrive	приходить	Verbs	come / arrive	on foot	pill	come
-arrive	приезжать	Verbs	to arrive	by vehicle	pill	
+arrive	приходить	Verbs	come / arrive	on foot	cue	come
+arrive	приезжать	Verbs	to arrive	by vehicle	cue	
 article	статья	Nouns	article / clause	a published text or legal point	cue	
 article	изделие	Nouns	product / article	a manufactured item	cue	product
 artist	художник	Nouns	artist / painter	a visual creator	cue	
@@ -93,44 +134,60 @@ artist	артист	Nouns	performer / artist	a stage or screen entertainer	cue	p
 as	как (conjunction)	Conjunctions	like / as	Real comparison	cue	like
 as	когда (conjunction)	Conjunctions	when / while / as	at the time that	cue	when | while
 as	так как	Conjunctions	since / as	because	cue	since
-as if	словно	Conjunctions	as if / like	literary — a poetic simile	cue	like
-as if	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as though
-as if	будто	Particles & Interjections	as if / as though	often implies doubt	header	as though
-as though	как будто	Conjunctions	as if / as though	neutral, unreal comparison	header	as if
-as though	будто	Particles & Interjections	as if / as though	often implies doubt	header	as if
-ask	спрашивать	Verbs	ask	a question	pill	
-ask	просить	Verbs	ask (for) / request	ask for something	pill	request
-ask	задавать	Verbs	ask (a question) / set	set a question or task	pill	set
+as if	словно	Conjunctions	as if / like	literary — a poetic simile	cue	if | like
+as if	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as though | if | though
+as if	будто	Particles & Interjections	as if / as though	often implies doubt	cue	as though | if | though
+as though	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as if | if | though
+as though	будто	Particles & Interjections	as if / as though	often implies doubt	cue	as if | if | though
+ask	спрашивать	Verbs	ask	a question	cue	
+ask	просить	Verbs	ask (for) / request	ask for something	cue	request
+ask	задавать	Verbs	ask (a question) / set	set a question or task	cue	set
+assault	автомат	Nouns	automatic machine / assault rifle		cue	machine | rifle
+assault	нападение	Nouns	assault		cue	
 assistant	ассистент	Nouns	assistant	an academic or technical aide	cue	
 assistant	заместитель	Nouns	deputy / assistant	second-in-command	cue	deputy
 assistant	помощник	Nouns	assistant / helper	anyone who lends a hand	cue	
 association	объединение	Nouns	association / union	a combined body; the joining of groups	cue	union
 association	ассоциация	Nouns	association	a mental link; a formal society	cue	
 at	на	Prepositions	on / at (where) / onto (where/what)	on a surface	cue	
-at	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	pill	by | have
+at	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	cue	by | have
 at	в / во	Prepositions	in / at (where) / into (where/what)	inside	cue	in
-at all	вовсе	Base Adverbs	at all	Colloquial, negatives only	cue	
-at all	вообще	Base Adverbs	in general / at all (generally speaking)	Neutral	cue	
-at first	сначала	Base Adverbs	at first / at the beginning	first step	cue	
-at first	поначалу	Base Adverbs	at first	until things changed	cue	
-at the same time	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	
-at the same time	разом	Base Adverbs	all at once / at the same time	all in one go	cue	
-attack	атака	Nouns	attack		header	
-attack	нападать	Verbs	to attack		header	
+at all	вовсе	Base Adverbs	at all	Colloquial, negatives only	cue	all
+at all	вообще	Base Adverbs	in general / at all (generally speaking)	Neutral	cue	all | general
+at first	сначала	Base Adverbs	at first / at the beginning	first step	cue	beginning | first
+at first	поначалу	Base Adverbs	at first	until things changed	cue	first
+at the same time	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	same | time | while | you're
+at the same time	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | once | same | time
+attack	атака	Nouns	attack	In battle or sport	cue	
+attack	нападать	Verbs	to attack		cue	
 audience	публика	Nouns	audience / public	spectators gathered at an event	cue	public
-audience	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	cue	
+audience	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	cue	hall | lecture
 aunt	тётя	Nouns	aunt	everyday, warm	cue	
 aunt	тётка	Nouns	aunt	casual, a bit rough	cue	
 authority	власть	Nouns	power / authority	ruling control over people	cue	power
 authority	полномочие	Nouns	authority / powers	the right to act granted by someone	cue	
 authority	авторитет	Nouns	authority	respect earned by standing	cue	
 authority	инстанция	Nouns	authority / instance	an official body at one level of decision	cue	
-autumn	осень	Nouns	autumn		header	
-autumn	осенний	Adjectives	autumn		header	
-average	среднее	Nouns	the average		header	
-average	средний	Adjectives	middle / average / medium		header	middle
+autumn	осень	Nouns	autumn	Cooling season	cue	
+autumn	осенний	Adjectives	autumn	Of the cooling season	cue	
+autumn	осенью	Derived Adverbs	in autumn		cue	
+average	среднее	Nouns	the average		cue	
+average	средний	Adjectives	middle / average / medium	Midway in size or rank	cue	middle
+away	издалека	Base Adverbs	from afar / from far away		cue	far
+away	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	far | nearby
+away	прочь	Base Adverbs	away / off		cue	off
+away	от / ото	Prepositions	from / away from (whom/what/where)	From beside	cue	from
+away	уносить	Verbs	carry away		cue	carry
+away	убирать	Verbs	clean up / tidy / put away		cue	clean | up
+away	отдавать	Verbs	give back / give away		cue	back | give
+back	спина	Nouns	back		cue	
+back	затылок	Nouns	back of the head		cue	head
+back	возвращаться	Verbs	return / come back		cue	come | return
+back	отдавать	Verbs	give back / give away		cue	away | give
 backwards	назад	Base Adverbs	backwards (direction) / ago (time past)	The way you came	cue	
 backwards	наоборот	Base Adverbs	vice versa / backwards	the other way round	cue	
+bad	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	it's | no | ok | problem
+bad	плохой	Adjectives	bad		cue	
 bag	сумка	Nouns	bag	carried by handle or strap	cue	
 bag	пакет	Nouns	package / bag	thin disposable sack	cue	
 ball	шар	Nouns	ball / sphere	a perfectly round solid body	cue	sphere
@@ -145,39 +202,67 @@ barrel	бочка	Nouns	barrel	a large container for liquids	cue
 basis	основа	Nouns	basis	the underlying core	cue	
 basis	основание	Nouns	foundation / basis	a reason, or the bottom support	cue	
 be able to	мочь	Verbs	be able to / can	Physically able	cue	can
-be able to	уметь	Verbs	can / be able to / know how to	a learned skill	cue	can
+be able to	уметь	Verbs	can / be able to / know how to	a learned skill	cue	can | how | know
+bear	медведь	Nouns	bear		cue	
+bear	мишка	Nouns	teddy bear		cue	
+beautiful	красавица	Nouns	beauty / beautiful woman	admired for her looks	cue	beauty | woman
 beautiful	красивый	Adjectives	beautiful / handsome	good-looking	cue	
 beautiful	прекрасный	Adjectives	wonderful / beautiful	Fine, excellent	cue	wonderful
 beauty	красота	Nouns	beauty	loveliness as a quality	cue	
-beauty	красавица	Nouns	beauty / beautiful woman	admired for her looks	cue	
+beauty	красавица	Nouns	beauty / beautiful woman	admired for her looks	cue	beautiful | woman
+because	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	behind
 because	потому что	Conjunctions	because	Neutral	cue	
 because	поскольку	Conjunctions	since / because	given that	cue	since
 because	ибо	Conjunctions	for / because	bookish	cue	for
+because	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	that | why
+become	радоваться	Verbs	be glad / become glad	Rejoicing	cue	glad
+become	гордиться	Verbs	be proud / become arrogant		cue	
+become	становиться (verb)	Verbs	to become / to start (doing)	Entering a state	cue	start
 bed	кровать	Nouns	bed	the furniture frame	cue	
 bed	постель	Nouns	bed / bedding	the made-up sleeping place	cue	
-before	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	until
+before	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	until | up
+before	накануне	Prepositions	on the eve of (what) / the day before		cue	day
 before	прежде (preposition)	Prepositions	before (what)	formal	cue	
-before	до того, как	Conjunctions	before	Any time earlier	header	
-before	прежде (adverb)	Base Adverbs	before / previously / formerly		header	
-before	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	header+pill	in front of
-behind	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	pill	for
-behind	позади	Prepositions	behind (whom/what/where)	At the back	pill	
-below	внизу	Base Adverbs	below / downstairs	being down there	header	downstairs
-below	под / подо	Prepositions	under / below (where/what/whom)		header	
+before	до того, как	Conjunctions	before	Any time earlier	cue	
+before	перед тем, как	Conjunctions	just before	Shortly earlier	cue	just
+before	вскоре	Base Adverbs	soon after / before long		cue	after | long | soon
+before	напоследок	Base Adverbs	at the end / before parting		cue	end
+before	прежде (adverb)	Base Adverbs	before / previously / formerly	In earlier times, or first	cue	
+before	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	cue	front | in front of
+before	по-старому	Derived Adverbs	the old way / as before		cue	old | way
+beginning	сначала	Base Adverbs	at first / at the beginning	first step	cue	at first | first
+beginning	начало	Nouns	beginning		cue	
+behind	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	cue	for
+behind	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	because
+behind	позади	Prepositions	behind (whom/what/where)	At the back	cue	
+behind	следом	Base Adverbs	right after / close behind		cue	after | close | right
+below	внизу	Base Adverbs	below / downstairs	being down there	cue	downstairs
+below	снизу	Base Adverbs	from below / at the bottom	Underside, or coming up	cue	bottom
+below	под / подо	Prepositions	under / below (where/what/whom)	Beneath some object	cue	under
 belt	пояс	Nouns	belt	a waistband, or a geographic zone	cue	
 belt	ремень	Nouns	belt / strap	with a buckle	cue	
 benefit	польза	Nouns	benefit / use	the gain it brings	cue	use
 benefit	благо	Nouns	good / benefit	bookish: welfare, wellbeing	cue	good
 besides	кроме	Prepositions	except / besides (whom/what)	Excluding	cue	
 besides	помимо	Prepositions	besides / apart from (whom/what)	on top of	cue	
-besides	притом	Conjunctions	besides	and besides that	header	
-bet	пари	Indeclinable Nouns	bet / wager	a wager on an outcome	header	
-bet	ставка	Nouns	bet / rate	a wager or fixed charge	header	rate
-bet	спорить	Verbs	to argue / to bet		header	
+besides	притом	Conjunctions	besides	and besides that	cue	
+besides	плюс	Conjunctions	plus / and besides	Casual, adding a point	cue	
+bet	пари	Indeclinable Nouns	bet / wager	a wager on an outcome	cue	
+bet	ставка	Nouns	bet / rate	a wager or fixed charge	cue	rate
+bet	спорить	Verbs	to argue / to bet		cue	
 bill	счёт	Nouns	bill / account	an invoice or tally	cue	
-bill	законопроект	Nouns	bill / draft law	not yet passed	cue	
+bill	законопроект	Nouns	bill / draft law	not yet passed	cue	law
+birth	рождение	Nouns	birth		cue	
+birth	рожать	Verbs	give birth		cue	give
+bit	немного	Base Adverbs	a little bit / some / few	Neutral	cue	few | little | some
+bit	чуть-чуть	Base Adverbs	a tiny bit	Colloquial, tiny	cue	
+bit	ничуть	Base Adverbs	not a bit / not in the slightest		cue	
 block	блок	Nouns	block	a unit of a system	cue	
 block	квартал	Nouns	block / quarter	a city area; three months	cue	quarter
+block	кубик	Nouns	toy block		cue	toy
+blue	синий	Adjectives	blue		cue	
+blue	голубой	Adjectives	light blue		cue	light
+board	табло	Indeclinable Nouns	scoreboard / display board		cue	
 board	доска	Nouns	board / plank	a flat piece of wood	cue	
 board	борт	Nouns	side / board	the edge of a ship or plane	cue	side
 board	правление	Nouns	board / rule	a governing committee	cue	rule
@@ -193,6 +278,8 @@ boring	скучный	Adjectives	boring		header
 boring	скучно	Derived Adverbs	boring		header	
 boss	начальник	Nouns	boss	a formal superior over staff	cue	
 boss	шеф	Nouns	boss / chef	informal head; head of a kitchen	cue	chef
+bottom	снизу	Base Adverbs	from below / at the bottom	Underside, or coming up	cue	below
+bottom	дно	Nouns	bottom		cue	
 box	коробка	Nouns	box	a light container of cardboard	cue	
 box	ящик	Nouns	box / drawer	a sturdy wooden crate	cue	
 boy	мальчик	Nouns	boy	the ordinary, polite word	cue	
@@ -201,66 +288,81 @@ branch	отделение	Nouns	department / branch	a smaller sub-unit of an ins
 branch	отрасль	Nouns	branch / industry	a sector of economy or science	cue	industry
 branch	ветка	Nouns	branch	everyday: a limb of a tree	cue	
 branch	ветвь	Nouns	branch	bookish: a limb of a tree or of a family	cue	
+branch	филиал	Nouns	branch office		cue	office
+brave	молодец	Nouns	brave man / fine fellow		cue	fine | man
+brave	смелый	Adjectives	brave		cue	
 break	перемена	Nouns	change / break	a school recess, or a turn in circumstances	cue	change
 break	перерыв	Nouns	break	a pause in work or activity	cue	
-break	ломать	Verbs	break		header	
+break	ломать	Verbs	break	Damaging something	cue	
 brush	кисть	Nouns	brush / hand	the end part past the wrist	cue	hand
 brush	щётка	Nouns	brush	for cleaning, hair or teeth	cue	
-brush	чистить	Verbs	to clean / to brush / to peel		header	clean
-build	стать (noun)	Nouns	build / physique		header	
-build	строить	Verbs	build		header	
+brush	чистить	Verbs	to clean / to brush / to peel		cue	clean
+build	стать (noun)	Nouns	build / physique		cue	
+build	строить	Verbs	build	Construction work	cue	
 building	здание	Nouns	building	a sizable standalone one	cue	
 building	корпус	Nouns	building / hull / body	a wing of a complex; torso; shell	cue	body
+building	подъезд	Nouns	building entrance		cue	entrance
 building	строение	Nouns	structure / building	any built thing; also inner makeup	cue	structure
-business	дело	Nouns	matter / affair / business	An undertaking	cue	
+business	дело	Nouns	matter / affair / business	An undertaking	cue	matter
 business	бизнес	Nouns	business	commerce	cue	
+business	командировка	Nouns	business trip		cue	trip
 but	а	Conjunctions	but / and	Side by side	cue	and
 but	но	Conjunctions	but	direct contrast	cue	
-but	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	header	after all | then
+but	зато	Conjunctions	but on the other hand	Compensating	cue	hand | other
+but	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	all | completely | nothing | over
+but	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after | after all | all | then
 by	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	cue	at | have
 by	возле	Prepositions	by / near (whom/what/where)	right beside	cue	near
 by	мимо	Prepositions	past / by (whom/what/where)	Going past	cue	past
-by means of	путём	Prepositions	by means of (what)	through a process	cue	
-by means of	посредством	Prepositions	by means of (what)	using a tool	cue	
+by means of	путём	Prepositions	by means of (what)	through a process	cue	means
+by means of	посредством	Prepositions	by means of (what)	using a tool	cue	means
 call	звонок	Nouns	bell / call	a short ringing signal	cue	
 call	вызов	Nouns	call / challenge	a summons; a dare	cue	
 call	призыв	Nouns	call / appeal	a rallying cry	cue	appeal
-call	называть	Verbs	name / call	give a name to	header+pill	name
-call	звонить	Verbs	call (phone) / ring		header+pill	ring
-call	звать	Verbs	call / summon / be named	Invite over	header+pill	summon
+call	называть	Verbs	name / call	give a name to	cue	name
+call	звонить	Verbs	call (phone) / ring	Dialing up, or a bell sounding	cue	ring
+call	звать	Verbs	call / summon / be named	Invite over	cue	summon
+call	вызывать	Verbs	call out / summon / cause	Send for	cue	cause | out | summon
 campaign	акция	Nouns	share / campaign	a company stock; also a one-off event	cue	share
 campaign	кампания	Nouns	campaign	a long organized drive	cue	
-can	банка	Nouns	jar / can		header	
+can	банка	Nouns	jar / can		cue	
 can	мочь	Verbs	be able to / can	Physically able	cue	be able to
-can	уметь	Verbs	can / be able to / know how to	a learned skill	cue	be able to
+can	уметь	Verbs	can / be able to / know how to	a learned skill	cue	be able to | how | know
 capital	столица	Nouns	capital	the seat of government	cue	
 capital	капитал	Nouns	capital	accumulated wealth	cue	
+car	машина	Nouns	machine / car	a big mechanism or road vehicle	cue	machine
+car	вагон	Nouns	railway car / carriage		cue	
 card	карта	Nouns	map / card	chart of terrain; also a payment or game piece	cue	
 card	карточка	Nouns	card	small record slip	cue	
 care	забота	Nouns	care / concern	looking after someone's wellbeing	cue	concern
 care	уход	Nouns	care / leaving	tending upkeep, or going away	cue	
 carry	носить	Verbs	carry / wear	habitually, round trips	cue	
+carry	уносить	Verbs	carry away		cue	away
 carry	нести	Verbs	carry	on foot, one way	cue	
+case	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	cue	that | then
+case	случай	Nouns	case / occasion	an instance	cue	occasion
 cat	кошка	Nouns	cat	female	cue	
 cat	кот	Nouns	cat / tomcat	Male	cue	
-cause	причина	Nouns	cause / reason	the why	header	reason
-cause	вызывать	Verbs	call out / summon / cause	Send for	header	summon
+cause	причина	Nouns	cause / reason	the why	cue	reason
+cause	вызывать	Verbs	call out / summon / cause	Send for	cue	call | out | summon
 century	век	Nouns	century / age	An era	cue	age
 century	столетие	Nouns	century	exactly one hundred years	cue	
-certainly	конечно	Particles & Interjections	of course / certainly	obviously so	header	of course
-certainly	наверняка	Base Adverbs	for sure / certainly	confident of it	header	
+certainly	конечно	Particles & Interjections	of course / certainly	obviously so	cue	course | of course
+certainly	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	sure
 certificate	свидетельство	Nouns	certificate / testimony	official proof, or evidence in general	cue	testimony
 certificate	справка	Nouns	certificate / reference	quick note from an office	cue	reference
 chain	цепь	Nouns	chain	a heavy or large-scale one	cue	
+chain	звено	Nouns	chain link		cue	link
 chain	цепочка	Nouns	chain	a delicate or short one	cue	
-champagne	шампанское	Nouns	champagne		header	
-champagne	шампанский	Adjectives	champagne (as a modifier)		header	
+champagne	шампанское	Nouns	champagne		cue	
+champagne	шампанский	Adjectives	champagne (as a modifier)		cue	
 chance	случайность	Nouns	chance / accident	a coincidence	cue	accident
 chance	шанс	Nouns	chance	an opportunity	cue	
 change	изменение	Nouns	change	an alteration made or undergone	cue	
 change	смена	Nouns	change / shift	one thing replacing another	cue	
 change	перемена	Nouns	change / break	a school recess, or a turn in circumstances	cue	break
-change	менять	Verbs	change / exchange		header	exchange
+change	мелочь	Nouns	small change / trifle		cue	small
+change	менять	Verbs	change / exchange	Swapping or trading	cue	exchange
 character	характер	Nouns	character / personality	temperament and moods	cue	personality
 character	персонаж	Nouns	character	a figure in a story	cue	
 character	натура	Nouns	nature / character	inborn makeup	cue	nature
@@ -268,69 +370,89 @@ cheap	дешёвый	Adjectives	cheap		header
 cheap	дёшево	Derived Adverbs	cheap		header	
 check	чек	Nouns	receipt / check	a printed slip of payment proof	cue	receipt
 check	проверка	Nouns	check / inspection	verifying that something is correct	cue	
-check	проверять	Verbs	check / verify		header	
+check	проверять	Verbs	check / verify	Looking something over	cue	
 chef	повар	Nouns	cook / chef	the person	cue	cook
 chef	шеф	Nouns	boss / chef	informal head; head of a kitchen	cue	boss
-chief	вождь	Nouns	leader / chief	a tribal or historic ruler, lofty	header	leader
-chief	главный	Adjectives	main / chief	the highest in rank	header	main
+chief	вождь	Nouns	leader / chief	a tribal or historic ruler, lofty	cue	leader
+chief	главный	Adjectives	main / chief	the highest in rank	cue	main
 child	ребёнок	Nouns	child	everyday word	cue	
 child	дитя	Nouns	child	literary, tender	cue	
 circle	круг	Nouns	circle	the round shape itself	cue	
 circle	окружение	Nouns	surroundings / circle	those around you	cue	
+citizen	гражданин	Nouns	citizen		cue	
+citizen	россиянин	Nouns	Russian citizen	Any ethnicity	cue	russian
 claim	утверждение	Nouns	approval / claim	asserting something is true; or confirming	cue	
 claim	иск	Nouns	lawsuit / claim	a court filing demanding redress	cue	
 claim	претензия	Nouns	claim / complaint	a demand to put right a fault	cue	complaint
 class	класс	Nouns	class / grade / classroom	school group or rank	cue	grade
 class	занятие	Nouns	activity / class	a pastime or a lesson	cue	activity
-clean	чистить	Verbs	to clean / to brush / to peel		header	brush
-clean	чистый	Adjectives	clean / pure		header	
-clearly	толком	Base Adverbs	properly / clearly		header	
-clearly	понятно	Derived Adverbs	clearly		header	
+clean	убирать	Verbs	clean up / tidy / put away		cue	away | up
+clean	чистить	Verbs	to clean / to brush / to peel		cue	brush
+clean	чистый	Adjectives	clean / pure		cue	
+clearly	толком	Base Adverbs	properly / clearly	Colloquial, mostly negated	cue	
+clearly	понятно	Derived Adverbs	clearly	Easy to grasp	cue	
 client	клиент	Nouns	client	user of a service or firm	cue	
 client	заказчик	Nouns	customer / client	one who commissions work	cue	customer
-close	закрывать	Verbs	(to) close		header	
-close	близкий	Adjectives	close / near / dear	bound by family or friendship	header	dear | near
-close	близко	Derived Adverbs	close / near (it is nearby)		header	near
+close	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	in earnest | right | up
+close	следом	Base Adverbs	right after / close behind		cue	after | behind | right
+close	закрывать	Verbs	(to) close		cue	
+close	близкий	Adjectives	close / near / dear	bound by family or friendship	cue	dear | near
+close	близко	Derived Adverbs	close / near (it is nearby)	A short distance off	cue	near
 closed	закрытый	Adjectives	closed		header	
 closed	закрыто	Derived Adverbs	closed		header	
-cold	холод	Nouns	cold		header	
-cold	холодный	Adjectives	cold		header	
-cold	холодно	Derived Adverbs	cold		header	
+clothes	одежда	Nouns	clothes		cue	
+clothes	стирать	Verbs	do laundry / wash clothes		cue	do | wash
+cloud	облако	Nouns	cloud		cue	
+cloud	туча	Nouns	storm cloud		cue	storm
+cold	мороз	Nouns	frost / freezing cold		cue	
+cold	холод	Nouns	cold	Chill in the air	cue	
+cold	холодный	Adjectives	cold	Of a thing or person	cue	
+cold	холодно	Derived Adverbs	cold	How it feels, or aloof manner	cue	
 colleague	коллега	Nouns	colleague	same profession, any workplace	cue	
 colleague	сотрудник	Nouns	employee / colleague	employee of an organization	cue	
 collection	сбор	Nouns	collection / gathering	taking in funds or crops	cue	
 collection	коллекция	Nouns	collection	items gathered as a hobby	cue	
 collection	сборник	Nouns	collection	a published compilation of writings	cue	
+collective	коллектив	Nouns	collective / team	everyone working together at one place	cue	team
+collective	колхоз	Nouns	collective farm		cue	
+colonel	полковник	Nouns	colonel		cue	
+colonel	подполковник	Nouns	lieutenant colonel		cue	lieutenant
+come	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come on | well
+come	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come on
 come	приходить	Verbs	come / arrive	on foot	cue	arrive
+come	возвращаться	Verbs	return / come back		cue	back | return
+come	подходить	Verbs	to approach / come up to		cue	approach | up
 come	жаловать	Verbs	come / visit	formal invitation	cue	visit
-come on	ну	Particles & Interjections	well / come on (urging)	Filler	cue	well
-come on	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	
+come on	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come | well
+come on	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come
 command	приказ	Nouns	order / command	a superior's binding demand	cue	order
 command	команда	Nouns	team / command	a squad; also a spoken signal	cue	team
 command	командование	Nouns	command	the officers in charge	cue	
-command	приказывать	Verbs	to order / to command		header	order
+command	приказывать	Verbs	to order / to command		cue	order
 companion	товарищ	Nouns	comrade / companion	a friend in a shared cause	cue	
 companion	спутник	Nouns	satellite / companion	a travelling partner; an orbiting body	cue	
+company	компания	Nouns	company		cue	
+company	рота	Nouns	military company		cue	military
 competition	конкурс	Nouns	competition	a judged contest for prizes	cue	
 competition	соревнование	Nouns	competition	a sporting event with a winner	cue	
 competition	конкуренция	Nouns	competition	rivalry between businesses	cue	
 complaint	жалоба	Nouns	complaint	a grievance voiced to an authority	cue	
 complaint	претензия	Nouns	claim / complaint	a demand to put right a fault	cue	claim
 completely	совсем	Base Adverbs	completely / entirely	utterly	cue	entirely
-completely	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	
-completely	полностью	Derived Adverbs	completely / fully	in full	header	fully
+completely	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	all | but | nothing | over
+completely	полностью	Derived Adverbs	completely / fully	in full	cue	fully
 completion	выполнение	Nouns	performance / completion	carrying out a task or plan	cue	performance
 completion	окончание	Nouns	end / completion	a process coming to a close	cue	end
 completion	завершение	Nouns	completion	wrapping up fully and successfully	cue	
-complex	комплекс	Nouns	complex		header	
-complex	сложный	Adjectives	complicated / complex		header	complicated
+complex	комплекс	Nouns	complex	Building group or hang-up	cue	
+complex	сложный	Adjectives	complicated / complex		cue	complicated
 complicated	сложный	Adjectives	complicated / complex		header	complex
 complicated	сложно	Derived Adverbs	complicated		header	
 composition	состав	Nouns	composition	what something consists of	cue	
 composition	сочинение	Nouns	composition / essay	a written school or literary piece	cue	essay
 composition	композиция	Nouns	composition	an arranged artistic whole	cue	
-concern	забота	Nouns	care / concern	looking after someone's wellbeing	header	care
-concern	касаться	Verbs	touch / concern		header	
+concern	забота	Nouns	care / concern	looking after someone's wellbeing	cue	care
+concern	касаться	Verbs	touch / concern	Relevance, not worry	cue	
 conclusion	вывод	Nouns	conclusion	what you infer	cue	
 conclusion	заключение	Nouns	conclusion	the end, or an official finding	cue	
 condition	условие	Nouns	condition	a requirement attached to something	cue	
@@ -341,7 +463,7 @@ connection	связь	Nouns	connection / link	relationship or communication betw
 connection	соединение	Nouns	connection / joint	physical joining, or a compound	cue	
 consequence	следствие	Nouns	consequence / investigation	a logical effect, or a formal criminal inquiry	cue	investigation
 consequence	последствие	Nouns	consequence	the aftermath, often harmful	cue	
-consideration	рассмотрение	Nouns	consideration / review	formal review of a matter	cue	
+consideration	рассмотрение	Nouns	consideration / review	formal review of a matter	cue	review
 consideration	соображение	Nouns	consideration	a reason weighed in a decision	cue	
 construction	строительство	Nouns	construction	the process of erecting	cue	
 construction	конструкция	Nouns	construction / structure	the assembled framework	cue	structure
@@ -349,9 +471,13 @@ construction	построение	Nouns	construction	the abstract act of assembl
 construction	сооружение	Nouns	structure / construction	a large engineering work	cue	structure
 contract	договор	Nouns	agreement / contract	a treaty or accord	cue	agreement
 contract	контракт	Nouns	contract	the formal document	cue	
+contrary	вопреки	Prepositions	despite / contrary to (what/whom)	Against someone's will	cue	
+contrary	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	opposite
 conversation	разговор	Nouns	conversation	everyday talk between people	cue	
 conversation	беседа	Nouns	conversation	unhurried serious talk	cue	
-cook	повар	Nouns	cook / chef	the person	header	chef
+conversation	собеседник	Nouns	conversation partner		cue	partner
+conversation	разговаривать	Verbs	talk / have a conversation	With someone	cue	have | talk
+cook	повар	Nouns	cook / chef	the person	cue	chef
 cook	готовить	Verbs	prepare / cook	any cooking method	cue	prepare
 cook	варить	Verbs	boil / cook	In water	cue	
 cool	прохладный	Adjectives	cool		header	
@@ -360,38 +486,51 @@ copy	экземпляр	Nouns	copy / specimen	one of many identical items	cue
 copy	копия	Nouns	copy	a reproduction of an original	cue	
 corner	угол	Nouns	corner / angle	where two edges meet	cue	
 corner	уголок	Nouns	corner / nook	a small cozy place	cue	
-cost	стоимость	Nouns	cost		header	
-cost	стоить	Verbs	to cost / to be worth		header	
-count	граф	Nouns	count		header	
-count	считать	Verbs	count / consider		header	
+cost	стоимость	Nouns	cost	The price figure	cue	
+cost	стоить	Verbs	to cost / to be worth		cue	
+count	граф	Nouns	count	A noble title	cue	
+count	считать	Verbs	count / consider		cue	
+course	конечно	Particles & Interjections	of course / certainly	obviously so	cue	certainly | of course
+course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	of course
 course	ход	Nouns	move / course	a step in a game or process	cue	move
 course	курс	Nouns	course / rate	heading, study programme, currency price	cue	rate
+cream	крем	Nouns	cream		cue	
+cream	мороженое	Nouns	ice cream		cue	ice
 crew	бригада	Nouns	crew / team / brigade	a work gang under a foreman	cue	team
 crew	экипаж	Nouns	crew	people aboard a ship or aircraft	cue	
-crying	плач	Nouns	weeping / crying	The noun	header	
-crying	плачущий	Adjectives	crying	describing someone	header	
+crying	плач	Nouns	weeping / crying	The noun	cue	
+crying	плакать	Verbs	cry / start crying		cue	start
+crying	плачущий	Adjectives	crying	describing someone	cue	
 current	течение	Nouns	current / flow	a drift; also a trend	cue	flow
 current	ток	Nouns	current	electric	cue	
 customer	покупатель	Nouns	buyer / customer	one who buys goods in a shop	cue	
 customer	заказчик	Nouns	customer / client	one who commissions work	cue	client
-dance	танец	Nouns	dance		header	
-dance	танцевать	Verbs	dance		header	
+dance	танец	Nouns	dance	A routine or style	cue	
+dance	танцевать	Verbs	dance	Moving to music	cue	
 darkness	темнота	Nouns	darkness	everyday: absence of light	cue	
 darkness	тьма	Nouns	darkness	literary: deep gloom	cue	
 date	число	Nouns	number / date	A numeral; calendar day	cue	number
 date	свидание	Nouns	date / meeting	romantic	cue	meeting
 date	дата	Nouns	date	a day named in a record	cue	
-date	встречаться	Verbs	meet / date	an arranged meeting	header	meet
+date	встречаться	Verbs	meet / date	an arranged meeting	cue	meet
 daughter	дочь	Nouns	daughter	formal: female child of parents	cue	
 daughter	дочка	Nouns	daughter	affectionate: female child of parents	cue	
-day	день	Nouns	day		header	
-day	дневной	Adjectives	day / daytime		header	
+day	накануне	Prepositions	on the eve of (what) / the day before		cue	before
+day	однажды	Base Adverbs	once / one day	one particular time	cue	once
+day	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	some | some day | somehow
+day	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	ever | some | some day
+day	день	Nouns	day	A calendar unit	cue	
+day	дневной	Adjectives	day / daytime		cue	daytime
+daytime	дневной	Adjectives	day / daytime		header	day
+daytime	днём	Derived Adverbs	in the daytime / in the afternoon		header	
 dear	дорогой	Adjectives	expensive / dear	high-priced, or cherished	cue	expensive
 dear	близкий	Adjectives	close / near / dear	bound by family or friendship	cue	close | near
 death	смерть	Nouns	death	the end of a life	cue	
 death	гибель	Nouns	death / destruction	perishing in a disaster, often sudden	cue	destruction
 decree	постановление	Nouns	decree	issued by a council or court	cue	
 decree	указ	Nouns	decree	issued by the head of state	cue	
+deed	поступок	Nouns	act / deed	seen as a mark of character	cue	act
+deed	подвиг	Nouns	feat / heroic deed		cue	
 defect	недостаток	Nouns	shortage / defect	too little, or a flaw in a person	cue	
 defect	брак	Nouns	marriage / defect	spoiled output; also wedlock	cue	
 defense	защита	Nouns	defense / protection	shielding against harm	cue	protection
@@ -404,12 +543,13 @@ delivery	поставка	Nouns	delivery / supply	a contracted shipment of goods
 delivery	подача	Nouns	serve / delivery	handing over at a point of use	cue	
 demand	требование	Nouns	requirement / demand	firm insistence by someone	cue	
 demand	спрос	Nouns	demand	consumer appetite in a market	cue	
-demand	требовать	Verbs	demand		header	
+demand	требовать	Verbs	demand	Pressing someone for it	cue	
 department	отдел	Nouns	department	a section of a firm or shop	cue	
 department	отделение	Nouns	department / branch	a smaller sub-unit of an institution	cue	branch
 department	ведомство	Nouns	department / agency	government department running a field	cue	agency
 department	департамент	Nouns	department	large unit of a ministry or city hall	cue	
 department	факультет	Nouns	faculty / department	at a university	cue	
+department	кафедра	Nouns	university department	A teaching chair, smaller	cue	university
 deposit	вклад	Nouns	contribution / deposit	a sum placed in a bank, or an input	cue	
 deposit	месторождение	Nouns	deposit / field	an underground mineral resource site	cue	field
 deputy	депутат	Nouns	deputy	an elected legislator	cue	
@@ -431,39 +571,56 @@ difference	различие	Nouns	difference	a bookish contrast in kind	cue
 different	разный	Adjectives	different / various	Assorted	cue	
 different	другой	Adjectives	other / different	another one	cue	other
 different	иной	Adjectives	different / other	of another kind	cue	other
-differently	иначе	Base Adverbs	otherwise / differently (or else)		header	
+differently	иначе	Base Adverbs	otherwise / differently (or else)	Bookish; also a warning	cue	
 differently	по-разному	Derived Adverbs	differently	in various ways	cue	
-differently	по-другому	Derived Adverbs	differently / another way	conversational	cue	
+differently	по-другому	Derived Adverbs	differently / another way	conversational	cue	way
+difficulty	кое-как	Base Adverbs	carelessly / with difficulty	Any old way, barely	cue	with difficulty
 difficulty	трудность	Nouns	difficulty	effort needed to overcome	cue	
 difficulty	сложность	Nouns	complexity / difficulty	many tangled parts	cue	
+difficulty	тяжело	Derived Adverbs	heavily / with difficulty	Burdensome	cue	with difficulty
+difficulty	трудно	Derived Adverbs	with difficulty	it is hard to do	cue	with difficulty
+dining	столовая	Nouns	canteen / dining room		cue	room
+dining	столовый	Adjectives	table / dining (as a modifier)		cue	table
 dinner	обед	Nouns	lunch / dinner	the main meal around midday	cue	
 dinner	ужин	Nouns	dinner	the late evening meal	cue	
-directly	напрямую	Base Adverbs	directly / straight		header	straight
-directly	прямо	Derived Adverbs	straight / directly		header	straight
+directly	напрямую	Base Adverbs	directly / straight	Without go-betweens	cue	straight
+directly	прямо	Derived Adverbs	straight / directly	Physical path, or bluntly	cue	straight
 director	директор	Nouns	director / principal	head of an organization	cue	
 director	режиссёр	Nouns	director	one who directs stage or film	cue	
 dirty	грязный	Adjectives	dirty		header	
 dirty	грязно	Derived Adverbs	dirty		header	
 discussion	обсуждение	Nouns	discussion	going over a topic together	cue	
 discussion	дискуссия	Nouns	discussion	a structured exchange of opposing views	cue	
+distance	вдали	Base Adverbs	in the distance		cue	
+distance	расстояние	Nouns	distance		cue	
 distribution	распределение	Nouns	distribution	sharing out in portions	cue	
 distribution	распространение	Nouns	spread / distribution	dispersal over a wide area	cue	
 district	район	Nouns	district	an everyday area of a city	cue	
 district	округ	Nouns	district	an official administrative region	cue	
 division	подразделение	Nouns	division / unit	a sub-part of an organization	cue	unit
 division	дивизия	Nouns	division	a large military formation	cue	
+do	делать	Verbs	do / make		cue	make
+do	стирать	Verbs	do laundry / wash clothes		cue	clothes | wash
 doctor	врач	Nouns	doctor	medical profession	cue	
 doctor	доктор	Nouns	doctor	as a title or form of address	cue	
-downstairs	вниз	Base Adverbs	down / downwards / downstairs	going down	cue	
+dog	собака	Nouns	dog		cue	
+dog	пёс	Nouns	male dog		cue	male
+don	не	Particles & Interjections	not / don’t	Plain negation	cue	
+don	дон	Nouns	don		cue	
+door	дверь	Nouns	door		cue	
+door	дверца	Nouns	small door		cue	small
+down	вниз	Base Adverbs	down / downwards / downstairs	going down	cue	downstairs
+down	садиться	Verbs	to sit down	Motion	cue	sit
+downstairs	вниз	Base Adverbs	down / downwards / downstairs	going down	cue	down
 downstairs	внизу	Base Adverbs	below / downstairs	being down there	cue	below
 dream	сон	Nouns	sleep / dream	While asleep	cue	sleep
 dream	мечта	Nouns	dream	aspiration	cue	
-dream	мечтать	Verbs	to dream	to aspire	header	
-drink	напиток	Nouns	drink		header	
-drink	пить	Verbs	drink		header	
+dream	мечтать	Verbs	to dream	to aspire	cue	
+drink	напиток	Nouns	drink	What's in the glass	cue	
+drink	пить	Verbs	drink	Sipping, or boozing	cue	
 drive	водить	Verbs	lead / drive (a car)	Habitually	cue	lead
 drive	возить	Verbs	transport / drive (someone)	by vehicle, habitually	cue	transport
-drive	ехать	Verbs	to go / ride / drive / travel	by vehicle, one way	pill	go | ride
+drive	ехать	Verbs	to go / ride / drive / travel	by vehicle, one way	cue	go | ride
 drive	везти	Verbs	transport / drive (someone)	by vehicle, one way	cue	transport
 driver	водитель	Nouns	driver	the one driving	cue	
 driver	шофёр	Nouns	chauffeur / driver	a hired driver	cue	
@@ -473,8 +630,8 @@ duty	долг	Nouns	debt / duty	owed, morally or financially	cue
 duty	обязанность	Nouns	duty	assigned job responsibility	cue	
 early	ранний	Adjectives	early		header	
 early	рано	Derived Adverbs	early		header	
-easily	запросто	Base Adverbs	easily / just like that		header	
-easily	легко	Derived Adverbs	easily / lightly		header	lightly
+easily	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	just | like | that
+easily	легко	Derived Adverbs	easily / lightly	Little effort or weight	cue	lightly
 economy	экономика	Nouns	economy	a country's overall system of money	cue	
 economy	хозяйство	Nouns	household / economy	managed home or farm and its upkeep	cue	household
 edge	край	Nouns	edge / region	outer rim; a distant land	cue	region
@@ -483,75 +640,117 @@ education	образование	Nouns	education	the level of schooling achieved
 education	обучение	Nouns	training / education	the process of being taught	cue	
 effect	воздействие	Nouns	influence / effect	direct action upon something	cue	influence
 effect	эффект	Nouns	effect	a result produced	cue	
+egg	яйцо	Nouns	egg		cue	
+egg	белок	Nouns	protein / egg white		cue	white
+eight	восемь	Numerals	eight		cue	
+eight	восемьсот	Numerals	eight hundred		cue	hundred
+eight	восемь тысяч	Numerals	eight thousand		cue	thousand
 empty	пустой	Adjectives	empty		header	
 empty	пусто	Derived Adverbs	empty		header	
+end	напоследок	Base Adverbs	at the end / before parting		cue	before
 end	конец	Nouns	end	the very last point	cue	
 end	окончание	Nouns	end / completion	a process coming to a close	cue	completion
-end	заканчивать	Verbs	to finish / to end		header	
-end up	оказываться	Verbs	turn out / end up	prove to be	pill	turn out
-end up	попадать	Verbs	to hit / to end up / find oneself		pill	
+end	заканчивать	Verbs	to finish / to end		cue	
+end	оказываться	Verbs	turn out / end up	prove to be	cue	end up | out | turn | turn out | up
+end	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	cue	end up | find | up
+end up	оказываться	Verbs	turn out / end up	prove to be	cue	end | out | turn | turn out | up
+end up	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	cue	end | find | up
+english	английский	Adjectives	English		header	
+english	по-английски	Derived Adverbs	in English		header	
 entirely	совсем	Base Adverbs	completely / entirely	utterly	cue	completely
 entirely	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	fully
-entirely	целиком	Derived Adverbs	entirely / whole	In one piece	header	whole
+entirely	целиком	Derived Adverbs	entirely / whole	In one piece	cue	whole
+entrance	вход	Nouns	entrance		cue	
+entrance	подъезд	Nouns	building entrance		cue	building
 equipment	техника	Nouns	technology / equipment	machines and gadgets; also skill	cue	technology
 equipment	оборудование	Nouns	equipment	fittings and gear for a task	cue	
 era	эпоха	Nouns	era	a period with its own character	cue	
 era	эра	Nouns	era	a counted calendar or geological age	cue	
-essay	эссе	Indeclinable Nouns	essay		header	
-essay	сочинение	Nouns	composition / essay	a written school or literary piece	header	composition
+essay	эссе	Indeclinable Nouns	essay	Personal, free-form	cue	
+essay	сочинение	Nouns	composition / essay	a written school or literary piece	cue	composition
 essence	суть	Nouns	essence	everyday: the key point	cue	
 essence	сущность	Nouns	essence	bookish: inner being	cue	
 establishment	заведение	Nouns	establishment	a place of business or institution	cue	
 establishment	установление	Nouns	establishment	the act of founding or fixing	cue	
+even	хоть (conjunction)	Conjunctions	although / even if	casual	cue	although | even if | if
 even	даже	Particles & Interjections	even	plain emphasis	cue	
-even	аж	Particles & Interjections	even / as much as	a surprising amount	cue	
-even	хоть (particle)	Particles & Interjections	at least / even	as a bare minimum	cue	
-even if	хоть (conjunction)	Conjunctions	although / even if	casual	cue	although
-even if	пусть / пускай	Conjunctions	even though / even if	granting it	cue	
-evening	вечер	Nouns	evening		header	
-evening	вечерний	Adjectives	evening		header	
+even	аж	Particles & Interjections	even / as much as	a surprising amount	cue	much
+even	хоть (particle)	Particles & Interjections	at least / even	as a bare minimum	cue	least
+even	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even if | if | though
+even if	хоть (conjunction)	Conjunctions	although / even if	casual	cue	although | even | if
+even if	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even | if | though
+evening	вечер	Nouns	evening	Time of day	cue	
+evening	вечерний	Adjectives	evening	Of that time of day	cue	
+evening	вечером	Derived Adverbs	in the evening		cue	
 event	событие	Nouns	event	something that took place	cue	
 event	мероприятие	Nouns	event / measure	a planned official activity	cue	measure
+ever	угодно	Particles & Interjections	-ever / any … at all		cue	all | any
+ever	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | some | some day
 everywhere	везде	Base Adverbs	everywhere	everyday	cue	
 everywhere	всюду	Base Adverbs	everywhere	a touch bookish	cue	
-evil	зло (noun)	Nouns	evil		header	
-evil	злой	Adjectives	mean / evil / angry		header	mean
+evil	зло (noun)	Nouns	evil	A moral force	cue	
+evil	злой	Adjectives	mean / evil / angry		cue	mean
 examination	экзамен	Nouns	exam / examination	a test of knowledge	cue	
 examination	обследование	Nouns	examination	a medical check or survey	cue	
-exchange	обмен	Nouns	exchange		header	
-exchange	менять	Verbs	change / exchange		header	change
-excuse me	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	sorry
-excuse me	простите	Particles & Interjections	excuse me / forgive me	deepest apologies / major	cue	
+example	например	Base Adverbs	for example		cue	
+example	пример	Nouns	example		cue	
+exchange	обмен	Nouns	exchange	A two-way deal	cue	
+exchange	менять	Verbs	change / exchange	Swapping or trading	cue	change
+excuse	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	excuse me | sorry
+excuse	простите	Particles & Interjections	excuse me / forgive me	deepest apologies / major	cue	excuse me | forgive
+excuse	прощать	Verbs	forgive / excuse	Granting it, not asking	cue	forgive
+excuse me	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	excuse | sorry
+excuse me	простите	Particles & Interjections	excuse me / forgive me	deepest apologies / major	cue	excuse | forgive
 existence	существование	Nouns	existence	plain fact of living or being there	cue	
 existence	бытие	Nouns	existence / being	a lofty, philosophical sense	cue	
-exit	выход	Nouns	exit / way out		header	
-exit	выходить	Verbs	go out / exit		header	
+exit	выход	Nouns	exit / way out		cue	out | way
+exit	выходить	Verbs	go out / exit		cue	go | out
 expense	расход	Nouns	expense	money going out, also consumption	cue	
 expense	затрата	Nouns	expense / expenditure	an outlay of resources for a purpose	cue	
 expensive	дорогой	Adjectives	expensive / dear	high-priced, or cherished	header	dear
 expensive	дорого	Derived Adverbs	expensive		header	
-experiment	опыт	Nouns	experience / experiment	gained know-how; a small trial	cue	
+experience	опыт	Nouns	experience / experiment	gained know-how; a small trial	cue	experiment
+experience	переживание	Nouns	worry / emotional experience		cue	
+experiment	опыт	Nouns	experience / experiment	gained know-how; a small trial	cue	experience
 experiment	эксперимент	Nouns	experiment	a formal scientific test	cue	
+expert	эксперт	Nouns	expert		cue	
+expert	экспертиза	Nouns	expert review		cue	review
+extent	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	much | so | so much | such
 extent	степень	Nouns	degree / extent	a level reached; also academic rank	cue	degree
 extent	протяжение	Nouns	extent / stretch	span of length or time	cue	
+fact	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | matter
+fact	факт	Nouns	fact		cue	
 faction	группировка	Nouns	grouping / faction	informal bloc, often criminal or military	cue	
 faction	фракция	Nouns	faction	a party's bloc in parliament	cue	
 factory	завод	Nouns	factory / plant	large industrial works	cue	plant
 factory	фабрика	Nouns	factory	mass making of consumer goods	cue	
-fall	падение	Nouns	fall		header	
-fall	падать	Verbs	fall		header	
+fall	падение	Nouns	fall	Decline or downfall	cue	
+fall	падать	Verbs	fall	Tumbling or dropping	cue	
+fall	болеть	Verbs	be ill / fall ill	Ongoing state, or cheering a team	cue	ill
+fall	засыпать	Verbs	fall asleep		cue	
+fall	приходиться	Verbs	to have to / to fit / fall to	impersonal	cue	have | have to
 familiar	знакомый (adjective)	Adjectives	familiar		header	
 familiar	знакомо	Derived Adverbs	familiar		header	
 famous	известный	Adjectives	famous / well-known	widely known	cue	
 famous	знаменитый	Adjectives	famous	celebrated	cue	
+far	пока (adverb)	Base Adverbs	for now / so far		cue	now | so
 far	гораздо	Base Adverbs	much / far	very much more	cue	much
+far	издалека	Base Adverbs	from afar / from far away		cue	away
 far	намного	Base Adverbs	much / far	by a wide margin	cue	much
+far	насколько	Base Adverbs	how much / as far as	to what degree	cue	how | how much | much
+far	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	away | nearby
 feature	особенность	Nouns	feature / peculiarity	a distinguishing quality	cue	
 feature	черта	Nouns	feature / line	a trait; also a drawn stroke	cue	line
+feel	чувствовать	Verbs	feel		cue	
+feel	жалеть	Verbs	regret / feel sorry for		cue	regret | sorry
 feeling	чувство	Nouns	feeling	an emotion or inner sense	cue	
 feeling	ощущение	Nouns	sensation / feeling	a bodily or vague impression	cue	
-few	немного	Base Adverbs	a little bit / some / few	Neutral	cue	
+female	соседка	Nouns	female neighbor		cue	neighbor
+female	учительница	Nouns	female teacher		cue	teacher
+few	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | little | some
 few	мало	Base Adverbs	little / few	not much	cue	little
+fianc	невеста	Nouns	bride / fiancée		cue	
+fianc	жених	Nouns	groom / fiancé		cue	
 field	поле	Nouns	field	an open stretch of land	cue	
 field	месторождение	Nouns	deposit / field	an underground mineral resource site	cue	deposit
 fight	бой	Nouns	battle / fight	armed combat, a military clash	cue	
@@ -559,121 +758,197 @@ fight	борьба	Nouns	struggle / fight	prolonged contest for a cause	cue
 fight	драка	Nouns	fight	a brawl with fists	cue	
 figure	цифра	Nouns	digit / figure	a written numeral symbol	cue	
 figure	фигура	Nouns	figure	a shape or a person's outline	cue	
+figure	деятель	Nouns	public figure		cue	public
+figure	догадываться	Verbs	guess / figure out		cue	out
 film	фильм	Nouns	film / movie	a particular film	cue	movie
 film	плёнка	Nouns	film / tape	thin layer or recording medium	cue	tape
-fine	штраф	Nouns	fine / penalty	a money punishment	header	penalty
-fine	нормально	Derived Adverbs	normally / fine (going OK)		header	
+find	находить	Verbs	find		cue	
+find	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	cue	end | end up | up
+find	узнавать	Verbs	find out / recognize	know by sight	cue	out | recognize
+fine	штраф	Nouns	fine / penalty	a money punishment	cue	penalty
+fine	молодец	Nouns	brave man / fine fellow		cue	brave | man
+fine	нормально	Derived Adverbs	normally / fine (going OK)		cue	
 fire	огонь	Nouns	fire	fire as such	cue	
 fire	пожар	Nouns	fire	blaze	cue	
-firm	фирма	Nouns	firm	a company	header	
-firm	твёрдый	Adjectives	hard / firm	solid, not soft	header	hard
-first	первый (adjective)	Adjectives	first		header	
-first	первый (numeral)	Numerals	first		header	
+firm	фирма	Nouns	firm	a company	cue	
+firm	твёрдый	Adjectives	hard / firm	solid, not soft	cue	hard
+first	сначала	Base Adverbs	at first / at the beginning	first step	cue	at first | beginning
+first	впервые	Base Adverbs	for the first time		cue	time
+first	поначалу	Base Adverbs	at first	until things changed	cue	at first
+first	первый (adjective)	Adjectives	first	Earliest or foremost	cue	
+first	первый (numeral)	Numerals	first	Position in a count	cue	
+five	пять	Numerals	five		cue	
+five	пятьсот	Numerals	five hundred		cue	hundred
+five	пять тысяч	Numerals	five thousand		cue	thousand
 floor	пол	Nouns	floor	the surface underfoot	cue	
 floor	этаж	Nouns	floor / storey	a level of a building	cue	
+floor	цех	Nouns	workshop / shop floor	a section of a factory	cue	shop | workshop
 flow	течение	Nouns	current / flow	a drift; also a trend	cue	current
 flow	поток	Nouns	stream / flow	a mass moving together	cue	
-fly	муха	Nouns	fly	the insect	header	
+fly	муха	Nouns	fly	the insect	cue	
 fly	летать	Verbs	to fly	habitually, round trips	cue	
 fly	лететь	Verbs	fly	one way	cue	
 food	еда	Nouns	food	everyday: what you eat	cue	
 food	пища	Nouns	food	bookish: nourishment	cue	
 fool	дурак	Nouns	fool	rude: a stupid man	cue	
 fool	дура	Nouns	fool	rude: a stupid woman	cue	
-for	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	header+pill	behind
-for	для	Prepositions	for / for the sake of (whom/what)	intended for	header+pill	for the sake of
-for	ибо	Conjunctions	for / because	bookish	header	because
-for some reason	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	
-for some reason	почему-то	Base Adverbs	for some reason	unknown cause	cue	
+foot	пешком	Base Adverbs	on foot		cue	
+foot	нога	Nouns	leg / foot		cue	leg
+for	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	cue	behind
+for	для	Prepositions	for / for the sake of (whom/what)	intended for	cue	for the sake of
+for	ибо	Conjunctions	for / because	bookish	cue	because
+for some reason	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	reason | some
+for some reason	почему-то	Base Adverbs	for some reason	unknown cause	cue	reason | some
 for the sake of	ради	Prepositions	for the sake of (whom/what)	As a motive	cue	
 for the sake of	для	Prepositions	for / for the sake of (whom/what)	intended for	cue	for
+forgive	простите	Particles & Interjections	excuse me / forgive me	deepest apologies / major	cue	excuse | excuse me
+forgive	прощать	Verbs	forgive / excuse	Granting it, not asking	cue	excuse
 formation	формирование	Nouns	formation	the process of forming	cue	
 formation	строй	Nouns	system / formation	a social order; ranks lined up	cue	system
+four	четыре	Numerals	four		cue	
+four	четыреста	Numerals	four hundred		cue	hundred
+four	четыре тысячи	Numerals	four thousand		cue	thousand
 frame	рамка	Nouns	frame	a border holding a picture	cue	
 frame	кадр	Nouns	frame / shot	one still image of a film	cue	shot
+free	даром	Base Adverbs	for free / in vain	for no return	cue	in vain
+free	свободный	Adjectives	free	At liberty, not busy	cue	
 friend	друг	Nouns	friend	male	cue	
 friend	подруга	Nouns	friend	female	cue	
 friend	приятель	Nouns	friend / buddy	a pleasant acquaintance, not close	cue	
-from	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	pill	since
-from	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	
-from	от / ото	Prepositions	from / away from (whom/what/where)	From beside	cue	
+from	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	off | since
+from	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	out
+from	от / ото	Prepositions	from / away from (whom/what/where)	From beside	cue	away
+front	впереди	Prepositions	ahead of / in front of (whom/what) / ahead	Leading the pack	cue	in front of
+front	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	cue	before | in front of
+front	фронт	Nouns	front	Battle line or weather	cue	
 fruit	фрукт	Nouns	fruit	sweet and edible	cue	
 fruit	плод	Nouns	fruit	botanical product, or a result	cue	
-fully	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	header	entirely
-fully	полностью	Derived Adverbs	completely / fully	in full	header	completely
+full	вовсю	Base Adverbs	with all one's might / in full swing		cue	all | swing
+full	полный	Adjectives	full		cue	
+fully	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	entirely
+fully	полностью	Derived Adverbs	completely / fully	in full	cue	completely
 fun	весёлый	Adjectives	cheerful / fun		header	
 fun	весело	Derived Adverbs	fun (it's fun) / cheerfully		header	
 funny	смешной	Adjectives	funny		header	
 funny	смешно	Derived Adverbs	funny		header	
-future	будущее	Nouns	the future		header	
-future	будущий	Adjectives	future		header	
+future	будущее	Nouns	the future		cue	
+future	будущий	Adjectives	future	Coming or prospective	cue	
 gap	разрыв	Nouns	rupture / gap	a break in connection or distance	cue	
 gap	щель	Nouns	crack / gap	a narrow opening	cue	
+garden	сад	Nouns	garden		cue	
+garden	огород	Nouns	vegetable garden		cue	vegetable
 gather	собирать	Verbs	collect / gather	gather things up	cue	
 gather	собираться	Verbs	gather / intend to	Assemble	cue	
-general	генерал	Nouns	general		header	
-general	общий	Adjectives	general / common / shared		header	
+general	вообще	Base Adverbs	in general / at all (generally speaking)	Neutral	cue	all | at all
+general	генерал	Nouns	general	Army rank	cue	
+general	общий	Adjectives	general / common / shared		cue	shared
 gently	нежно	Derived Adverbs	tenderly / gently	with affection	cue	
 gently	мягко	Derived Adverbs	softly / gently	Not harshly	cue	
+get	получать	Verbs	receive / get		cue	
+get	жениться	Verbs	marry (of a man) / get married (couple)		cue	
+get	разводиться	Verbs	get divorced		cue	
+get	уставать	Verbs	get tired		cue	
+get	вставать	Verbs	get up / stand up	Motion	cue	stand | up
+get	привыкать	Verbs	get used to		cue	
+get	знакомиться	Verbs	get acquainted / meet	for the first time	cue	acquainted | meet
+get	заблудиться	Verbs	get lost		cue	
+get	пугаться	Verbs	get scared / be frightened	Becoming scared	cue	
 gift	подарок	Nouns	gift	everyday: a present you give	cue	
 gift	дар	Nouns	gift	elevated: bestowed talent or offering	cue	
 girl	девочка	Nouns	girl	polite, young child	cue	
 girl	девчонка	Nouns	girl	casual, teen or young woman	cue	
 girl	девка	Nouns	girl	coarse, derogatory	cue	
+give	давать	Verbs	give		cue	
+give	рожать	Verbs	give birth		cue	birth
+give	отдавать	Verbs	give back / give away		cue	away | back
+give	кричать	Verbs	shout / give a shout		cue	shout
+glad	радоваться	Verbs	be glad / become glad	Rejoicing	cue	become
+glad	рад	Adjectives	glad / pleased	A passing feeling	cue	
 glass	стекло	Nouns	glass	material	cue	
 glass	стакан	Nouns	glass	drinking	cue	
-go	идти	Verbs	go / set off	on foot, one way	cue	
+glass	рюмка	Nouns	shot glass		cue	shot
+glass	бокал	Nouns	wine glass		cue	wine
+go	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	here | you | you're
+go	идти	Verbs	go / set off	on foot, one way	cue	off | set
+go	выходить	Verbs	go out / exit		cue	exit | out
 go	ездить	Verbs	go / ride	by vehicle, habitually	cue	ride
+go	проходить	Verbs	pass / go through	move past or through	cue	pass | through
 go	ехать	Verbs	to go / ride / drive / travel	by vehicle, one way	cue	drive | ride
 go	ходить	Verbs	go	on foot, habitually	cue	
 goal	цель	Nouns	goal / target	an aim one works towards	cue	
 goal	ворота	Nouns	gate / goal	the net frame on a pitch, or a large entrance	cue	
+good	навсегда	Base Adverbs	forever / for good		cue	
+good	недаром	Base Adverbs	not for nothing / with good reason		cue	nothing | reason
 good	добро	Nouns	good (as opposed to evil) / kindness	moral rightness, caring deeds	cue	
 good	благо	Nouns	good / benefit	bookish: welfare, wellbeing	cue	benefit
-good	хороший	Adjectives	good		header	
+good	хороший	Adjectives	good	Of quality, nice	cue	
+good	по-доброму	Derived Adverbs	kindly / in a good way		cue	way
 grade	класс	Nouns	class / grade / classroom	school group or rank	cue	class
 grade	оценка	Nouns	assessment / grade	a mark for work done	cue	
-grade	сорт	Nouns	sort / grade	a quality category of goods	cue	
+grade	сорт	Nouns	sort / grade	a quality category of goods	cue	sort
+grown-up	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	header	adult
+grown-up	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		header	adult | like | way
 guard	охрана	Nouns	guard / protection	standing watch over people or property	cue	protection
 guard	охранник	Nouns	guard	a hired person at a post	cue	
-half	наполовину	Base Adverbs	half / halfway		header	
-half	половина	Nouns	half		header	
+half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	in half | twice
+half	наполовину	Base Adverbs	half / halfway		cue	
+half	пополам	Base Adverbs	in half / fifty-fifty	into two equal parts	cue	in half
+half	половина	Nouns	half	A share or portion	cue	
+half	полгода	Nouns	half a year		cue	year
+half	полчаса	Nouns	half an hour		cue	hour
+hall	зал	Nouns	hall		cue	
+hall	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	cue	audience | lecture
+hand	зато	Conjunctions	but on the other hand	Compensating	cue	but | other
+hand	налицо	Base Adverbs	evident / on hand		cue	
 hand	рука	Nouns	hand / arm	the whole limb from the shoulder	cue	
 hand	кисть	Nouns	brush / hand	the end part past the wrist	cue	brush
+hand	передавать	Verbs	pass / hand over / convey	To someone else	cue	over | pass
+hand	сдавать	Verbs	take / pass / hand in	submit for assessment	cue	pass | take
 happen	происходить	Verbs	happen / occur	take place	cue	
 happen	случаться	Verbs	happen	By chance	cue	
 hard	тяжёлый	Adjectives	heavy / hard	Difficult	cue	
 hard	твёрдый	Adjectives	hard / firm	solid, not soft	cue	firm
 hat	шапка	Nouns	hat	soft, close-fitting	cue	
 hat	шляпа	Nouns	hat	brimmed	cue	
-have	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	header	at | by
-have	иметь	Verbs	to have / possess	bookish	header	
-have to	приходиться	Verbs	to have to / to fit / fall to	impersonal	header	
-have to	должен	Adjectives	must / have to / obliged to	Obliged, has a subject	header	
+have	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	cue	at | by
+have	иметь	Verbs	to have / possess	bookish	cue	
+have	приходиться	Verbs	to have to / to fit / fall to	impersonal	cue	fall | have to
+have	разговаривать	Verbs	talk / have a conversation	With someone	cue	conversation | talk
+have	должен	Adjectives	must / have to / obliged to	Obliged, has a subject	cue	have to | must
+have to	приходиться	Verbs	to have to / to fit / fall to	impersonal	cue	fall | have
+have to	должен	Adjectives	must / have to / obliged to	Obliged, has a subject	cue	have | must
 head	голова	Nouns	head	the body part	cue	
 head	глава	Nouns	chapter / head	a leader; a section of text	cue	
+head	затылок	Nouns	back of the head		cue	back
+heart	наизусть	Base Adverbs	by heart		cue	
+heart	сердце	Nouns	heart		cue	
 heat	тепло (noun)	Nouns	warmth / heat	mild and pleasant	cue	
 heat	жара	Nouns	heat	oppressive hot weather	cue	
 height	рост	Nouns	height / growth	how tall a person is, or growing	cue	
 height	высота	Nouns	height	how far up something extends	cue	
 hello	здравствуйте	Particles & Interjections	hello	formal	cue	
 hello	привет	Particles & Interjections	hello / hi	informal	cue	
-help	помощь	Nouns	help	The noun	header	
-help	помогать	Verbs	to help	The verb	header	
-here	вот	Particles & Interjections	here (is) / there (is)	Pointing near	header	there
+help	помогите	Particles & Interjections	help!	Shouting for help	cue	
+help	помощь	Nouns	help	The noun	cue	
+help	помогать	Verbs	to help	The verb	cue	
+here	вот	Particles & Interjections	here (is) / there (is)	Pointing near	cue	there
+here	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	go | you | you're
 here	здесь	Base Adverbs	here	static location	cue	
-here	тут	Base Adverbs	here / just then	casual	cue	
+here	тут	Base Adverbs	here / just then	casual	cue	just | then
 here	сюда	Base Adverbs	to here	destination	cue	
-hide	шкура	Nouns	hide		header	
-hide	прятать	Verbs	hide		header	
+here	отсюда	Base Adverbs	from here		cue	
+here	кое-где	Base Adverbs	here and there / in places		cue	there
+hide	шкура	Nouns	hide	Animal skin	cue	
+hide	прятать	Verbs	hide	Keeping out of sight	cue	
 high	высокий	Adjectives	tall / high		header	
 high	высоко	Derived Adverbs	high	up	header	
-highway	шоссе	Indeclinable Nouns	highway		header	
-highway	трасса	Nouns	route / highway	major road or marked track	header	route
-home	домой	Base Adverbs	to home	Direction	header	
-home	дом	Nouns	house / home		header	
-hope	надежда	Nouns	hope		header	
-hope	надеяться	Verbs	to hope / to rely on		header	
+highway	шоссе	Indeclinable Nouns	highway	Paved road out of town	cue	
+highway	трасса	Nouns	route / highway	major road or marked track	cue	route
+home	дома	Base Adverbs	at home	Location	cue	
+home	домой	Base Adverbs	to home	Direction	cue	
+home	дом	Nouns	house / home		cue	house
+hope	надежда	Nouns	hope	Something held onto	cue	
+hope	надеяться	Verbs	to hope / to rely on		cue	
 horse	лошадь	Nouns	horse	the ordinary animal	cue	
 horse	конь	Nouns	horse	a steed, poetic or male	cue	
 hospital	больница	Nouns	hospital	for ordinary patients	cue	
@@ -684,48 +959,81 @@ hot	жарко	Derived Adverbs	hot	weather	cue
 hot	горячо	Derived Adverbs	hot / passionately	To the touch	cue	
 hotel	гостиница	Nouns	hotel	the ordinary Russian word	cue	
 hotel	отель	Nouns	hotel	borrowed term, usually upscale/international	cue	
+hotel	номер	Nouns	number / hotel room	an assigned number	cue	number | room
+hour	час	Nouns	hour		cue	
+hour	полчаса	Nouns	half an hour		cue	half
+house	дом	Nouns	house / home		cue	home
+house	домик	Nouns	little house		cue	little
 household	хозяйство	Nouns	household / economy	managed home or farm and its upkeep	cue	economy
 household	семейство	Nouns	household	a family, bookish; or a biological group	cue	
-how much	сколько	Base Adverbs	how much / how many	counting	cue	
-how much	насколько	Base Adverbs	how much / as far as	to what degree	cue	
-however	однако	Conjunctions	however	Formal	header	
-however	впрочем	Base Adverbs	however / then again	on second thought	header	then again
+how	как (adverb)	Base Adverbs	how		cue	
+how	сколько	Base Adverbs	how much / how many	counting	cue	how much | many | much
+how	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how much | much
+how	учиться	Verbs	study / learn how to	Being a student	cue	learn | study
+how	уметь	Verbs	can / be able to / know how to	a learned skill	cue	be able to | can | know
+how much	сколько	Base Adverbs	how much / how many	counting	cue	how | many | much
+how much	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how | much
+however	однако	Conjunctions	however	Formal	cue	
+however	впрочем	Base Adverbs	however / then again	on second thought	cue	again | then | then again
 humid	влажный	Adjectives	damp / humid		header	
 humid	влажно	Derived Adverbs	humid		header	
+hundred	сотня	Nouns	hundred	Counted as a batch	cue	
+hundred	сто один	Numerals	one hundred one		cue	
+hundred	девятьсот девяносто девять	Numerals	nine hundred ninety-nine		cue	nine | ninety-nine
+hundred	сто	Numerals	one hundred		cue	
+hundred	двести	Numerals	two hundred		cue	two
+hundred	триста	Numerals	three hundred		cue	three
+hundred	четыреста	Numerals	four hundred		cue	four
+hundred	пятьсот	Numerals	five hundred		cue	five
+hundred	шестьсот	Numerals	six hundred		cue	six
+hundred	семьсот	Numerals	seven hundred		cue	seven
+hundred	восемьсот	Numerals	eight hundred		cue	eight
+hundred	девятьсот	Numerals	nine hundred		cue	nine
 husband	муж	Nouns	husband	everyday: marriage partner	cue	
 husband	супруг	Nouns	husband / spouse	formal: marriage partner	cue	
+ice	лёд	Nouns	ice		cue	
+ice	мороженое	Nouns	ice cream		cue	cream
 idea	идея	Nouns	idea	a thought or plan	cue	
 idea	представление	Nouns	idea / performance	a mental picture, or a show for an audience	cue	performance
-if	если	Conjunctions	if	conditional	header	
-if	ли / ль	Particles & Interjections	whether / if	turns it into a question	header	
+if	если	Conjunctions	if	conditional	cue	
+if	словно	Conjunctions	as if / like	literary — a poetic simile	cue	as if | like
+if	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as if | as though | though
+if	хоть (conjunction)	Conjunctions	although / even if	casual	cue	although | even | even if
+if	будто	Particles & Interjections	as if / as though	often implies doubt	cue	as if | as though | though
+if	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even | even if | though
+if	ли / ль	Particles & Interjections	whether / if	turns it into a question	cue	
+ill	болеть	Verbs	be ill / fall ill	Ongoing state, or cheering a team	cue	fall
+ill	больной (adjective)	Adjectives	sick / ill	Ailing, or a sore point	cue	
 image	образ	Nouns	image / manner	inner or literary figure; also a way	cue	manner
 image	изображение	Nouns	image / picture	a depiction on a surface or screen	cue	picture
 implementation	осуществление	Nouns	implementation / realization	making a plan come true	cue	realization
 implementation	внедрение	Nouns	implementation	bringing a new method into practice	cue	
-in	через	Prepositions	through / across (what/where) / in (when/time)	Crossing	pill	through
-in	в / во	Prepositions	in / at (where) / into (where/what)	inside	pill	at
-in addition	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	header	also
-in addition	вдобавок	Base Adverbs	in addition / on top of that		header	
-in earnest	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	
+in	через	Prepositions	through / across (what/where) / in (when/time)	Crossing	cue	through
+in	в / во	Prepositions	in / at (where) / into (where/what)	inside	cue	at
+in addition	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	cue	also
+in addition	вдобавок	Base Adverbs	in addition / on top of that	Casual, piling up more	cue	that | top
+in earnest	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	close | right | up
 in earnest	всерьёз	Base Adverbs	seriously / in earnest	not joking	cue	seriously
-in front of	впереди	Prepositions	ahead of / in front of (whom/what) / ahead		pill	
-in front of	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	pill	before
-in half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	
-in half	пополам	Base Adverbs	in half / fifty-fifty	into two equal parts	cue	
-in vain	зря	Base Adverbs	in vain / for nothing	needlessly	cue	
-in vain	даром	Base Adverbs	for free / in vain	for no return	cue	
+in front of	впереди	Prepositions	ahead of / in front of (whom/what) / ahead	Leading the pack	cue	front
+in front of	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	cue	before | front
+in half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	half | twice
+in half	пополам	Base Adverbs	in half / fifty-fifty	into two equal parts	cue	half
+in vain	зря	Base Adverbs	in vain / for nothing	needlessly	cue	nothing
+in vain	даром	Base Adverbs	for free / in vain	for no return	cue	free
 income	доход	Nouns	income	earnings, profit made	cue	
 income	приход	Nouns	arrival / income	coming on foot; money received	cue	arrival
 increase	повышение	Nouns	increase / promotion	a step up in level or rank	cue	
 increase	увеличение	Nouns	increase	growing larger in amount	cue	
-indeed	уж	Particles & Interjections	really / indeed	adds intensity	header	really
-indeed	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	header	actually | really
+indeed	уж	Particles & Interjections	really / indeed	adds intensity	cue	really
+indeed	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	actually | really
 industry	отрасль	Nouns	branch / industry	a sector of economy or science	cue	branch
 industry	промышленность	Nouns	industry	factories and manufacturing as a whole	cue	
 influence	влияние	Nouns	influence	gradual sway	cue	
 influence	воздействие	Nouns	influence / effect	direct action upon something	cue	effect
 information	информация	Nouns	information	data in the broad modern sense	cue	
 information	сведение	Nouns	information	a single known fact, official	cue	
+inside	внутри	Prepositions	inside (what/where)		cue	
+inside	изнутри	Base Adverbs	from inside / from within		cue	
 instant	миг	Nouns	moment / instant	poetic: a mere blink	cue	moment
 instant	мгновение	Nouns	moment / instant	literary: a fleeting span	cue	moment
 instruction	указание	Nouns	instruction	guidance on how to proceed	cue	
@@ -737,108 +1045,177 @@ intention	замысел	Nouns	plan / intention	an artistic or secret concept	cu
 interesting	интересный	Adjectives	interesting		header	
 interesting	интересно	Derived Adverbs	interesting		header	
 introduction	введение	Nouns	introduction	a scholarly preface, or putting a rule in place	cue	
-introduction	знакомство	Nouns	getting acquainted / introduction	meeting someone for the first time	cue	
+introduction	знакомство	Nouns	getting acquainted / introduction	meeting someone for the first time	cue	acquainted
 introduction	вступление	Nouns	introduction / entry	a spoken or musical opening, or joining a group	cue	
 investigation	следствие	Nouns	consequence / investigation	a logical effect, or a formal criminal inquiry	cue	consequence
 investigation	расследование	Nouns	investigation	official or journalistic inquiry	cue	
 iron	железо	Nouns	iron	the metal	cue	
 iron	утюг	Nouns	iron	for clothes	cue	
-it	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)		header	that | this
+it	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)	Presenting or summing up	cue	that | this
 it	он	Pronouns	he / it	masculine	cue	
 it	она	Pronouns	she / it	feminine	cue	
 it	оно	Pronouns	it	neutral	cue	
+it's	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | no | ok | problem
+it's	жаль	Base Adverbs	it's a pity / sorry		cue	pity | sorry
+it's	пора (adverb)	Base Adverbs	it's time (to)		cue	time
 item	пункт	Nouns	point / item	a numbered entry in a list	cue	point
 item	штука	Nouns	piece / item	a single thing, colloquial	cue	piece
 jacket	куртка	Nouns	jacket	casual, short outdoor wear	cue	
 jacket	пиджак	Nouns	jacket	formal, part of a suit	cue	
 joke	шутка	Nouns	joke	a quick quip or prank	cue	
 joke	анекдот	Nouns	joke / anecdote	a short story with a punchline	cue	
-joke	шутить	Verbs	joke		header	
+joke	шутить	Verbs	joke	Kidding around, teasing	cue	
+just	подобно	Prepositions	like / just as (whom/what)	Bookish, a likeness	cue	like
+just	перед тем, как	Conjunctions	just before	Shortly earlier	cue	before
 just	просто (particle)	Particles & Interjections	simply / just	plays it down	cue	simply
-just	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	only
-just	просто (adverb)	Derived Adverbs	simply / just	manner: simply	header	simply
+just	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	only | total
+just	тут	Base Adverbs	here / just then	casual	cue	here | then
+just	вот-вот	Base Adverbs	any moment now / just about to		cue	about | any | moment | now
+just	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | like | that
+just	кстати	Base Adverbs	by the way / handy / just right		cue	right | way
+just	просто (adverb)	Derived Adverbs	simply / just	manner: simply	cue	simply
 justice	правда (noun)	Nouns	truth / justice	what really happened; moral rightness	cue	truth
 justice	справедливость	Nouns	justice / fairness	equal treatment under the rules	cue	
+keep	молчать	Verbs	be silent / keep quiet		cue	quiet
+keep	держать	Verbs	to hold / keep		cue	
+kind	вроде	Base Adverbs	like / kind of / sort of	hedging	cue	like | sort
 kind	вид	Nouns	view / appearance / kind	Scenery, looks	cue	appearance | view
 kind	род	Nouns	kind / gender	ancestral line, or a type of thing	cue	
-kind	добрый	Adjectives	kind	kind-hearted	header	
-lamp	бра	Indeclinable Nouns	wall sconce / lamp	Wall-mounted	header	
-lamp	лампа	Nouns	lamp	a free-standing lamp	header	
+kind	добрый	Adjectives	kind	kind-hearted	cue	
+kind	какой	Pronouns	which / what kind of / what a	asking about qualities	cue	what | what a | which
+kind	никакой	Pronouns	no kind of / none at all		cue	all | no
+kind	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	so | such | that
+know	знать	Verbs	know		cue	
+know	уметь	Verbs	can / be able to / know how to	a learned skill	cue	be able to | can | how
+lamp	бра	Indeclinable Nouns	wall sconce / lamp	Wall-mounted	cue	wall
+lamp	лампа	Nouns	lamp	a free-standing lamp	cue	
 last	последний	Adjectives	last	final in a series	cue	
 last	прошлый	Adjectives	past / last	the one just gone	cue	past
 late	поздний	Adjectives	late		header	
 late	поздно	Derived Adverbs	late		header	
-later	спустя	Prepositions	later / after (how long)		header	after
-later	потом	Base Adverbs	then / later	Next, everyday	header	then
-later	позже	Derived Adverbs	later		header	
+later	спустя	Prepositions	later / after (how long)	Once a span has passed	cue	after
+later	потом	Base Adverbs	then / later	Next, everyday	cue	then
+later	позже	Derived Adverbs	later	Sometime on, not next	cue	
 law	закон	Nouns	law	a statute	cue	
 law	право	Nouns	right / law	As a field	cue	right
+law	законопроект	Nouns	bill / draft law	not yet passed	cue	bill
 lead	водить	Verbs	lead / drive (a car)	Habitually	cue	drive
 lead	вести	Verbs	lead / take	on foot, one way	cue	take
 leader	лидер	Nouns	leader	one who is out in front	cue	
 leader	руководитель	Nouns	manager / leader	the head of a team or project	cue	manager
 leader	вождь	Nouns	leader / chief	a tribal or historic ruler, lofty	cue	chief
-leave	отпуск	Nouns	vacation / leave	official time off work	header	vacation
+learn	учить	Verbs	learn (memorize) / teach		cue	
+learn	учиться	Verbs	study / learn how to	Being a student	cue	how | study
+least	хоть (particle)	Particles & Interjections	at least / even	as a bare minimum	cue	even
+least	нисколько	Base Adverbs	not at all / not in the least	Degree; works as a reply	cue	all
+leave	отпуск	Nouns	vacation / leave	official time off work	cue	vacation
 leave	уходить	Verbs	leave	on foot	cue	
 leave	оставлять	Verbs	to leave / abandon	Behind	cue	
 lecture	доклад	Nouns	report / lecture	a formal presentation to an audience	cue	report
 lecture	лекция	Nouns	lecture	a teaching talk by an instructor	cue	
+lecture	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	cue	audience | hall
+left	влево	Base Adverbs	to the left	Sideways shift	cue	the left
+left	левый	Adjectives	left		cue	
+left	налево	Derived Adverbs	to the left	Direction	cue	the left
+left	слева	Derived Adverbs	on the left	Location	cue	
+leg	нога	Nouns	leg / foot		cue	foot
+leg	ножка	Nouns	little leg		cue	little
 letter	письмо	Nouns	letter	written message sent to someone	cue	
 letter	буква	Nouns	letter	a character of the alphabet	cue	
-lie	ложь	Nouns	lie	an untruth	header	
+lie	ложь	Nouns	lie	an untruth	cue	
 lie	лежать	Verbs	lie	be lying down	cue	
 lie	лгать	Verbs	lie	tell untruths	cue	
-lift	лифт	Nouns	lift / elevator		header	
-lift	поднимать	Verbs	lift / raise / pick up	lift physically	header	raise
-light	свет	Nouns	light	illumination	header	
-light	лёгкий	Adjectives	light (not heavy) / easy		header	
-lightly	слегка	Base Adverbs	slightly / lightly	a little bit	header	slightly
-lightly	легко	Derived Adverbs	easily / lightly		header	easily
-like	подобно	Prepositions	like / just as (whom/what)		header	
+lieutenant	лейтенант	Nouns	lieutenant		cue	
+lieutenant	подполковник	Nouns	lieutenant colonel		cue	colonel
+life	жизнь	Nouns	life		cue	
+life	быт	Nouns	everyday life		cue	
+lift	лифт	Nouns	lift / elevator		cue	
+lift	поднимать	Verbs	lift / raise / pick up	lift physically	cue	raise | up
+light	свет	Nouns	light	illumination	cue	
+light	огонёк	Nouns	little light		cue	little
+light	лёгкий	Adjectives	light (not heavy) / easy		cue	
+light	голубой	Adjectives	light blue		cue	blue
+lightly	слегка	Base Adverbs	slightly / lightly	a little bit	cue	slightly
+lightly	легко	Derived Adverbs	easily / lightly	Little effort or weight	cue	easily
+like	подобно	Prepositions	like / just as (whom/what)	Bookish, a likeness	cue	just
 like	как (conjunction)	Conjunctions	like / as	Real comparison	cue	as
-like	словно	Conjunctions	as if / like	literary — a poetic simile	cue	as if
-like	вроде	Base Adverbs	like / kind of / sort of	hedging	header	
-like	любить	Verbs	to love / to like	you do the liking	header+pill	love
-like	нравиться	Verbs	to enjoy / to like		header+pill	
+like	словно	Conjunctions	as if / like	literary — a poetic simile	cue	as if | if
+like	так (adverb)	Base Adverbs	so / like this	in this way	cue	so | this
+like	вроде	Base Adverbs	like / kind of / sort of	hedging	cue	kind | sort
+like	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | just | that
+like	любить	Verbs	to love / to like	you do the liking	cue	love
+like	нравиться	Verbs	to enjoy / to like	It appeals to you	cue	
+like	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	adult | grown-up | way
+like	по-военному	Derived Adverbs	in a military way / like a soldier		cue	military | soldier | way
 limit	предел	Nouns	limit	the furthest point reachable	cue	
 limit	ограничение	Nouns	restriction / limit	a rule that holds something back	cue	
 line	линия	Nouns	line	a geometric line	cue	
 line	очередь	Nouns	line / queue / turn	People waiting	cue	turn
-line	ряд	Nouns	row / line	a row of things	cue	
+line	ряд	Nouns	row / line	a row of things	cue	row
 line	черта	Nouns	feature / line	a trait; also a drawn stroke	cue	feature
-line of text	строка	Nouns	line of text	the standard word, a row of writing	cue	
-line of text	строчка	Nouns	line of text	a short, informal one; also stitching	cue	
+line	строка	Nouns	line of text	the standard word, a row of writing	cue	line of text | text
+line	строчка	Nouns	line of text	a short, informal one; also stitching	cue	line of text | text
+line of text	строка	Nouns	line of text	the standard word, a row of writing	cue	line | text
+line of text	строчка	Nouns	line of text	a short, informal one; also stitching	cue	line | text
 link	связь	Nouns	connection / link	relationship or communication between things	cue	connection
 link	ссылка	Nouns	link / reference / exile	pointer to a source, or banishment	cue	reference
+link	звено	Nouns	chain link		cue	chain
 list	список	Nouns	list	a series of names	cue	
 list	перечень	Nouns	list / inventory	an official enumeration	cue	
-little	мало	Base Adverbs	little / few	not much	header	few
-little	маленький	Adjectives	small / little	not big	header	small
+little	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | some
+little	мало	Base Adverbs	little / few	not much	cue	few
+little	понемногу	Base Adverbs	little by little		cue	
+little	домик	Nouns	little house		cue	house
+little	малыш	Nouns	little kid		cue	
+little	ножка	Nouns	little leg		cue	leg
+little	огонёк	Nouns	little light		cue	light
+little	маленький	Adjectives	small / little	not big	cue	small
 lively	живой	Adjectives	alive / lively		header	
 lively	живо	Derived Adverbs	vividly / lively		header	
 load	груз	Nouns	cargo / load	freight carried	cue	
 load	нагрузка	Nouns	load / workload	burden imposed on a system	cue	
+long	вскоре	Base Adverbs	soon after / before long		cue	after | before | soon
+long	надолго	Base Adverbs	for a long time	One lasting stretch	cue	time
+long	подолгу	Base Adverbs	for long periods	Repeatedly, each time	cue	
+long	поэма	Nouns	long poem		cue	poem
+long	длинный	Adjectives	long		cue	
+look	во (particle)	Particles & Interjections	wow / look at that		cue	that
 look	взгляд	Nouns	look / glance / view	A gaze; opinion	cue	view
 look	облик	Nouns	appearance / look	overall image, literary	cue	appearance
-look	смотреть	Verbs	look / watch	direct your eyes at	header	watch
+look	смотреть	Verbs	look / watch	direct your eyes at	cue	watch
+look	искать	Verbs	look for / search		cue	search
 lord	господь	Nouns	Lord	God, in prayer	cue	
 lord	владыка	Nouns	ruler / lord	a mighty sovereign or a bishop	cue	
-lot	много	Base Adverbs	many / much / a lot	quantity	header	much
-lot	сильно	Derived Adverbs	strongly / a lot	intensity	header	
-love	любовь	Nouns	love		header	
-love	любить	Verbs	to love / to like	you do the liking	header	like
+lot	много	Base Adverbs	many / much / a lot	quantity	cue	many | much
+lot	сильно	Derived Adverbs	strongly / a lot	intensity	cue	
+loud	вслух	Base Adverbs	out loud		cue	out
+loud	громкий	Adjectives	loud		cue	
+love	любовь	Nouns	love	Romance or devotion	cue	
+love	любить	Verbs	to love / to like	you do the liking	cue	like
 low	низкий	Adjectives	low / short	Not tall	header	short
 low	низко	Derived Adverbs	low		header	
-machine	машина	Nouns	machine / car	a big mechanism or road vehicle	cue	
+machine	машина	Nouns	machine / car	a big mechanism or road vehicle	cue	car
+machine	автомат	Nouns	automatic machine / assault rifle		cue	assault | rifle
 machine	машинка	Nouns	machine	a small appliance or toy	cue	
+main	главное	Nouns	the main thing	the point that matters most	cue	main thing | thing
+main	основное	Nouns	the main thing	the bulk, the foundation	cue	main thing | thing
 main	главный	Adjectives	main / chief	the highest in rank	cue	chief
 main	основной	Adjectives	basic / main / fundamental	the basis others rest on	cue	
-main thing	главное	Nouns	the main thing	the point that matters most	cue	
-main thing	основное	Nouns	the main thing	the bulk, the foundation	cue	
+main thing	главное	Nouns	the main thing	the point that matters most	cue	main | thing
+main thing	основное	Nouns	the main thing	the bulk, the foundation	cue	main | thing
 major	майор	Nouns	major	an army officer	cue	
 major	специальность	Nouns	specialty / major	the field one trained in	cue	
+major	старшина	Nouns	sergeant major		cue	sergeant
+make	делать	Verbs	do / make		cue	do
+make	ошибаться	Verbs	make a mistake / be wrong		cue	mistake | wrong
+male	пёс	Nouns	male dog		cue	dog
+male	самец	Nouns	male animal		cue	animal
 man	мужчина	Nouns	man	polite: an adult male	cue	
+man	старик	Nouns	old man		cue	old
 man	мужик	Nouns	man / peasant	colloquial: a rough rustic fellow	cue	peasant
+man	юноша	Nouns	youth / young man	a teenage boy	cue	young | youth
+man	молодец	Nouns	brave man / fine fellow		cue	brave | fine
+man	японец	Nouns	Japanese man		cue	
 management	управление	Nouns	management / administration	the act of directing; also a department	cue	administration
 management	начальство	Nouns	management / authorities	the superiors above you	cue	
 management	ведение	Nouns	management / conduct	carrying on of affairs	cue	
@@ -847,20 +1224,33 @@ manager	управляющий	Nouns	manager	the one in charge, an administrator
 manager	руководитель	Nouns	manager / leader	the head of a team or project	cue	leader
 manner	образ	Nouns	image / manner	inner or literary figure; also a way	cue	image
 manner	манера	Nouns	manner	someone's characteristic style	cue	
+many	много	Base Adverbs	many / much / a lot	quantity	cue	lot | much
+many	сколько	Base Adverbs	how much / how many	counting	cue	how | how much | much
+many	столько	Base Adverbs	so much / so many	this many	cue	much | so | so much
 march	март	Nouns	March	the third month	cue	
 march	поход	Nouns	hike / march	a long walk or military journey	cue	
-mean	значить	Verbs	mean / signify		header	
-mean	злой	Adjectives	mean / evil / angry		header	evil
+material	материал	Nouns	material		cue	
+material	сырьё	Nouns	raw material		cue	
+matter	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | fact
+matter	дело	Nouns	matter / affair / business	An undertaking	cue	business
+may	можно	Base Adverbs	one may / it is possible/allowed to	Allowed, no subject	cue	possible
+may	май	Nouns	May		cue	
+mean	значить	Verbs	mean / signify		cue	
+mean	злой	Adjectives	mean / evil / angry		cue	evil
 meaning	смысл	Nouns	meaning / sense	the point of it	cue	sense
 meaning	значение	Nouns	meaning / significance	what it signifies	cue	
+means	путём	Prepositions	by means of (what)	through a process	cue	by means of
+means	посредством	Prepositions	by means of (what)	using a tool	cue	by means of
+means	никак	Base Adverbs	no way / by no means		cue	no | way
+means	средство	Nouns	means / remedy		cue	
 measure	мера	Nouns	measure	a unit of quantity, or a step taken	cue	
 measure	мероприятие	Nouns	event / measure	a planned official activity	cue	event
 medal	орден	Nouns	medal / order	a star or cross honour; also a brotherhood	cue	order
 medal	медаль	Nouns	medal	a round disc award	cue	
 medicine	лекарство	Nouns	medicine	a drug you take	cue	
 medicine	медицина	Nouns	medicine	the field of healthcare	cue	
-meet	встречать	Verbs	meet	run into someone	pill	
-meet	знакомиться	Verbs	get acquainted / meet	for the first time	cue	
+meet	встречать	Verbs	meet	run into someone	cue	
+meet	знакомиться	Verbs	get acquainted / meet	for the first time	cue	acquainted | get
 meet	встречаться	Verbs	meet / date	an arranged meeting	cue	date
 meeting	свидание	Nouns	date / meeting	romantic	cue	date
 meeting	встреча	Nouns	meeting	any meeting	cue	
@@ -875,35 +1265,63 @@ message	послание	Nouns	message	a formal, weighty letter or address	cue
 method	способ	Nouns	way / method	Any way of doing it	cue	way
 method	метод	Nouns	method	Systematic, scientific	cue	
 method	методика	Nouns	method / methodology	a worked-out set of procedures	cue	
-middle	середина	Nouns	middle		header	
-middle	средний	Adjectives	middle / average / medium		header	average
-mine	мина	Nouns	mine / grimace		header	
-mine	мой	Pronouns	my / mine		header	
+middle	посреди	Prepositions	in the middle of (what/where)		cue	
+middle	середина	Nouns	middle	Halfway point	cue	
+middle	средний	Adjectives	middle / average / medium	Midway in size or rank	cue	average
+military	рота	Nouns	military company		cue	company
+military	военный (adjective)	Adjectives	military		cue	
+military	по-военному	Derived Adverbs	in a military way / like a soldier		cue	like | soldier | way
+mine	мина	Nouns	mine / grimace		cue	
+mine	мой	Pronouns	my / mine		cue	
+minister	министр	Nouns	minister		cue	
+minister	премьер	Nouns	prime minister		cue	
 misfortune	беда	Nouns	trouble / misfortune	a real calamity	cue	trouble
 misfortune	несчастье	Nouns	misfortune	bad luck striking	cue	
+mistake	ошибка	Nouns	mistake		cue	
+mistake	ошибаться	Verbs	make a mistake / be wrong		cue	make | wrong
+modern	современный	Adjectives	modern		header	
+modern	по-современному	Derived Adverbs	in a modern way		header	way
+moment	вот-вот	Base Adverbs	any moment now / just about to		cue	about | any | just | now
 moment	момент	Nouns	moment	a point in time	cue	
 moment	миг	Nouns	moment / instant	poetic: a mere blink	cue	instant
 moment	мгновение	Nouns	moment / instant	literary: a fleeting span	cue	instant
+more	свыше	Prepositions	over / more than (how many)	above a number	cue	over | than
+more	причём	Conjunctions	moreover / and what's more	Tacks on a detail	cue	what's
 more	ещё	Base Adverbs	still / yet (ongoing) / more (asking for more)	Not over yet	cue	still
 more	более	Base Adverbs	more	formal comparison	cue	
-morning	утро	Nouns	morning		header	
-morning	утренний	Adjectives	morning		header	
-most	наиболее	Base Adverbs	the most		header	
-most	самый	Pronouns	the most / the very		header	very
+more	опять-таки	Base Adverbs	then again / what's more	and once more	cue	again | then | then again | what's
+morning	наутро	Base Adverbs	the next morning		cue	next
+morning	утро	Nouns	morning	Start of the day	cue	
+morning	утренний	Adjectives	morning	Of the day's start	cue	
+morning	утром	Derived Adverbs	in the morning		cue	
+most	наиболее	Base Adverbs	the most	Written style	cue	
+most	самый	Pronouns	the most / the very	Everyday, also exactness	cue	very
 motor	двигатель	Nouns	engine / motor	technical: a power unit	cue	
 motor	мотор	Nouns	motor	everyday: a power unit	cue	
-move	ход	Nouns	move / course	a step in a game or process	header	course
-move	двигаться	Verbs	to move		header	
-movie	кино	Indeclinable Nouns	cinema / movie	cinema, or film as a medium	header	
-movie	фильм	Nouns	film / movie	a particular film	header	film
-much	много	Base Adverbs	many / much / a lot	quantity	cue	lot
+mouse	мышь	Nouns	mouse		cue	
+mouse	мышка	Nouns	small mouse		cue	small
+move	ход	Nouns	move / course	a step in a game or process	cue	course
+move	двигаться	Verbs	to move		cue	
+movie	кино	Indeclinable Nouns	cinema / movie	cinema, or film as a medium	cue	
+movie	фильм	Nouns	film / movie	a particular film	cue	film
+movie	боевик	Nouns	militant / action movie		cue	action
+much	аж	Particles & Interjections	even / as much as	a surprising amount	cue	even
+much	слишком	Base Adverbs	too / too much	excessively	cue	too | too much
+much	много	Base Adverbs	many / much / a lot	quantity	cue	lot | many
+much	сколько	Base Adverbs	how much / how many	counting	cue	how | how much | many
 much	гораздо	Base Adverbs	much / far	very much more	cue	far
 much	намного	Base Adverbs	much / far	by a wide margin	cue	far
+much	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how | how much
+much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | so | so much | such
+much	столько	Base Adverbs	so much / so many	this many	cue	many | so | so much
+much	чересчур	Base Adverbs	too / too much	way over the top	cue	too | too much
+must	надо (adverb)	Base Adverbs	it is necessary / one must/needs to	Duty, colloquial	cue	necessary
+must	должен	Adjectives	must / have to / obliged to	Obliged, has a subject	cue	have | have to
 naive	наивный	Adjectives	naive		header	
 naive	наивно	Derived Adverbs	naive (it's naive) / naively		header	
 name	имя	Nouns	name	the first one, given at birth	cue	
 name	название	Nouns	name / title	the label of a thing or work	cue	title
-name	называть	Verbs	name / call	give a name to	header	call
+name	называть	Verbs	name / call	give a name to	cue	call
 nation	народ	Nouns	people / nation	The populace	cue	people
 nation	нация	Nouns	nation	a nation state	cue	
 nature	природа	Nouns	nature	the natural world	cue	
@@ -911,110 +1329,192 @@ nature	натура	Nouns	nature / character	inborn makeup	cue	character
 near	около	Prepositions	near / around (whom/what/where/when)	Roughly	cue	around
 near	возле	Prepositions	by / near (whom/what/where)	right beside	cue	by
 near	вблизи	Prepositions	near (whom/what/where) / nearby	in the vicinity	cue	nearby
-near	близкий	Adjectives	close / near / dear	bound by family or friendship	header	close | dear
-near	близко	Derived Adverbs	close / near (it is nearby)		header	close
-nearby	вблизи	Prepositions	near (whom/what/where) / nearby	in the vicinity	header	near
+near	близкий	Adjectives	close / near / dear	bound by family or friendship	cue	close | dear
+near	близко	Derived Adverbs	close / near (it is nearby)	A short distance off	cue	close
+nearby	вблизи	Prepositions	near (whom/what/where) / nearby	in the vicinity	cue	near
 nearby	поблизости	Base Adverbs	nearby / in the vicinity	somewhere around here	cue	
-nearby	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	
-nearby	рядом	Base Adverbs	next to / nearby / side by side	right next to	header+pill	
-necessary	нужный	Adjectives	needed / necessary		header	
-necessary	нужно	Derived Adverbs	necessary		header	
+nearby	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	away | far
+nearby	рядом	Base Adverbs	next to / nearby / side by side	right next to	cue	next | side
+necessary	надо (adverb)	Base Adverbs	it is necessary / one must/needs to	Duty, colloquial	cue	must
+necessary	нужный	Adjectives	needed / necessary		cue	
+necessary	нужно	Derived Adverbs	necessary	Need, a bit softer	cue	
 need	потребность	Nouns	need	a requirement to satisfy	cue	
 need	нужда	Nouns	need	want or hardship	cue	
+neighbor	сосед	Nouns	neighbor		cue	
+neighbor	соседка	Nouns	female neighbor		cue	female
+neither	ни... ни...	Conjunctions	neither... nor...	Both options	cue	
+neither	ни	Particles & Interjections	neither / not a single / not one	Not even one	cue	
 net	сеть	Nouns	network / net	web of connected nodes	cue	
 net	сетка	Nouns	net	mesh or grid pattern	cue	
 nevertheless	всё-таки	Particles & Interjections	still / nevertheless	all the same	cue	still
-nevertheless	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after all
+nevertheless	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after | after all | all
+new	новый	Adjectives	new		header	
+new	по-новому	Derived Adverbs	in a new way		header	way
 news	известие	Nouns	news / notice	a formal notification received	cue	notice
 news	новость	Nouns	news	a fresh item of information	cue	
-nice	приятный	Adjectives	pleasant / nice		header	pleasant
-nice	приятно	Derived Adverbs	nice(ly) / pleasant(ly)		header	pleasant
-night	ночь	Nouns	night		header	
-night	ночной	Adjectives	night		header	
+next	наутро	Base Adverbs	the next morning		cue	morning
+next	рядом	Base Adverbs	next to / nearby / side by side	right next to	cue	nearby | side
+next	следующий	Adjectives	next / following		cue	
+nice	приятный	Adjectives	pleasant / nice		header	
+nice	приятно	Derived Adverbs	nice(ly) / pleasant(ly)		header	
+night	ночь	Nouns	night	Dark hours	cue	
+night	ночной	Adjectives	night	Of the dark hours	cue	
+night	ночью	Derived Adverbs	at night		cue	
+nine	девять	Numerals	nine		cue	
+nine	девятьсот девяносто девять	Numerals	nine hundred ninety-nine		cue	hundred | ninety-nine
+nine	девятьсот	Numerals	nine hundred		cue	hundred
+nine	девять тысяч	Numerals	nine thousand		cue	thousand
+ninety-nine	девяносто девять	Numerals	ninety-nine		cue	
+ninety-nine	девятьсот девяносто девять	Numerals	nine hundred ninety-nine		cue	hundred | nine
+no	нет	Particles & Interjections	no		cue	
+no	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | ok | problem
+no	никак	Base Adverbs	no way / by no means		cue	means | way
+no	никакой	Pronouns	no kind of / none at all		cue	all | kind
+no	никто	Pronouns	nobody / no one		cue	
 note	записка	Nouns	note	a short letter to someone	cue	
 note	заметка	Nouns	note	a jotted record or press item	cue	
-notice	известие	Nouns	news / notice	a formal notification received	header	news
-notice	замечать	Verbs	notice		header	
-now	сейчас	Base Adverbs	now / right now	this exact moment	cue	
+note	нота	Nouns	musical note		cue	
+nothing	зря	Base Adverbs	in vain / for nothing	needlessly	cue	in vain
+nothing	недаром	Base Adverbs	not for nothing / with good reason		cue	good | reason
+nothing	нечего	Base Adverbs	there is nothing (to)		cue	there
+nothing	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	all | but | completely | over
+nothing	ничто	Pronouns	nothing	As the subject	cue	
+notice	известие	Nouns	news / notice	a formal notification received	cue	news
+notice	замечать	Verbs	notice	Spotting something	cue	
+now	то... то...	Conjunctions	now (this)… now (that)…		cue	
+now	сейчас	Base Adverbs	now / right now	this exact moment	cue	right
 now	теперь	Base Adverbs	now / nowadays	as opposed to before	cue	
+now	пока (adverb)	Base Adverbs	for now / so far		cue	far | so
+now	вот-вот	Base Adverbs	any moment now / just about to		cue	about | any | just | moment
+now	изредка	Base Adverbs	occasionally / now and then		cue	then
 nowhere	нигде	Base Adverbs	nowhere	no place at all	cue	
+nowhere	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	there | there is nowhere
+nowhere	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	there | there is nowhere
 nowhere	никуда	Base Adverbs	nowhere	to no place	cue	
 number	число	Nouns	number / date	A numeral; calendar day	cue	date
-number	номер	Nouns	number / hotel room	an assigned number	cue	
+number	номер	Nouns	number / hotel room	an assigned number	cue	hotel | room
 number	численность	Nouns	number / size	headcount of a group	cue	size
-object	предмет	Nouns	object / school subject	a physical thing; a course of study	cue	
+object	предмет	Nouns	object / school subject	a physical thing; a course of study	cue	school | subject
 object	объект	Nouns	object	a target of study or action, formal	cue	
-occasion	случай	Nouns	case / occasion	an instance	cue	
+occasion	случай	Nouns	case / occasion	an instance	cue	case
 occasion	раз	Nouns	time / occasion	counting occurrences	cue	time
 occasion	повод	Nouns	reason / occasion	a trigger or pretext	cue	reason
-of course	конечно	Particles & Interjections	of course / certainly	obviously so	header	certainly
-of course	разумеется	Base Adverbs	of course / naturally		header	
+of course	конечно	Particles & Interjections	of course / certainly	obviously so	cue	certainly | course
+of course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	course
+off	прочь	Base Adverbs	away / off		cue	away
+off	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	from | since
+off	идти	Verbs	go / set off	on foot, one way	cue	go | set
+off	провожать	Verbs	see off / accompany		cue	see
+off	бежать	Verbs	to run / to set off running	one way	cue	run | running | set
 offense	обида	Nouns	resentment / offense	a hurt feeling	cue	
 offense	правонарушение	Nouns	offense	breaking of a law	cue	
-offer	предложение	Nouns	sentence / offer	words forming a complete thought; or a proposal	header	sentence
-offer	предлагать	Verbs	offer / suggest		header	
-office	бюро	Indeclinable Nouns	bureau / office	Agency	header	
+offer	предложение	Nouns	sentence / offer	words forming a complete thought; or a proposal	cue	sentence
+offer	предлагать	Verbs	offer / suggest		cue	
+office	бюро	Indeclinable Nouns	bureau / office	Agency	cue	
+office	почта	Nouns	post office / mail		cue	post
 office	офис	Nouns	office	a workplace	cue	
 office	кабинет	Nouns	office / study	a private working room in a building	cue	study
+office	редакция	Nouns	editorial office		cue	
+office	прокуратура	Nouns	prosecutor's office		cue	
 office	контора	Nouns	office	old-fashioned: a small business premises	cue	
-often	зачастую	Base Adverbs	often / frequently		header	
-often	часто	Derived Adverbs	often		header	
+office	филиал	Nouns	branch office		cue	branch
+officer	полицейский	Nouns	police officer		cue	police
+officer	офицер	Nouns	officer		cue	
+often	зачастую	Base Adverbs	often / frequently	Written style	cue	
+often	часто	Derived Adverbs	often	Everyday	cue	
 oil	масло	Nouns	butter / oil	fat for cooking or engines	cue	
 oil	нефть	Nouns	oil / petroleum	crude fuel from underground	cue	
-old woman	баба	Nouns	old woman	coarse slang, often a village wife	cue	
-old woman	старуха	Nouns	old woman	plain, sometimes harsh	cue	
-old woman	старушка	Nouns	old woman	affectionate, gentle	cue	
-once	однажды	Base Adverbs	once / one day	one particular time	cue	
+ok	ладно	Particles & Interjections	OK / all right	Agreeing	cue	all | right
+ok	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | problem
+old	старость	Nouns	old age		cue	age
+old	старик	Nouns	old man		cue	man
+old	баба	Nouns	old woman	coarse slang, often a village wife	cue	old woman | woman
+old	старуха	Nouns	old woman	plain, sometimes harsh	cue	old woman | woman
+old	старушка	Nouns	old woman	affectionate, gentle	cue	old woman | woman
+old	старый	Adjectives	old		cue	
+old	по-старому	Derived Adverbs	the old way / as before		cue	before | way
+old woman	баба	Nouns	old woman	coarse slang, often a village wife	cue	old | woman
+old woman	старуха	Nouns	old woman	plain, sometimes harsh	cue	old | woman
+old woman	старушка	Nouns	old woman	affectionate, gentle	cue	old | woman
+once	сразу	Base Adverbs	immediately / at once	Without waiting	cue	
+once	однажды	Base Adverbs	once / one day	one particular time	cue	day
 once	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual and vague	cue	somehow | somewhat
-once	когда-то	Base Adverbs	once / at one time	long ago	cue	
-one	единица	Nouns	one / unit	the digit; a single measure	header	unit
-one	один	Numerals	one		header	
+once	когда-то	Base Adverbs	once / at one time	long ago	cue	time
+once	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | same | time
+one	единица	Nouns	one / unit	the digit; a single measure	cue	unit
+one	один	Numerals	one	Counting, or alone	cue	
 only	только	Particles & Interjections	only	Neutral	cue	
 only	лишь	Particles & Interjections	merely / only	Bookish	cue	
-only	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	just
-only	единственный	Adjectives	only / sole	Describes a noun	header	
-open	открывать	Verbs	to open		header	
-open	открытый	Adjectives	open		header	
+only	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	just | total
+only	единственный	Adjectives	only / sole	Describes a noun	cue	
+open	открывать	Verbs	to open		cue	
+open	открытый	Adjectives	open	Unlocked, or frank	cue	
 opening	открытие	Nouns	discovery / opening	a revelation or ceremonial launch	cue	
 opening	отверстие	Nouns	opening	a hole in a surface	cue	
 operation	операция	Nouns	operation / surgery	a surgical or military procedure	cue	
 operation	эксплуатация	Nouns	exploitation / operation	using equipment or labor over time	cue	
 opposite	против	Prepositions	against / opposite (whom/what/where)	in conflict with	cue	
-opposite	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	
+opposite	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	contrary
 or	либо	Conjunctions	either / or	Formal	cue	
 or	или / иль	Conjunctions	or	Everyday	cue	
-orange	апельсин	Nouns	orange		header	
-orange	оранжевый	Adjectives	orange		header	
+orange	апельсин	Nouns	orange	The fruit	cue	
+orange	оранжевый	Adjectives	orange	The colour	cue	
+order	чтобы / чтоб	Conjunctions	so that / in order to		cue	so | that
 order	приказ	Nouns	order / command	a superior's binding demand	cue	command
 order	порядок	Nouns	order	tidy arrangement or sequence	cue	
 order	заказ	Nouns	order	goods requested from a seller	cue	
 order	распоряжение	Nouns	order / instruction	an official administrative directive	cue	instruction
 order	орден	Nouns	medal / order	a star or cross honour; also a brotherhood	cue	medal
-order	приказывать	Verbs	to order / to command		header	command
+order	приказывать	Verbs	to order / to command		cue	command
 origin	происхождение	Nouns	origin	where something comes from, ancestry	cue	
 origin	возникновение	Nouns	emergence / origin	the moment of coming into being	cue	
+other	зато	Conjunctions	but on the other hand	Compensating	cue	but | hand
 other	другой	Adjectives	other / different	another one	cue	different
 other	иной	Adjectives	different / other	of another kind	cue	different
-outside	наружу	Base Adverbs	out / outside	going out	cue	
+out	вслух	Base Adverbs	out loud		cue	loud
+out	наружу	Base Adverbs	out / outside	going out	cue	outside
+out	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	from
+out	выход	Nouns	exit / way out		cue	exit | way
+out	проведение	Nouns	carrying out		cue	
+out	выходить	Verbs	go out / exit		cue	exit | go
+out	смеяться	Verbs	laugh / burst out laughing		cue	
+out	получаться	Verbs	turn out / work out	Come out well	cue	turn | turn out | work
+out	оказываться	Verbs	turn out / end up	prove to be	cue	end | end up | turn | turn out | up
+out	догадываться	Verbs	guess / figure out		cue	figure
+out	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	turn | well
+out	вызывать	Verbs	call out / summon / cause	Send for	cue	call | cause | summon
+out	узнавать	Verbs	find out / recognize	know by sight	cue	find | recognize
+outside	вне	Prepositions	outside of (what/where)	Beyond the bounds	cue	
+outside	наружу	Base Adverbs	out / outside	going out	cue	out
 outside	снаружи	Base Adverbs	outside / from the outside	on the outer side	cue	
-over	поверх	Prepositions	over / on top of (what/where)	Covering	cue	
-over	свыше	Prepositions	over / more than (how many)	above a number	cue	
-over	над / надо	Prepositions	above / over (where/what/whom)	Not touching	pill	above
+over	поверх	Prepositions	over / on top of (what/where)	Covering	cue	top
+over	свыше	Prepositions	over / more than (how many)	above a number	cue	more | than
+over	вон	Particles & Interjections	over there	Pointing far	cue	there
+over	заново	Base Adverbs	anew / all over again	redo from scratch	cue	again | all | anew
+over	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	all | but | completely | nothing
+over	над / надо	Prepositions	above / over (where/what/whom)	Not touching	cue	above
+over	передавать	Verbs	pass / hand over / convey	To someone else	cue	hand | pass
+own	по-своему	Base Adverbs	in one's own way		cue	way
+own	свой	Pronouns	one's own		cue	
 owner	хозяин	Nouns	owner / host	the master of a household	cue	
 owner	владелец	Nouns	owner	whoever holds a possession	cue	
 owner	собственник	Nouns	owner	the one with full property rights	cue	
 painting	картина	Nouns	picture / painting	a single framed artwork	cue	picture
 painting	живопись	Nouns	painting	the art as a discipline	cue	
+paper	бумага	Nouns	paper		cue	
+paper	бумажка	Nouns	slip of paper		cue	
 part	часть	Nouns	part	a portion of a whole	cue	
 part	деталь	Nouns	detail / part	a single component, or a fine feature	cue	detail
-particular	частность	Nouns	detail / particular	a single minor point within a bigger matter	header	detail
-particular	данный	Adjectives	given / present / particular	the one under discussion	header	present
-pass	проходить	Verbs	pass / go through	move past or through	cue	
-pass	передавать	Verbs	pass / hand over / convey	To someone else	cue	
-pass	сдавать	Verbs	take / pass / hand in	submit for assessment	cue	take
-past	мимо	Prepositions	past / by (whom/what/where)	Going past	header	by
-past	прошлое	Nouns	the past		header	
-past	прошлый	Adjectives	past / last	the one just gone	header	last
+particular	частность	Nouns	detail / particular	a single minor point within a bigger matter	cue	detail
+particular	данный	Adjectives	given / present / particular	the one under discussion	cue	present
+partner	партнёр	Nouns	partner		cue	
+partner	собеседник	Nouns	conversation partner		cue	conversation
+pass	проходить	Verbs	pass / go through	move past or through	cue	go | through
+pass	передавать	Verbs	pass / hand over / convey	To someone else	cue	hand | over
+pass	сдавать	Verbs	take / pass / hand in	submit for assessment	cue	hand | take
+past	мимо	Prepositions	past / by (whom/what/where)	Going past	cue	by
+past	прошлое	Nouns	the past		cue	
+past	прошлый	Adjectives	past / last	the one just gone	cue	last
 path	путь	Nouns	way / path	a route	cue	way
 path	дорожка	Nouns	path / lane	a narrow walkway outdoors	cue	
 patient	больной (noun)	Nouns	patient	everyday: a sick person	cue	
@@ -1027,24 +1527,33 @@ peace	мир	Nouns	world / peace	absence of war	cue
 peace	покой	Nouns	peace / rest	stillness and calm	cue	rest
 peasant	мужик	Nouns	man / peasant	colloquial: a rough rustic fellow	cue	man
 peasant	крестьянин	Nouns	peasant	the proper term for a rural farmer	cue	
-penalty	пенальти	Indeclinable Nouns	penalty	in sports	header	
-penalty	штраф	Nouns	fine / penalty	a money punishment	header	fine
+pen	ручка	Nouns	pen / handle		cue	
+pen	фломастер	Nouns	felt-tip pen		cue	
+penalty	пенальти	Indeclinable Nouns	penalty	in sports	cue	
+penalty	штраф	Nouns	fine / penalty	a money punishment	cue	fine
 people	люди	Nouns	people	persons, individuals	cue	
 people	народ	Nouns	people / nation	The populace	cue	nation
+people	молодёжь	Nouns	young people		cue	young
 performance	спектакль	Nouns	performance / show	a staged theatrical production	cue	show
 performance	представление	Nouns	idea / performance	a mental picture, or a show for an audience	cue	idea
 performance	исполнение	Nouns	execution / performance	an artist's rendition of a piece	cue	
 performance	выполнение	Nouns	performance / completion	carrying out a task or plan	cue	completion
 performance	выступление	Nouns	speech / performance	a public appearance before an audience	cue	speech
+performance	гастроли	Nouns	performance tour	Standard word, a run of shows	cue	tour
 performer	артист	Nouns	performer / artist	a stage or screen entertainer	cue	artist
 performer	исполнитель	Nouns	performer	one who plays or sings a work	cue	
-perhaps	пожалуй	Particles & Interjections	perhaps / I suppose	leaning towards it	header	
-perhaps	возможно	Derived Adverbs	possibly / perhaps	weighing the odds	header	
+perhaps	пожалуй	Particles & Interjections	perhaps / I suppose	leaning towards it	cue	
+perhaps	возможно	Derived Adverbs	possibly / perhaps	weighing the odds	cue	
+person	человек	Nouns	person		cue	
+person	русский (noun)	Nouns	Russian person	By ethnicity, not passport	cue	russian
+person	инвалид	Nouns	disabled person		cue	
+person	раненый (noun)	Nouns	wounded person		cue	wounded
+person	лично	Derived Adverbs	personally / in person		cue	
 personality	характер	Nouns	character / personality	temperament and moods	cue	character
 personality	личность	Nouns	personality	an individual with their own identity	cue	
 photograph	фотография	Nouns	photograph	the art, or a printed picture	cue	
 photograph	снимок	Nouns	photograph	a single shot, scans included	cue	
-photograph	фотографировать	Verbs	take photos / (to) photograph		header	
+photograph	фотографировать	Verbs	take photos / (to) photograph		cue	take
 piano	пианино	Indeclinable Nouns	piano	upright	cue	
 piano	фортепиано	Indeclinable Nouns	piano	the instrument in general	cue	
 picture	картина	Nouns	picture / painting	a single framed artwork	cue	painting
@@ -1053,32 +1562,41 @@ picture	картинка	Nouns	picture	a small illustration	cue
 piece	кусок	Nouns	piece	a chunk broken off	cue	
 piece	произведение	Nouns	work / piece	creative, by an author	cue	work
 piece	штука	Nouns	piece / item	a single thing, colloquial	cue	item
+piece	кусочек	Nouns	small piece		cue	small
 pilot	пилот	Nouns	pilot	a flyer or racer at the controls	cue	
 pilot	лётчик	Nouns	pilot	an aviator by profession	cue	
 pipe	трубка	Nouns	pipe / receiver	a small tube; a handset	cue	
 pipe	труба	Nouns	pipe	a large conduit or chimney	cue	
+pity	жаль	Base Adverbs	it's a pity / sorry		cue	it's | sorry
+pity	жалость	Nouns	pity		cue	
 plan	план	Nouns	plan	a detailed scheme	cue	
 plan	замысел	Nouns	plan / intention	an artistic or secret concept	cue	intention
 plant	завод	Nouns	factory / plant	large industrial works	cue	factory
 plant	растение	Nouns	plant	a growing green organism	cue	
+plant	комбинат	Nouns	industrial plant	Several works combined	cue	
 plate	тарелка	Nouns	plate	a dish for food	cue	
 plate	пластинка	Nouns	record / plate	a thin flat disc; vinyl	cue	record
 platform	площадка	Nouns	playground / platform	small flat open space	cue	
 platform	платформа	Nouns	platform	raised structure or technology base	cue	
 play	игра	Nouns	game / play	an activity with rules	cue	
 play	пьеса	Nouns	play	a written stage drama	cue	
-play	играть	Verbs	play		header	
-pleasant	приятный	Adjectives	pleasant / nice		header	nice
-pleasant	приятно	Derived Adverbs	nice(ly) / pleasant(ly)		header	nice
+play	играть	Verbs	play	Games, music or roles	cue	
 plot	участок	Nouns	plot / section	a defined piece of land or work area	cue	section
 plot	сюжет	Nouns	plot / subject	the storyline or topic of a work	cue	subject
+poem	стихотворение	Nouns	poem		cue	
+poem	поэма	Nouns	long poem		cue	long
 point	точка	Nouns	point / dot	exact spot or mark	cue	
 point	пункт	Nouns	point / item	a numbered entry in a list	cue	item
+police	полицейский	Nouns	police officer		cue	officer
 police	полиция	Nouns	police	the present-day force	cue	
 police	милиция	Nouns	police	the Soviet-era force	cue	
 position	положение	Nouns	position / situation	overall standing or state of things	cue	situation
 position	позиция	Nouns	position	a stance, or a place in a list	cue	
 position	должность	Nouns	position / post	the job one holds in an organization	cue	post
+possible	можно	Base Adverbs	one may / it is possible/allowed to	Allowed, no subject	cue	may
+possible	неужели / неужто	Particles & Interjections	is it possible?	Amazed	cue	
+possible	возможный	Adjectives	possible		cue	
+post	почта	Nouns	post office / mail		cue	office
 post	должность	Nouns	position / post	the job one holds in an organization	cue	position
 post	пост	Nouns	post	a guarded station or a high office	cue	
 post	столб	Nouns	pole / post	an upright pillar of wood or concrete	cue	
@@ -1086,15 +1604,19 @@ power	власть	Nouns	power / authority	ruling control over people	cue	author
 power	мощность	Nouns	power / capacity	rated output of equipment	cue	
 preparation	подготовка	Nouns	preparation	getting ready or trained ahead of time	cue	
 preparation	препарат	Nouns	preparation / drug	a medical or lab product	cue	drug
-prepare	готовить	Verbs	prepare / cook	any cooking method	pill	cook
-prepare	готовиться	Verbs	prepare	get yourself ready	pill	
+prepare	готовить	Verbs	prepare / cook	any cooking method	cue	cook
+prepare	готовиться	Verbs	prepare	get yourself ready	cue	
+presence	при	Prepositions	in the presence of (whom) / attached to (what/where)		cue	
 presence	наличие	Nouns	presence	a thing being available	cue	
 presence	присутствие	Nouns	presence	a person being there	cue	
-present	настоящее	Nouns	the present		header	
-present	настоящий	Adjectives	real / genuine / present	authentic, or current	cue	
+present	настоящее	Nouns	the present		cue	
+present	настоящий	Adjectives	real / genuine / present	authentic, or current	cue	real
 present	данный	Adjectives	given / present / particular	the one under discussion	cue	particular
 prince	князь	Nouns	prince	historic Russian title	cue	
 prince	принц	Nouns	prince	a foreign royal's son	cue	
+private	наедине	Base Adverbs	alone (with) / in private		cue	
+private	личный	Adjectives	personal / private		cue	
+problem	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | ok
 problem	проблема	Nouns	problem	a difficulty causing trouble	cue	
 problem	задача	Nouns	task / problem	an aim, or a puzzle to be solved	cue	task
 processing	обработка	Nouns	processing / treatment	working a material over technically	cue	treatment
@@ -1104,8 +1626,8 @@ product	товар	Nouns	goods / product	merchandise	cue
 product	изделие	Nouns	product / article	a manufactured item	cue	article
 production	производство	Nouns	production	manufacturing in industry	cue	
 production	постановка	Nouns	staging / production	in theatre; setting a problem	cue	
-promise	обещание	Nouns	promise		header	
-promise	обещать	Verbs	promise		header	
+promise	обещание	Nouns	promise	A pledge on record	cue	
+promise	обещать	Verbs	promise	Pledging, also showing signs	cue	
 property	свойство	Nouns	property / quality	a characteristic trait	cue	quality
 property	собственность	Nouns	property	what someone legally owns	cue	
 property	имущество	Nouns	property / belongings	the owned items counted together	cue	
@@ -1116,16 +1638,21 @@ province	провинция	Nouns	province	country areas away from the capital	c
 provision	обеспечение	Nouns	provision / support	making sure needs are covered	cue	support
 provision	предоставление	Nouns	provision	the handing over of a right or service	cue	
 public	публика	Nouns	audience / public	spectators gathered at an event	cue	audience
+public	деятель	Nouns	public figure		cue	figure
 public	общественность	Nouns	the public	citizens as a whole, official wording	cue	
 publication	издание	Nouns	publication / edition	the issued printed work from a publisher	cue	
 publication	публикация	Nouns	publication	making something public, or a single article	cue	
+purpose	нарочно	Base Adverbs	on purpose		cue	
+purpose	назначение	Nouns	appointment / purpose	assignment to a post; intended role	cue	appointment
 quality	качество	Nouns	quality	how good something is	cue	
 quality	свойство	Nouns	property / quality	a characteristic trait	cue	property
 quantity	количество	Nouns	quantity	how many or how much	cue	
 quantity	величина	Nouns	magnitude / quantity	a measurable size	cue	
 quarter	четверть	Nouns	quarter	one of four equal parts	cue	
 quarter	квартал	Nouns	block / quarter	a city area; three months	cue	block
-raise	поднимать	Verbs	lift / raise / pick up	lift physically	cue	lift
+quiet	молчать	Verbs	be silent / keep quiet		cue	keep
+quiet	тихий	Adjectives	quiet		cue	
+raise	поднимать	Verbs	lift / raise / pick up	lift physically	cue	lift | up
 raise	растить	Verbs	raise / grow	Bring up	cue	
 rank	звание	Nouns	title / rank	a conferred status or honour	cue	title
 rank	чин	Nouns	rank	a grade on an official ladder, old-fashioned	cue	
@@ -1133,14 +1660,20 @@ rate	курс	Nouns	course / rate	heading, study programme, currency price	cue	c
 rate	ставка	Nouns	bet / rate	a wager or fixed charge	cue	bet
 reading	чтение	Nouns	reading	going through written text	cue	
 reading	показание	Nouns	testimony / reading	a witness's account, or a gauge's figure	cue	testimony
+real	настоящий	Adjectives	real / genuine / present	authentic, or current	header	present
+real	по-настоящему	Derived Adverbs	really / for real	genuinely	header	really
 reality	реальность	Nouns	reality	what exists, everyday	cue	
 reality	действительность	Nouns	reality	actual circumstances, bookish	cue	
 realization	реализация	Nouns	realization	formal carrying out; also selling off	cue	
 realization	осуществление	Nouns	implementation / realization	making a plan come true	cue	implementation
-really	уж	Particles & Interjections	really / indeed	adds intensity	header	indeed
-really	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	header	actually | indeed
+really	разве	Particles & Interjections	really?	Doubting	cue	
+really	уж	Particles & Interjections	really / indeed	adds intensity	cue	indeed
+really	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	actually | indeed
 really	ужасно	Derived Adverbs	terribly / awfully / really	Very badly	cue	terribly
-really	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	
+really	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	real
+reason	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	for some reason | some
+reason	недаром	Base Adverbs	not for nothing / with good reason		cue	good | nothing
+reason	почему-то	Base Adverbs	for some reason	unknown cause	cue	for some reason | some
 reason	разум	Nouns	reason	the faculty of reason	cue	
 reason	причина	Nouns	cause / reason	the why	cue	cause
 reason	повод	Nouns	reason / occasion	a trigger or pretext	cue	occasion
@@ -1148,7 +1681,7 @@ receipt	чек	Nouns	receipt / check	a printed slip of payment proof	cue	check
 receipt	получение	Nouns	receipt	the act of getting	cue	
 receipt	поступление	Nouns	admission / receipt	incoming arrival of funds or goods, or enrolling	cue	
 recognize	признавать	Verbs	admit / recognize	acknowledge	cue	
-recognize	узнавать	Verbs	find out / recognize	know by sight	cue	
+recognize	узнавать	Verbs	find out / recognize	know by sight	cue	find | out
 record	запись	Nouns	record / recording	something written or captured	cue	
 record	пластинка	Nouns	record / plate	a thin flat disc; vinyl	cue	plate
 reduction	снижение	Nouns	decrease / reduction	going lower in level	cue	
@@ -1164,149 +1697,227 @@ region	область	Nouns	region / province	administrative unit; also a field 
 region	регион	Nouns	region	broad area, geographic or economic	cue	
 registration	учёт	Nouns	accounting / registration	tracking and recording continually	cue	
 registration	регистрация	Nouns	registration	official enrollment or check-in	cue	
-regret	сожаление	Nouns	regret		header	
-regret	жалеть	Verbs	regret / feel sorry for		header	
+regret	сожаление	Nouns	regret	Remorse, formal	cue	
+regret	жалеть	Verbs	regret / feel sorry for		cue	feel | sorry
 release	выпуск	Nouns	release / issue	a published edition or graduating class	cue	
 release	освобождение	Nouns	liberation / release	being set free	cue	
 remark	замечание	Nouns	remark	a comment pointing out a fault	cue	
 remark	реплика	Nouns	remark	a quick interjected line	cue	
-remember	помнить	Verbs	remember	keep in memory	pill	
-remember	вспоминать	Verbs	remember / recall	bring to mind	pill	
+remember	помнить	Verbs	remember	keep in memory	cue	
+remember	вспоминать	Verbs	remember / recall	bring to mind	cue	
 report	сообщение	Nouns	message / report	a short notice passed on	cue	message
 report	доклад	Nouns	report / lecture	a formal presentation to an audience	cue	lecture
 report	отчёт	Nouns	report	a written account of results	cue	
 request	просьба	Nouns	request	a favour asked of someone	cue	
 request	запрос	Nouns	request / query	an inquiry for information or data	cue	
 request	заявка	Nouns	request / bid	formal application to take part or order	cue	
-request	просить	Verbs	ask (for) / request	ask for something	header	ask
-rescue	спасение	Nouns	rescue / salvation		header	
-rescue	спасать	Verbs	to save / to rescue		header	
+request	просить	Verbs	ask (for) / request	ask for something	cue	ask
+rescue	спасение	Nouns	rescue / salvation		cue	
+rescue	спасать	Verbs	to save / to rescue		cue	save
 reserve	запас	Nouns	supply / reserve	stock kept in store	cue	supply
 reserve	резерв	Nouns	reserve	kept back for official use	cue	
 rest	отдых	Nouns	rest / vacation	time spent relaxing	cue	vacation
 rest	покой	Nouns	peace / rest	stillness and calm	cue	peace
 rest	остаток	Nouns	remainder / rest	what is left over	cue	
-rest	отдыхать	Verbs	to rest / to relax		header	
+rest	отдыхать	Verbs	to rest / to relax		cue	
+rest	остальной	Adjectives	remaining / the rest of		cue	
+result	вследствие	Prepositions	as a result of (what)		cue	
 result	результат	Nouns	result	what an action or test yields	cue	
-result	итог	Nouns	result / total	the final sum-up	cue	
-return	возвращение	Nouns	return		header	
-return	возвращаться	Verbs	return / come back		header	
+result	итог	Nouns	result / total	the final sum-up	cue	total
+return	возвращение	Nouns	return	Homecoming	cue	
+return	возвращаться	Verbs	return / come back		cue	back | come
+review	рассмотрение	Nouns	consideration / review	formal review of a matter	cue	consideration
+review	экспертиза	Nouns	expert review		cue	expert
 ride	ездить	Verbs	go / ride	by vehicle, habitually	cue	go
 ride	ехать	Verbs	to go / ride / drive / travel	by vehicle, one way	cue	drive | go
-right	право	Nouns	right / law	As a field	header	law
+rifle	автомат	Nouns	automatic machine / assault rifle		cue	assault | machine
+rifle	ружьё	Nouns	rifle		cue	
+right	ладно	Particles & Interjections	OK / all right	Agreeing	cue	all | ok
+right	сейчас	Base Adverbs	now / right now	this exact moment	cue	now
+right	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	close | in earnest | up
+right	вправо	Base Adverbs	to the right	Sideways shift	cue	the right
+right	кстати	Base Adverbs	by the way / handy / just right		cue	just | way
+right	насквозь	Base Adverbs	right through / through and through		cue	through
+right	следом	Base Adverbs	right after / close behind		cue	after | behind | close
+right	право	Nouns	right / law	As a field	cue	law
 right	правильный	Adjectives	correct / right	Not wrong	cue	
 right	правый	Adjectives	right / right-wing	side	cue	
-ring	кольцо	Nouns	ring		header	
-ring	звонить	Verbs	call (phone) / ring		header	call
+right	направо	Derived Adverbs	to the right	Direction	cue	the right
+right	справа	Derived Adverbs	on the right	Location	cue	
+ring	кольцо	Nouns	ring	Jewellery, or a circle	cue	
+ring	звонить	Verbs	call (phone) / ring	Dialing up, or a bell sounding	cue	call
+river	река	Nouns	river		cue	
+river	речка	Nouns	small river		cue	small
 rock	порода	Nouns	breed / rock	a type of stone or lineage	cue	
 rock	скала	Nouns	rock / cliff	a massive outcrop	cue	
 room	комната	Nouns	room	a lived-in space at home	cue	
+room	номер	Nouns	number / hotel room	an assigned number	cue	hotel | number
 room	помещение	Nouns	room / premises	an indoor space for any official purpose	cue	
-round	тур	Nouns	tour / round		header	tour
-round	круглый	Adjectives	round		header	
+room	столовая	Nouns	canteen / dining room		cue	dining
+room	гостиная	Nouns	living room		cue	
+round	тур	Nouns	tour / round	A package trip, or a stage	cue	tour
+round	круглый	Adjectives	round	Circular in shape	cue	
 route	маршрут	Nouns	route	planned path of a journey	cue	
 route	трасса	Nouns	route / highway	major road or marked track	cue	highway
+row	подряд	Base Adverbs	in a row / running		cue	running
+row	ряд	Nouns	row / line	a row of things	cue	line
 rule	правило	Nouns	rule	a principle to follow	cue	
 rule	правление	Nouns	board / rule	a governing committee	cue	board
 run	бегать	Verbs	run	habitually, round trips	cue	
-run	бежать	Verbs	to run / to set off running	one way	cue	
+run	бежать	Verbs	to run / to set off running	one way	cue	off | running | set
+running	подряд	Base Adverbs	in a row / running		cue	row
+running	бежать	Verbs	to run / to set off running	one way	cue	off | run | set
+russian	русский (noun)	Nouns	Russian person	By ethnicity, not passport	cue	person
+russian	россиянин	Nouns	Russian citizen	Any ethnicity	cue	citizen
+russian	русский (adjective)	Adjectives	Russian	Of the culture or language	cue	
+russian	по-русски	Derived Adverbs	in Russian / the Russian way		cue	way
 sad	грустный	Adjectives	sad		header	
 sad	грустно	Derived Adverbs	sad		header	
-sail	плавать	Verbs	swim / sail	habitually, round trips	cue	swim
-sail	плыть	Verbs	swim / sail	one way	cue	swim
+sail	плавать	Verbs	swim / sail	habitually, round trips	cue	
+sail	плыть	Verbs	swim / sail	one way	cue	
+same	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | time | while | you're
+same	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | once | time
+same	одинаковый	Adjectives	identical / the same		cue	
+same	одинаково	Derived Adverbs	equally / the same way		cue	way
 sample	образец	Nouns	sample	a pattern to copy	cue	
 sample	проба	Nouns	sample	a small portion taken for testing	cue	
+save	спасать	Verbs	to save / to rescue		cue	rescue
+save	копить	Verbs	save up		cue	up
 scarf	шарф	Nouns	scarf	a long one for the neck	cue	
 scarf	платок	Nouns	scarf / kerchief	a square one for head or shoulders	cue	
 scary	страшный	Adjectives	terrible / frightful / scary	frightening	header	terrible
 scary	страшно	Derived Adverbs	scary (it's scary) / terribly (very)	frighteningly	header	terribly
-search	поиск	Nouns	search		header	
-search	искать	Verbs	look for / search		header	
+school	предмет	Nouns	object / school subject	a physical thing; a course of study	cue	object | subject
+school	школа	Nouns	school		cue	
+school	училище	Nouns	vocational school		cue	
+search	поиск	Nouns	search	A hunt, also online	cue	
+search	искать	Verbs	look for / search		cue	look
 season	пора (noun)	Nouns	time / season	a period; the right moment	cue	time
 season	сезон	Nouns	season	a yearly cycle of activity	cue	
 seat	место	Nouns	place / seat	a reserved spot	cue	
 seat	сиденье	Nouns	seat	the thing you sit on	cue	
-second	секунда	Nouns	second	the unit of time	header	
-second	второй	Numerals	second	Numeric	header	
+second	секунда	Nouns	second	the unit of time	cue	
+second	второй	Numerals	second	Numeric	cue	
 secret	секрет	Nouns	secret	Kept from others	cue	
 secret	тайна	Nouns	mystery / secret	Unexplained	cue	
 section	участок	Nouns	plot / section	a defined piece of land or work area	cue	plot
 section	раздел	Nouns	section	a titled division of a text	cue	
+see	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | after all | all | you
+see	видеть	Verbs	see		cue	
+see	провожать	Verbs	see off / accompany		cue	off
 sense	смысл	Nouns	meaning / sense	the point of it	cue	meaning
 sense	толк	Nouns	sense / use	worthwhile result; colloquial	cue	use
 sentence	предложение	Nouns	sentence / offer	words forming a complete thought; or a proposal	cue	offer
 sentence	приговор	Nouns	sentence / verdict	court's punishment decision	cue	
-seriously	всерьёз	Base Adverbs	seriously / in earnest	not joking	header	in earnest
-seriously	серьёзно	Derived Adverbs	seriously		header	
+sergeant	сержант	Nouns	sergeant		cue	
+sergeant	старшина	Nouns	sergeant major		cue	major
+seriously	всерьёз	Base Adverbs	seriously / in earnest	not joking	cue	in earnest
+seriously	серьёзно	Derived Adverbs	seriously	Of manner or severity	cue	
 service	услуга	Nouns	service / favor	a task done for someone	cue	
 service	служба	Nouns	service	official duty or career in an organization	cue	
 service	обслуживание	Nouns	service	attending to customers	cue	
 set	множество	Nouns	multitude / set	very many, or a mathematical collection	cue	
+set	десяток	Nouns	set of ten		cue	ten
 set	набор	Nouns	set / kit	ready-made collection for a purpose	cue	
-set	задавать	Verbs	ask (a question) / set	set a question or task	header	ask
+set	идти	Verbs	go / set off	on foot, one way	cue	go | off
+set	бежать	Verbs	to run / to set off running	one way	cue	off | run | running
+set	задавать	Verbs	ask (a question) / set	set a question or task	cue	ask
+seven	семь	Numerals	seven		cue	
+seven	семьсот	Numerals	seven hundred		cue	hundred
+seven	семь тысяч	Numerals	seven thousand		cue	thousand
 shade	тень	Nouns	shadow / shade	the dark area where light is blocked	cue	
 shade	оттенок	Nouns	shade / tint	a subtle variation of colour	cue	
 share	доля	Nouns	share / portion	one's part of a whole	cue	
 share	акция	Nouns	share / campaign	a company stock; also a one-off event	cue	campaign
-share	делиться	Verbs	share		header	
+share	делиться	Verbs	share	Splitting with others	cue	
+shared	общее	Nouns	what is shared		cue	what
+shared	общий	Adjectives	general / common / shared		cue	general
 ship	корабль	Nouns	ship	large and seagoing	cue	
 ship	судно	Nouns	ship / vessel	any watercraft, official term	cue	vessel
 shop	магазин	Nouns	store / shop	a standard premises	cue	
+shop	цех	Nouns	workshop / shop floor	a section of a factory	cue	floor | workshop
 shop	лавка	Nouns	shop	a small, old-style one	cue	
+short	ненадолго	Base Adverbs	for a short while		cue	while
 short	низкий	Adjectives	low / short	Not tall	cue	low
 short	короткий	Adjectives	short	not long	cue	
-short	коротко	Derived Adverbs	briefly / short	briefly, in speech	header	
+short	коротко	Derived Adverbs	briefly / short	briefly, in speech	cue	
 shot	кадр	Nouns	frame / shot	one still image of a film	cue	frame
 shot	выстрел	Nouns	shot	a gun being fired	cue	
-shout	крик	Nouns	shout		header	
-shout	кричать	Verbs	shout / give a shout		header	
-show	шоу	Indeclinable Nouns	show		header	
-show	спектакль	Nouns	performance / show	a staged theatrical production	header	performance
-show	показывать	Verbs	to show		header	
+shot	рюмка	Nouns	shot glass		cue	glass
+shout	крик	Nouns	shout	A single outcry	cue	
+shout	кричать	Verbs	shout / give a shout		cue	give
+show	шоу	Indeclinable Nouns	show	Entertainment, screen or stage	cue	
+show	спектакль	Nouns	performance / show	a staged theatrical production	cue	performance
+show	показывать	Verbs	to show		cue	
+side	рядом	Base Adverbs	next to / nearby / side by side	right next to	cue	nearby | next
+side	сбоку	Base Adverbs	from the side / on the side		cue	
 side	сторона	Nouns	side	a direction or party	cue	
 side	бок	Nouns	side	a person's or animal's flank	cue	
 side	стенка	Nouns	wall / side	thin, of a container or box	cue	wall
 side	борт	Nouns	side / board	the edge of a ship or plane	cue	board
+side	переулок	Nouns	alley / side street		cue	street
 sign	знак	Nouns	sign / mark	a deliberate symbol	cue	
 sign	признак	Nouns	sign / symptom	a telltale quality	cue	symptom
 silence	тишина	Nouns	silence	absence of sound	cue	
 silence	молчание	Nouns	silence	choosing not to speak	cue	
-simply	просто (particle)	Particles & Interjections	simply / just	plays it down	header	just
-simply	попросту	Base Adverbs	simply / plainly		header	
-simply	просто (adverb)	Derived Adverbs	simply / just	manner: simply	header	just
+simply	просто (particle)	Particles & Interjections	simply / just	plays it down	cue	just
+simply	попросту	Base Adverbs	simply / plainly	Put bluntly	cue	
+simply	просто (adverb)	Derived Adverbs	simply / just	manner: simply	cue	just
 since	так как	Conjunctions	since / as	because	cue	as
 since	с тех пор, как	Conjunctions	since	from that time	cue	
 since	поскольку	Conjunctions	since / because	given that	cue	because
-since	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	header	from
+since	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	from | off
+sit	сидеть	Verbs	sit	State	cue	
+sit	садиться	Verbs	to sit down	Motion	cue	down
 situation	ситуация	Nouns	situation	the circumstances at hand	cue	
 situation	положение	Nouns	position / situation	overall standing or state of things	cue	position
 situation	обстановка	Nouns	situation / setting	the surrounding atmosphere or furnishings	cue	
+six	шесть	Numerals	six		cue	
+six	шестьсот	Numerals	six hundred		cue	hundred
+six	шесть тысяч	Numerals	six thousand		cue	thousand
 size	размер	Nouns	size	dimensions, how big	cue	
 size	численность	Nouns	number / size	headcount of a group	cue	number
 skill	умение	Nouns	skill	an ability one has learned	cue	
 skill	мастерство	Nouns	skill	high craftsmanship	cue	
-sleep	сон	Nouns	sleep / dream	While asleep	header	dream
-sleep	спать	Verbs	to sleep		header	
+sleep	сон	Nouns	sleep / dream	While asleep	cue	dream
+sleep	спать	Verbs	to sleep		cue	
 slightly	несколько	Base Adverbs	somewhat / slightly	formal	cue	somewhat
 slightly	слегка	Base Adverbs	slightly / lightly	a little bit	cue	lightly
 slightly	чуть	Base Adverbs	slightly / barely / almost	by a tiny amount	cue	almost | barely
+small	столик	Nouns	small table		cue	table
+small	мелочь	Nouns	small change / trifle		cue	change
+small	городок	Nouns	small town		cue	town
+small	кусочек	Nouns	small piece		cue	piece
+small	мышка	Nouns	small mouse		cue	mouse
+small	дверца	Nouns	small door		cue	door
+small	речка	Nouns	small river		cue	river
+small	окошко	Nouns	small window		cue	window
 small	маленький	Adjectives	small / little	not big	cue	little
 small	мелкий	Adjectives	shallow / small	Petty, fine-grained	cue	
-smile	улыбка	Nouns	smile		header	
-smile	улыбаться	Verbs	to smile		header	
-so	итак	Conjunctions	so / thus		header	
-so	так (adverb)	Base Adverbs	so / like this	in this way	cue	
-so	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	so much
-so	такой	Pronouns	such / that kind of / so (+ adjective)		header	
-so much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	so
-so much	столько	Base Adverbs	so much / so many	this many	cue	
+smile	улыбка	Nouns	smile	On someone's face	cue	
+smile	улыбаться	Verbs	to smile		cue	
+so	итак	Conjunctions	so / thus	Wrapping things up	cue	
+so	пока (adverb)	Base Adverbs	for now / so far		cue	far | now
+so	так (adverb)	Base Adverbs	so / like this	in this way	cue	like | this
+so	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so much | such
+so	столько	Base Adverbs	so much / so many	this many	cue	many | much | so much
+so	чтобы / чтоб	Conjunctions	so that / in order to		cue	order | that
+so	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | such | that
+so much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so | such
+so much	столько	Base Adverbs	so much / so many	this many	cue	many | much | so
 soldier	солдат	Nouns	soldier	a rank-and-file fighter	cue	
 soldier	военный (noun)	Nouns	soldier	any member of the forces, any rank	cue	
+soldier	по-военному	Derived Adverbs	in a military way / like a soldier		cue	like | military | way
 solution	решение	Nouns	decision / solution	an answer to a problem, or a choice made	cue	
 solution	раствор	Nouns	solution / mortar	a liquid mix, or building paste	cue	
-some day	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	somehow
-some day	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	
-somehow	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	some day
+some	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little
+some	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	for some reason | reason
+some	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some day | somehow
+some	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | ever | some day
+some	почему-то	Base Adverbs	for some reason	unknown cause	cue	for some reason | reason
+some day	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some | somehow
+some day	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | ever | some
+somehow	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some | some day
 somehow	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual and vague	cue	once | somewhat
 somewhat	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual and vague	cue	once | somehow
 somewhat	несколько	Base Adverbs	somewhat / slightly	formal	cue	slightly
@@ -1314,16 +1925,23 @@ somewhere	где-нибудь	Base Adverbs	somewhere / anywhere	any place at all
 somewhere	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	about
 somewhere	куда-нибудь	Base Adverbs	somewhere / anywhere	to any place	cue	anywhere
 somewhere	куда-то	Base Adverbs	somewhere	to a place I can't name	cue	
-sorry	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	header	excuse me
-sorry	жаль	Base Adverbs	it's a pity / sorry		header	
+somewhere	откуда-то	Base Adverbs	from somewhere		cue	
+soon	как только	Conjunctions	as soon as		cue	
+soon	вскоре	Base Adverbs	soon after / before long		cue	after | before | long
+sorry	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	excuse | excuse me
+sorry	жаль	Base Adverbs	it's a pity / sorry		cue	it's | pity
+sorry	жалеть	Verbs	regret / feel sorry for		cue	feel | regret
+sort	вроде	Base Adverbs	like / kind of / sort of	hedging	cue	kind | like
+sort	сорт	Nouns	sort / grade	a quality category of goods	cue	grade
 space	пространство	Nouns	space	an expanse to occupy	cue	
 space	космос	Nouns	space / cosmos	the universe beyond Earth	cue	
 speech	речь	Nouns	speech	spoken language, or an address	cue	
 speech	выступление	Nouns	speech / performance	a public appearance before an audience	cue	performance
 sphere	сфера	Nouns	sphere	a realm of activity	cue	
 sphere	шар	Nouns	ball / sphere	a perfectly round solid body	cue	ball
-spring	весна	Nouns	spring		header	
-spring	весенний	Adjectives	spring		header	
+spring	весна	Nouns	spring	Season of thaw	cue	
+spring	весенний	Adjectives	spring	Of the thaw season	cue	
+spring	весной	Derived Adverbs	in spring		cue	
 staff	штаб	Nouns	headquarters / staff	a military or organizing center	cue	
 staff	штат	Nouns	state / staff	a payroll roster; also a federal region	cue	state
 staff	персонал	Nouns	staff / personnel	workers as a group	cue	
@@ -1333,17 +1951,21 @@ stage	стадия	Nouns	stage	a phase of growth or illness	cue
 stage	ступень	Nouns	step / stage	a level on a rising scale	cue	step
 stamp	печать	Nouns	stamp / seal / print	an inked impression, or the press	cue	
 stamp	марка	Nouns	stamp / brand	postal piece, or maker's label	cue	
-stand	стойка	Nouns	counter / stand		header	
-stand	стоять	Verbs	stand	State	header	
-start	старт	Nouns	start		header	
-start	начинать	Verbs	to begin / to start	begin an action	header+pill	
-start	становиться (verb)	Verbs	to become / to start (doing)		header+pill	
+stand	стойка	Nouns	counter / stand		cue	
+stand	стоять	Verbs	stand	State	cue	
+stand	вставать	Verbs	get up / stand up	Motion	cue	get | up
+start	старт	Nouns	start	Race or launch	cue	
+start	начинать	Verbs	to begin / to start	begin an action	cue	
+start	плакать	Verbs	cry / start crying		cue	crying
+start	становиться (verb)	Verbs	to become / to start (doing)	Entering a state	cue	become
 state	государство	Nouns	state	a sovereign country	cue	
 state	состояние	Nouns	state / condition	how something currently is	cue	condition
 state	штат	Nouns	state / staff	a payroll roster; also a federal region	cue	staff
 statement	заявление	Nouns	statement / application	formal written submission	cue	application
 statement	высказывание	Nouns	statement	words someone has expressed	cue	
-stay	пребывание	Nouns	stay		header	
+station	станция	Nouns	station		cue	
+station	вокзал	Nouns	train station		cue	train
+stay	пребывание	Nouns	stay	Formal, time spent somewhere	cue	
 stay	оставаться	Verbs	stay / remain	remain behind	cue	
 stay	останавливаться	Verbs	stop / stay (at a place)	come to a halt, or lodge	cue	stop
 step	шаг	Nouns	step	a single stride	cue	
@@ -1351,21 +1973,25 @@ step	ступень	Nouns	step / stage	a level on a rising scale	cue	stage
 step	ступенька	Nouns	step / stair	a small riser you climb	cue	
 still	всё-таки	Particles & Interjections	still / nevertheless	all the same	cue	nevertheless
 still	всё (particle)	Particles & Interjections	still / constantly (keeps on)	Repeatedly	cue	
-still	ещё	Base Adverbs	still / yet (ongoing) / more (asking for more)	Not over yet	header	more
-stop	остановка	Nouns	stop		header	
+still	ещё	Base Adverbs	still / yet (ongoing) / more (asking for more)	Not over yet	cue	more
+stop	остановка	Nouns	stop	The place or the pause	cue	
 stop	останавливать	Verbs	stop	stop something else	cue	
 stop	останавливаться	Verbs	stop / stay (at a place)	come to a halt, or lodge	cue	stay
+storm	буря	Nouns	storm		cue	
+storm	туча	Nouns	storm cloud		cue	cloud
 story	история	Nouns	history / story	the past, or a tale told	cue	
 story	рассказ	Nouns	story	a brief tale, or the telling of it	cue	
 story	повесть	Nouns	novella / story	a mid-length prose work	cue	
 stove	плита	Nouns	stove / slab	a kitchen cooking top; flat block	cue	
 stove	печь (noun)	Nouns	stove / oven	a large brick furnace	cue	
 stove	печка	Nouns	stove	a small, homely one	cue	
-straight	напрямую	Base Adverbs	directly / straight		header	directly
-straight	прямой	Adjectives	straight / direct		header	
-straight	прямо	Derived Adverbs	straight / directly		header	directly
+straight	напрямую	Base Adverbs	directly / straight	Without go-betweens	cue	directly
+straight	прямой	Adjectives	straight / direct		cue	
+straight	прямо	Derived Adverbs	straight / directly	Physical path, or bluntly	cue	directly
 strange	странный	Adjectives	strange		header	
 strange	странно	Derived Adverbs	strange (it's odd) / strangely		header	
+street	улица	Nouns	street		cue	
+street	переулок	Nouns	alley / side street		cue	side
 structure	структура	Nouns	structure	internal organization	cue	
 structure	устройство	Nouns	device / structure	a mechanism, or how it is arranged	cue	device
 structure	конструкция	Nouns	construction / structure	the assembled framework	cue	construction
@@ -1375,15 +2001,19 @@ structure	постройка	Nouns	structure	a built object, often small	cue
 study	исследование	Nouns	research / study	a scientific inquiry with findings	cue	
 study	кабинет	Nouns	office / study	a private working room in a building	cue	office
 study	изучение	Nouns	study	learning a subject in depth	cue	
-study	учиться	Verbs	study / learn how to		header	
+study	учиться	Verbs	study / learn how to	Being a student	cue	how | learn
 stupid	глупый	Adjectives	stupid / silly		header	
 stupid	глупо	Derived Adverbs	stupid (it's stupid to) / stupidly		header	
+subject	предмет	Nouns	object / school subject	a physical thing; a course of study	cue	object | school
 subject	субъект	Nouns	subject	an acting party, bearer of an action	cue	
 subject	сюжет	Nouns	plot / subject	the storyline or topic of a work	cue	plot
-summer	лето	Nouns	summer		header	
-summer	летний	Adjectives	summer		header	
+such	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so | so much
+such	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | so | that
+summer	лето	Nouns	summer	Warm season	cue	
+summer	летний	Adjectives	summer	Of the warm season	cue	
+summer	летом	Derived Adverbs	in summer		cue	
 summon	звать	Verbs	call / summon / be named	Invite over	cue	call
-summon	вызывать	Verbs	call out / summon / cause	Send for	cue	cause
+summon	вызывать	Verbs	call out / summon / cause	Send for	cue	call | cause | out
 supply	запас	Nouns	supply / reserve	stock kept in store	cue	reserve
 supply	поставка	Nouns	delivery / supply	a contracted shipment of goods	cue	delivery
 support	поддержка	Nouns	support	backing given to someone	cue	
@@ -1391,33 +2021,43 @@ support	обеспечение	Nouns	provision / support	making sure needs are c
 support	опора	Nouns	support	a load-bearing prop	cue	
 supposedly	якобы	Particles & Interjections	supposedly / allegedly	doubting it	cue	
 supposedly	мол / дескать	Particles & Interjections	supposedly / reportedly	reporting speech	cue	
-suspect	подозреваемый	Nouns	suspect		header	
-suspect	подозревать	Verbs	to suspect		header	
-swim	плавать	Verbs	swim / sail	habitually, round trips	cue	sail
-swim	плыть	Verbs	swim / sail	one way	cue	sail
+sure	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	certainly
+sure	уверенный	Adjectives	confident / sure		cue	
+suspect	подозреваемый	Nouns	suspect	Under investigation	cue	
+suspect	подозревать	Verbs	to suspect		cue	
+swing	вовсю	Base Adverbs	with all one's might / in full swing		cue	all | full
+swing	качели	Nouns	swing		cue	
 symptom	симптом	Nouns	symptom	an indication of illness	cue	
 symptom	признак	Nouns	sign / symptom	a telltale quality	cue	sign
 system	система	Nouns	system	an organized set of parts	cue	
 system	строй	Nouns	system / formation	a social order; ranks lined up	cue	formation
 table	стол	Nouns	table	furniture with legs	cue	
 table	таблица	Nouns	chart / table	rows and columns of data	cue	
-table	столовый	Adjectives	table / dining (as a modifier)		header	
+table	столик	Nouns	small table		cue	small
+table	столовый	Adjectives	table / dining (as a modifier)		cue	dining
 take	брать	Verbs	take	take hold of	cue	
-take	сдавать	Verbs	take / pass / hand in	submit for assessment	cue	pass
+take	сдавать	Verbs	take / pass / hand in	submit for assessment	cue	hand | pass
+take	фотографировать	Verbs	take photos / (to) photograph		cue	photograph
 take	вести	Verbs	lead / take	on foot, one way	cue	lead
-talk	говорить	Verbs	speak / talk / say / tell	the general verb	pill	tell
-talk	разговаривать	Verbs	talk / have a conversation	With someone	pill	
+talk	говорить	Verbs	speak / talk / say / tell	the general verb	cue	tell
+talk	разговаривать	Verbs	talk / have a conversation	With someone	cue	conversation | have
 tape	лента	Nouns	ribbon / tape	a long narrow band	cue	
 tape	плёнка	Nouns	film / tape	thin layer or recording medium	cue	film
 task	задача	Nouns	task / problem	an aim, or a puzzle to be solved	cue	problem
 task	задание	Nouns	task / assignment	a job handed to you by someone	cue	
+teacher	учитель	Nouns	teacher		cue	
+teacher	учительница	Nouns	female teacher		cue	female
 team	команда	Nouns	team / command	a squad; also a spoken signal	cue	command
-team	коллектив	Nouns	collective / team	everyone working together at one place	cue	
+team	коллектив	Nouns	collective / team	everyone working together at one place	cue	collective
 team	бригада	Nouns	crew / team / brigade	a work gang under a foreman	cue	crew
+team	сборная	Nouns	national team		cue	
 technology	технология	Nouns	technology	production process know-how	cue	
 technology	техника	Nouns	technology / equipment	machines and gadgets; also skill	cue	equipment
-tell	говорить	Verbs	speak / talk / say / tell	the general verb	pill	talk
-tell	рассказывать	Verbs	tell / narrate	recount at length	pill	
+tell	говорить	Verbs	speak / talk / say / tell	the general verb	cue	talk
+tell	рассказывать	Verbs	tell / narrate	recount at length	cue	
+ten	десяток	Nouns	set of ten		cue	set
+ten	десять	Numerals	ten		cue	
+ten	десять тысяч	Numerals	ten thousand		cue	thousand
 term	срок	Nouns	term / deadline	a span of time allowed	cue	
 term	термин	Nouns	term	a technical word	cue	
 terrible	ужасный	Adjectives	terrible / awful	Bad quality	cue	
@@ -1428,84 +2068,184 @@ test	испытание	Nouns	trial / test	of strength or endurance	cue
 test	тест	Nouns	test	a quick standardized quiz	cue	
 testimony	свидетельство	Nouns	certificate / testimony	official proof, or evidence in general	cue	certificate
 testimony	показание	Nouns	testimony / reading	a witness's account, or a gauge's figure	cue	reading
-that	что (conjunction)	Conjunctions	what / that	links a statement	header	what
-that	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)		header	it | this
+text	текст	Nouns	text		cue	
+text	строка	Nouns	line of text	the standard word, a row of writing	cue	line | line of text
+text	строчка	Nouns	line of text	a short, informal one; also stitching	cue	line | line of text
+than	свыше	Prepositions	over / more than (how many)	above a number	cue	more | over
+than	чем (conjunction)	Conjunctions	than	<i>not</i> then	cue	
+that	что (conjunction)	Conjunctions	what / that	links a statement	cue	what
+that	то есть	Conjunctions	that is		cue	
+that	во (particle)	Particles & Interjections	wow / look at that		cue	look
+that	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)	Presenting or summing up	cue	it | this
+that	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	cue	case | then
+that	затем	Base Adverbs	then / after that	Next, formal	cue	after | then
+that	вдобавок	Base Adverbs	in addition / on top of that	Casual, piling up more	cue	in addition | top
+that	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | just | like
+that	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | why
+that	чтобы / чтоб	Conjunctions	so that / in order to		cue	order | so
 that	тот	Pronouns	that (one) / that (over there)	pointing at something farther	cue	
 that	который	Pronouns	which / who / that	refers back to a noun	cue	which | who
-the left	влево	Base Adverbs	to the left		header	
-the left	налево	Derived Adverbs	to the left	Direction	header	
-the right	вправо	Base Adverbs	to the right		header	
-the right	направо	Derived Adverbs	to the right		header	
-then	то (conjunction)	Conjunctions	then		header	
-then	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	cue	
+that	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | so | such
+the left	влево	Base Adverbs	to the left	Sideways shift	cue	left
+the left	налево	Derived Adverbs	to the left	Direction	cue	left
+the right	вправо	Base Adverbs	to the right	Sideways shift	cue	right
+the right	направо	Derived Adverbs	to the right	Direction	cue	right
+then	то (conjunction)	Conjunctions	then	After an if-clause	cue	
+then	так (particle)	Particles & Interjections	well then / alright	Moving on	cue	well
+then	тут	Base Adverbs	here / just then	casual	cue	here | just
+then	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	cue	case | that
 then	потом	Base Adverbs	then / later	Next, everyday	cue	later
-then	затем	Base Adverbs	then / after that	Next, formal	cue	
-then	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	header	after all | but
-then again	впрочем	Base Adverbs	however / then again	on second thought	cue	however
-then again	опять-таки	Base Adverbs	then again / what's more	and once more	cue	
-there	вот	Particles & Interjections	here (is) / there (is)	Pointing near	header	here
+then	затем	Base Adverbs	then / after that	Next, formal	cue	after | that
+then	впрочем	Base Adverbs	however / then again	on second thought	cue	again | however | then again
+then	изредка	Base Adverbs	occasionally / now and then		cue	now
+then	опять-таки	Base Adverbs	then again / what's more	and once more	cue	again | more | then again | what's
+then	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after | after all | all | but
+then again	впрочем	Base Adverbs	however / then again	on second thought	cue	again | however | then
+then again	опять-таки	Base Adverbs	then again / what's more	and once more	cue	again | more | then | what's
+there	вот	Particles & Interjections	here (is) / there (is)	Pointing near	cue	here
+there	вон	Particles & Interjections	over there	Pointing far	cue	over
 there	там	Base Adverbs	there	location, not direction	cue	
 there	туда	Base Adverbs	to there	destination	cue	
-there is nowhere	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	
-there is nowhere	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	
-therefore	поэтому	Conjunctions	therefore		header	
-therefore	следовательно	Base Adverbs	consequently / therefore		header	
-third	треть	Nouns	third		header	
-third	третий	Numerals	third		header	
-this	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)		header	it | that
-this	этот	Pronouns	this (one) / this (right here)		header	
+there	оттуда	Base Adverbs	from there		cue	
+there	кое-где	Base Adverbs	here and there / in places		cue	here
+there	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	nowhere | there is nowhere
+there	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	nowhere | there is nowhere
+there	нечего	Base Adverbs	there is nothing (to)		cue	nothing
+there is nowhere	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	nowhere | there
+there is nowhere	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	nowhere | there
+therefore	поэтому	Conjunctions	therefore	Everyday	cue	
+therefore	следовательно	Base Adverbs	consequently / therefore	Drawing an inference	cue	
+thing	вещь	Nouns	thing		cue	
+thing	главное	Nouns	the main thing	the point that matters most	cue	main | main thing
+thing	основное	Nouns	the main thing	the bulk, the foundation	cue	main | main thing
+third	треть	Nouns	third	The fraction	cue	
+third	третий	Numerals	third	Position in a count	cue	
+this	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)	Presenting or summing up	cue	it | that
+this	так (adverb)	Base Adverbs	so / like this	in this way	cue	like | so
+this	этот	Pronouns	this (one) / this (right here)	Pointing at something close	cue	
+though	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as if | as though | if
+though	будто	Particles & Interjections	as if / as though	often implies doubt	cue	as if | as though | if
+though	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even | even if | if
 thought	мысль	Nouns	thought	an idea in mind	cue	
 thought	дума	Nouns	duma / thought	a brooding reflection, poetic	cue	
+thousand	тысяча (noun)	Nouns	thousand	Counted as a batch	cue	
+thousand	тысяча (numeral)	Numerals	one thousand		cue	
+thousand	две тысячи	Numerals	two thousand		cue	two
+thousand	три тысячи	Numerals	three thousand		cue	three
+thousand	четыре тысячи	Numerals	four thousand		cue	four
+thousand	пять тысяч	Numerals	five thousand		cue	five
+thousand	шесть тысяч	Numerals	six thousand		cue	six
+thousand	семь тысяч	Numerals	seven thousand		cue	seven
+thousand	восемь тысяч	Numerals	eight thousand		cue	eight
+thousand	девять тысяч	Numerals	nine thousand		cue	nine
+thousand	десять тысяч	Numerals	ten thousand		cue	ten
+three	втроём	Base Adverbs	the three of us / three together		cue	together | us
+three	трижды	Base Adverbs	three times		cue	
+three	три	Numerals	three		cue	
+three	триста	Numerals	three hundred		cue	hundred
+three	три тысячи	Numerals	three thousand		cue	thousand
 through	через	Prepositions	through / across (what/where) / in (when/time)	Crossing	cue	in
 through	сквозь	Prepositions	through (what/where)	Something dense	cue	
+through	насквозь	Base Adverbs	right through / through and through		cue	right
+through	проходить	Verbs	pass / go through	move past or through	cue	go | pass
+time	вовремя	Base Adverbs	on time / in time		cue	
+time	впервые	Base Adverbs	for the first time		cue	first
+time	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | same | while | you're
+time	когда-то	Base Adverbs	once / at one time	long ago	cue	once
+time	надолго	Base Adverbs	for a long time	One lasting stretch	cue	long
+time	пора (adverb)	Base Adverbs	it's time (to)		cue	it's
+time	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | once | same
 time	время	Nouns	time	time in general	cue	
 time	раз	Nouns	time / occasion	counting occurrences	cue	occasion
 time	пора (noun)	Nouns	time / season	a period; the right moment	cue	season
 title	название	Nouns	name / title	the label of a thing or work	cue	name
 title	звание	Nouns	title / rank	a conferred status or honour	cue	rank
-too	тоже	Conjunctions	also / too	same action, different subject	header	also
-too	слишком	Base Adverbs	too / too much	excessively	cue	too much
-too	чересчур	Base Adverbs	too / too much	way over the top	cue	too much
-too much	слишком	Base Adverbs	too / too much	excessively	cue	too
-too much	чересчур	Base Adverbs	too / too much	way over the top	cue	too
+together	вместе	Base Adverbs	together		cue	
+together	вдвоём	Base Adverbs	the two of us / two together		cue	two | us
+together	втроём	Base Adverbs	the three of us / three together		cue	three | us
+too	тоже	Conjunctions	also / too	same action, different subject	cue	also
+too	слишком	Base Adverbs	too / too much	excessively	cue	much | too much
+too	чересчур	Base Adverbs	too / too much	way over the top	cue	much | too much
+too much	слишком	Base Adverbs	too / too much	excessively	cue	much | too
+too much	чересчур	Base Adverbs	too / too much	way over the top	cue	much | too
 tool	инструмент	Nouns	tool / instrument	for hands or music	cue	instrument
 tool	орудие	Nouns	tool / gun	a weapon or heavy equipment	cue	
-tour	турне	Indeclinable Nouns	tour		header	
-tour	тур	Nouns	tour / round		header	round
-transport	транспорт	Nouns	transport		header	
+top	поверх	Prepositions	over / on top of (what/where)	Covering	cue	over
+top	вдобавок	Base Adverbs	in addition / on top of that	Casual, piling up more	cue	in addition | that
+top	сверху	Base Adverbs	from above / on top	Upper side, or coming down	cue	above
+top	верх	Nouns	top		cue	
+total	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	just | only
+total	итог	Nouns	result / total	the final sum-up	cue	result
+tour	турне	Indeclinable Nouns	tour	Borrowed, often abroad	cue	
+tour	тур	Nouns	tour / round	A package trip, or a stage	cue	round
+tour	гастроли	Nouns	performance tour	Standard word, a run of shows	cue	performance
+town	город	Nouns	city / town		cue	
+town	городок	Nouns	small town		cue	small
+toy	игрушка	Nouns	toy		cue	
+toy	кубик	Nouns	toy block		cue	block
+train	купе	Indeclinable Nouns	train compartment		cue	
+train	вокзал	Nouns	train station		cue	station
+train	поезд	Nouns	train		cue	
+transport	транспорт	Nouns	transport	Vehicles, the system	cue	
 transport	возить	Verbs	transport / drive (someone)	by vehicle, habitually	cue	drive
 transport	везти	Verbs	transport / drive (someone)	by vehicle, one way	cue	drive
-treat	лечить	Verbs	treat / cure	medically	pill	
-treat	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)		pill	address
+treat	лечить	Verbs	treat / cure	medically	cue	
+treat	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)	Seeking a person out; conduct, not medicine	cue	address | turn
 treatment	обработка	Nouns	processing / treatment	working a material over technically	cue	processing
 treatment	лечение	Nouns	treatment	curing a patient	cue	
 trip	поездка	Nouns	trip	an ordinary outing there and back	cue	
 trip	путешествие	Nouns	journey / trip	long, exploratory travel	cue	
+trip	командировка	Nouns	business trip		cue	business
 trouble	беда	Nouns	trouble / misfortune	a real calamity	cue	misfortune
 trouble	неприятность	Nouns	trouble / unpleasantness	a minor irritation	cue	
-trust	доверие	Nouns	trust		header	
-trust	доверять	Verbs	trust / entrust		header	
+trust	доверие	Nouns	trust	Faith in someone	cue	
+trust	доверять	Verbs	trust / entrust		cue	
 truth	правда (noun)	Nouns	truth / justice	what really happened; moral rightness	cue	justice
 truth	истина	Nouns	truth	a lasting, absolute fact	cue	
 turn	очередь	Nouns	line / queue / turn	People waiting	cue	line
 turn	поворот	Nouns	turn	a bend or change of course	cue	
 turn	оборот	Nouns	turn / turnover	a full rotation; sales volume	cue	
-turn out	получаться	Verbs	turn out / work out	Come out well	cue	
-turn out	оказываться	Verbs	turn out / end up	prove to be	cue	end up
+turn	получаться	Verbs	turn out / work out	Come out well	cue	out | turn out | work
+turn	оказываться	Verbs	turn out / end up	prove to be	cue	end | end up | out | turn out | up
+turn	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)	Seeking a person out; conduct, not medicine	cue	address | treat
+turn	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	out | well
+turn out	получаться	Verbs	turn out / work out	Come out well	cue	out | turn | work
+turn out	оказываться	Verbs	turn out / end up	prove to be	cue	end | end up | out | turn | up
+twice	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	half | in half
+twice	дважды	Base Adverbs	twice		cue	
+two	вдвоём	Base Adverbs	the two of us / two together		cue	together | us
+two	два	Numerals	two		cue	
+two	двести	Numerals	two hundred		cue	hundred
+two	две тысячи	Numerals	two thousand		cue	thousand
 ugly	уродливый	Adjectives	ugly		header	
 ugly	уродливо	Derived Adverbs	ugly		header	
+under	из-под	Prepositions	from under (what/where)		cue	
+under	под / подо	Prepositions	under / below (where/what/whom)	Beneath some object	cue	below
 union	союз	Nouns	union	an alliance or pact	cue	
 union	объединение	Nouns	association / union	a combined body; the joining of groups	cue	association
 unit	подразделение	Nouns	division / unit	a sub-part of an organization	cue	division
 unit	единица	Nouns	one / unit	the digit; a single measure	cue	one
 university	университет	Nouns	university	a broad academic institution with many faculties	cue	
 university	вуз	Nouns	university / college	abbreviated: any place of higher learning	cue	
-until	до	Prepositions	up to (where/what) / until / before (when)	As far as	header	before
-until	пока (conjunction)	Conjunctions	while / until (for as long as)	For the duration	header	while
+university	кафедра	Nouns	university department	A teaching chair, smaller	cue	department
+until	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | up
+until	пока (conjunction)	Conjunctions	while / until (for as long as)	For the duration	cue	while
+up	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | until
 up	вверх	Base Adverbs	up / upwards	in an upward direction	cue	
+up	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	close | in earnest | right
 up	наверх	Base Adverbs	up / upstairs	going up to the top	cue	upstairs
+up	поднимать	Verbs	lift / raise / pick up	lift physically	cue	lift | raise
+up	убирать	Verbs	clean up / tidy / put away		cue	away | clean
+up	просыпаться	Verbs	wake up		cue	
+up	вставать	Verbs	get up / stand up	Motion	cue	get | stand
+up	оказываться	Verbs	turn out / end up	prove to be	cue	end | end up | out | turn | turn out
+up	копить	Verbs	save up		cue	save
+up	подходить	Verbs	to approach / come up to		cue	approach | come
+up	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	cue	end | end up | find
 upstairs	наверх	Base Adverbs	up / upstairs	going up to the top	cue	up
 upstairs	наверху	Base Adverbs	above / upstairs	being up there	cue	above
+us	вдвоём	Base Adverbs	the two of us / two together		cue	together | two
+us	втроём	Base Adverbs	the three of us / three together		cue	three | together
 use	польза	Nouns	benefit / use	the gain it brings	cue	benefit
 use	использование	Nouns	use	employing something as a resource	cue	
 use	применение	Nouns	application / use	putting a method to work	cue	application
@@ -1513,13 +2253,16 @@ use	пользование	Nouns	use	enjoying a facility over time	cue
 use	толк	Nouns	sense / use	worthwhile result; colloquial	cue	sense
 vacation	отдых	Nouns	rest / vacation	time spent relaxing	cue	rest
 vacation	отпуск	Nouns	vacation / leave	official time off work	cue	leave
-value	ценность	Nouns	value		header	
-value	ценить	Verbs	value / evaluate		header	
+value	ценность	Nouns	value	Worth, or a valuable	cue	
+value	ценить	Verbs	value / evaluate		cue	
+vegetable	овощ	Nouns	vegetable		cue	
+vegetable	огород	Nouns	vegetable garden		cue	garden
 very	очень	Base Adverbs	very	intensifier	cue	
 very	весьма	Base Adverbs	very / highly	formal	cue	
-very	самый	Pronouns	the most / the very		header	most
+very	самый	Pronouns	the most / the very	Everyday, also exactness	cue	most
 vessel	судно	Nouns	ship / vessel	any watercraft, official term	cue	ship
 vessel	сосуд	Nouns	vessel	a container for liquids	cue	
+view	ввиду	Prepositions	in view of (what)	Formal	cue	
 view	вид	Nouns	view / appearance / kind	Scenery, looks	cue	appearance | kind
 view	взгляд	Nouns	look / glance / view	A gaze; opinion	cue	look
 village	деревня	Nouns	village	small, no church	cue	
@@ -1528,55 +2271,98 @@ vision	зрение	Nouns	eyesight / vision	the sense of sight	cue
 vision	видение	Nouns	vision	an apparition or dream	cue	
 visit	визит	Nouns	visit	an official or social call	cue	
 visit	посещение	Nouns	visit	going to a place or institution, even regularly	cue	
-visit	жаловать	Verbs	come / visit	formal invitation	header	come
+visit	жаловать	Verbs	come / visit	formal invitation	cue	come
 volume	объём	Nouns	volume	the space occupied, amount	cue	
 volume	том (noun)	Nouns	volume	one book of a set	cue	
+wall	бра	Indeclinable Nouns	wall sconce / lamp	Wall-mounted	cue	lamp
 wall	стена	Nouns	wall	a large, solid barrier	cue	
 wall	стенка	Nouns	wall / side	thin, of a container or box	cue	side
 warm	тёплый	Adjectives	warm		header	
 warm	тепло (adverb)	Derived Adverbs	warm		header	
-watch	часы	Nouns	clock / watch	the timepiece	header	
-watch	смотреть	Verbs	look / watch	direct your eyes at	header+pill	look
-watch	наблюдать	Verbs	observe / watch	study attentively	header+pill	
+wash	мыть	Verbs	wash		cue	
+wash	стирать	Verbs	do laundry / wash clothes		cue	clothes | do
+watch	часы	Nouns	clock / watch	the timepiece	cue	
+watch	смотреть	Verbs	look / watch	direct your eyes at	cue	look
+watch	наблюдать	Verbs	observe / watch	study attentively	cue	
+way	кстати	Base Adverbs	by the way / handy / just right		cue	just | right
+way	никак	Base Adverbs	no way / by no means		cue	means | no
+way	по-своему	Base Adverbs	in one's own way		cue	own
 way	путь	Nouns	way / path	a route	cue	path
 way	способ	Nouns	way / method	Any way of doing it	cue	method
+way	выход	Nouns	exit / way out		cue	exit | out
+way	по-новому	Derived Adverbs	in a new way		cue	new
+way	по-старому	Derived Adverbs	the old way / as before		cue	before | old
+way	по-доброму	Derived Adverbs	kindly / in a good way		cue	good
+way	по-современному	Derived Adverbs	in a modern way		cue	modern
+way	по-русски	Derived Adverbs	in Russian / the Russian way		cue	russian
+way	одинаково	Derived Adverbs	equally / the same way		cue	same
+way	по-другому	Derived Adverbs	differently / another way	conversational	cue	differently
+way	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	adult | grown-up | like
+way	по-военному	Derived Adverbs	in a military way / like a soldier		cue	like | military | soldier
 weight	вес	Nouns	weight	how much it measures on scales	cue	
 weight	тяжесть	Nouns	heaviness / weight	the felt burden, physical or emotional	cue	
-well	ну	Particles & Interjections	well / come on (urging)	Filler	header	come on
-well	колодец	Nouns	well		header	
-well	хорошо	Derived Adverbs	well	done well	header	
+well	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come | come on
+well	так (particle)	Particles & Interjections	well then / alright	Moving on	cue	then
+well	колодец	Nouns	well	Water shaft	cue	
+well	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	out | turn
+well	хорошо	Derived Adverbs	well	done well	cue	
 wet	мокрый	Adjectives	wet		header	
 wet	мокро	Derived Adverbs	wet		header	
-what	что (conjunction)	Conjunctions	what / that	links a statement	header	that
-what	что (pronoun)	Pronouns	what	asking about a thing	header	
-what a	ну и	Particles & Interjections	what a...	Colloquial	header	
-what a	какой	Pronouns	which / what kind of / what a	asking about qualities	header	which
-when	когда (conjunction)	Conjunctions	when / while / as	at the time that	header	as | while
-when	когда (adverb)	Base Adverbs	when	asking a time	header	
+what	что (conjunction)	Conjunctions	what / that	links a statement	cue	that
+what	ну и	Particles & Interjections	what a...	Colloquial	cue	what a
+what	зачем	Base Adverbs	what for / why	purpose	cue	why
+what	общее	Nouns	what is shared		cue	shared
+what	какой	Pronouns	which / what kind of / what a	asking about qualities	cue	kind | what a | which
+what	что (pronoun)	Pronouns	what	asking about a thing	cue	
+what a	ну и	Particles & Interjections	what a...	Colloquial	cue	what
+what a	какой	Pronouns	which / what kind of / what a	asking about qualities	cue	kind | what | which
+what's	причём	Conjunctions	moreover / and what's more	Tacks on a detail	cue	more
+what's	опять-таки	Base Adverbs	then again / what's more	and once more	cue	again | more | then | then again
+wheel	колесо	Nouns	wheel		cue	
+wheel	руль	Nouns	steering wheel / rudder		cue	
+when	когда (conjunction)	Conjunctions	when / while / as	at the time that	cue	as | while
+when	когда (adverb)	Base Adverbs	when	asking a time	cue	
 where	где	Base Adverbs	where	Location	cue	
 where	куда	Base Adverbs	to where	destination	cue	
-which	какой	Pronouns	which / what kind of / what a	asking about qualities	cue	what a
+where	откуда	Base Adverbs	from where		cue	
+which	какой	Pronouns	which / what kind of / what a	asking about qualities	cue	kind | what | what a
 which	который	Pronouns	which / who / that	refers back to a noun	cue	that | who
 while	когда (conjunction)	Conjunctions	when / while / as	at the time that	cue	as | when
 while	пока (conjunction)	Conjunctions	while / until (for as long as)	For the duration	cue	until
+while	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | same | time | you're
+while	ненадолго	Base Adverbs	for a short while		cue	short
+white	белок	Nouns	protein / egg white		cue	egg
+white	белый	Adjectives	white		cue	
 who	кто	Pronouns	who	people only	cue	
 who	который	Pronouns	which / who / that	refers back to a noun	cue	that | which
-whole	целое	Nouns	whole		header	
-whole	целый	Adjectives	whole / entire	entire, unbroken	header	
-whole	целиком	Derived Adverbs	entirely / whole	In one piece	header	entirely
-whole	весь	Pronouns	all / the whole / everything	determinative	header	
+whole	целое	Nouns	whole	A unit made of parts	cue	
+whole	целый	Adjectives	whole / entire	entire, unbroken	cue	
+whole	целиком	Derived Adverbs	entirely / whole	In one piece	cue	entirely
+whole	весь	Pronouns	all / the whole / everything	determinative	cue	all
 why	почему	Base Adverbs	why	cause	cue	
-why	зачем	Base Adverbs	what for / why	purpose	cue	
+why	зачем	Base Adverbs	what for / why	purpose	cue	what
+why	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | that
 why	отчего	Base Adverbs	why	what led to it	cue	
 wife	жена	Nouns	wife	everyday: a married woman	cue	
 wife	супруга	Nouns	wife	formal: a spouse of a man	cue	
-winter	зима	Nouns	winter		header	
-winter	зимний	Adjectives	winter		header	
-wish	желание	Nouns	wish / desire		header	
-wish	желать	Verbs	to wish		header	
-with difficulty	кое-как	Base Adverbs	carelessly / with difficulty		header	
-with difficulty	тяжело	Derived Adverbs	heavily / with difficulty	Burdensome	cue	
-with difficulty	трудно	Derived Adverbs	with difficulty	it is hard to do	cue	
+window	окно	Nouns	window		cue	
+window	окошко	Nouns	small window		cue	small
+wine	вино	Nouns	wine		cue	
+wine	бокал	Nouns	wine glass		cue	glass
+winter	зима	Nouns	winter	Cold season	cue	
+winter	зимний	Adjectives	winter	Of the cold season	cue	
+winter	зимой	Derived Adverbs	in winter		cue	
+wish	желание	Nouns	wish / desire	A longing felt	cue	
+wish	желать	Verbs	to wish		cue	
+with difficulty	кое-как	Base Adverbs	carelessly / with difficulty	Any old way, barely	cue	difficulty
+with difficulty	тяжело	Derived Adverbs	heavily / with difficulty	Burdensome	cue	difficulty
+with difficulty	трудно	Derived Adverbs	with difficulty	it is hard to do	cue	difficulty
+woman	женщина	Nouns	woman		cue	
+woman	девушка	Nouns	young woman / girlfriend		cue	young
+woman	баба	Nouns	old woman	coarse slang, often a village wife	cue	old | old woman
+woman	старуха	Nouns	old woman	plain, sometimes harsh	cue	old | old woman
+woman	красавица	Nouns	beauty / beautiful woman	admired for her looks	cue	beautiful | beauty
+woman	старушка	Nouns	old woman	affectionate, gentle	cue	old | old woman
 wonderful	прекрасный	Adjectives	wonderful / beautiful	Fine, excellent	cue	beautiful
 wonderful	замечательный	Adjectives	wonderful	Worth noticing	cue	
 wonderful	замечательно	Derived Adverbs	wonderful (it's wonderful) / wonderfully	Worth noticing	header	wonderfully
@@ -1584,19 +2370,32 @@ wonderfully	прекрасно	Derived Adverbs	wonderfully	Fine, excellent	cue
 wonderfully	замечательно	Derived Adverbs	wonderful (it's wonderful) / wonderfully	Worth noticing	cue	wonderful
 work	работа	Nouns	work / job	labor or employment	cue	
 work	произведение	Nouns	work / piece	creative, by an author	cue	piece
-work	работать	Verbs	to work		header	
+work	работать	Verbs	to work		cue	
+work	получаться	Verbs	turn out / work out	Come out well	cue	out | turn | turn out
 worker	рабочий	Nouns	worker	a manual or factory laborer	cue	
 worker	работник	Nouns	worker	anyone employed	cue	
-workshop	цех	Nouns	workshop / shop floor	a section of a factory	cue	
+workshop	цех	Nouns	workshop / shop floor	a section of a factory	cue	floor | shop
 workshop	мастерская	Nouns	workshop	a craftsperson's or artist's studio	cue	
+wounded	раненый (noun)	Nouns	wounded person		cue	person
+wounded	раненый (adjective)	Adjectives	wounded / injured		cue	
+wrong	ошибаться	Verbs	make a mistake / be wrong		cue	make | mistake
+wrong	неправильный	Adjectives	incorrect / wrong		cue	
+year	год	Nouns	year		cue	
+year	полгода	Nouns	half a year		cue	half
+you	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | after all | all | see
+you	спасибо	Particles & Interjections	thank you		cue	
+you	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	go | here | you're
 you	ты	Pronouns	you	one person, casual	cue	
 you	вы	Pronouns	you	several people, or polite	cue	
-young	молодой	Adjectives	young		header	
-young	молодо	Derived Adverbs	young	looking	header	
-your	твой	Pronouns	your / yours	one person's, casual	cue	yours
-your	ваш	Pronouns	your / yours	several people's, or polite	cue	yours
-yours	твой	Pronouns	your / yours	one person's, casual	cue	your
-yours	ваш	Pronouns	your / yours	several people's, or polite	cue	your
+you're	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	go | here | you
+you're	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | same | time | while
+young	девушка	Nouns	young woman / girlfriend		cue	woman
+young	молодёжь	Nouns	young people		cue	people
+young	юноша	Nouns	youth / young man	a teenage boy	cue	man | youth
+young	молодой	Adjectives	young		cue	
+young	молодо	Derived Adverbs	young	looking	cue	
+your	твой	Pronouns	your / yours	one person's, casual	cue	
+your	ваш	Pronouns	your / yours	several people's, or polite	cue	
 youth	молодость	Nouns	youth	being young, in general	cue	
-youth	юноша	Nouns	youth / young man	a teenage boy	cue	
+youth	юноша	Nouns	youth / young man	a teenage boy	cue	man | young
 youth	юность	Nouns	youth	poetic: adolescent years	cue	

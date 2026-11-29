@@ -918,6 +918,7 @@ def test_counts_by_deck_includes_every_deck_even_zero():
 def test_field_names_constant():
     assert FIELD_NAMES == (
         "Russian",
+        "Russian Stressed",
         "Translation",
         "Pronunciation",
         "Part of Speech",
@@ -936,19 +937,20 @@ def test_word_row_fields_shape_and_values(pos):
 
     fields = row.fields({})
 
-    assert len(fields) == len(FIELD_NAMES) == 10
+    assert len(fields) == len(FIELD_NAMES) == 11
     assert fields[0] == "русский текст"  # Russian
-    assert fields[1] == "english text"  # Translation
-    assert fields[2] == ""  # Pronunciation
-    assert fields[3] == POS_FIELD_VALUE[pos]  # Part of Speech
-    assert fields[4] == audio_field_value(
+    assert fields[1] == "русский текст"  # Russian Stressed -- no stress row
+    assert fields[2] == "english text"  # Translation
+    assert fields[3] == ""  # Pronunciation
+    assert fields[4] == POS_FIELD_VALUE[pos]  # Part of Speech
+    assert fields[5] == audio_field_value(
         shared_build_filename("русский текст", slot) for slot in SLOTS
     )  # Audio -- the four predicted filenames, one <audio> element each
-    assert fields[5] == ""  # Additional Info
-    assert fields[6] == ""  # Examples
-    assert fields[7] == ""  # Case -- unlisted guid
-    assert fields[8] == ""  # Russian Distinction -- headword has no parenthetical
-    assert fields[9] == ""  # English Distinction -- headword is in no collision set
+    assert fields[6] == ""  # Additional Info
+    assert fields[7] == ""  # Examples
+    assert fields[8] == ""  # Case -- unlisted guid
+    assert fields[9] == ""  # Russian Distinction -- headword has no parenthetical
+    assert fields[10] == ""  # English Distinction -- headword is in no collision set
 
     # Singular label, not the plural section name verbatim.
     assert POS_FIELD_VALUE[pos] != pos
@@ -1708,7 +1710,7 @@ QUALIFIED_ROWS = (
 )
 
 RUSSIAN_INDEX = 0
-RUSSIAN_DISTINCTION_INDEX = 8
+RUSSIAN_DISTINCTION_INDEX = FIELD_NAMES.index("Russian Distinction")
 
 
 @pytest.fixture
@@ -1749,7 +1751,7 @@ def test_every_source_row_carrying_a_qualifier_is_in_the_table(real_rows):
     qualified = {
         (row.pos, row.russian)
         for row in real_rows
-        if row.fields()[8] or "(" in row.russian
+        if row.fields()[RUSSIAN_DISTINCTION_INDEX] or "(" in row.russian
     }
     assert qualified == {(pos, text) for pos, text, _, _, _ in QUALIFIED_ROWS}
 

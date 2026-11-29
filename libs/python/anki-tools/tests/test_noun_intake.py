@@ -9,7 +9,7 @@ from anki_tools.mutable_words_plan import parse_nouns
 ACUTE = "́"
 DATA = Path(ni.DATA_DIR)
 NOUN_HEADER = (
-    "#\tRussian\tEnglish\tStress\tGender\tPlural\tGenitive Sg\tGenitive Pl\t"
+    "#\tRussian\tEnglish\tRussian Stressed\tGender\tPlural\tGenitive Sg\tGenitive Pl\t"
     "Animate\tCategory\tAdditional Info\tExamples\tStatus"
 )
 
@@ -54,7 +54,7 @@ def fragment_line(russian, ipm="10.0", **overrides):
         "#": "",
         "Russian": russian,
         "English": "thing",
-        "Stress": russian,
+        "Russian Stressed": russian,
         "Gender": "m",
         "Plural": "p",
         "Genitive Sg": "g",
@@ -361,8 +361,8 @@ def test_validate_bad_header(tmp_path, data_dir):
         {"English": "тест"},
         {"English": "a; b"},
         {"English": "a, b"},
-        {"Stress": "вода"},
-        {"Stress": "нет"},
+        {"Russian Stressed": "вода"},
+        {"Russian Stressed": "нет"},
         {"Plural": ""},
         {"Genitive Sg": ""},
         {"Genitive Pl": ""},
@@ -399,8 +399,10 @@ def test_validate_noun_accepted(tmp_path, data_dir, overrides):
 
 
 def test_validate_noun_stress_marked_and_qualifier(tmp_path, data_dir):
-    line = fragment_line("вода", Stress="вода" + ACUTE)
-    qualified = fragment_line("правда (noun)", Stress="пра" + ACUTE + "вда")
+    line = fragment_line("вода", **{"Russian Stressed": "вода" + ACUTE})
+    qualified = fragment_line(
+        "правда (noun)", **{"Russian Stressed": "пра" + ACUTE + "вда"}
+    )
     path = make_fragment(tmp_path, "f.tsv", line, qualified)
     assert validate(path, "Nouns", data_dir) == []
 
@@ -422,7 +424,7 @@ def adj_fragment(tmp_path, name, header_name, **overrides):
     header = live_header(header_name)
     columns = header.split("\t")
     cells = {column: "" for column in columns}
-    cells.update({columns[1]: "новый", "English": "new", "Stress": "новый"})
+    cells.update({columns[1]: "новый", "English": "new", "Russian Stressed": "новый"})
     cells["Status"] = "New"
     cells.update(overrides)
     line = "\t".join(cells[column] for column in columns)
@@ -441,7 +443,7 @@ def test_validate_adj_adverb_clean_and_bad(tmp_path, data_dir, sheet, header_nam
         {"English": ""},
         {"English": "тест"},
         {"English": "a; b"},
-        {"Stress": "вода"},
+        {"Russian Stressed": "вода"},
     ):
         bad = adj_fragment(tmp_path, "bad.tsv", header_name, **overrides)
         violations = validate(bad, sheet, data_dir)
@@ -904,8 +906,8 @@ def test_build_skeleton_qualified_keeps_stress_unqualified(skeleton_inputs):
     result = ni.build_skeleton(**skeleton_inputs)
     for russian in ("добро (noun)", "итого (noun)"):
         row = next(r for r in result.rows if r["Russian"] == russian)
-        assert "(" not in row["Stress"]
-        assert row["Stress"].replace(ACUTE, "") == russian.split(" ")[0]
+        assert "(" not in row["Russian Stressed"]
+        assert row["Russian Stressed"].replace(ACUTE, "") == russian.split(" ")[0]
     plain = next(r for r in result.rows if r["Russian"] == "стол")
     assert "(" not in plain["Russian"]
 
@@ -1002,7 +1004,7 @@ def test_build_skeleton_or_yo_beats_kaikki_alt_spelling(tmp_path, alt_first, acc
     assert row["Genitive Sg"] == "пса"
     assert row["Genitive Pl"] == "псов"
     flags = row["flags"].split(";")
-    for field in ("Plural", "Genitive Sg", "Genitive Pl", "Stress"):
+    for field in ("Plural", "Genitive Sg", "Genitive Pl", "Russian Stressed"):
         assert not any(flag.startswith(f"{field}:") for flag in flags)
     assert not any(flag.endswith(":missing") for flag in flags)
     assert ni.FLAG_NO_WIKT_NOUN not in flags

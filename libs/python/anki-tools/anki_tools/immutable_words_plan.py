@@ -36,6 +36,7 @@ from anki_tools.audio_naming import (
     stressed_headword,
     strip_qualifier,
 )
+from anki_tools.stressed_field import RUSSIAN_STRESSED, headword_pair
 
 # Deck the four part-of-speech subdecks hang off. The `2. ` prefix is the user's
 # choice; they renumber the sibling Russian decks themselves.
@@ -60,9 +61,11 @@ SUBDECK_LEAVES = {
 # Speech` is still populated (it is useful in the browser's search) but is no
 # longer rendered on either side of the card - the deck name carries it instead.
 # Words that are two parts of speech at once (`как`, `когда`, `пока`, ...) are
-# told apart by `Russian Distinction`; `Russian` itself holds the bare word.
+# told apart by `Russian Distinction`; `Russian` itself holds the bare word and
+# `Russian Stressed` the same word with its stress marks, which the card shows.
 FIELD_NAMES = (
     "Russian",
+    RUSSIAN_STRESSED,
     "Translation",
     "Pronunciation",
     "Part of Speech",
@@ -290,8 +293,11 @@ class WordRow:
         audio_names = [build_filename(self.russian, slot) for slot in SLOTS]
         # `guid` still hashes the qualified text, so stripping here keeps GUIDs stable.
         return [
-            stressed_headword(
-                strip_qualifier(self.russian), stress.get((self.pos, self.russian), "")
+            *headword_pair(
+                stressed_headword(
+                    strip_qualifier(self.russian),
+                    stress.get((self.pos, self.russian), ""),
+                )
             ),
             translation,
             "",
@@ -309,7 +315,7 @@ def load_stress(path: Path | str = STRESS_PATH) -> dict[tuple[str, str], str]:
     """`(section, russian)` -> the stressed bare word, from `immutable-stress.tsv`."""
     with open(path, encoding="utf-8", newline="") as handle:
         return {
-            (row["section"], row["russian"]): row["stressed"]
+            (row["section"], row["russian"]): row[RUSSIAN_STRESSED]
             for row in csv.DictReader(handle, delimiter="\t")
         }
 

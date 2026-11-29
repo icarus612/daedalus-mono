@@ -26,14 +26,22 @@ own field sets (see `mutable_words_plan.py`'s `FIELD_NAMES["Pronouns"]` /
 ## Stress marks
 
 Every Russian word displayed on a card carries its stress mark (combining
-acute, U+0301); one-syllable words and words with ё carry none. The displayed
-headword comes from the `Stress` column (verbs: `imperf / perf`),
-`immutable-stress.tsv` (immutable words, keyed by section and the source
-word list's Russian cell) and the `Russian Stressed` / `Variant Stressed`
-columns of `variant-pairs.tsv`; a missing entry falls back to the plain word.
+acute, U+0301); one-syllable words and words with ё carry none. The headword
+columns (`Russian`, `Russian (m)`, `Adverb`, `Imperfective`, `Perfective`, and
+the word list's Russian cell) hold the plain word. The stressed headword lives
+in its own column: `Russian Stressed` (nouns, adjectives, adverbs, pronouns,
+numerals, `immutable-stress.tsv`, `variant-pairs.tsv`), `Imperfective
+Stressed` / `Perfective Stressed` (verbs, one word each, blank when that
+aspect is blank) and `Variant Stressed` (`variant-pairs.tsv`).
+`immutable-stress.tsv` is keyed by section and the word list's Russian cell.
+
+On a note the same split holds: the headword field keeps the plain word (only
+U+0301 is ever removed; й, ё, и and е are separate letters and stay), and the
+matching `... Stressed` field holds the stressed form. Cards display the
+stressed field and fall back to the plain one when it is empty.
 Identity always uses the plain word: GUIDs, audio filenames, TTS text, cue and
-case-government keys. Code that reads a headword back from a live note strips
-the marks first (`audio_naming.strip_stress`).
+case-government keys. Code that reads a stressed value back strips the marks
+first (`audio_naming.strip_stress`).
 
 ## Similarity groups and cues
 
@@ -42,12 +50,20 @@ It is generated; regenerate it after any vocabulary change with
 `uv run python -m anki_tools.collisions --write-similarity-table` (a test fails
 when it is stale). Rules for the `English Distinction` cue:
 
-- Each English meaning is its own group. A word with several meanings sits in
-  several groups, across all decks and parts of speech, Mutable and Immutable.
+- Each English meaning is its own group, and so is each English word two cards
+  share ("then" groups то, тогда́, так "well then", впро́чем "then again"...),
+  ignoring filler words such as "the", "of", "to". A word with several
+  meanings sits in several groups, across all decks and parts of speech.
+- A grouped card whose English already names exactly one word (двести "two
+  hundred" against триста "three hundred") is listed with its reason in
+  `cue-not-needed.tsv` instead of getting a cue.
 - A word whose `told apart by` is `cue` needs a cue, even when its other
   meanings already differ from its partners'.
 - A word in no group gets no cue.
 - Adjective/adverb pairs need no cue: the part of speech and deck separate them.
+  This is the only exemption. A different deck header or case pill does not
+  replace a cue; every other look-alike gets one, and a test fails while any
+  is missing.
 - A cue holds only what separates the word within its groups, as short as
   possible; a word in several groups may run slightly longer.
 - Partner cues must sound different from each other.
