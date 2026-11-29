@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — anki-tools: grammar card titles carry the category; pronoun grammar rows removed
+
+- The grammar card title reads `Russian Grammar - <subdeck>` (Singular Noun Endings, Plural Noun Endings, Adjective Endings, Particles, Verb Endings), so the question drops its `Singular Nouns: ` / `Plural Nouns: ` / `Adjectives: ` prefix and fits on one line. Verb questions keep their tense.
+- The 42 Personal Pronouns rows are gone from `case-endings.tsv` (pronoun forms moved to the vocabulary deck); the empty `d. Personal Pronouns` deck is deleted and Particles / Verb Endings re-letter to `d.` / `e.`.
+- A new `GUID` column pins every row to its existing note, so cards keep their history.
+
 ## 2026-11-28 — anki-tools: Particles & Interjections; пока́ "bye" is its own card
 
 - The Immutable Words subdeck `c. Particles` is renamed `c. Particles & Interjections`, so greetings and exclamations (приве́т, спаси́бо, во …) sit under a name that fits them. Cards keep their ids and history.

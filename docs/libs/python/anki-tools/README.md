@@ -169,10 +169,13 @@ anki-grammar-deck [--collection PATH] [--source TSV] [--no-backup] [--dry-run]
 Writes the grammar-rule deck straight into the collection (Anki must be closed): note type
 `Russian - Grammar Rules (Ellis Version)` (fields Type, Front, Target, Example, Notes; one card),
 deck `Languages::Russian::2. Grammar` with one subdeck per source table — `a. Singular Noun Endings`
-(36), `b. Plural Noun Endings` (24), `c. Adjective Endings` (48, hard and soft split), `d. Personal
-Pronouns` (42). The TSV's `Table` column picks the subdeck. Notes are keyed by a GUID derived from
-`Front`, so a re-run updates changed fields in place and never touches scheduling; new decks take
-the `Languages::Russian` deck's options. The TSV is hand-edited — nothing regenerates it.
+(36), `b. Plural Noun Endings` (24), `c. Adjective Endings` (48, hard and soft split), `d.
+Particles` (3), `e. Verb Endings` (24). The TSV's `Table` column picks the subdeck, and the card
+title is `Russian Grammar - <subdeck name>`, so `Front` leaves the category out. Notes are keyed by
+the TSV's `GUID` column (pinned to the GUIDs the original fronts produced), falling back to a GUID
+derived from `Front` for a new row, so a re-run updates changed fields in place and never touches
+scheduling; new decks take the `Languages::Russian` deck's options. Pronoun forms live in the
+vocabulary deck, not here. The TSV is hand-edited — nothing regenerates it.
 
 ## `anki-source-drift`
 

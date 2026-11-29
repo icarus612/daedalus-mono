@@ -1,178 +1,136 @@
-Table	Type	Front	Target	Example 1 Base	Example 1 Form	Example 1 Note	Example 2 Base	Example 2 Form	Example 2 Note	Notes
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Nominative ending?	no change	телефон	телефон		студент	студент		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Nominative ending?	no change	музей	музей		родитель	родитель		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Nominative ending?	no change	машина	машина		школа	школа		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Nominative ending?	no change	неделя	неделя		ночь	ночь		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Nominative ending?	no change	место	место		слово	слово		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Nominative ending?	no change	море	море		поле	поле		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Genitive ending?	-а	телефон	телефона		студент	студента		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Genitive ending?	-я	музей	музея		родитель	родителя		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Genitive ending?	-ы	машина	машины		школа	школы		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (кни́га → кни́ги)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Genitive ending?	-и	неделя	недели		ночь	ночи		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Genitive ending?	-а	место	ме́ста		слово	сло́ва		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Genitive ending?	-я	море	мо́ря		поле	по́ля		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Dative ending?	-у	телефон	телефону		студент	студенту		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Dative ending?	-ю	музей	музею		родитель	родителю		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Dative ending?	-е	машина	машине		школа	школе		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Dative ending?	-е / -и (for -ь)	неделя	неделе		ночь	ночи		Nouns in -ий / -ия / -ие take -ии here, not -е. (Росси́я → Росси́и)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Dative ending?	-у	место	месту		слово	слову		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Dative ending?	-ю	море	морю		поле	полю		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Accusative ending?	no change (inanimate) / = Genitive (animate)	телефон	телефон	inanimate	студент	студента	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Accusative ending?	no change (inanimate) / = Genitive (animate)	музей	музей	inanimate	родитель	родителя	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Accusative ending?	-у	машина	машину		школа	школу		Applies to animate nouns too (ма́ма → ма́му).
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Accusative ending?	-ю / no change (for -ь)	неделя	неделю		ночь	ночь		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Accusative ending?	no change	место	место		слово	слово		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Accusative ending?	no change	море	море		поле	поле		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Instrumental ending?	-ом	телефон	телефоном		студент	студентом		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (ме́сяц → ме́сяцем, това́рищ → това́рищем)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Instrumental ending?	-ем / -ём (stressed)	музей	музеем		родитель	родителем		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Instrumental ending?	-ой	машина	машиной		школа	школой		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (у́лица → у́лицей)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Instrumental ending?	-ей / -ью (for -ь)	неделя	неделей		ночь	ночью		Stressed -я gives -ёй (земля́ → землёй).
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Instrumental ending?	-ом	место	местом		слово	словом		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Instrumental ending?	-ем	море	морем		поле	полем		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Hard (consonant) → Prepositional ending?	-е	телефон	телефоне		студент	студенте		Some take stressed -у after в / на (в лесу́, в саду́).
-Singular Noun Endings	Grammar Rule	Singular Nouns: Masculine Soft (-й / -ь) → Prepositional ending?	-е	музей	музее		родитель	родителе		Nouns in -ий / -ия / -ие take -ии here, not -е. (санато́рий → о санато́рии)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Hard (-а) → Prepositional ending?	-е	машина	машине		школа	школе		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Feminine Soft (-я / -ь) → Prepositional ending?	-е / -и (for -ь)	неделя	неделе		ночь	ночи		Nouns in -ий / -ия / -ие take -ии here, not -е. (Росси́я → о Росси́и)
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Hard (-о) → Prepositional ending?	-е	место	месте		слово	слове		
-Singular Noun Endings	Grammar Rule	Singular Nouns: Neutral Soft (-е) → Prepositional ending?	no change	море	море		поле	поле		Nouns in -ий / -ия / -ие take -ии here, not -е. (зда́ние → о зда́нии)
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Nominative ending?	-ы (-и after к, г, х, ж, ш, ч, щ)	студент	студенты		машина	машины		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы.
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Nominative ending?	-и	родитель	родители		неделя	недели		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Nominative ending?	-а	место	места́		слово	слова́		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Nominative ending?	-я	море	моря́		поле	поля́		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Genitive ending?	-ов (masculine) / no ending (feminine)	студент	студентов		машина	машин		Masculine after ж, ш, ч, щ takes -ей (врач → враче́й); unstressed -ц takes -ев (ме́сяц → ме́сяцев). Feminine often inserts a vowel (де́вушка → де́вушек).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Genitive ending?	-ей (for -ь) / -ев (for -й) / -ь (for -я)	родитель	родителей		неделя	недель		Nouns in -ия take -ий (ли́ния → ли́ний).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Genitive ending?	no ending	место	мест		слово	слов		Often inserts a vowel (окно́ → о́кон, письмо́ → пи́сем).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Genitive ending?	-ей / -ий (for -ие)	море	морей		поле	полей		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Dative ending?	-ам	студент	студентам		машина	машинам		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Dative ending?	-ям	родитель	родителям		неделя	неделям		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Dative ending?	-ам	место	местам		слово	словам		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Dative ending?	-ям	море	морям		поле	полям		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	студент	студентов	animate	машина	машины	inanimate	Animacy applies to both masculine and feminine in the plural (сестра́ → сестёр).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	родитель	родителей	animate	неделя	недели	inanimate	Animacy applies to both masculine and feminine in the plural.
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Accusative ending?	= Nominative	место	места́		слово	слова́		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Accusative ending?	= Nominative	море	моря́		поле	поля́		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Instrumental ending?	-ами	студент	студентами		машина	машинами		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Instrumental ending?	-ями	родитель	родителями		неделя	неделями		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х). Irregular: лю́ди → людьми́, де́ти → детьми́.
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Instrumental ending?	-ами	место	местами		слово	словами		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Instrumental ending?	-ями	море	морями		поле	полями		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Hard → Prepositional ending?	-ах	студент	студентах		машина	машинах		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Masculine / Feminine Soft → Prepositional ending?	-ях	родитель	родителях		неделя	неделях		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х).
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Hard (-о) → Prepositional ending?	-ах	место	местах		слово	словах		
-Plural Noun Endings	Grammar Rule	Plural Nouns: Neutral Soft (-е) → Prepositional ending?	-ях	море	морях		поле	полях		
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Nominative ending?	no change	красивый	красивый		интересный	интересный		Stressed ending is -ой (большо́й). Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сский)
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Nominative ending?	no change	поздний	поздний		синий	синий		
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Nominative ending?	-ая	красивый	красивая		интересный	интересная		
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Nominative ending?	-яя	поздний	поздняя		синий	синяя		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Nominative ending?	-ое	красивый	красивое		интересный	интересное		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шее)
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Nominative ending?	-ее	поздний	по́зднее		синий	си́нее		
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Nominative ending?	-ые	красивый	красивые		интересный	интересные		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сские)
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Nominative ending?	-ие	поздний	поздние		синий	синие		
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Genitive ending?	-ого	красивый	красивого		интересный	интересного		The г in -ого / -его is pronounced like в. After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шего)
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Genitive ending?	-его	поздний	позднего		синий	синего		The г in -ого / -его is pronounced like в.
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Genitive ending?	-ой	красивый	красивой		интересный	интересной		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шей)
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Genitive ending?	-ей	поздний	поздней		синий	синей		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Genitive ending?	-ого	красивый	красивого		интересный	интересного		The г in -ого / -его is pronounced like в.
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Genitive ending?	-его	поздний	позднего		синий	синего		The г in -ого / -его is pronounced like в.
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Genitive ending?	-ых	красивый	красивых		интересный	интересных		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сских)
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Genitive ending?	-их	поздний	поздних		синий	синих		
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Dative ending?	-ому	красивый	красивому		интересный	интересному		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шему)
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Dative ending?	-ему	поздний	позднему		синий	синему		
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Dative ending?	-ой	красивый	красивой		интересный	интересной		
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Dative ending?	-ей	поздний	поздней		синий	синей		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Dative ending?	-ому	красивый	красивому		интересный	интересному		
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Dative ending?	-ему	поздний	позднему		синий	синему		
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Dative ending?	-ым	красивый	красивым		интересный	интересным		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сским)
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Dative ending?	-им	поздний	поздним		синий	синим		
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Accusative ending?	no change (inanimate) / = Genitive (animate)	красивый	красивый	inanimate	интересный	интересного	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Accusative ending?	no change (inanimate) / = Genitive (animate)	поздний	поздний	inanimate	синий	синего	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Accusative ending?	-ую	красивый	красивую		интересный	интересную		
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Accusative ending?	-юю	поздний	позднюю		синий	синюю		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Accusative ending?	= Nominative	красивый	красивое		интересный	интересное		
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Accusative ending?	= Nominative	поздний	по́зднее		синий	си́нее		
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	красивый	красивые	inanimate	интересный	интересных	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	поздний	поздние	inanimate	синий	синих	animate	Animacy: inanimate = Nominative form, animate = Genitive form.
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Instrumental ending?	-ым	красивый	красивым		интересный	интересным		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сским)
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Instrumental ending?	-им	поздний	поздним		синий	синим		
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Instrumental ending?	-ой	красивый	красивой		интересный	интересной		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шей)
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Instrumental ending?	-ей	поздний	поздней		синий	синей		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Instrumental ending?	-ым	красивый	красивым		интересный	интересным		
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Instrumental ending?	-им	поздний	поздним		синий	синим		
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Instrumental ending?	-ыми	красивый	красивыми		интересный	интересными		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сскими)
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Instrumental ending?	-ими	поздний	поздними		синий	синими		
-Adjective Endings	Grammar Rule	Adjectives: Hard Masculine → Prepositional ending?	-ом	красивый	красивом		интересный	интересном		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (о хоро́шем)
-Adjective Endings	Grammar Rule	Adjectives: Soft Masculine → Prepositional ending?	-ем	поздний	позднем		синий	синем		
-Adjective Endings	Grammar Rule	Adjectives: Hard Feminine → Prepositional ending?	-ой	красивый	красивой		интересный	интересной		
-Adjective Endings	Grammar Rule	Adjectives: Soft Feminine → Prepositional ending?	-ей	поздний	поздней		синий	синей		
-Adjective Endings	Grammar Rule	Adjectives: Hard Neutral → Prepositional ending?	-ом	красивый	красивом		интересный	интересном		
-Adjective Endings	Grammar Rule	Adjectives: Soft Neutral → Prepositional ending?	-ем	поздний	позднем		синий	синем		
-Adjective Endings	Grammar Rule	Adjectives: Hard Plural → Prepositional ending?	-ых	красивый	красивых		интересный	интересных		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (о ру́сских)
-Adjective Endings	Grammar Rule	Adjectives: Soft Plural → Prepositional ending?	-их	поздний	поздних		синий	синих		
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Nominative?	no change	я	я		я	я		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Nominative?	no change	ты	ты		ты	ты		
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Nominative?	no change	он	он		он	он		
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Nominative?	no change	она	она		она	она		
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Nominative?	no change	мы	мы		мы	мы		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Nominative?	no change	вы	вы		вы	вы		
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Nominative?	no change	они	они		они	они		
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Genitive?	меня́	я	меня		я	меня		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Genitive?	тебя́	ты	тебя		ты	тебя		
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Genitive?	его́ (него́)	он	его		он	его		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Genitive?	её (неё)	она	её		она	её		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Genitive?	нас	мы	нас		мы	нас		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Genitive?	вас	вы	вас		вы	вас		
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Genitive?	их (них)	они	их		они	их		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Dative?	мне	я	мне		я	мне		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Dative?	тебе́	ты	тебе		ты	тебе		
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Dative?	ему́ (нему́)	он	ему		он	ему		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Dative?	ей (ней)	она	ей		она	ей		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Dative?	нам	мы	нам		мы	нам		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Dative?	вам	вы	вам		вы	вам		
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Dative?	им (ним)	они	им		они	им		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Accusative?	меня́	я	меня		я	меня		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Accusative?	тебя́	ты	тебя		ты	тебя		
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Accusative?	его́ (него́)	он	его		он	его		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Accusative?	её (неё)	она	её		она	её		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Accusative?	нас	мы	нас		мы	нас		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Accusative?	вас	вы	вас		вы	вас		
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Accusative?	их (них)	они	их		они	их		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Instrumental?	мной	я	мной		я	мной		Also мно́ю (literary). с → со before мной.
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Instrumental?	тобо́й	ты	тобой		ты	тобой		
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Instrumental?	им (ним)	он	им		он	им		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Instrumental?	ей (ней)	она	ей		она	ей		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Instrumental?	на́ми	мы	нами		мы	нами		
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Instrumental?	ва́ми	вы	вами		вы	вами		
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Instrumental?	и́ми (ни́ми)	они	ими		они	ими		The н- form is used directly after a preposition (у него́, к ней, с ни́ми).
-Personal Pronouns	Grammar Rule	Pronoun: 'I' (Я) → Prepositional?	мне	я	мне		я	мне		Always used with a preposition. о → о́бо before мне.
-Personal Pronouns	Grammar Rule	Pronoun: 'You, singular' (Ты) → Prepositional?	тебе́	ты	тебе		ты	тебе		Always used with a preposition.
-Personal Pronouns	Grammar Rule	Pronoun: 'He / It' (Он / Оно́) → Prepositional?	нём	он	нём		он	нём		Always used with a preposition.
-Personal Pronouns	Grammar Rule	Pronoun: 'She' (Она́) → Prepositional?	ней	она	ней		она	ней		Always used with a preposition.
-Personal Pronouns	Grammar Rule	Pronoun: 'We' (Мы) → Prepositional?	нас	мы	нас		мы	нас		Always used with a preposition.
-Personal Pronouns	Grammar Rule	Pronoun: 'You, plural / formal' (Вы) → Prepositional?	вас	вы	вас		вы	вас		Always used with a preposition.
-Personal Pronouns	Grammar Rule	Pronoun: 'They' (Они́) → Prepositional?	них	они	них		они	них		Always used with a preposition.
-Particles	Grammar Rule	Indefinite: a specific person/thing you can't or won't name (some-) → suffix?	-то	кто	кто-то		что	что-то		Кто́-то звони́л = Someone called (a particular person, identity unknown). Contrast -нибудь = any-.
-Particles	Grammar Rule	Indefinite: any one at all, it doesn't matter which (any-) → suffix?	-нибудь	кто	кто-нибудь		где	где-нибудь		Mostly in questions, requests and the future: Позвони́ кому́-нибудь = Call anyone. Contrast -то = some-.
-Particles	Grammar Rule	Soften a command into a friendly nudge (go on / just) → particle?	-ка	скажи	скажи-ка	сказа́ть	подожди	подожди-ка	подожда́ть	Attaches to an imperative. Colloquial: Скажи́-ка = Go on, tell me.
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → я ending?	-ю	делать	делаю		читать	читаю		-у after a consonant stem (писа́ть → пишу́)
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → ты ending?	-ешь	делать	делаешь		читать	читаешь		-ёшь when the ending is stressed (нести́ → несёшь)
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → он / она́ / оно́ ending?	-ет	делать	делает		читать	читает		
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → мы ending?	-ем	делать	делаем		читать	читаем		
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → вы ending?	-ете	делать	делаете		читать	читаете		
-Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → они́ ending?	-ют	делать	делают		читать	читают		-ут after a consonant stem (писа́ть → пи́шут)
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → я ending?	-ю	говорить	говорю		смотреть	смотрю		-у after ж / ш / ч / щ (слы́шать → слы́шу); the stem can change in the я form only (люби́ть → люблю́)
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → ты ending?	-ишь	говорить	говоришь		смотреть	смотришь		
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → он / она́ / оно́ ending?	-ит	говорить	говорит		смотреть	смотрит		
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → мы ending?	-им	говорить	говорим		смотреть	смотрим		
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → вы ending?	-ите	говорить	говорите		смотреть	смотрите		
-Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → они́ ending?	-ят	говорить	говорят		смотреть	смотрят		-ат after ж / ш / ч / щ (слы́шать → слы́шат)
-Verb Endings	Grammar Rule	Past Tense → Masculine (он) ending?	-л	делать	делал		читать	читал		consonant-stem verbs drop -л (мочь → мог, нести́ → нёс)
-Verb Endings	Grammar Rule	Past Tense → Feminine (она́) ending?	-ла	делать	делала		читать	читала		
-Verb Endings	Grammar Rule	Past Tense → Neutral (оно́) ending?	-ло	делать	делало		читать	читало		
-Verb Endings	Grammar Rule	Past Tense → Plural (они́) ending?	-ли	делать	делали		читать	читали		
-Verb Endings	Grammar Rule	Imperative: stem ends in a vowel → ты ending?	-й	делать	делай		читать	читай		
-Verb Endings	Grammar Rule	Imperative: stem ends in a consonant, ending stressed → ты ending?	-и	говорить	говори		смотреть	смотри		
-Verb Endings	Grammar Rule	Imperative: stem ends in a consonant, stem stressed → ты ending?	-ь	готовить	готовь		верить	верь		
-Verb Endings	Grammar Rule	Imperative → вы ending?	ты form + -те	делать	делайте		говорить	говорите		
-Verb Endings	Grammar Rule	Reflexive: after a consonant → ending?	-ся	учит	учится		учил	учился		infinitive: учи́ть → учи́ться
-Verb Endings	Grammar Rule	Reflexive: after a vowel → ending?	-сь	учила	училась		учили	учились		
-Verb Endings	Grammar Rule	Future Tense: imperfective verb → я form?	бу́ду + infinitive	делать	буду делать		говорить	буду говорить		бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут + infinitive
-Verb Endings	Grammar Rule	Future Tense: perfective verb → я ending?	-ю (same endings as the present tense)	сделать	сделаю		посмотреть	посмотрю		perfective verbs have no present tense; their present-tense forms mean the future
+Table	Type	Front	Target	Example 1 Base	Example 1 Form	Example 1 Note	Example 2 Base	Example 2 Form	Example 2 Note	Notes	GUID
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Nominative ending?	no change	телефон	телефон		студент	студент			Hoqry-.SLR
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Nominative ending?	no change	музей	музей		родитель	родитель			lfgLsP:):m
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Nominative ending?	no change	машина	машина		школа	школа			L_e}}<QXCq
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Nominative ending?	no change	неделя	неделя		ночь	ночь			Q;`ky;-,qB
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Nominative ending?	no change	место	место		слово	слово			s}!+BCj#hY
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Nominative ending?	no change	море	море		поле	поле			NKhkk-Pma(
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Genitive ending?	-а	телефон	телефона		студент	студента			kxFYxb?vRl
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Genitive ending?	-я	музей	музея		родитель	родителя			dfF.yO4d5|
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Genitive ending?	-ы	машина	машины		школа	школы		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (кни́га → кни́ги)	nm6xDnPTJi
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Genitive ending?	-и	неделя	недели		ночь	ночи			x21.V*WMd8
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Genitive ending?	-а	место	ме́ста		слово	сло́ва			HmvkEup/>R
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Genitive ending?	-я	море	мо́ря		поле	по́ля			d|xa.*9PpQ
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Dative ending?	-у	телефон	телефону		студент	студенту			o0#``2YXiF
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Dative ending?	-ю	музей	музею		родитель	родителю			wbB[6kKDx9
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Dative ending?	-е	машина	машине		школа	школе			Q&RsA}=:}6
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Dative ending?	-е / -и (for -ь)	неделя	неделе		ночь	ночи		Nouns in -ий / -ия / -ие take -ии here, not -е. (Росси́я → Росси́и)	O{c@66I]Bu
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Dative ending?	-у	место	месту		слово	слову			jZz1aSG/KY
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Dative ending?	-ю	море	морю		поле	полю			yd)L)#JCx%
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Accusative ending?	no change (inanimate) / = Genitive (animate)	телефон	телефон	inanimate	студент	студента	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	os/+|Sr/{D
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Accusative ending?	no change (inanimate) / = Genitive (animate)	музей	музей	inanimate	родитель	родителя	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	)1R3<fTYn
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Accusative ending?	-у	машина	машину		школа	школу		Applies to animate nouns too (ма́ма → ма́му).	tQF^[`W62s
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Accusative ending?	-ю / no change (for -ь)	неделя	неделю		ночь	ночь			IG!=j=Z@1Q
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Accusative ending?	no change	место	место		слово	слово			uz3/Z58]zX
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Accusative ending?	no change	море	море		поле	поле			pDSq)}_ijH
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Instrumental ending?	-ом	телефон	телефоном		студент	студентом		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (ме́сяц → ме́сяцем, това́рищ → това́рищем)	f)nF9+[/z[
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Instrumental ending?	-ем / -ём (stressed)	музей	музеем		родитель	родителем			DPCuPL1A8y
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Instrumental ending?	-ой	машина	машиной		школа	школой		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (у́лица → у́лицей)	pFVG{kpl#m
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Instrumental ending?	-ей / -ью (for -ь)	неделя	неделей		ночь	ночью		Stressed -я gives -ёй (земля́ → землёй).	lJtI5N8C0.
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Instrumental ending?	-ом	место	местом		слово	словом			AEG(rzS2BX
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Instrumental ending?	-ем	море	морем		поле	полем			o-wrtVE^+j
+Singular Noun Endings	Grammar Rule	Masculine Hard (consonant) → Prepositional ending?	-е	телефон	телефоне		студент	студенте		Some take stressed -у after в / на (в лесу́, в саду́).	q{gWw%]$*t
+Singular Noun Endings	Grammar Rule	Masculine Soft (-й / -ь) → Prepositional ending?	-е	музей	музее		родитель	родителе		Nouns in -ий / -ия / -ие take -ии here, not -е. (санато́рий → о санато́рии)	F=Wo#15N<5
+Singular Noun Endings	Grammar Rule	Feminine Hard (-а) → Prepositional ending?	-е	машина	машине		школа	школе			C+IT1ceZ#r
+Singular Noun Endings	Grammar Rule	Feminine Soft (-я / -ь) → Prepositional ending?	-е / -и (for -ь)	неделя	неделе		ночь	ночи		Nouns in -ий / -ия / -ие take -ии here, not -е. (Росси́я → о Росси́и)	e8a8mi$Tjb
+Singular Noun Endings	Grammar Rule	Neutral Hard (-о) → Prepositional ending?	-е	место	месте		слово	слове			tIyUBw)Ll`
+Singular Noun Endings	Grammar Rule	Neutral Soft (-е) → Prepositional ending?	no change	море	море		поле	поле		Nouns in -ий / -ия / -ие take -ии here, not -е. (зда́ние → о зда́нии)	EBmy)kpY1F
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Nominative ending?	-ы (-и after к, г, х, ж, ш, ч, щ)	студент	студенты		машина	машины		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы.	QkGAQxl=NB
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Nominative ending?	-и	родитель	родители		неделя	недели			ty}f(,yZ<x
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Nominative ending?	-а	место	места́		слово	слова́			DWBCP&I,Kt
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Nominative ending?	-я	море	моря́		поле	поля́			f*#mMm:Q+m
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Genitive ending?	-ов (masculine) / no ending (feminine)	студент	студентов		машина	машин		Masculine after ж, ш, ч, щ takes -ей (врач → враче́й); unstressed -ц takes -ев (ме́сяц → ме́сяцев). Feminine often inserts a vowel (де́вушка → де́вушек).	ojf_.^5^7h
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Genitive ending?	-ей (for -ь) / -ев (for -й) / -ь (for -я)	родитель	родителей		неделя	недель		Nouns in -ия take -ий (ли́ния → ли́ний).	t//n0+$}Hu
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Genitive ending?	no ending	место	мест		слово	слов		Often inserts a vowel (окно́ → о́кон, письмо́ → пи́сем).	FcrF*:hma%
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Genitive ending?	-ей / -ий (for -ие)	море	морей		поле	полей			seW/|$=1/r
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Dative ending?	-ам	студент	студентам		машина	машинам			b#iK8&,#)Z
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Dative ending?	-ям	родитель	родителям		неделя	неделям		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х).	msR([+/bBg
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Dative ending?	-ам	место	местам		слово	словам			CU5Z]D[?mP
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Dative ending?	-ям	море	морям		поле	полям			xGK!5Q0DSo
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	студент	студентов	animate	машина	машины	inanimate	Animacy applies to both masculine and feminine in the plural (сестра́ → сестёр).	r;z&WTa+P%
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	родитель	родителей	animate	неделя	недели	inanimate	Animacy applies to both masculine and feminine in the plural.	qw1lvSteIe
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Accusative ending?	= Nominative	место	места́		слово	слова́			J6/L{$Ql~*
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Accusative ending?	= Nominative	море	моря́		поле	поля́			q:)*ZA)X/s
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Instrumental ending?	-ами	студент	студентами		машина	машинами			L4TDQNvRPN
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Instrumental ending?	-ями	родитель	родителями		неделя	неделями		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х). Irregular: лю́ди → людьми́, де́ти → детьми́.	sNn]k50:d;
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Instrumental ending?	-ами	место	местами		слово	словами			tk+H}%{K$z
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Instrumental ending?	-ями	море	морями		поле	полями			ugW;I9jEF2
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Hard → Prepositional ending?	-ах	студент	студентах		машина	машинах			F^L~~E2CRa
+Plural Noun Endings	Grammar Rule	Masculine / Feminine Soft → Prepositional ending?	-ях	родитель	родителях		неделя	неделях		After ж, ш, ч, щ use -а- instead of -я- (ночь → ноча́м, ноча́ми, ноча́х).	KU*>?LoV+x
+Plural Noun Endings	Grammar Rule	Neutral Hard (-о) → Prepositional ending?	-ах	место	местах		слово	словах			zV?H+Rsr}X
+Plural Noun Endings	Grammar Rule	Neutral Soft (-е) → Prepositional ending?	-ях	море	морях		поле	полях			MV)Z_.g[95
+Adjective Endings	Grammar Rule	Hard Masculine → Nominative ending?	no change	красивый	красивый		интересный	интересный		Stressed ending is -ой (большо́й). Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сский)	tGZGi,sM{s
+Adjective Endings	Grammar Rule	Soft Masculine → Nominative ending?	no change	поздний	поздний		синий	синий			qGAiyB*U)K
+Adjective Endings	Grammar Rule	Hard Feminine → Nominative ending?	-ая	красивый	красивая		интересный	интересная			GSan;#jNP3
+Adjective Endings	Grammar Rule	Soft Feminine → Nominative ending?	-яя	поздний	поздняя		синий	синяя			C{P%BAfvt6
+Adjective Endings	Grammar Rule	Hard Neutral → Nominative ending?	-ое	красивый	красивое		интересный	интересное		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шее)	fhrUnQBcHR
+Adjective Endings	Grammar Rule	Soft Neutral → Nominative ending?	-ее	поздний	по́зднее		синий	си́нее			po^@XUG`cQ
+Adjective Endings	Grammar Rule	Hard Plural → Nominative ending?	-ые	красивый	красивые		интересный	интересные		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сские)	l4AKkC{{>l
+Adjective Endings	Grammar Rule	Soft Plural → Nominative ending?	-ие	поздний	поздние		синий	синие			P.Z^$d4pOd
+Adjective Endings	Grammar Rule	Hard Masculine → Genitive ending?	-ого	красивый	красивого		интересный	интересного		The г in -ого / -его is pronounced like в. After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шего)	DDxYjU$2kh
+Adjective Endings	Grammar Rule	Soft Masculine → Genitive ending?	-его	поздний	позднего		синий	синего		The г in -ого / -его is pronounced like в.	qd,!!,hs4*
+Adjective Endings	Grammar Rule	Hard Feminine → Genitive ending?	-ой	красивый	красивой		интересный	интересной		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шей)	ql6p>y(Viw
+Adjective Endings	Grammar Rule	Soft Feminine → Genitive ending?	-ей	поздний	поздней		синий	синей			GtB5Dt%J@e
+Adjective Endings	Grammar Rule	Hard Neutral → Genitive ending?	-ого	красивый	красивого		интересный	интересного		The г in -ого / -его is pronounced like в.	y*Aun~.%+X
+Adjective Endings	Grammar Rule	Soft Neutral → Genitive ending?	-его	поздний	позднего		синий	синего		The г in -ого / -его is pronounced like в.	Ob(;%TI.Y=
+Adjective Endings	Grammar Rule	Hard Plural → Genitive ending?	-ых	красивый	красивых		интересный	интересных		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сских)	rU^+ktBW?U
+Adjective Endings	Grammar Rule	Soft Plural → Genitive ending?	-их	поздний	поздних		синий	синих			BdmBo&u%<w
+Adjective Endings	Grammar Rule	Hard Masculine → Dative ending?	-ому	красивый	красивому		интересный	интересному		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шему)	G3L)IFjO7{
+Adjective Endings	Grammar Rule	Soft Masculine → Dative ending?	-ему	поздний	позднему		синий	синему			miPs|{VrKv
+Adjective Endings	Grammar Rule	Hard Feminine → Dative ending?	-ой	красивый	красивой		интересный	интересной			BDo6Q2$hv,
+Adjective Endings	Grammar Rule	Soft Feminine → Dative ending?	-ей	поздний	поздней		синий	синей			n?CF8^/BaD
+Adjective Endings	Grammar Rule	Hard Neutral → Dative ending?	-ому	красивый	красивому		интересный	интересному			PC-czSuIE)
+Adjective Endings	Grammar Rule	Soft Neutral → Dative ending?	-ему	поздний	позднему		синий	синему			qkx#k(gt/?
+Adjective Endings	Grammar Rule	Hard Plural → Dative ending?	-ым	красивый	красивым		интересный	интересным		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сским)	G|-+HPZN?P
+Adjective Endings	Grammar Rule	Soft Plural → Dative ending?	-им	поздний	поздним		синий	синим			kgUdd1]raS
+Adjective Endings	Grammar Rule	Hard Masculine → Accusative ending?	no change (inanimate) / = Genitive (animate)	красивый	красивый	inanimate	интересный	интересного	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	s{XK0rTZ6p
+Adjective Endings	Grammar Rule	Soft Masculine → Accusative ending?	no change (inanimate) / = Genitive (animate)	поздний	поздний	inanimate	синий	синего	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	DUa/kHtnyL
+Adjective Endings	Grammar Rule	Hard Feminine → Accusative ending?	-ую	красивый	красивую		интересный	интересную			vb&VLWYttX
+Adjective Endings	Grammar Rule	Soft Feminine → Accusative ending?	-юю	поздний	позднюю		синий	синюю			i@jd.-Oz]5
+Adjective Endings	Grammar Rule	Hard Neutral → Accusative ending?	= Nominative	красивый	красивое		интересный	интересное			qYg3@^Q@~U
+Adjective Endings	Grammar Rule	Soft Neutral → Accusative ending?	= Nominative	поздний	по́зднее		синий	си́нее			OT7tky4;XR
+Adjective Endings	Grammar Rule	Hard Plural → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	красивый	красивые	inanimate	интересный	интересных	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	PNLSv3Oz[A
+Adjective Endings	Grammar Rule	Soft Plural → Accusative ending?	= Nominative (inanimate) / = Genitive (animate)	поздний	поздние	inanimate	синий	синих	animate	Animacy: inanimate = Nominative form, animate = Genitive form.	LxV|[^BANR
+Adjective Endings	Grammar Rule	Hard Masculine → Instrumental ending?	-ым	красивый	красивым		интересный	интересным		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сским)	kA[]S1OfHm
+Adjective Endings	Grammar Rule	Soft Masculine → Instrumental ending?	-им	поздний	поздним		синий	синим			BdxZBRe}P~
+Adjective Endings	Grammar Rule	Hard Feminine → Instrumental ending?	-ой	красивый	красивой		интересный	интересной		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (хоро́шей)	c9PytGTMmI
+Adjective Endings	Grammar Rule	Soft Feminine → Instrumental ending?	-ей	поздний	поздней		синий	синей			qT4w)tWTlR
+Adjective Endings	Grammar Rule	Hard Neutral → Instrumental ending?	-ым	красивый	красивым		интересный	интересным			L%)^jg84#4
+Adjective Endings	Grammar Rule	Soft Neutral → Instrumental ending?	-им	поздний	поздним		синий	синим			y_&o>H@Buq
+Adjective Endings	Grammar Rule	Hard Plural → Instrumental ending?	-ыми	красивый	красивыми		интересный	интересными		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (ру́сскими)	Gm)`g;0eTD
+Adjective Endings	Grammar Rule	Soft Plural → Instrumental ending?	-ими	поздний	поздними		синий	синими			B+fAk]<?s,
+Adjective Endings	Grammar Rule	Hard Masculine → Prepositional ending?	-ом	красивый	красивом		интересный	интересном		After ж, ш, ч, щ, ц an unstressed -о- in the ending becomes -е-. (о хоро́шем)	J<g|0[n3An
+Adjective Endings	Grammar Rule	Soft Masculine → Prepositional ending?	-ем	поздний	позднем		синий	синем			uRsbz11-[H
+Adjective Endings	Grammar Rule	Hard Feminine → Prepositional ending?	-ой	красивый	красивой		интересный	интересной			Ki6vnM^Ed<
+Adjective Endings	Grammar Rule	Soft Feminine → Prepositional ending?	-ей	поздний	поздней		синий	синей			FM$W@#dt+s
+Adjective Endings	Grammar Rule	Hard Neutral → Prepositional ending?	-ом	красивый	красивом		интересный	интересном			uIWdOfIe{@
+Adjective Endings	Grammar Rule	Soft Neutral → Prepositional ending?	-ем	поздний	позднем		синий	синем			O.yxvp[X%l
+Adjective Endings	Grammar Rule	Hard Plural → Prepositional ending?	-ых	красивый	красивых		интересный	интересных		Spelling rule: after к, г, х, ж, ш, ч, щ write -и, never -ы. (о ру́сских)	fy&_po^>:.
+Adjective Endings	Grammar Rule	Soft Plural → Prepositional ending?	-их	поздний	поздних		синий	синих			C=e<9R{.Z(
+Particles	Grammar Rule	Indefinite: a specific person/thing you can't or won't name (some-) → suffix?	-то	кто	кто-то		что	что-то		Кто́-то звони́л = Someone called (a particular person, identity unknown). Contrast -нибудь = any-.	q}T-r(*L:4
+Particles	Grammar Rule	Indefinite: any one at all, it doesn't matter which (any-) → suffix?	-нибудь	кто	кто-нибудь		где	где-нибудь		Mostly in questions, requests and the future: Позвони́ кому́-нибудь = Call anyone. Contrast -то = some-.	G<Y*8$L2Hf
+Particles	Grammar Rule	Soften a command into a friendly nudge (go on / just) → particle?	-ка	скажи	скажи-ка	сказа́ть	подожди	подожди-ка	подожда́ть	Attaches to an imperative. Colloquial: Скажи́-ка = Go on, tell me.	P2V[L~(uJ)
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → я ending?	-ю	делать	делаю		читать	читаю		-у after a consonant stem (писа́ть → пишу́)	BlG?NE!ypY
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → ты ending?	-ешь	делать	делаешь		читать	читаешь		-ёшь when the ending is stressed (нести́ → несёшь)	iKHOR{tj4X
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → он / она́ / оно́ ending?	-ет	делать	делает		читать	читает			c>F)wQU~mx
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → мы ending?	-ем	делать	делаем		читать	читаем			GjJHuHpF}2
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → вы ending?	-ете	делать	делаете		читать	читаете			B*<UVAC*^^
+Verb Endings	Grammar Rule	Present Tense: First conjugation (ends in -ать / -ять) → они́ ending?	-ют	делать	делают		читать	читают		-ут after a consonant stem (писа́ть → пи́шут)	iii=V|y3%/
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → я ending?	-ю	говорить	говорю		смотреть	смотрю		-у after ж / ш / ч / щ (слы́шать → слы́шу); the stem can change in the я form only (люби́ть → люблю́)	x&@.><R^^E
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → ты ending?	-ишь	говорить	говоришь		смотреть	смотришь			e4^xN5:g<=
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → он / она́ / оно́ ending?	-ит	говорить	говорит		смотреть	смотрит			lah%,YStcC
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → мы ending?	-им	говорить	говорим		смотреть	смотрим			l^d+(-W%}K
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → вы ending?	-ите	говорить	говорите		смотреть	смотрите			ht;rR61`>-
+Verb Endings	Grammar Rule	Present Tense: Second conjugation (ends in -ить / -еть) → они́ ending?	-ят	говорить	говорят		смотреть	смотрят		-ат after ж / ш / ч / щ (слы́шать → слы́шат)	CL1QcodG<(
+Verb Endings	Grammar Rule	Past Tense → Masculine (он) ending?	-л	делать	делал		читать	читал		consonant-stem verbs drop -л (мочь → мог, нести́ → нёс)	E7X|;KDzsN
+Verb Endings	Grammar Rule	Past Tense → Feminine (она́) ending?	-ла	делать	делала		читать	читала			t/~`!hM=_#
+Verb Endings	Grammar Rule	Past Tense → Neutral (оно́) ending?	-ло	делать	делало		читать	читало			kq7+EMR*/Q
+Verb Endings	Grammar Rule	Past Tense → Plural (они́) ending?	-ли	делать	делали		читать	читали			B(ap@N@~g5
+Verb Endings	Grammar Rule	Imperative: stem ends in a vowel → ты ending?	-й	делать	делай		читать	читай			ijb*lx,JLN
+Verb Endings	Grammar Rule	Imperative: stem ends in a consonant, ending stressed → ты ending?	-и	говорить	говори		смотреть	смотри			Lb!g#7MJPw
+Verb Endings	Grammar Rule	Imperative: stem ends in a consonant, stem stressed → ты ending?	-ь	готовить	готовь		верить	верь			y,%0ga<Wz/
+Verb Endings	Grammar Rule	Imperative → вы ending?	ты form + -те	делать	делайте		говорить	говорите			q9+jln<cSp
+Verb Endings	Grammar Rule	Reflexive: after a consonant → ending?	-ся	учит	учится		учил	учился		infinitive: учи́ть → учи́ться	I*P>7Hv:Cw
+Verb Endings	Grammar Rule	Reflexive: after a vowel → ending?	-сь	учила	училась		учили	учились			P:4KSlKV})
+Verb Endings	Grammar Rule	Future Tense: imperfective verb → я form?	бу́ду + infinitive	делать	буду делать		говорить	буду говорить		бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут + infinitive	d;Y)dbH*^7
+Verb Endings	Grammar Rule	Future Tense: perfective verb → я ending?	-ю (same endings as the present tense)	сделать	сделаю		посмотреть	посмотрю		perfective verbs have no present tense; their present-tense forms mean the future	ED2/2]]1j~

@@ -52,18 +52,8 @@ TABLE_SUBDECKS = {
     "Singular Noun Endings": "a. Singular Noun Endings",
     "Plural Noun Endings": "b. Plural Noun Endings",
     "Adjective Endings": "c. Adjective Endings",
-    "Personal Pronouns": "d. Personal Pronouns",
-    "Particles": "e. Particles",
-    "Verb Endings": "f. Verb Endings",
-}
-
-PARTS_OF_SPEECH = {
-    "a. Singular Noun Endings": "Nouns",
-    "b. Plural Noun Endings": "Nouns",
-    "c. Adjective Endings": "Adjectives",
-    "d. Personal Pronouns": "Pronouns",
-    "e. Particles": "Particles",
-    "f. Verb Endings": "Verbs",
+    "Particles": "d. Particles",
+    "Verb Endings": "e. Verb Endings",
 }
 
 _GENDER_COLOURS = {
@@ -150,14 +140,13 @@ _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@CASES@@", _CASES_JSON)
 _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@GENDERS@@", _GENDERS_JSON)
 _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@TENSES@@", _TENSES_JSON)
 
-_PARTS_JSON = "{" + ",".join(f'"{k}":"{v}"' for k, v in PARTS_OF_SPEECH.items()) + "}"
 _HEADER_HTML = '<div id="path"></div>\n<div id="deck">{{Deck}}</div>\n'
 _HEADER_SCRIPT = (
     "<script>(function () {\n"
     "  var deck = document.getElementById('deck');\n"
     "  var parts = deck.innerText.split('::');\n"
-    f"  var pos = {_PARTS_JSON}[parts[parts.length - 1]];\n"
-    "  deck.innerHTML = 'Russian Grammar' + (pos ? ' - ' + pos : '');\n"
+    "  var leaf = parts[parts.length - 1].replace(/^[a-z]\\. /, '');\n"
+    "  deck.innerHTML = 'Russian Grammar' + (leaf ? ' - ' + leaf : '');\n"
     "  document.getElementById('path').innerHTML = parts.join(' > ');\n"
     "})();</script>\n"
 )
@@ -258,10 +247,13 @@ class GrammarRow:
     target: str
     examples: tuple[Example, Example]
     notes: str
+    pinned_guid: str = ""
 
     @property
     def guid(self) -> str:
-        return guid_for_row(strip_stress(self.front), GUID_NAMESPACE)
+        return self.pinned_guid or guid_for_row(
+            strip_stress(self.front), GUID_NAMESPACE
+        )
 
     @property
     def deck(self) -> str:
@@ -277,7 +269,8 @@ class SourceError(Exception):
 
 
 def parse_rows(path: str | os.PathLike = DATA_PATH) -> list[GrammarRow]:
-    """Parse the TSV, rejecting unknown tables, blank targets and duplicate fronts."""
+    """Parse the TSV, rejecting unknown tables, blank targets, duplicate GUIDs
+    and fronts repeated within a table."""
     with open(path, encoding="utf-8", newline="") as fh:
         reader = csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE)
         rows = [
@@ -301,10 +294,12 @@ def parse_rows(path: str | os.PathLike = DATA_PATH) -> list[GrammarRow]:
                     ),
                 ),
                 notes=r["Notes"],
+                pinned_guid=r.get("GUID") or "",
             )
             for r in reader
         ]
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
+    guids: set[str] = set()
     for row in rows:
         if row.table not in TABLE_SUBDECKS:
             raise SourceError(f"unknown table {row.table!r} for {row.front!r}")
@@ -313,9 +308,12 @@ def parse_rows(path: str | os.PathLike = DATA_PATH) -> list[GrammarRow]:
         for example in row.examples:
             if not example.base.strip() or not example.form.strip():
                 raise SourceError(f"blank example for {row.front!r}")
-        if row.front in seen:
+        if row.guid in guids:
+            raise SourceError(f"duplicate guid: {row.guid!r}")
+        guids.add(row.guid)
+        if (row.table, row.front) in seen:
             raise SourceError(f"duplicate front: {row.front!r}")
-        seen.add(row.front)
+        seen.add((row.table, row.front))
     return rows
 
 

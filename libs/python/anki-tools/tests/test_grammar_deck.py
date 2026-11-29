@@ -5,9 +5,12 @@ import re
 import pytest
 from anki.collection import Collection
 
+from anki_tools.anki_identity import guid_for_row
+from anki_tools.audio_naming import strip_stress
 from anki_tools.grammar_deck import (
     DATA_PATH,
     DECK_ROOT,
+    GUID_NAMESPACE,
     NOTE_TYPE_ID,
     TABLE_SUBDECKS,
     SourceError,
@@ -21,7 +24,6 @@ EXPECTED_COUNTS = {
     "Singular Noun Endings": 36,
     "Plural Noun Endings": 24,
     "Adjective Endings": 48,
-    "Personal Pronouns": 42,
     "Particles": 3,
     "Verb Endings": 24,
 }
@@ -55,15 +57,36 @@ def test_source_covers_every_table_cell():
 
 
 def test_corrected_neutral_instrumental_endings():
-    by_front = {row.front: row.target for row in parse_rows()}
-    assert by_front["Singular Nouns: Neutral Hard (-о) → Instrumental ending?"] == "-ом"
-    assert by_front["Singular Nouns: Neutral Soft (-е) → Instrumental ending?"] == "-ем"
+    by_front = {(row.table, row.front): row.target for row in parse_rows()}
+    table = "Singular Noun Endings"
+    assert by_front[(table, "Neutral Hard (-о) → Instrumental ending?")] == "-ом"
+    assert by_front[(table, "Neutral Soft (-е) → Instrumental ending?")] == "-ем"
 
 
-def test_pronoun_answers_match_table():
-    by_front = {row.front: row.target for row in parse_rows()}
-    assert by_front["Pronoun: 'She' (Она́) → Instrumental?"] == "ей (ней)"
-    assert by_front["Pronoun: 'He / It' (Он / Оно́) → Prepositional?"] == "нём"
+LEGACY_PREFIXES = {
+    "Singular Noun Endings": "Singular Nouns: ",
+    "Plural Noun Endings": "Plural Nouns: ",
+    "Adjective Endings": "Adjectives: ",
+}
+
+
+def test_fronts_drop_the_category_and_keep_their_guids():
+    for row in parse_rows():
+        prefix = LEGACY_PREFIXES.get(row.table, "")
+        assert not row.front.startswith(("Singular", "Plural Nouns", "Adjectives"))
+        legacy = strip_stress(prefix + row.front)
+        assert row.guid == guid_for_row(legacy, GUID_NAMESPACE)
+
+
+def test_no_pronoun_grammar_deck():
+    assert "Personal Pronouns" not in TABLE_SUBDECKS
+    assert list(TABLE_SUBDECKS.values()) == [
+        "a. Singular Noun Endings",
+        "b. Plural Noun Endings",
+        "c. Adjective Endings",
+        "d. Particles",
+        "e. Verb Endings",
+    ]
 
 
 def test_example_words_are_russian():
@@ -123,7 +146,7 @@ def test_noun_example_forms_match_the_deck_columns():
     }
     checked = 0
     for row in parse_rows():
-        number = row.front.split(" ", 1)[0]
+        number = row.table.split(" ", 1)[0]
         case = re.search(r"→ (\w+)", row.front).group(1)
         column = columns.get((number, case))
         if column is None:
@@ -152,7 +175,7 @@ def test_rejects_duplicate_front(tmp_path):
 def test_apply_builds_decks_and_is_idempotent(col):
     rows = parse_rows()
     first = apply_rows(col, rows)
-    assert (first.added, first.updated, first.unchanged) == (177, 0, 0)
+    assert (first.added, first.updated, first.unchanged) == (135, 0, 0)
     for table, subdeck in TABLE_SUBDECKS.items():
         deck_id = col.decks.id_for_name(f"{DECK_ROOT}::{subdeck}")
         assert len(col.decks.cids(deck_id)) == EXPECTED_COUNTS[table]
@@ -160,8 +183,8 @@ def test_apply_builds_decks_and_is_idempotent(col):
     assert all(card.type == 0 for card in map(col.get_card, col.find_cards("")))
 
     second = apply_rows(col, rows)
-    assert (second.added, second.updated, second.unchanged) == (0, 0, 177)
-    assert col.note_count() == 177
+    assert (second.added, second.updated, second.unchanged) == (0, 0, 135)
+    assert col.note_count() == 135
 
 
 def test_apply_updates_changed_field_without_new_note(col):
@@ -170,7 +193,7 @@ def test_apply_updates_changed_field_without_new_note(col):
     changed = [dataclasses.replace(rows[0], notes="edited")]
     result = apply_rows(col, changed + rows[1:])
     assert (result.added, result.updated) == (0, 1)
-    assert col.note_count() == 177
+    assert col.note_count() == 135
 
 
 def test_examples_form_one_aligned_grid_and_cards_are_coloured():
@@ -183,5 +206,6 @@ def test_examples_form_one_aligned_grid_and_cards_are_coloured():
         assert template.count("<script>") == 2
         assert template.startswith('<div id="path"></div>')
         assert "'Russian Grammar'" in template
+        assert "replace(/^[a-z]\\. /, '')" in template
         assert "root.dataset.coloured" in template
         assert "RegExp('\\\\b('" in template
