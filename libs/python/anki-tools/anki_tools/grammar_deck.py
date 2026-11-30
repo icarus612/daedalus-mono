@@ -8,6 +8,7 @@ updates them in place and never touches their scheduling.
 
 import argparse
 import csv
+import json
 import os
 import time
 from dataclasses import dataclass
@@ -54,6 +55,13 @@ TABLE_SUBDECKS = {
     "Adjective Endings": "c. Adjective Endings",
     "Particles": "d. Particles",
     "Verb Endings": "e. Verb Endings",
+}
+SUBTITLES = {
+    "Singular Noun Endings": "Singular Nouns",
+    "Plural Noun Endings": "Plural Nouns",
+    "Adjective Endings": "Adjectives",
+    "Particles": "Particles",
+    "Verb Endings": "Verbs",
 }
 
 _GENDER_COLOURS = {
@@ -140,16 +148,20 @@ _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@CASES@@", _CASES_JSON)
 _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@GENDERS@@", _GENDERS_JSON)
 _COLOUR_SCRIPT = _COLOUR_SCRIPT.replace("@@TENSES@@", _TENSES_JSON)
 
-_HEADER_HTML = '<div id="path"></div>\n<div id="deck">{{Deck}}</div>\n'
+_HEADER_HTML = (
+    '<div id="path"></div>\n<div id="deck">Russian - Grammar</div>\n'
+    '<div id="subtitle">{{Deck}}</div>\n'
+)
 _HEADER_SCRIPT = (
     "<script>(function () {\n"
-    "  var deck = document.getElementById('deck');\n"
-    "  var parts = deck.innerText.split('::');\n"
+    "  var sub = document.getElementById('subtitle');\n"
+    "  var parts = sub.innerText.split('::');\n"
     "  var leaf = parts[parts.length - 1].replace(/^[a-z]\\. /, '');\n"
-    "  deck.innerHTML = 'Russian Grammar' + (leaf ? ' - ' + leaf : '');\n"
+    "  var names = @@SUBTITLES@@;\n"
+    "  sub.innerHTML = names[leaf] || leaf;\n"
     "  document.getElementById('path').innerHTML = parts.join(' > ');\n"
     "})();</script>\n"
-)
+).replace("@@SUBTITLES@@", json.dumps(SUBTITLES, ensure_ascii=False))
 
 QFMT = (
     _HEADER_HTML + '<div class="g-card">\n'
@@ -187,8 +199,10 @@ def _grammar_colour_css() -> str:
 CSS = """.card { font-family: arial; font-size: 22px; text-align: center;
   color: black; background-color: white; }
 #path { color: #605C8B; font-size: .9rem; text-align: left; }
-#deck { text-align: center; font-weight: bold; padding-bottom: 10px;
-  margin-top: 20px; margin-bottom: 8px; border-bottom: 1px solid #555; }
+#deck { text-align: center; font-weight: bold; margin-top: 20px; }
+#subtitle { text-align: center; font-size: 18px; color: #555; padding: 4px 0 10px;
+  margin-bottom: 8px; border-bottom: 1px solid #555; }
+.nightMode #subtitle { color: #bbb; }
 .front { margin-top: 8px; }
 .target { font-size: 34px; font-weight: bold; margin: 12px 0; }
 .example { font-size: min(22px, 5vw); color: black; display: grid;

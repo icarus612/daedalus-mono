@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29 — anki-tools: grammar cards titled "Russian - Grammar" with the subdeck beneath
+
+- The grammar card header is now `Russian - Grammar`, with the subdeck on its own line under it, minus "Endings": Singular Nouns, Plural Nouns, Adjectives, Particles, Verbs (`grammar_deck.SUBTITLES`). Deck names are unchanged.
+
 ## 2026-11-29 — anki-tools: cues only where immutable words are involved
 
 - A look-alike pair needs a cue only when at least one word is immutable and the pair is not a noun/verb/adjective/adverb crossover (`collisions.pair_separator`: `mutable`, `crossover`, `header`, `none`). 80 cues from the earlier sweep that sat only in mutable or crossover groups were removed; апельсин / оранжевый keep theirs.

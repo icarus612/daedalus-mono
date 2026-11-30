@@ -205,7 +205,9 @@ def test_examples_form_one_aligned_grid_and_cards_are_coloured():
     for template in (grammar_deck.QFMT, grammar_deck.AFMT):
         assert template.count("<script>") == 2
         assert template.startswith('<div id="path"></div>')
-        assert "'Russian Grammar'" in template
+        assert '<div id="deck">Russian - Grammar</div>' in template
+        assert '<div id="subtitle">{{Deck}}</div>' in template
+        assert '"Singular Noun Endings": "Singular Nouns"' in template
         assert "replace(/^[a-z]\\. /, '')" in template
         assert "root.dataset.coloured" in template
         assert "RegExp('\\\\b('" in template
