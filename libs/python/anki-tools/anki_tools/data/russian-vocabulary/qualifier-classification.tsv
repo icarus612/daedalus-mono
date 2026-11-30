@@ -254,9 +254,9 @@ mutable	Russian - Mutable Nouns (Ellis Version)	время	oEK?JeFGr4	English Di
 mutable	Russian - Mutable Nouns (Ellis Version)	день	cR3~4;5nD(	English Distinction	noun	whole word	drop-header-duplicate	day	A calendar unit		repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	секунда	c!zk%z1@p8	Translation	the unit of time	whole word	move-to-distinction	second	the unit of time		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	секунда	c!zk%z1@p8	English Distinction	the unit of time	whole word	drop-duplicate	second	the unit of time		restates the Translation	
-mutable	Russian - Mutable Nouns (Ellis Version)	утро	zuiL<.J{Qv	English Distinction	noun	whole word	drop-header-duplicate	morning	Start of the day		repeats the deck header	
-mutable	Russian - Mutable Nouns (Ellis Version)	вечер	P7zN8Bi^G	English Distinction	noun	whole word	drop-header-duplicate	evening	Time of day		repeats the deck header	
-mutable	Russian - Mutable Nouns (Ellis Version)	ночь	Ho`0MH%ae]	English Distinction	noun	whole word	drop-header-duplicate	night	Dark hours		repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	утро	zuiL<.J{Qv	English Distinction	noun	whole word	drop-header-duplicate	(the) morning			repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	вечер	P7zN8Bi^G	English Distinction	noun	whole word	drop-header-duplicate	(the) evening			repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	ночь	Ho`0MH%ae]	English Distinction	noun	whole word	drop-header-duplicate	(the) night			repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	век	z#E?casN`o	Translation	an era	sense 2 of 2	move-to-distinction	century<br>age	An era		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	век	z#E?casN`o	English Distinction	an era	whole word	keep	century<br>age	An era		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	люди	Hku+&?OHxO	Translation	persons, individuals	whole word	move-to-distinction	people	persons, individuals	plural of челове́к	single sense; qualifies the whole word	
@@ -277,7 +277,7 @@ mutable	Russian - Mutable Nouns (Ellis Version)	кошка	P,~]:>l,xt	Translatio
 mutable	Russian - Mutable Nouns (Ellis Version)	кошка	P,~]:>l,xt	English Distinction	female	whole word	drop-duplicate	cat	female		restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	кот	DBJb:P%@2c	Translation	male	sense 1 of 2	move-to-distinction	cat / tomcat	Male		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	кот	DBJb:P%@2c	English Distinction	male	whole word	keep	cat / tomcat	Male		separates a collision	
-mutable	Russian - Mutable Nouns (Ellis Version)	муха	K(1nfkMudW	Translation	the insect	whole word	move-to-distinction	fly	the insect		single sense; qualifies the whole word	
+mutable	Russian - Mutable Nouns (Ellis Version)	муха	K(1nfkMudW	Translation	the insect	whole word	move-to-distinction	(a) fly	the insect		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	стекло	COrNU{Yy:!	Translation	material	whole word	move-to-distinction	glass	material		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	стекло	COrNU{Yy:!	English Distinction	material	whole word	drop-duplicate	glass	material		restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	лампа	eU);(&{@z.	Translation	a free-standing lamp	whole word	move-to-distinction	lamp	a free-standing lamp		single sense; qualifies the whole word	
@@ -300,8 +300,8 @@ mutable	Russian - Mutable Nouns (Ellis Version)	отель	u|E*(h{MBm	Translatio
 mutable	Russian - Mutable Nouns (Ellis Version)	отель	u|E*(h{MBm	English Distinction	borrowed term, usually upscale/international	whole word	drop-duplicate	hotel	borrowed term, usually upscale/international		restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	банк	N0/R;dq6v/	Translation	the financial one	whole word	move-to-distinction	bank	the financial one		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	банк	N0/R;dq6v/	English Distinction	the financial one	whole word	drop-duplicate	bank	the financial one		restates the Translation	
-mutable	Russian - Mutable Nouns (Ellis Version)	остановка	QvHcp7o%~.	Translation	bus/tram	whole word	move-to-distinction	stop	The place or the pause		single sense; qualifies the whole word	
-mutable	Russian - Mutable Nouns (Ellis Version)	остановка	QvHcp7o%~.	English Distinction	a bus stop (noun)	whole word	drop-header-duplicate	stop	The place or the pause		repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	остановка	QvHcp7o%~.	Translation	bus/tram	whole word	move-to-distinction	(a) stop			single sense; qualifies the whole word	
+mutable	Russian - Mutable Nouns (Ellis Version)	остановка	QvHcp7o%~.	English Distinction	a bus stop (noun)	whole word	drop-header-duplicate	(a) stop			repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	продукт	M%lI924V>5	Translation	plural	sense 2 of 2	move-to-distinction	product / groceries	Food items		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	продукт	M%lI924V>5	English Distinction	plural	whole word	keep	product / groceries	Food items		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	морковь	IAZ1j:FZp	Translation	s	whole word	keep	carrot(s)		collective: морко́вь = carrots (одна́ морко́вка = one carrot)	grammar marker	
@@ -322,7 +322,7 @@ mutable	Russian - Mutable Nouns (Ellis Version)	возраст	gR{ySHdq8v	Englis
 mutable	Russian - Mutable Nouns (Ellis Version)	разум	m?d|iefmc/	Translation	the faculty of reason	whole word	move-to-distinction	reason	the faculty of reason		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	разум	m?d|iefmc/	English Distinction	the faculty of reason	whole word	drop-duplicate	reason	the faculty of reason		restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	правда (noun)	OMBx{Do|O@	Russian Distinction	noun	whole word	keep	truth / justice	what really happened; moral rightness		shares the bare headword with правда (adverb)	
-mutable	Russian - Mutable Nouns (Ellis Version)	ложь	GtW8G}j79c	English Distinction	an untruth (noun)	whole word	drop-header-duplicate	lie	an untruth		header label removed; remainder kept	
+mutable	Russian - Mutable Nouns (Ellis Version)	ложь	GtW8G}j79c	English Distinction	an untruth (noun)	whole word	drop-header-duplicate	(a) lie	an untruth		header label removed; remainder kept	
 mutable	Russian - Mutable Nouns (Ellis Version)	секрет	J@Fo~F9z!7	Translation	a kept secret	whole word	move-to-distinction	secret	Kept from others		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	секрет	J@Fo~F9z!7	English Distinction	something deliberately kept from others	whole word	keep	secret	Kept from others		separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	тайна	ljs_A[jqe/	Translation	a mystery	whole word	move-to-distinction	mystery / secret	Unexplained		covers every sense; qualifies the whole word	
@@ -399,7 +399,7 @@ mutable	Russian - Mutable Nouns (Ellis Version)	фильм	xwK6UrJVp3	English Di
 mutable	Russian - Mutable Nouns (Ellis Version)	управляющий	C5D!D#AQDa	Translation	the one in charge, an administrator	whole word	move-to-distinction	manager	the one in charge, an administrator	declines like an adjective	single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	управляющий	C5D!D#AQDa	English Distinction	the one in charge, an administrator	whole word	drop-duplicate	manager	the one in charge, an administrator	declines like an adjective	restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	свидание	eaUnf#PI}F	English Distinction	romantic	whole word	keep	date / meeting	romantic	пойти́ на свида́ние = to go on a date	separates a collision	
-mutable	Russian - Mutable Nouns (Ellis Version)	лето	v0HP(~Wnt5	English Distinction	noun	whole word	drop-header-duplicate	summer	Warm season	ле́том = in summer (adverb)	repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	лето	v0HP(~Wnt5	English Distinction	noun	whole word	drop-header-duplicate	(the) summer		ле́том = in summer (adverb)	repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	шанс	yD.p4/&?H+	Translation	an opportunity	whole word	move-to-distinction	chance	an opportunity		single sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	шанс	yD.p4/&?H+	English Distinction	an opportunity	whole word	drop-duplicate	chance	an opportunity		restates the Translation	
 mutable	Russian - Mutable Nouns (Ellis Version)	офис	sT1GciQmO|	Translation	a workplace	whole word	move-to-distinction	office	a workplace		single sense; qualifies the whole word	
@@ -422,8 +422,8 @@ mutable	Russian - Mutable Verbs (Ellis Version)	смотреть	B!0ovh*&~;	Engl
 mutable	Russian - Mutable Verbs (Ellis Version)	сидеть	h~Yx2[R>ie	Translation	be seated	whole word	move-to-distinction	sit	State	по- perfective = do for a little while	single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	брать	I(p0@s*+v~	English Distinction	take hold of	whole word	keep	take	take hold of	suppletive pair; perfective взять: возьму́, возьмёшь	separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	любить	eEE{#p$j%x	English Distinction	you do the liking	whole word	keep	to love / to like	you do the liking		serves no pair (covered)	
-mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	Translation	be lying down	whole word	move-to-distinction	lie	be lying down	по- perfective = do for a little while	single sense; qualifies the whole word	
-mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	English Distinction	be lying down	whole word	drop-duplicate	lie	be lying down	по- perfective = do for a little while	restates the Translation	
+mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	Translation	be lying down	whole word	move-to-distinction	(to) lie	be lying down	по- perfective = do for a little while	single sense; qualifies the whole word	
+mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	English Distinction	be lying down	whole word	drop-duplicate	(to) lie	be lying down	по- perfective = do for a little while	restates the Translation	
 mutable	Russian - Mutable Verbs (Ellis Version)	стоять	jB2If%r+,g	Translation	be standing	whole word	move-to-distinction	stand	State	по- perfective = do for a little while	single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	приходить	>8{C)c+:O	Translation	on foot	whole word	move-to-distinction	come / arrive	on foot		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	приходить	>8{C)c+:O	English Distinction	on foot	whole word	keep	come / arrive	on foot		separates a collision	
@@ -469,21 +469,21 @@ mutable	Russian - Mutable Verbs (Ellis Version)	собираться	GBiTp(PMx~	
 mutable	Russian - Mutable Verbs (Ellis Version)	собираться	GBiTp(PMx~	English Distinction	assemble; intend to	whole word	keep	gather<br>intend to	Assemble	собира́ться + infinitive = plan/intend to	separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	готовиться	HuiWUHcV4|	Translation	oneself	whole word	move-to-distinction	prepare	get yourself ready		single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	готовиться	HuiWUHcV4|	English Distinction	get yourself ready	whole word	keep	prepare	get yourself ready		serves no pair (covered)	
-mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	Translation	direct words to someone	sense 2 of 3	keep-inline	turn to / address (direct words to someone)<br>treat (behave towards)	Seeking a person out; conduct, not medicine		qualifies one sense of several	
-mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	Translation	behave towards	sense 3 of 3	keep-inline	turn to / address (direct words to someone)<br>treat (behave towards)	Seeking a person out; conduct, not medicine		qualifies one sense of several	
-mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	English Distinction	turn to, or behave towards	whole word	drop-duplicate	turn to / address (direct words to someone)<br>treat (behave towards)	Seeking a person out; conduct, not medicine		restates the Translation	
+mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	Translation	direct words to someone	sense 2 of 3	keep-inline	turn to / address (direct words to someone)<br>treat (behave towards)			qualifies one sense of several	
+mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	Translation	behave towards	sense 3 of 3	keep-inline	turn to / address (direct words to someone)<br>treat (behave towards)			qualifies one sense of several	
+mutable	Russian - Mutable Verbs (Ellis Version)	обращаться	KU,@0*-i6v	English Distinction	turn to, or behave towards	whole word	drop-duplicate	turn to / address (direct words to someone)<br>treat (behave towards)			restates the Translation	
 mutable	Russian - Mutable Verbs (Ellis Version)	сдавать	L+Bj}PEyHQ	Translation	exam	sense 1 of 3	move-to-distinction	take / pass / hand in	submit for assessment	сдава́ть экза́мен = take; сдать экза́мен = pass	separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	сдавать	L+Bj}PEyHQ	Translation	exam	sense 2 of 3	move-to-distinction	take / pass / hand in	submit for assessment	сдава́ть экза́мен = take; сдать экза́мен = pass	separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	сдавать	L+Bj}PEyHQ	English Distinction	an exam; hand in	whole word	keep	take / pass / hand in	submit for assessment	сдава́ть экза́мен = take; сдать экза́мен = pass	separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	Translation	tell lies	whole word	move-to-distinction	lie	tell untruths		single sense; qualifies the whole word	
-mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	English Distinction	tell untruths	whole word	keep	lie	tell untruths		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	проверять	M9C8]gVO[	English Distinction	verify (verb)	whole word	drop-header-duplicate	check / verify	Looking something over		repeats the deck header	
+mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	Translation	tell lies	whole word	move-to-distinction	(to) lie	tell untruths		single sense; qualifies the whole word	
+mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	English Distinction	tell untruths	whole word	keep	(to) lie	tell untruths		separates a collision	
+mutable	Russian - Mutable Verbs (Ellis Version)	проверять	M9C8]gVO[	English Distinction	verify (verb)	whole word	drop-header-duplicate	check / verify			repeats the deck header	
 mutable	Russian - Mutable Verbs (Ellis Version)	наблюдать	e>!OQ6Y41A	Translation	study attentively	whole word	move-to-distinction	observe / watch	study attentively		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	наблюдать	e>!OQ6Y41A	English Distinction	study attentively	whole word	keep	observe / watch	study attentively		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	Translation	phone	sense 1 of 2	keep-inline	call (phone) / ring	Dialing up, or a bell sounding		qualifies one sense of several	
-mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	English Distinction	by phone	whole word	drop-duplicate	call (phone) / ring	Dialing up, or a bell sounding		restates the Translation	
-mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	Translation	something/someone	whole word	move-to-distinction	stop	stop something else		single sense; qualifies the whole word	
-mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	English Distinction	stop something else	whole word	keep	stop	stop something else		separates a collision	
+mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	Translation	phone	sense 1 of 2	keep-inline	call (phone) / ring			qualifies one sense of several	
+mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	English Distinction	by phone	whole word	drop-duplicate	call (phone) / ring			restates the Translation	
+mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	Translation	something/someone	whole word	move-to-distinction	(to) stop	stop something else		single sense; qualifies the whole word	
+mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	English Distinction	stop something else	whole word	keep	(to) stop	stop something else		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	останавливаться	h!Lw,@7o)&	Translation	at a place	sense 2 of 2	keep-inline	stop / stay (at a place)	come to a halt, or lodge		attaches by position to the last synonym; may cover all senses	
 mutable	Russian - Mutable Verbs (Ellis Version)	останавливаться	h!Lw,@7o)&	English Distinction	come to a halt, or lodge	whole word	keep	stop / stay (at a place)	come to a halt, or lodge		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	ехать	upa@NcF;x7	Translation	by vehicle, one direction	whole word	move-to-distinction	to go / ride / drive / travel	by vehicle, one way	unidirectional (cf. multidirectional е́здить, already in this deck)	covers every sense; qualifies the whole word	
@@ -536,7 +536,7 @@ mutable	Russian - Mutable Adjectives (Ellis Version)	уродливый	HYh#l(oy
 mutable	Russian - Mutable Adjectives (Ellis Version)	ужасный	q=+LVzUX,2	Translation	dreadful	whole word	move-to-distinction	terrible / awful	Bad quality		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Adjectives (Ellis Version)	ужасный	q=+LVzUX,2	English Distinction	very bad in quality	whole word	keep	terrible / awful	Bad quality		separates a collision	
 mutable	Russian - Mutable Adjectives (Ellis Version)	правильный	d&<AjYz@C1	English Distinction	correct	whole word	keep	correct / right	Not wrong		separates a collision	
-mutable	Russian - Mutable Adjectives (Ellis Version)	холодный	z88_zd8ycK	English Distinction	adj.	whole word	drop-header-duplicate	cold	Of a thing or person		repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	холодный	z88_zd8ycK	English Distinction	adj.	whole word	drop-header-duplicate	cold			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	тёплый	La7ni|,i1&	English Distinction	adj.	whole word	drop-header-duplicate	warm			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	жаркий	j.B;]84Noy	Translation	weather	whole word	move-to-distinction	hot	weather	weather/climate; горя́чий = hot to the touch	single sense; qualifies the whole word	
 mutable	Russian - Mutable Adjectives (Ellis Version)	жаркий	j.B;]84Noy	English Distinction	adj. (weather)	whole word	drop-header-duplicate	hot	weather	weather/climate; горя́чий = hot to the touch	repeats the deck header	
@@ -558,19 +558,19 @@ mutable	Russian - Mutable Adjectives (Ellis Version)	первый (adjective)	fX
 mutable	Russian - Mutable Adjectives (Ellis Version)	последний	oD>R/4BpU7	English Distinction	final in a series	whole word	keep	last	final in a series	soft-stem adjective	separates a collision	
 mutable	Russian - Mutable Adjectives (Ellis Version)	ранний	t%Jr,(_>[i	English Distinction	adj.	whole word	drop-header-duplicate	early			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	поздний	rZq#0FcSXd	English Distinction	adj.	whole word	drop-header-duplicate	late			repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	утренний	AS7|2:oes%	Translation	adj.	whole word	drop-header-duplicate	morning	Of the day's start		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	утренний	AS7|2:oes%	English Distinction	adj.	whole word	drop-header-duplicate	morning	Of the day's start		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	вечерний	ePI:v6UT|a	Translation	adj.	whole word	drop-header-duplicate	evening	Of that time of day		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	вечерний	ePI:v6UT|a	English Distinction	adj.	whole word	drop-header-duplicate	evening	Of that time of day		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	ночной	q+TRMxfoC)	Translation	adj.	whole word	drop-header-duplicate	night	Of the dark hours		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	ночной	q+TRMxfoC)	English Distinction	adj.	whole word	drop-header-duplicate	night	Of the dark hours		repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	утренний	AS7|2:oes%	Translation	adj.	whole word	drop-header-duplicate	morning			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	утренний	AS7|2:oes%	English Distinction	adj.	whole word	drop-header-duplicate	morning			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	вечерний	ePI:v6UT|a	Translation	adj.	whole word	drop-header-duplicate	evening			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	вечерний	ePI:v6UT|a	English Distinction	adj.	whole word	drop-header-duplicate	evening			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	ночной	q+TRMxfoC)	Translation	adj.	whole word	drop-header-duplicate	night			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	ночной	q+TRMxfoC)	English Distinction	adj.	whole word	drop-header-duplicate	night			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	дневной	r9LIsj&Oek	Translation	adj.	whole word	drop-header-duplicate	day / daytime			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	дневной	r9LIsj&Oek	English Distinction	adj.	whole word	drop-header-duplicate	day / daytime			repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	зимний	v*,z3]8heq	Translation	adj.	whole word	drop-header-duplicate	winter	Of the cold season		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	весенний	u%7Qqq70DC	Translation	adj.	whole word	drop-header-duplicate	spring	Of the thaw season		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	летний	ib^gB#Iik6	Translation	adj.	whole word	drop-header-duplicate	summer	Of the warm season		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	летний	ib^gB#Iik6	English Distinction	adj.	whole word	drop-header-duplicate	summer	Of the warm season		repeats the deck header	
-mutable	Russian - Mutable Adjectives (Ellis Version)	осенний	K}yWjaYy}7	Translation	adj.	whole word	drop-header-duplicate	autumn	Of the cooling season		repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	зимний	v*,z3]8heq	Translation	adj.	whole word	drop-header-duplicate	winter			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	весенний	u%7Qqq70DC	Translation	adj.	whole word	drop-header-duplicate	spring			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	летний	ib^gB#Iik6	Translation	adj.	whole word	drop-header-duplicate	summer			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	летний	ib^gB#Iik6	English Distinction	adj.	whole word	drop-header-duplicate	summer			repeats the deck header	
+mutable	Russian - Mutable Adjectives (Ellis Version)	осенний	K}yWjaYy}7	Translation	adj.	whole word	drop-header-duplicate	autumn			repeats the deck header	
 mutable	Russian - Mutable Adjectives (Ellis Version)	прошлый	uleR8/=f#=	Translation	week, year	whole word	move-to-distinction	past / last	the one just gone	в про́шлом году́ = last year	covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Adjectives (Ellis Version)	прошлый	uleR8/=f#=	English Distinction	week, year	whole word	keep	past / last	the one just gone	в про́шлом году́ = last year	separates a collision	
 mutable	Russian - Mutable Adjectives (Ellis Version)	разный	Jm7n@OD~Ai	Translation	various, assorted	whole word	move-to-distinction	different / various	Assorted		covers every sense; qualifies the whole word	
@@ -737,7 +737,7 @@ mutable	Russian - Mutable Verbs (Ellis Version)	ездить	EpzJvDrgXi	English 
 mutable	Russian - Mutable Verbs (Ellis Version)	носить	u.A920{X_Z	English Distinction	habitually, round trips	whole word	keep	carry / wear	habitually, round trips		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	вспоминать	m~qoowsBR<	English Distinction	bring to mind	whole word	keep	remember / recall	bring to mind		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	пугаться	xj2l,%`iYV	English Distinction	become afraid of something	whole word	keep	get scared / be frightened	Becoming scared		serves no pair (none)	
-mutable	Russian - Mutable Verbs (Ellis Version)	лететь	OnPCSj;>a)	English Distinction	one way	whole word	keep	fly	one way		serves no pair (covered)	
+mutable	Russian - Mutable Verbs (Ellis Version)	лететь	OnPCSj;>a)	English Distinction	one way	whole word	keep	(to) fly	one way		serves no pair (covered)	
 mutable	Russian - Mutable Verbs (Ellis Version)	плыть	pycJf3!{tS	English Distinction	one way	whole word	keep	swim / sail	one way		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	вести	KgQT`v5*PL	English Distinction	on foot, one way	whole word	keep	lead / take	on foot, one way		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	нести	sxAnd4z7We	English Distinction	on foot, one way	whole word	keep	carry	on foot, one way		separates a collision	

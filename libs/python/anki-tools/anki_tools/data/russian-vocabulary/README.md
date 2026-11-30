@@ -63,10 +63,17 @@ when it is stale). Rules for the `English Distinction` cue:
 - A word whose `told apart by` is `cue` needs a cue, even when its other
   meanings already differ from its partners'.
 - A word in no group gets no cue.
-- Adjective/adverb pairs need no cue: the part of speech and deck separate them.
-  This is the only exemption. A different deck header or case pill does not
-  replace a cue; every other look-alike gets one, and a test fails while any
-  is missing.
+- Cues are for immutable words. A pair needs one only when at least one word
+  is immutable and the pair is not a crossover between nouns, verbs,
+  adjectives and adverbs. Pairs of mutable words get no cue; neither does a
+  noun, verb or adjective against an adverb, or an adjective against its
+  derived adverb. Two adverbs, or an immutable word against a pronoun,
+  numeral, preposition, conjunction, particle or indeclinable noun, still
+  need one, and a test fails while any is missing.
+- When a noun and a verb (or adjective) share identical English, the English
+  tells them apart instead of a cue: "(a) drink" / "(to) drink", "(the)
+  autumn" / "autumn". Fruit/colour pairs (апельсин / оранжевый "orange") keep
+  their cues.
 - A cue holds only what separates the word within its groups, as short as
   possible; a word in several groups may run slightly longer.
 - Partner cues must sound different from each other.

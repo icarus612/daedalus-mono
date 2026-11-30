@@ -404,13 +404,38 @@ def cue_residual(cue: str, deck: str) -> str:
 
 
 CUE_EXEMPT_DECKS = frozenset({"Adjectives", "Derived Adverbs"})
+IMMUTABLE_DECKS = frozenset(
+    {
+        "Prepositions",
+        "Conjunctions",
+        "Particles & Interjections",
+        "Indeclinable Nouns",
+        "Base Adverbs",
+        "Derived Adverbs",
+    }
+)
+_WORD_CLASS = {
+    "Nouns": "noun",
+    "Verbs": "verb",
+    "Adjectives": "adjective",
+    "Base Adverbs": "adverb",
+    "Derived Adverbs": "adverb",
+}
 
 
 def pair_separator(a: Note, b: Note) -> str:
-    """`header` for an adjective and its derived adverb, which need no cue;
-    `none` for every other pair, which a cue must tell apart."""
-    if {deck_label(a.deck), deck_label(b.deck)} == CUE_EXEMPT_DECKS:
+    """`header` for an adjective and its derived adverb; `mutable` when
+    neither word is immutable; `crossover` for a noun, verb, adjective or
+    adverb against another of those classes; `none` for every other pair,
+    which a cue must tell apart."""
+    first, second = deck_label(a.deck), deck_label(b.deck)
+    if {first, second} == CUE_EXEMPT_DECKS:
         return "header"
+    if first not in IMMUTABLE_DECKS and second not in IMMUTABLE_DECKS:
+        return "mutable"
+    classes = (_WORD_CLASS.get(first), _WORD_CLASS.get(second))
+    if None not in classes and classes[0] != classes[1]:
+        return "crossover"
     return "none"
 
 
@@ -460,7 +485,7 @@ def find_collisions(notes: Sequence[Note]) -> list[CollisionGroup]:
             (a.guid, b.guid): pair_separator(a, b) for a, b in combinations(members, 2)
         }
         kinds = set(separators.values())
-        mechanism = "cue" if "none" in kinds else "header"
+        mechanism = "cue" if "none" in kinds else "+".join(sorted(kinds))
         unseparated = tuple(pair for pair, kind in separators.items() if kind == "none")
         groups.append(CollisionGroup(sense, members, mechanism, unseparated))
     return groups

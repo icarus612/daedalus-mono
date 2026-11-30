@@ -24,6 +24,8 @@ NUMERALS = "Languages::Russian::1. Mutable Words::f. Numerals"
 CONJUNCTIONS = "Languages::Russian::2. Immutable Words::g. Conjunctions"
 PREPOSITIONS = "Languages::Russian::2. Immutable Words::e. Prepositions"
 DERIVED_ADVERBS = "Languages::Russian::2. Immutable Words::f. Derived Adverbs"
+BASE_ADVERBS = "Languages::Russian::2. Immutable Words::e. Base Adverbs"
+PRONOUNS = "Languages::Russian::1. Mutable Words::d. Pronouns"
 
 
 def make_note(
@@ -408,7 +410,7 @@ DAT = ("Dative",)
         (
             make_note("a", deck=ADJECTIVES, cases=GEN),
             make_note("b", deck=NOUNS, cases=DAT),
-            "none",
+            "mutable",
         ),
         (make_note("a", deck=CONJUNCTIONS), make_note("b", deck=NOUNS), "none"),
         (
@@ -416,7 +418,16 @@ DAT = ("Dative",)
             make_note("b", deck=PREPOSITIONS, cases=DAT),
             "none",
         ),
-        (make_note("a", deck=NOUNS), make_note("b", deck=NOUNS), "none"),
+        (make_note("a", deck=NOUNS), make_note("b", deck=NOUNS), "mutable"),
+        (make_note("a", deck=NOUNS), make_note("b", deck=VERBS), "mutable"),
+        (make_note("a", deck=NOUNS), make_note("b", deck=BASE_ADVERBS), "crossover"),
+        (make_note("a", deck=VERBS), make_note("b", deck=DERIVED_ADVERBS), "crossover"),
+        (
+            make_note("a", deck=BASE_ADVERBS),
+            make_note("b", deck=DERIVED_ADVERBS),
+            "none",
+        ),
+        (make_note("a", deck=PRONOUNS), make_note("b", deck=BASE_ADVERBS), "none"),
     ],
 )
 def test_pair_separator(first: Note, second: Note, expected: str) -> None:
@@ -472,9 +483,9 @@ def test_every_look_alike_has_a_cue_or_an_approved_waiver() -> None:
 
 
 def test_find_collisions_cue_group_lists_unseparated_pairs() -> None:
-    first = make_note("a", translation="shore", guid="g1")
-    second = make_note("b", translation="shore", guid="g2")
-    third = make_note("c", translation="shore", guid="g3", deck=ADJECTIVES)
+    first = make_note("a", translation="shore", guid="g1", deck=PREPOSITIONS)
+    second = make_note("b", translation="shore", guid="g2", deck=PREPOSITIONS)
+    third = make_note("c", translation="shore", guid="g3", deck=CONJUNCTIONS)
     [group] = collisions.find_collisions([first, second, third])
     assert group.mechanism == "cue"
     assert group.unseparated == (("g1", "g2"), ("g1", "g3"), ("g2", "g3"))
@@ -484,7 +495,7 @@ def test_find_collisions_cue_wins_over_an_adjective_adverb_pair() -> None:
     notes = [
         make_note("a", translation="x", deck=ADJECTIVES, guid="g1"),
         make_note("b", translation="x", deck=DERIVED_ADVERBS, guid="g2"),
-        make_note("c", translation="x", deck=NOUNS, guid="g3"),
+        make_note("c", translation="x", deck=CONJUNCTIONS, guid="g3"),
     ]
     [group] = collisions.find_collisions(notes)
     assert group.mechanism == "cue"
@@ -570,9 +581,9 @@ def test_load_notes_fields(notes: list[Note]) -> None:
 
 def test_every_english_distinction_key_matches_a_headword(notes: list[Note]) -> None:
     headwords = {n.headword for n in notes}
-    assert len(ENGLISH_DISTINCTIONS) == 1241
+    assert len(ENGLISH_DISTINCTIONS) == 1161
     assert set(ENGLISH_DISTINCTIONS) <= headwords
-    assert sum(1 for n in notes if n.english_distinction) == 1257
+    assert sum(1 for n in notes if n.english_distinction) == 1177
 
 
 def test_provisional_cases(notes: list[Note], governed_notes: list[Note]) -> None:
@@ -614,8 +625,13 @@ def test_collision_totals(groups: list[collisions.CollisionGroup]) -> None:
     assert sum(len(g.members) for g in groups) == 2400
     assert len({m.guid for g in groups for m in g.members}) == 1671
     assert Counter(g.mechanism for g in groups) == {
-        "cue": 829,
+        "cue": 226,
+        "mutable": 561,
+        "crossover": 22,
+        "crossover+mutable": 7,
+        "crossover+header+mutable": 12,
         "header": 33,
+        "header+mutable": 1,
     }
     assert [g.sense for g in groups] == sorted(g.sense for g in groups)
 
@@ -681,10 +697,18 @@ def test_real_case_bearing_cues(notes: list[Note]) -> None:
 
 
 def test_map_cues_roles_and_separation() -> None:
-    needed_a = make_note("a", translation="shore", english_distinction="river")
-    needed_b = make_note("b", translation="shore", english_distinction="sea")
-    same_a = make_note("c", translation="isle", english_distinction="adj. (x)")
-    same_b = make_note("d", translation="isle", english_distinction="adj. (x)")
+    needed_a = make_note(
+        "a", translation="shore", deck=PREPOSITIONS, english_distinction="river"
+    )
+    needed_b = make_note(
+        "b", translation="shore", deck=PREPOSITIONS, english_distinction="sea"
+    )
+    same_a = make_note(
+        "c", translation="isle", deck=PREPOSITIONS, english_distinction="adj. (x)"
+    )
+    same_b = make_note(
+        "d", translation="isle", deck=PREPOSITIONS, english_distinction="adj. (x)"
+    )
     covered_a = make_note(
         "e", translation="cold", deck=ADJECTIVES, english_distinction="weather"
     )
@@ -719,8 +743,10 @@ def test_map_cues_roles_and_separation() -> None:
 
 
 def test_map_cues_separates_needs_one_side_nonempty() -> None:
-    cued = make_note("a", translation="shore", english_distinction="river")
-    bare = make_note("b", translation="shore")
+    cued = make_note(
+        "a", translation="shore", deck=PREPOSITIONS, english_distinction="river"
+    )
+    bare = make_note("b", translation="shore", deck=PREPOSITIONS)
     uses = collisions.map_cues([cued, bare], collisions.find_collisions([cued, bare]))
     assert [u.headword for u in uses] == ["a"]
     assert uses[0].separates is True
@@ -729,7 +755,7 @@ def test_map_cues_separates_needs_one_side_nonempty() -> None:
 def test_map_cues_real_entry_count(
     notes: list[Note], groups: list[collisions.CollisionGroup]
 ) -> None:
-    assert len(collisions.map_cues(notes, groups)) == 1257
+    assert len(collisions.map_cues(notes, groups)) == 1177
 
 
 def test_classify_row_columns_are_declared() -> None:

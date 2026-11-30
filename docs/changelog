@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 — anki-tools: cues only where immutable words are involved
+
+- A look-alike pair needs a cue only when at least one word is immutable and the pair is not a noun/verb/adjective/adverb crossover (`collisions.pair_separator`: `mutable`, `crossover`, `header`, `none`). 80 cues from the earlier sweep that sat only in mutable or crossover groups were removed; апельсин / оранжевый keep theirs.
+- Identical noun/verb English now carries the article or "to" instead: 22 nouns ("(a) drink", "(the) autumn") and 13 verbs ("(to) drink"). Existing cues on переры́в, спро́с, шу́тка, пье́са, остана́вливать, му́ха, лете́ть, ло́жь, лежа́ть and лга́ть are unchanged.
+- ехать / везти no longer clash (both mutable); `tests/data/pending-cue-pairs.tsv` is gone. `cue-not-needed.tsv` keeps only the 110 waivers still in cue groups.
+
 ## 2026-11-29 — anki-tools: one-syllable words carry a stress mark in the Stressed fields
 
 - Every one-syllable word in a `... Stressed` field now carries U+0301 (то́, го́д, мо́жет бы́ть): 357 cells in the vocabulary TSVs and 62 in `immutable-stress.tsv`. Words with ё, vowelless words and suffix particles stay unmarked; plain headwords, GUIDs and audio are unchanged.

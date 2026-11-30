@@ -7,9 +7,9 @@
 6	секунда	second	секу́нда	f	секу́нды	секу́нды	секу́нд	No	Time			New	1
 7	неделя	week	неде́ля	f	неде́ли	неде́ли	неде́ль	No	Time			New	3
 8	месяц	month	ме́сяц	m	ме́сяцы	ме́сяца	ме́сяцев	No	Time			New	2
-9	утро	morning	у́тро	n	у́тра	у́тра	утр	No	Time			New	3
-10	вечер	evening	ве́чер	m	вечера́	ве́чера	вечеро́в	No	Time			New	3
-11	ночь	night	но́чь	f	но́чи	но́чи	ноче́й	No	Time			New	2
+9	утро	(the) morning	у́тро	n	у́тра	у́тра	утр	No	Time			New	3
+10	вечер	(the) evening	ве́чер	m	вечера́	ве́чера	вечеро́в	No	Time			New	3
+11	ночь	(the) night	но́чь	f	но́чи	но́чи	ноче́й	No	Time			New	2
 12	век	century<br>age	ве́к	m	века́	ве́ка	веко́в	No	Time			New	3
 13	прошлое	the past	про́шлое	n	—	про́шлого	про́шлых	No	Time	declines like an adjective		New	3
 14	настоящее	the present	настоя́щее	n	—	настоя́щего		No	Time	declines like an adjective		New	3
@@ -133,7 +133,7 @@
 132	мышь	mouse	мы́шь	f	мы́ши	мы́ши	мыше́й	Yes	Animals			New	2
 133	крыса	rat	кры́са	f	кры́сы	кры́сы	крыс	Yes	Animals			New	3
 134	змея	snake	змея́	f	зме́и	змеи́	змей	Yes	Animals			New	3
-135	муха	fly	му́ха	f	му́хи	му́хи	мух	Yes	Animals			New	3
+135	муха	(a) fly	му́ха	f	му́хи	му́хи	мух	Yes	Animals			New	3
 136	паук	spider	пау́к	m	пауки́	паука́	пауко́в	Yes	Animals			New	3
 137	жук	beetle	жу́к	m	жуки́	жука́	жуко́в	Yes	Animals			New	3
 138	бабочка	butterfly	ба́бочка	f	ба́бочки	ба́бочки	ба́бочек	Yes	Animals			New	3
@@ -236,7 +236,7 @@
 238	почта	post office / mail	по́чта	f	—	по́чты	почт	No	City & Places	на по́чте		New	3
 239	центр	center	це́нтр	m	це́нтры	це́нтра	це́нтров	No	City & Places			New	0
 240	станция	station	ста́нция	f	ста́нции	ста́нции	ста́нций	No	City & Places	на ста́нции		New	1
-241	остановка	stop	остано́вка	f	остано́вки	остано́вки	остано́вок	No	City & Places			New	3
+241	остановка	(a) stop	остано́вка	f	остано́вки	остано́вки	остано́вок	No	City & Places			New	3
 242	вокзал	train station	вокза́л	m	вокза́лы	вокза́ла	вокза́лов	No	City & Places	на вокза́ле		New	3
 243	аэропорт	airport	аэропо́рт	m	аэропо́рты	аэропо́рта	аэропо́ртов	No	City & Places			New	1
 245	машина	machine / car	маши́на	f	маши́ны	маши́ны	маши́н	No	Transport & Travel			New	1
@@ -343,7 +343,7 @@
 347	вопрос	question	вопро́с	m	вопро́сы	вопро́са	вопро́сов	No	Life & Mind			New	3
 348	ответ	answer	отве́т	m	отве́ты	отве́та	отве́тов	No	Life & Mind			New	3
 349	правда (noun)	truth / justice	пра́вда	f	—	пра́вды	правд	No	Life & Mind			New	3
-350	ложь	lie	ло́жь	f	—	лжи	лжей	No	Life & Mind			New	3
+350	ложь	(a) lie	ло́жь	f	—	лжи	лжей	No	Life & Mind			New	3
 351	ошибка	mistake	оши́бка	f	оши́бки	оши́бки	оши́бок	No	Life & Mind			New	3
 352	секрет	secret	секре́т	m	секре́ты	секре́та	секре́тов	No	Life & Mind			New	0
 353	тайна	mystery / secret	та́йна	f	та́йны	та́йны	тайн	No	Life & Mind			New	3
@@ -557,7 +557,7 @@
 561	момент	moment	моме́нт	m	моме́нты	моме́нта	моме́нтов	No	Time			New	0
 562	управляющий	manager	управля́ющий	m	управля́ющие	управля́ющего	управля́ющих	Yes	Jobs & Roles	declines like an adjective		New	3
 563	свидание	date / meeting	свида́ние	n	свида́ния	свида́ния	свида́ний	No	Life & Mind	пойти́ на свида́ние = to go on a date		New	3
-564	лето	summer	ле́то	n	—	ле́та	лет	No	Nature & Weather	ле́том = in summer (adverb)		New	3
+564	лето	(the) summer	ле́то	n	—	ле́та	лет	No	Nature & Weather	ле́том = in summer (adverb)		New	3
 565	контроль	control	контро́ль	m	—	контро́ля	контро́лей	No	Work, Law & Rules	masculine soft-sign noun		New	0
 566	подозреваемый	suspect	подозрева́емый	m	подозрева́емые	подозрева́емого	подозрева́емых	Yes	Work, Law & Rules	declines like an adjective		New	3
 567	спорт	sport	спо́рт	m	—	спо́рта	спо́ртов	No	Sports & Games			New	0
@@ -805,7 +805,7 @@
 809	целое	whole	це́лое	n	це́лые	це́лого	це́лых	No	Concepts	declines like an adjective		New	3
 810	вирус	virus	ви́рус	m	ви́русы	ви́руса	ви́русов	No	Health			New	0
 811	выражение	expression	выраже́ние	n	выраже́ния	выраже́ния	выраже́ний	No	Knowledge & Culture			New	3
-812	зима	winter	зима́	f	зи́мы	зимы́	зим	No	Time			New	3
+812	зима	(the) winter	зима́	f	зи́мы	зимы́	зим	No	Time			New	3
 813	десяток	set of ten	деся́ток	m	деся́тки	деся́тка	деся́тков	No	Groups & Quantity	fleeting vowel: деся́тка		New	3
 814	глубина	depth	глубина́	f	глуби́ны	глубины́	глуби́н	No	Shapes & Measures			New	3
 815	сеть	network / net	се́ть	f	се́ти	се́ти	сете́й	No	Objects			New	3
@@ -877,7 +877,7 @@
 881	зритель	spectator	зри́тель	m	зри́тели	зри́теля	зри́телей	Yes	People			New	3
 882	редакция	editorial office	реда́кция	f	реда́кции	реда́кции	реда́кций	No	Work, Law & Rules			New	2
 883	стиль	style	сти́ль	m	сти́ли	сти́ля	сти́лей	No	Knowledge & Culture			New	1
-884	весна	spring	весна́	f	вёсны	весны́	вёсен	No	Time			New	3
+884	весна	(the) spring	весна́	f	вёсны	весны́	вёсен	No	Time			New	3
 885	фактор	factor	фа́ктор	m	фа́кторы	фа́ктора	фа́кторов	No	Concepts			New	1
 886	август	August	а́вгуст	m	а́вгусты	а́вгуста	а́вгустов	No	Time			New	1
 887	известие	news / notice	изве́стие	n	изве́стия	изве́стия	изве́стий	No	Knowledge & Culture			New	3
@@ -931,11 +931,11 @@
 935	образец	sample	образе́ц	m	образцы́	образца́	образцо́в	No	Objects	fleeting vowel: образца́		New	3
 936	труба	pipe	труба́	f	тру́бы	трубы́	труб	No	Objects			New	3
 937	главное	the main thing	гла́вное	n	гла́вные	гла́вного	гла́вных	No	Concepts	declines like an adjective		New	3
-938	осень	autumn	о́сень	f	о́сени	о́сени	о́сеней	No	Time			New	3
+938	осень	(the) autumn	о́сень	f	о́сени	о́сени	о́сеней	No	Time			New	3
 939	баба	old woman	ба́ба	f	ба́бы	ба́бы	баб	Yes	People			New	3
 940	ценность	value	це́нность	f	це́нности	це́нности	це́нностей	No	Character & Values			New	3
 941	обязанность	duty	обя́занность	f	обя́занности	обя́занности	обя́занностей	No	Work, Law & Rules			New	3
-942	пьеса	play	пье́са	f	пье́сы	пье́сы	пьес	No	Knowledge & Culture			New	2
+942	пьеса	(a) play	пье́са	f	пье́сы	пье́сы	пьес	No	Knowledge & Culture			New	2
 943	таблица	chart / table	табли́ца	f	табли́цы	табли́цы	табли́ц	No	Knowledge & Culture			New	2
 944	воспоминание	memory / recollection	воспомина́ние	n	воспомина́ния	воспомина́ния	воспомина́ний	No	Life & Mind			New	3
 945	организм	organism	органи́зм	m	органи́змы	органи́зма	органи́змов	No	Body			New	1
@@ -1082,7 +1082,7 @@
 1086	старуха	old woman	стару́ха	f	стару́хи	стару́хи	стару́х	Yes	People			New	3
 1087	ракета	rocket / missile	раке́та	f	раке́ты	раке́ты	раке́т	No	Weapons & Hazards			New	1
 1088	серия	series	се́рия	f	се́рии	се́рии	се́рий	No	Knowledge & Culture			New	1
-1089	шутка	joke	шу́тка	f	шу́тки	шу́тки	шу́ток	No	Life & Mind			New	3
+1089	шутка	(a) joke	шу́тка	f	шу́тки	шу́тки	шу́ток	No	Life & Mind			New	3
 1090	вершина	peak / summit	верши́на	f	верши́ны	верши́ны	верши́н	No	Nature & Weather			New	3
 1091	выпуск	release / issue	вы́пуск	m	вы́пуски	вы́пуска	вы́пусков	No	Knowledge & Culture			New	3
 1092	кулак	fist	кула́к	m	кулаки́	кулака́	кулако́в	No	Body			New	3
@@ -1178,7 +1178,7 @@
 1182	монастырь	monastery	монасты́рь	m	монастыри́	монастыря́	монастыре́й	No	City & Places			New	1
 1183	хозяйка	hostess / landlady	хозя́йка	f	хозя́йки	хозя́йки	хозя́ек	Yes	Jobs & Roles			New	3
 1184	дочка	daughter	до́чка	f	до́чки	до́чки	до́чек	Yes	Family			New	2
-1185	танец	dance	та́нец	m	та́нцы	та́нца	та́нцев	No	Knowledge & Culture	fleeting vowel: та́нца		New	2
+1185	танец	(a) dance	та́нец	m	та́нцы	та́нца	та́нцев	No	Knowledge & Culture	fleeting vowel: та́нца		New	2
 1186	эксплуатация	exploitation / operation	эксплуата́ция	f	эксплуата́ции	эксплуата́ции	эксплуата́ций	No	Work, Law & Rules			New	1
 1187	коммунист	communist	коммуни́ст	m	коммуни́сты	коммуни́ста	коммуни́стов	Yes	People			New	0
 1188	пенсия	pension	пе́нсия	f	пе́нсии	пе́нсии	пе́нсий	No	Money & Economy			New	1
@@ -1286,7 +1286,7 @@
 1290	трудность	difficulty	тру́дность	f	тру́дности	тру́дности	тру́дностей	No	Concepts			New	3
 1291	матч	match	ма́тч	m	ма́тчи	ма́тча	ма́тчей	No	Sports & Games			New	0
 1292	плод	fruit	пло́д	m	плоды́	плода́	плодо́в	No	Nature & Weather			New	3
-1293	спрос	demand	спро́с	m	спро́сы	спро́са	спро́сов	No	Money & Economy			New	3
+1293	спрос	(a) demand	спро́с	m	спро́сы	спро́са	спро́сов	No	Money & Economy			New	3
 1294	пассажир	passenger	пассажи́р	m	пассажи́ры	пассажи́ра	пассажи́ров	Yes	People			New	1
 1295	стандарт	standard	станда́рт	m	станда́рты	станда́рта	станда́ртов	No	Concepts			New	0
 1296	финансирование	funding / financing	финанси́рование	n	финанси́рования	финанси́рования	финанси́рований	No	Money & Economy			New	1
@@ -1336,7 +1336,7 @@
 1340	оркестр	orchestra	орке́стр	m	орке́стры	орке́стра	орке́стров	No	Knowledge & Culture			New	1
 1341	критика	criticism	кри́тика	f	кри́тики	кри́тики	кри́тик	No	Knowledge & Culture			New	1
 1342	миллиард	billion	миллиа́рд	m	миллиа́рды	миллиа́рда	миллиа́рдов	No	Shapes & Measures			New	1
-1343	холод	cold	хо́лод	m	холода́	хо́лода	холодо́в	No	Nature & Weather			New	3
+1343	холод	(the) cold	хо́лод	m	холода́	хо́лода	холодо́в	No	Nature & Weather			New	3
 1344	шар	ball / sphere	ша́р	m	шары́	ша́ра	шаро́в	No	Shapes & Measures			New	3
 1345	компонент	component	компоне́нт	m	компоне́нты	компоне́нта	компоне́нтов	No	Concepts			New	1
 1346	статистика	statistics	стати́стика	f	стати́стики	стати́стики	стати́стик	No	Knowledge & Culture			New	1
@@ -1389,7 +1389,7 @@
 1393	бровь	eyebrow	бро́вь	f	бро́ви	бро́ви	брове́й	No	Body			New	3
 1394	доверие	trust	дове́рие	n	дове́рия	дове́рия	дове́рий	No	Character & Values			New	3
 1395	колонна	column	коло́нна	f	коло́нны	коло́нны	коло́нн	No	Shapes & Measures			New	1
-1396	падение	fall	паде́ние	n	паде́ния	паде́ния	паде́ний	No	Force & Motion			New	3
+1396	падение	(a) fall	паде́ние	n	паде́ния	паде́ния	паде́ний	No	Force & Motion			New	3
 1397	стратегия	strategy	страте́гия	f	страте́гии	страте́гии	страте́гий	No	Concepts			New	1
 1398	боец	fighter	бое́ц	m	бойцы́	бойца́	бойцо́в	Yes	Conflict	fleeting vowel: бойца́		New	3
 1399	ведение	management / conduct	ве́дение	n	ве́дения	ве́дения	ве́дений	No	Concepts			New	3
@@ -1666,7 +1666,7 @@
 1670	приглашение	invitation	приглаше́ние	n	приглаше́ния	приглаше́ния	приглаше́ний	No	Society & Politics			New	3
 1671	уголок	corner / nook	уголо́к	m	уголки́	уголка́	уголко́в	No	Home & Household			New	3
 1672	фото	photo	фо́то	n	фо́то	фо́то	фо́то	No	Objects	indeclinable		New	0
-1673	перерыв	break	переры́в	m	переры́вы	переры́ва	переры́вов	No	Time			New	3
+1673	перерыв	(a) break	переры́в	m	переры́вы	переры́ва	переры́вов	No	Time			New	3
 1674	разрыв	rupture / gap	разры́в	m	разры́вы	разры́ва	разры́вов	No	Concepts			New	3
 1675	департамент	department	департа́мент	m	департа́менты	департа́мента	департа́ментов	No	Society & Politics			New	1
 1676	комментарий	comment	коммента́рий	m	коммента́рии	коммента́рия	коммента́риев	No	Knowledge & Culture			New	1
@@ -1740,7 +1740,7 @@
 1744	платёж	payment	платёж	m	платежи́	платежа́	платеже́й	No	Money & Economy			New	3
 1745	потребление	consumption	потребле́ние	n	потребле́ния	потребле́ния	потребле́ний	No	Money & Economy			New	3
 1746	кафедра	university department	ка́федра	f	ка́федры	ка́федры	ка́федр	No	Knowledge & Culture			New	2
-1747	напиток	drink	напи́ток	m	напи́тки	напи́тка	напи́тков	No	Food & Drink	fleeting vowel: напи́тка		New	3
+1747	напиток	(a) drink	напи́ток	m	напи́тки	напи́тка	напи́тков	No	Food & Drink	fleeting vowel: напи́тка		New	3
 1748	яма	pit	я́ма	f	я́мы	я́мы	ям	No	Nature & Weather			New	3
 1749	англичанин	Englishman	англича́нин	m	англича́не	англича́нина	англича́н	Yes	People			New	2
 1750	лицензия	license	лице́нзия	f	лице́нзии	лице́нзии	лице́нзий	No	Work, Law & Rules			New	1
@@ -1776,7 +1776,7 @@
 1780	внедрение	implementation	внедре́ние	n	внедре́ния	внедре́ния	внедре́ний	No	Work, Law & Rules			New	3
 1781	вступление	introduction / entry	вступле́ние	n	вступле́ния	вступле́ния	вступле́ний	No	Concepts			New	3
 1782	рана	wound	ра́на	f	ра́ны	ра́ны	ран	No	Health			New	3
-1783	треть	third	тре́ть	f	тре́ти	тре́ти	трете́й	No	Groups & Quantity			New	3
+1783	треть	(a) third	тре́ть	f	тре́ти	тре́ти	трете́й	No	Groups & Quantity			New	3
 1784	ус	mustache	у́с	m	усы́	у́са	усо́в	No	Body	usually plural: усы́		New	3
 1785	флаг	flag	фла́г	m	фла́ги	фла́га	фла́гов	No	Objects			New	0
 1786	чистота	cleanliness / purity	чистота́	f	—	чистоты́		No	Concepts			New	3
@@ -2019,7 +2019,7 @@
 2023	звон	ringing	зво́н	m	зво́ны	зво́на	зво́нов	No	Concepts			New	3
 2024	инфраструктура	infrastructure	инфраструкту́ра	f	инфраструкту́ры	инфраструкту́ры	инфраструкту́р	No	City & Places			New	1
 2025	машинка	machine	маши́нка	f	маши́нки	маши́нки	маши́нок	No	Objects			New	1
-2026	обещание	promise	обеща́ние	n	обеща́ния	обеща́ния	обеща́ний	No	Concepts			New	3
+2026	обещание	(a) promise	обеща́ние	n	обеща́ния	обеща́ния	обеща́ний	No	Concepts			New	3
 2027	препятствие	obstacle	препя́тствие	n	препя́тствия	препя́тствия	препя́тствий	No	Concepts			New	3
 2028	слушатель	listener	слу́шатель	m	слу́шатели	слу́шателя	слу́шателей	Yes	People			New	3
 2029	супруга	wife	супру́га	f	супру́ги	супру́ги	супру́г	Yes	Family			New	3
@@ -2040,7 +2040,7 @@
 2044	проход	passage	прохо́д	m	прохо́ды	прохо́да	прохо́дов	No	City & Places			New	3
 2045	советник	adviser	сове́тник	m	сове́тники	сове́тника	сове́тников	Yes	Jobs & Roles			New	3
 2046	квалификация	qualification	квалифика́ция	f	квалифика́ции	квалифика́ции	квалифика́ций	No	Jobs & Roles			New	1
-2047	колодец	well	коло́дец	m	коло́дцы	коло́дца	коло́дцев	No	Home & Household	fleeting vowel: коло́дца		New	3
+2047	колодец	(a) well	коло́дец	m	коло́дцы	коло́дца	коло́дцев	No	Home & Household	fleeting vowel: коло́дца		New	3
 2048	пенсионер	pensioner	пенсионе́р	m	пенсионе́ры	пенсионе́ра	пенсионе́ров	Yes	People			New	1
 2049	реплика	remark	ре́плика	f	ре́плики	ре́плики	ре́плик	No	Knowledge & Culture			New	2
 2050	сарай	shed	сара́й	m	сара́и	сара́я	сара́ев	No	Home & Household			New	3
@@ -2057,7 +2057,7 @@
 2061	вена	vein	ве́на	f	ве́ны	ве́ны	вен	No	Body			New	1
 2062	обследование	examination	обсле́дование	n	обсле́дования	обсле́дования	обсле́дований	No	Health			New	3
 2063	святой (noun)	saint	свято́й	m	святы́е	свято́го	святы́х	Yes	Beliefs & Emotions	declines like an adjective		New	3
-2064	шкура	hide	шку́ра	f	шку́ры	шку́ры	шкур	No	Animals			New	3
+2064	шкура	(a) hide	шку́ра	f	шку́ры	шку́ры	шкур	No	Animals			New	3
 2065	антитело	antibody	антите́ло	n	антитела́	антите́ла	антите́л	No	Health			New	1
 2066	близкие	loved ones	бли́зкие	pl-only	—		бли́зких	Yes	People	declines like an adjective; plural-only noun		New	3
 2067	вспышка	flash	вспы́шка	f	вспы́шки	вспы́шки	вспы́шек	No	Nature & Weather			New	3

@@ -123,7 +123,7 @@ def test_a_shared_gloss_and_cue_is_caught():
         family="mutable",
         note_type="t",
         section="Nouns",
-        deck="Languages::Russian::1. Mutable Words::a. Nouns",
+        deck="Languages::Russian::2. Immutable Words::e. Prepositions",
         headword="а",
         guid="g1",
         translation="shore",
