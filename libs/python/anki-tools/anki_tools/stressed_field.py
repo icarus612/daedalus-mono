@@ -1,5 +1,5 @@
-"""Headword fields hold the plain word; each has a `... Stressed` partner that
-the card templates display, falling back to the plain word when it is empty.
+"""Headword fields hold the plain word, which is what the card templates
+display; each has a `... Stressed` partner holding the stressed form.
 
 Pure text -- no Anki imports.
 """
@@ -24,13 +24,9 @@ def headword_pair(displayed: str) -> tuple[str, str]:
 
 
 def shown(field: str) -> str:
-    """The template markup that displays `field`'s stressed partner, or
-    `field` itself when the partner is empty."""
-    stressed = STRESSED_FIELDS[field]
-    return (
-        f"{{{{#{stressed}}}}}{{{{{stressed}}}}}{{{{/{stressed}}}}}"
-        f"{{{{^{stressed}}}}}{{{{{field}}}}}{{{{/{stressed}}}}}"
-    )
+    """The template markup that displays headword `field`: the plain word."""
+    assert field in STRESSED_FIELDS, field
+    return f"{{{{{field}}}}}"
 
 
 def show_stressed(template_html: str, field: str) -> str:

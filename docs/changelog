@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-30 — anki-tools: cards show the headword without stress marks
+
+- Every card template now displays the plain headword field (`Russian`, `Imperfective`, `Perfective`, `Variant`…) instead of its `... Stressed` partner (`stressed_field.shown`). The `... Stressed` fields keep their content.
+
 ## 2026-11-29 — anki-tools: grammar cards titled "Russian - Grammar" with the subdeck beneath
 
 - The grammar card header is now `Russian - Grammar`, with the subdeck on its own line under it, minus "Endings": Singular Nouns, Plural Nouns, Adjectives, Particles, Verbs (`grammar_deck.SUBTITLES`). Deck names are unchanged.

@@ -48,7 +48,7 @@ Every Russian note type keeps its headword plain and puts the stressed form in a
 | Variant Pairs | `Russian`, `Variant` | `Russian Stressed`, `Variant Stressed`, each right after its word |
 
 The plain field differs from the stressed one only by the removed U+0301 marks; й and ё are never
-touched. Templates show the stressed field and fall back to the plain one when it is empty
+touched. Templates show the plain field, without stress marks
 (`stressed_field.shown`); conditional guards and the browser column stay on the plain field. GUIDs,
 audio filenames, TTS text and cue/case keys are all built from the plain word, so the split changed
 none of them. The source columns are described in the vocabulary

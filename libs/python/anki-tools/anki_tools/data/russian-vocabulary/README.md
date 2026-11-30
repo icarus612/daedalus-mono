@@ -41,7 +41,7 @@ aspect is blank) and `Variant Stressed` (`variant-pairs.tsv`).
 On a note the same split holds: the headword field keeps the plain word (only
 U+0301 is ever removed; й, ё, и and е are separate letters and stay), and the
 matching `... Stressed` field holds the stressed form. Cards display the
-stressed field and fall back to the plain one when it is empty.
+plain field, without stress marks.
 Identity always uses the plain word: GUIDs, audio filenames, TTS text, cue and
 case-government keys. Code that reads a stressed value back strips the marks
 first (`audio_naming.strip_stress`).

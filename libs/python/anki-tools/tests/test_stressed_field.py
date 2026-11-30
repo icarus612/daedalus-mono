@@ -22,12 +22,9 @@ def test_headword_pair_keeps_nfd_breve_and_diaeresis():
     assert headword_pair(nfd)[0] == "йё"
 
 
-def test_shown_falls_back_to_the_plain_field():
-    assert shown("Imperfective") == (
-        "{{#Imperfective Stressed}}{{Imperfective Stressed}}"
-        "{{/Imperfective Stressed}}{{^Imperfective Stressed}}{{Imperfective}}"
-        "{{/Imperfective Stressed}}"
-    )
+def test_shown_displays_the_plain_field():
+    assert shown("Imperfective") == "{{Imperfective}}"
+    assert "Stressed" not in shown("Russian")
 
 
 def test_show_stressed_leaves_conditionals_and_other_fields():
