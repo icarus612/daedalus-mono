@@ -407,7 +407,7 @@ mutable	Russian - Mutable Nouns (Ellis Version)	офис	sT1GciQmO|	English Dist
 mutable	Russian - Mutable Nouns (Ellis Version)	номер	unSkx5QQ}z	Translation	an assigned number	whole word	move-to-distinction	number / hotel room	an assigned number	plural номера́ is end-stressed	covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Nouns (Ellis Version)	номер	unSkx5QQ}z	English Distinction	an assigned number	whole word	keep	number / hotel room	an assigned number	plural номера́ is end-stressed	separates a collision	
 mutable	Russian - Mutable Nouns (Ellis Version)	адрес	Q8*H7`|Syu	English Distinction	the postal kind	whole word	keep	address	the postal kind	plural адреса́ is end-stressed	serves no pair (covered)	
-mutable	Russian - Mutable Nouns (Ellis Version)	лифт	c7O~m8<Lha	English Distinction	an elevator (noun)	whole word	drop-header-duplicate	lift / elevator			repeats the deck header	
+mutable	Russian - Mutable Nouns (Ellis Version)	лифт	c7O~m8<Lha	English Distinction	an elevator (noun)	whole word	drop-header-duplicate	(a) lift / elevator			repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	чек	Jp)[u0V9MN	English Distinction	a receipt (noun)	whole word	drop-header-duplicate	receipt / check	a printed slip of payment proof		repeats the deck header	
 mutable	Russian - Mutable Nouns (Ellis Version)	встреча	Hs8pG-DDxg	English Distinction	any meeting	whole word	keep	meeting	any meeting		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	говорить	sh!DMJ^?Oh	English Distinction	the general verb	whole word	keep	speak / talk / say / tell	the general verb	suppletive pair (different roots)	serves no pair (covered)	
@@ -424,7 +424,7 @@ mutable	Russian - Mutable Verbs (Ellis Version)	брать	I(p0@s*+v~	English Di
 mutable	Russian - Mutable Verbs (Ellis Version)	любить	eEE{#p$j%x	English Distinction	you do the liking	whole word	keep	to love / to like	you do the liking		serves no pair (covered)	
 mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	Translation	be lying down	whole word	move-to-distinction	(to) lie	be lying down	по- perfective = do for a little while	single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	лежать	eJ]W{(q&z9	English Distinction	be lying down	whole word	drop-duplicate	(to) lie	be lying down	по- perfective = do for a little while	restates the Translation	
-mutable	Russian - Mutable Verbs (Ellis Version)	стоять	jB2If%r+,g	Translation	be standing	whole word	move-to-distinction	stand	State	по- perfective = do for a little while	single sense; qualifies the whole word	
+mutable	Russian - Mutable Verbs (Ellis Version)	стоять	jB2If%r+,g	Translation	be standing	whole word	move-to-distinction	(to) stand	State	по- perfective = do for a little while	single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	приходить	>8{C)c+:O	Translation	on foot	whole word	move-to-distinction	come / arrive	on foot		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	приходить	>8{C)c+:O	English Distinction	on foot	whole word	keep	come / arrive	on foot		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	уходить	e%R9#[fEj,	Translation	on foot	whole word	move-to-distinction	leave	on foot		single sense; qualifies the whole word	
@@ -448,7 +448,7 @@ mutable	Russian - Mutable Verbs (Ellis Version)	растить	mP6._J90Ce	Englis
 mutable	Russian - Mutable Verbs (Ellis Version)	лечить	C4L7CVe|Q,	Translation	medically	whole word	move-to-distinction	treat / cure	medically		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	лечить	C4L7CVe|Q,	English Distinction	medically	whole word	keep	treat / cure	medically		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	мечтать	Nhj<gIl0<f	Translation	to aspire	whole word	move-to-distinction	to dream	to aspire		single sense; qualifies the whole word	
-mutable	Russian - Mutable Verbs (Ellis Version)	оставаться	IZiCd,Wa]h	English Distinction	remain behind	whole word	keep	stay / remain	remain behind		separates a collision	
+mutable	Russian - Mutable Verbs (Ellis Version)	оставаться	IZiCd,Wa]h	English Distinction	remain behind	whole word	keep	(to) stay / remain	remain behind		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	происходить	ke.SV%JrlJ	Translation	take place	whole word	move-to-distinction	happen / occur	take place		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	происходить	ke.SV%JrlJ	English Distinction	take place; the neutral word	whole word	keep	happen / occur	take place		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	получаться	o#JqmxPaYJ	Translation	come out well	sense 2 of 2	move-to-distinction	turn out / work out	Come out well		separates a collision	
@@ -477,11 +477,11 @@ mutable	Russian - Mutable Verbs (Ellis Version)	сдавать	L+Bj}PEyHQ	Transl
 mutable	Russian - Mutable Verbs (Ellis Version)	сдавать	L+Bj}PEyHQ	English Distinction	an exam; hand in	whole word	keep	take / pass / hand in	submit for assessment	сдава́ть экза́мен = take; сдать экза́мен = pass	separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	Translation	tell lies	whole word	move-to-distinction	(to) lie	tell untruths		single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	лгать	esDklbM:Tq	English Distinction	tell untruths	whole word	keep	(to) lie	tell untruths		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	проверять	M9C8]gVO[	English Distinction	verify (verb)	whole word	drop-header-duplicate	check / verify			repeats the deck header	
+mutable	Russian - Mutable Verbs (Ellis Version)	проверять	M9C8]gVO[	English Distinction	verify (verb)	whole word	drop-header-duplicate	(to) check / verify			repeats the deck header	
 mutable	Russian - Mutable Verbs (Ellis Version)	наблюдать	e>!OQ6Y41A	Translation	study attentively	whole word	move-to-distinction	observe / watch	study attentively		covers every sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	наблюдать	e>!OQ6Y41A	English Distinction	study attentively	whole word	keep	observe / watch	study attentively		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	Translation	phone	sense 1 of 2	keep-inline	call (phone) / ring			qualifies one sense of several	
-mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	English Distinction	by phone	whole word	drop-duplicate	call (phone) / ring			restates the Translation	
+mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	Translation	phone	sense 1 of 2	keep-inline	(to) call (phone) / ring			qualifies one sense of several	
+mutable	Russian - Mutable Verbs (Ellis Version)	звонить	P[,6Rg1Sr8	English Distinction	by phone	whole word	drop-duplicate	(to) call (phone) / ring			restates the Translation	
 mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	Translation	something/someone	whole word	move-to-distinction	(to) stop	stop something else		single sense; qualifies the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	останавливать	Ei(R7:B@y=	English Distinction	stop something else	whole word	keep	(to) stop	stop something else		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	останавливаться	h!Lw,@7o)&	Translation	at a place	sense 2 of 2	keep-inline	stop / stay (at a place)	come to a halt, or lodge		attaches by position to the last synonym; may cover all senses	
@@ -741,8 +741,8 @@ mutable	Russian - Mutable Verbs (Ellis Version)	лететь	OnPCSj;>a)	English 
 mutable	Russian - Mutable Verbs (Ellis Version)	плыть	pycJf3!{tS	English Distinction	one way	whole word	keep	swim / sail	one way		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	вести	KgQT`v5*PL	English Distinction	on foot, one way	whole word	keep	lead / take	on foot, one way		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	нести	sxAnd4z7We	English Distinction	on foot, one way	whole word	keep	carry	on foot, one way		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	везти	DtxU&fFpS>	Translation	someone	sense 2 of 2	keep-inline	transport / drive (someone)	by vehicle, one way		prompt word for one sense	
-mutable	Russian - Mutable Verbs (Ellis Version)	везти	DtxU&fFpS>	English Distinction	by vehicle, one way	whole word	keep	transport / drive (someone)	by vehicle, one way		separates a collision	
+mutable	Russian - Mutable Verbs (Ellis Version)	везти	DtxU&fFpS>	Translation	someone	sense 2 of 2	keep-inline	(to) transport / drive (someone)	by vehicle, one way		prompt word for one sense	
+mutable	Russian - Mutable Verbs (Ellis Version)	везти	DtxU&fFpS>	English Distinction	by vehicle, one way	whole word	keep	(to) transport / drive (someone)	by vehicle, one way		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	признавать	sXC)n4e>h1	English Distinction	acknowledge	whole word	keep	admit / recognize	acknowledge		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	узнавать	dySqA/93B)	English Distinction	know by sight	whole word	keep	find out / recognize	know by sight		separates a collision	
 mutable	Russian - Mutable Adverbs (Ellis Version)	страшно	vk0z7hj#WV	Translation	it's scary	sense 1 of 2	keep-inline	scary (it's scary)<br>terribly (very)	frighteningly		qualifies one sense of several	
@@ -755,8 +755,8 @@ mutable	Russian - Mutable Adverbs (Ellis Version)	наивно	GWF*wWgd?{	Transl
 mutable	Russian - Mutable Verbs (Ellis Version)	помнить	s<s/rL*ifK	English Distinction	keep in memory	whole word	keep	remember	keep in memory		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	водить	w],J){q5o7	Translation	a car	sense 2 of 2	keep-inline	lead / drive (a car)	Habitually		attaches by position to the last synonym; may cover all senses	
 mutable	Russian - Mutable Verbs (Ellis Version)	водить	w],J){q5o7	English Distinction	habitually; also drive a car	whole word	keep	lead / drive (a car)	Habitually		separates a collision	
-mutable	Russian - Mutable Verbs (Ellis Version)	возить	QbH#J}_yw+	Translation	someone	sense 2 of 2	keep-inline	transport / drive (someone)	by vehicle, habitually		prompt word for one sense	
-mutable	Russian - Mutable Verbs (Ellis Version)	возить	QbH#J}_yw+	English Distinction	by vehicle, habitually	whole word	keep	transport / drive (someone)	by vehicle, habitually		separates a collision	
+mutable	Russian - Mutable Verbs (Ellis Version)	возить	QbH#J}_yw+	Translation	someone	sense 2 of 2	keep-inline	(to) transport / drive (someone)	by vehicle, habitually		prompt word for one sense	
+mutable	Russian - Mutable Verbs (Ellis Version)	возить	QbH#J}_yw+	English Distinction	by vehicle, habitually	whole word	keep	(to) transport / drive (someone)	by vehicle, habitually		separates a collision	
 mutable	Russian - Mutable Verbs (Ellis Version)	бежать	RazB^I/87v	Translation	on foot, one direction	sense 1 of 2	move-to-distinction	to run / to set off running	one way	unidirectional (cf. multidirectional бе́гать, already in this deck)	applies to the whole word	
 mutable	Russian - Mutable Verbs (Ellis Version)	бежать	RazB^I/87v	English Distinction	one way	whole word	keep	to run / to set off running	one way	unidirectional (cf. multidirectional бе́гать, already in this deck)	serves no pair (none)	
 mutable	Russian - Mutable Verbs (Ellis Version)	ходить	tnDl6St~=]	English Distinction	on foot, habitually	whole word	keep	go	on foot, habitually	multidirectional partner of идти́: repeated or round trips	separates a collision	
