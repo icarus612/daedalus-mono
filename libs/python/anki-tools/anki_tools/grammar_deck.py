@@ -65,7 +65,7 @@ SUBTITLES = {
 }
 
 _GENDER_COLOURS = {
-    "Masculine": ("#00796b", "#4db6ac"),
+    "Masculine": ("#0288d1", "#4fc3f7"),
     "Neutral": ("#00796b", "#4db6ac"),
     "Feminine": ("#ad1457", "#f48fb1"),
     "Plural": ("#6d4c41", "#bcaaa4"),

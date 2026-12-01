@@ -211,3 +211,10 @@ def test_examples_form_one_aligned_grid_and_cards_are_coloured():
         assert "replace(/^[a-z]\\. /, '')" in template
         assert "root.dataset.coloured" in template
         assert "RegExp('\\\\b('" in template
+
+
+def test_every_gender_has_its_own_colour():
+    from anki_tools import grammar_deck
+
+    colours = list(grammar_deck._GENDER_COLOURS.values())
+    assert len(set(colours)) == len(colours)
