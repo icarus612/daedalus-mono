@@ -2073,8 +2073,8 @@ text	строка	Nouns	line of text	the standard word, a row of writing	mutable
 text	строчка	Nouns	line of text	a short, informal one; also stitching	mutable	line | line of text
 than	свыше	Prepositions	over / more than (how many)	above a number	cue	more | over
 than	чем (conjunction)	Conjunctions	than	<i>not</i> then	cue	
-that	что (conjunction)	Conjunctions	what / that	links a statement	cue	what
-that	то есть	Conjunctions	that is		cue	
+that	что (conjunction)	Conjunctions	that	links a statement	cue	
+that	то есть	Conjunctions	that is	rewording what was just said	cue	
 that	во (particle)	Particles & Interjections	wow / look at that		cue	look
 that	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)	Presenting or summing up	cue	it | this
 that	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	cue	case | then
@@ -2308,7 +2308,6 @@ well	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off
 well	хорошо	Derived Adverbs	well	done well	cue	
 wet	мокрый	Adjectives	wet		header	
 wet	мокро	Derived Adverbs	wet		header	
-what	что (conjunction)	Conjunctions	what / that	links a statement	cue	that
 what	ну и	Particles & Interjections	what a...	Colloquial	cue	what a
 what	зачем	Base Adverbs	what for / why	purpose	cue	why
 what	общее	Nouns	what is shared		cue	shared
@@ -2324,7 +2323,7 @@ when	когда (conjunction)	Conjunctions	when / while / as	at the time that	cu
 when	когда (adverb)	Base Adverbs	when	asking a time	cue	
 where	где	Base Adverbs	where	Location	cue	
 where	куда	Base Adverbs	to where	destination	cue	
-where	откуда	Base Adverbs	from where		cue	
+where	откуда	Base Adverbs	from where	asking about an origin	cue	
 which	какой	Pronouns	which / what kind of / what a	asking about qualities	mutable	kind | what | what a
 which	который	Pronouns	which / who / that	refers back to a noun	mutable	that | who
 while	когда (conjunction)	Conjunctions	when / while / as	at the time that	cue	as | when

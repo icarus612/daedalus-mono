@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — anki-tools: cues for то есть and откуда; что (conjunction) is "that"
+
+- то есть ("rewording what was just said") and откуда ("asking about an origin") get cues; their "is unique" waivers were wrong (э́то has "that (is)", из has "from (where)").
+- The conjunction что is glossed "that" only; "what" belongs to the pronoun что.
+
 ## 2026-11-30 — anki-tools: cards show the headword without stress marks
 
 - Every card template now displays the plain headword field (`Russian`, `Imperfective`, `Perfective`, `Variant`…) instead of its `... Stressed` partner (`stressed_field.shown`). The `... Stressed` fields keep their content.

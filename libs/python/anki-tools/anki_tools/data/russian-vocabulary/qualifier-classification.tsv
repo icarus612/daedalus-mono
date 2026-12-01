@@ -78,7 +78,7 @@ immutable	Russian - Immutable Words (Ellis Version)	для	epGoS8S$NC	Translatio
 immutable	Russian - Immutable Words (Ellis Version)	для	epGoS8S$NC	English Distinction	Genitive; intended for	whole word	rewrite-cue-non-case	for / for the sake of (whom/what)	intended for	Genitive — always	keeps the non-case remainder	
 immutable	Russian - Immutable Words (Ellis Version)	и	J0hh-,p/i)	Translation	standard	whole word	move-to-distinction	and	Joins equal items		single sense; qualifies the whole word	
 immutable	Russian - Immutable Words (Ellis Version)	и	J0hh-,p/i)	English Distinction	joins equal items: plain and	whole word	keep	and	Joins equal items		separates a collision	
-immutable	Russian - Immutable Words (Ellis Version)	что (conjunction)	s-(vnZ$JU=	English Distinction	introduces a clause: said that…	whole word	keep	what / that	links a statement	Subordinating — always a comma before it	serves no pair (covered)	
+immutable	Russian - Immutable Words (Ellis Version)	что (conjunction)	s-(vnZ$JU=	English Distinction	introduces a clause: said that…	whole word	keep	that	links a statement	Subordinating — always a comma before it	serves no pair (covered)	
 immutable	Russian - Immutable Words (Ellis Version)	а	P]Po{iL%`D	Translation	when contrasting	whole word	move-to-distinction	but / and	Side by side		covers every sense; qualifies the whole word	
 immutable	Russian - Immutable Words (Ellis Version)	а	P]Po{iL%`D	English Distinction	sets two different things side by side, not opposing them	whole word	keep	but / and	Side by side		separates a collision	
 immutable	Russian - Immutable Words (Ellis Version)	но	M&4s,:lO9h	Translation	direct contrast	whole word	move-to-distinction	but	direct contrast		single sense; qualifies the whole word	
@@ -94,8 +94,8 @@ immutable	Russian - Immutable Words (Ellis Version)	когда (conjunction)	j^<
 immutable	Russian - Immutable Words (Ellis Version)	потому что	p{/=PG)PR.	English Distinction	the usual because	whole word	keep	because	Neutral	States the cause after the result	separates a collision	
 immutable	Russian - Immutable Words (Ellis Version)	так как	m{H^(BT,jV	Translation	because	whole word	move-to-distinction	since / as	because	States the cause first; more formal than потому́ что	covers every sense; qualifies the whole word	
 immutable	Russian - Immutable Words (Ellis Version)	так как	m{H^(BT,jV	English Distinction	giving a reason, not a time	whole word	keep	since / as	because	States the cause first; more formal than потому́ что	separates a collision	
-immutable	Russian - Immutable Words (Ellis Version)	то есть	BJhrY3L-}P	Translation	i.e.	whole word	move-to-distinction	that is			single sense; qualifies the whole word	
-immutable	Russian - Immutable Words (Ellis Version)	то есть	BJhrY3L-}P	English Distinction	i.e.	whole word	keep	that is			serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	то есть	BJhrY3L-}P	Translation	i.e.	whole word	move-to-distinction	that is	rewording what was just said		single sense; qualifies the whole word	
+immutable	Russian - Immutable Words (Ellis Version)	то есть	BJhrY3L-}P	English Distinction	i.e.	whole word	keep	that is	rewording what was just said		separates a collision	
 immutable	Russian - Immutable Words (Ellis Version)	словно	K*W;,!;IHN	Translation	literary — a poetic simile	whole word	move-to-distinction	as if / like	literary — a poetic simile		covers every sense; qualifies the whole word	
 immutable	Russian - Immutable Words (Ellis Version)	словно	K*W;,!;IHN	English Distinction	literary — a poetic simile	whole word	keep	as if / like	literary — a poetic simile		separates a collision	
 immutable	Russian - Immutable Words (Ellis Version)	тоже	t$z,GwVd&R	Translation	same action, different subject — "me too"	whole word	move-to-distinction	also / too	same action, different subject		covers every sense; qualifies the whole word	
@@ -813,7 +813,7 @@ immutable	Russian - Immutable Words (Ellis Version)	везде	ogN&>5GQ^V	Englis
 immutable	Russian - Immutable Words (Ellis Version)	нигде	xA_I0&ZQ(^	English Distinction	in no place	whole word	keep	nowhere	no place at all	Requires a negative verb (не)	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	дома	cLYL)r@*`w	English Distinction	location, not direction	whole word	keep	at home	Location		serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	домой	niqY,-8?pd	English Distinction	direction: going home	whole word	keep	to home	Direction	Motion towards home	serves no pair (none)	
-immutable	Russian - Immutable Words (Ellis Version)	откуда	B>I^luw1uC	English Distinction	origin: asking where from	whole word	keep	from where		Asking for a starting point	serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	откуда	B>I^luw1uC	English Distinction	origin: asking where from	whole word	keep	from where	asking about an origin	Asking for a starting point	separates a collision	
 immutable	Russian - Immutable Words (Ellis Version)	отсюда	m(*NTx>Lyq	English Distinction	origin: from this place	whole word	keep	from here			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	оттуда	P<9YH|0xj	English Distinction	origin: from that place	whole word	keep	from there			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	вперёд	m:9me%[M:K	English Distinction	direction: ahead	whole word	keep	forwards		Motion forward	serves no pair (none)	

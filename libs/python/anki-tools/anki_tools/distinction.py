@@ -315,6 +315,8 @@ ENGLISH_DISTINCTIONS: dict[str, str] = {
     "теперь": "as opposed to before",
     "товар": "merchandise",
     "тогда": "Not a sequence",
+    "то есть": "rewording what was just said",
+    "откуда": "asking about an origin",
     "тоже": "same action, different subject",
     "только": "Neutral",
     "тот": "pointing at something farther",
