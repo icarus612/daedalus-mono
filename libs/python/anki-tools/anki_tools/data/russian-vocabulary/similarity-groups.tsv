@@ -2,7 +2,8 @@ group	word	deck	English	cue	told apart by	also in
 about	насчёт	Prepositions	about / regarding (whom/what)	Colloquial	cue	regarding
 about	про	Prepositions	about (whom/what)	Spoken, a story's subject	cue	
 about	вот-вот	Base Adverbs	any moment now / just about to		cue	any | just | moment | now
-about	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	somewhere
+about	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	roughly | somewhere
+about	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	from | off | roughly | since
 about	о / об	Prepositions	about (whom/what)	Neutral	cue	
 above	наверху	Base Adverbs	above / upstairs	being up there	cue	upstairs
 above	сверху	Base Adverbs	from above / on top	Upper side, or coming down	cue	top
@@ -815,7 +816,7 @@ free	свободный	Adjectives	free		crossover
 friend	друг	Nouns	friend	male	mutable	
 friend	подруга	Nouns	friend	female	mutable	
 friend	приятель	Nouns	friend / buddy	a pleasant acquaintance, not close	mutable	
-from	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	off | since
+from	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | off | roughly | since
 from	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	out
 from	от / ото	Prepositions	from / away from (whom/what/where)	From beside	cue	away
 front	впереди	Prepositions	ahead of / in front of (whom/what) / ahead	Leading the pack	cue	in front of
@@ -1402,7 +1403,7 @@ occasion	повод	Nouns	reason / occasion	a trigger or pretext	mutable	reason
 of course	конечно	Particles & Interjections	of course / certainly	obviously so	cue	certainly | course
 of course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	course
 off	прочь	Base Adverbs	away / off		cue	away
-off	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	from | since
+off	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | from | roughly | since
 off	идти	Verbs	go / set off	on foot, one way	cue	go | set
 off	провожать	Verbs	see off / accompany		cue	see
 off	бежать	Verbs	to run / to set off running	one way	cue	run | running | set
@@ -1755,6 +1756,8 @@ room	номер	Nouns	number / hotel room	an assigned number	mutable	hotel | num
 room	помещение	Nouns	room / premises	an indoor space for any official purpose	mutable	
 room	столовая	Nouns	canteen / dining room		mutable	dining
 room	гостиная	Nouns	living room		mutable	
+roughly	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	about | somewhere
+roughly	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | from | off | since
 round	тур	Nouns	tour / round	A package trip, or a stage	mutable	tour
 round	круглый	Adjectives	round		mutable	
 route	маршрут	Nouns	route	planned path of a journey	mutable	
@@ -1866,7 +1869,7 @@ simply	просто (adverb)	Derived Adverbs	simply / just	manner: simply	cue	ju
 since	так как	Conjunctions	since / as	because	cue	as
 since	с тех пор, как	Conjunctions	since	from that time	cue	
 since	поскольку	Conjunctions	since / because	given that	cue	because
-since	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) /	Off a surface	cue	from | off
+since	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | from | off | roughly
 sit	сидеть	Verbs	sit	State	mutable	
 sit	садиться	Verbs	to sit down	Motion	mutable	down
 situation	ситуация	Nouns	situation	the circumstances at hand	mutable	
@@ -1922,7 +1925,7 @@ somehow	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual 
 somewhat	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual and vague	cue	once | somehow
 somewhat	несколько	Base Adverbs	somewhat / slightly	formal	cue	slightly
 somewhere	где-нибудь	Base Adverbs	somewhere / anywhere	any place at all	cue	anywhere
-somewhere	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	about
+somewhere	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	about | roughly
 somewhere	куда-нибудь	Base Adverbs	somewhere / anywhere	to any place	cue	anywhere
 somewhere	куда-то	Base Adverbs	somewhere	to a place I can't name	cue	
 somewhere	откуда-то	Base Adverbs	from somewhere		cue	

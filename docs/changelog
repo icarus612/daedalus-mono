@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-01 — anki-tools: с / со gets its Accusative meaning
+
+- The card lit an Accusative pill with no Accusative line. It now has "about / roughly (how much)" in blue (с неде́лю, about a week), so every pill matches a meaning. The new "roughly" look-alike group (с / со, где-то) is already separated by both cues.
+
 ## 2026-11-30 — anki-tools: masculine is blue on grammar cards
 
 - Masculine was the same teal as neutral; it is now blue (`#0288d1`, night `#4fc3f7`), lighter than the accusative blue. A test keeps every gender colour distinct.
