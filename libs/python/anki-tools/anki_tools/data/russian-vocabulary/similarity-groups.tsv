@@ -96,10 +96,14 @@ anger	гнев	Nouns	anger / wrath	fury	mutable
 anger	злость	Nouns	anger / spite	malice	mutable	
 animal	животное	Nouns	animal		mutable	
 animal	самец	Nouns	male animal		mutable	male
+another	по-другому	Derived Adverbs	differently / another way	conversational	cue	differently | way
+another	друг друга	Pronouns	each other / one another		cue	each | other
 answer	ответ	Nouns	(an) answer		mutable	
 answer	отвечать	Verbs	to answer		mutable	
 any	угодно	Particles & Interjections	-ever / any … at all		cue	all | ever
 any	вот-вот	Base Adverbs	any moment now / just about to		cue	about | just | moment | now
+any	любой	Pronouns	any / whichever		cue	
+any	какой-нибудь	Pronouns	any (kind of) / some … or other		cue	other | some
 anywhere	где-нибудь	Base Adverbs	somewhere / anywhere	any place at all	cue	somewhere
 anywhere	куда-нибудь	Base Adverbs	somewhere / anywhere	to any place	cue	somewhere
 appeal	обращение	Nouns	appeal / address	a plea to authorities; a salutation	mutable	address
@@ -348,6 +352,8 @@ cause	причина	Nouns	cause / reason	the why	mutable	reason
 cause	вызывать	Verbs	call out / summon / cause	Send for	mutable	call | out | summon
 century	век	Nouns	century / age	An era	mutable	age
 century	столетие	Nouns	century	exactly one hundred years	mutable	
+certain	какой-то	Pronouns	some (kind of) / a certain		mutable	some
+certain	некоторый	Pronouns	some / certain		mutable	some
 certainly	конечно	Particles & Interjections	of course / certainly	obviously so	cue	course | of course
 certainly	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	sure
 certificate	свидетельство	Nouns	certificate / testimony	official proof, or evidence in general	mutable	testimony
@@ -574,7 +580,7 @@ different	другой	Adjectives	other / different	another one	mutable	other
 different	иной	Adjectives	different / other	of another kind	mutable	other
 differently	иначе	Base Adverbs	otherwise / differently (or else)	Bookish; also a warning	cue	
 differently	по-разному	Derived Adverbs	differently	in various ways	cue	
-differently	по-другому	Derived Adverbs	differently / another way	conversational	cue	way
+differently	по-другому	Derived Adverbs	differently / another way	conversational	cue	another | way
 difficulty	кое-как	Base Adverbs	carelessly / with difficulty	Any old way, barely	cue	with difficulty
 difficulty	трудность	Nouns	difficulty	effort needed to overcome	crossover+mutable	
 difficulty	сложность	Nouns	complexity / difficulty	many tangled parts	crossover+mutable	
@@ -629,6 +635,8 @@ drug	препарат	Nouns	preparation / drug	a medical or lab product	mutable	
 drug	наркотик	Nouns	drug	an addictive banned substance	mutable	
 duty	долг	Nouns	debt / duty	owed, morally or financially	mutable	
 duty	обязанность	Nouns	duty	assigned job responsibility	mutable	
+each	каждый	Adjectives	each / every		mutable	
+each	друг друга	Pronouns	each other / one another		mutable	another | other
 early	ранний	Adjectives	early		header	
 early	рано	Derived Adverbs	early		header	
 easily	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	just | like | that
@@ -1472,6 +1480,8 @@ origin	возникновение	Nouns	emergence / origin	the moment of coming 
 other	зато	Conjunctions	but on the other hand	Compensating	cue	but | hand
 other	другой	Adjectives	other / different	another one	cue	different
 other	иной	Adjectives	different / other	of another kind	cue	different
+other	друг друга	Pronouns	each other / one another		cue	another | each
+other	какой-нибудь	Pronouns	any (kind of) / some … or other		cue	any | some
 out	вслух	Base Adverbs	out loud		cue	loud
 out	наружу	Base Adverbs	out / outside	going out	cue	outside
 out	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	from
@@ -1918,6 +1928,9 @@ some	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	for some r
 some	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some day | somehow
 some	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | ever | some day
 some	почему-то	Base Adverbs	for some reason	unknown cause	cue	for some reason | reason
+some	какой-то	Pronouns	some (kind of) / a certain		cue	certain
+some	некоторый	Pronouns	some / certain		cue	certain
+some	какой-нибудь	Pronouns	any (kind of) / some … or other		cue	any | other
 some day	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some | somehow
 some day	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | ever | some
 somehow	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some | some day
@@ -2299,7 +2312,7 @@ way	по-доброму	Derived Adverbs	kindly / in a good way		cue	good
 way	по-современному	Derived Adverbs	in a modern way		cue	modern
 way	по-русски	Derived Adverbs	in Russian / the Russian way		cue	russian
 way	одинаково	Derived Adverbs	equally / the same way		cue	same
-way	по-другому	Derived Adverbs	differently / another way	conversational	cue	differently
+way	по-другому	Derived Adverbs	differently / another way	conversational	cue	another | differently
 way	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	adult | grown-up | like
 way	по-военному	Derived Adverbs	in a military way / like a soldier		cue	like | military | soldier
 weight	вес	Nouns	weight	how much it measures on scales	mutable	

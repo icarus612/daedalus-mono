@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 — anki-tools: ten more pronouns (some-, any-, each other, whose)
+
+- New Pronouns notes: что́-то, кто́-то, како́й-то, дру́г дру́га, любо́й, не́который, что́-нибудь, кто́-нибудь, че́й, како́й-нибудь — 81 forms, 162 cards, same note type and layout as the existing pronouns, with f1/m2 audio (162 clips, gap-checked).
+- дру́г дру́га has no Nominative, so its base card carries Genitive / Accusative, like себя́; its Prepositional form keeps the preposition (дру́г о дру́ге).
+- Five of them share "some", "any" or "other" with immutable words; the English already separates them, so they are waived in `cue-not-needed.tsv` rather than cued.
+- Live: one form a day (both sides) from 2026-12-04, in the order above, ending on day 81.
+
 ## 2026-12-01 — anki-tools: с / со gets its Accusative meaning
 
 - The card lit an Accusative pill with no Accusative line. It now has "about / roughly (how much)" in blue (с неде́лю, about a week), so every pill matches a meaning. The new "roughly" look-alike group (с / со, где-то) is already separated by both cues.

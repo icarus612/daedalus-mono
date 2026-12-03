@@ -580,7 +580,7 @@ def test_rendered_card_count_per_row_matches_its_forms(real_sides, pronoun_rows)
             *range(2, 2 + len(row.forms())),
             *range(13, 13 + len(row.forms())),
         ], headword
-    assert sum(1 for (_h, o) in sides if o >= 2) == 410
+    assert sum(1 for (_h, o) in sides if o >= 2) == 552
 
 
 def test_rendered_sides_have_no_duplicate_ids(real_sides):

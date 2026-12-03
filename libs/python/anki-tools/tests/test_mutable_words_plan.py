@@ -107,7 +107,7 @@ def test_row_counts(nouns, verbs, adjectives, adverbs, pronouns, numerals):
     assert len(verbs) == 223
     assert len(adjectives) == 193
     assert len(adverbs) == 147
-    assert len(pronouns) == 30
+    assert len(pronouns) == 40
     assert len(numerals) == 55
 
 
@@ -171,7 +171,7 @@ def test_card_count_derivation(nouns, verbs, adjectives, adverbs, pronouns, nume
     assert verbs_cards == 856
     assert adjectives_cards == 386
     assert adverbs_cards == 294
-    assert pronouns_cards == 470
+    assert pronouns_cards == 632
     assert numerals_cards == 110
     assert (
         nouns_cards
@@ -180,7 +180,7 @@ def test_card_count_derivation(nouns, verbs, adjectives, adverbs, pronouns, nume
         + adverbs_cards
         + pronouns_cards
         + numerals_cards
-        == 6358
+        == 6520
     )
 
 
@@ -269,12 +269,12 @@ def test_no_slug_collisions_across_all_base_words(
         + [w for row in pronouns for w in row.base_words]
         + [w for row in numerals for w in row.base_words]
     )
-    assert len(all_words) == 2974
+    assert len(all_words) == 2984
 
     slugs = [sanitize_word_slug(w) for w in all_words]
     dupes = {slug: c for slug, c in Counter(slugs).items() if c > 1}
     assert set(dupes) == _EXPECTED_DUPLICATE_SLUGS, dupes
-    assert len(set(slugs)) == 2959
+    assert len(set(slugs)) == 2969
 
 
 def test_named_media_overlap_slugs_present(nouns, verbs, adjectives, adverbs):
@@ -1458,7 +1458,18 @@ ALLOWED_QUAL_ROLE = {
 HEADWORDS = (
     "я ты вы мы он она оно они его её их кто никто что ничто себя "
     "сам тот этот мой твой наш ваш свой весь самый который какой никакой такой"
-).split()
+).split() + [
+    "что-то",
+    "кто-то",
+    "какой-то",
+    "друг друга",
+    "любой",
+    "некоторый",
+    "что-нибудь",
+    "кто-нибудь",
+    "чей",
+    "какой-нибудь",
+]
 DISTINCT_COUNTS = {
     **dict.fromkeys("я ты вы мы".split(), 3),
     "он": 7,
@@ -1468,6 +1479,10 @@ DISTINCT_COUNTS = {
     **dict.fromkeys("его её их".split(), 0),
     **dict.fromkeys("кто ничто никто что".split(), 4),
     "себя": 2,
+    **dict.fromkeys("что-то кто-то что-нибудь кто-нибудь".split(), 4),
+    **dict.fromkeys("какой-то какой-нибудь любой".split(), 10),
+    **dict.fromkeys("некоторый чей".split(), 11),
+    "друг друга": 3,
     **dict.fromkeys(
         "сам тот этот мой твой наш ваш свой самый который весь".split(), 11
     ),
@@ -1578,7 +1593,7 @@ def _synthetic(russian, cells):
 
 
 def test_row_count_and_case_forms_width(pronouns):
-    assert len(pronouns) == 30
+    assert len(pronouns) == 40
     assert sorted(_headword(p) for p in pronouns) == sorted(HEADWORDS)
     assert all(len(p.case_forms) == 25 for p in pronouns)
     assert not hasattr(pronouns[0], "gender_forms")
@@ -1666,15 +1681,15 @@ def test_distinct_word_counts(pronouns, headword):
 
 def test_distinct_word_totals(pronouns):
     counts = [len(p.forms()) for p in pronouns]
-    assert sum(counts) == 205
-    assert sum(DISTINCT_COUNTS.values()) == 205
+    assert sum(counts) == 276
+    assert sum(DISTINCT_COUNTS.values()) == 276
     assert max(counts) == 11
 
 
 def test_per_slot_form_populations(pronouns):
     counts = [len(p.forms()) for p in pronouns]
     populations = [sum(1 for c in counts if c >= k) for k in range(1, FORM_COUNT + 1)]
-    assert populations == [27, 27, 26, 22, 17, 17, 16, 14, 14, 14, 11]
+    assert populations == [37, 37, 36, 31, 22, 22, 21, 19, 19, 19, 13]
 
 
 def test_twelve_distinct_words_raise():
@@ -1755,9 +1770,16 @@ BASE_ROWS = {
     **dict.fromkeys("какой никакой такой".split(), [*MASC_BASE, *FEM_BASE]),
     **dict.fromkeys("что ничто".split(), [(None, ("Nominative", "Accusative"))]),
     "себя": [(None, ("Genitive", "Accusative"))],
+    "друг друга": [(None, ("Genitive", "Accusative"))],
     **dict.fromkeys(
-        "я ты вы мы он она оно они кто никто".split(), [(None, ("Nominative",))]
+        "я ты вы мы он она оно они кто никто кто-то кто-нибудь".split(),
+        [(None, ("Nominative",))],
     ),
+    **dict.fromkeys(
+        "что-то что-нибудь".split(), [(None, ("Nominative", "Accusative"))]
+    ),
+    **dict.fromkeys("некоторый чей".split(), MASC_BASE),
+    **dict.fromkeys("какой-то какой-нибудь любой".split(), [*MASC_BASE, *FEM_BASE]),
     **dict.fromkeys("его её их".split(), []),
 }
 
@@ -1830,7 +1852,7 @@ def test_form_audio_words_are_bare_except_homographs(pronouns):
             assert form.audio_word == mutable_words_plan.pronoun_audio_word(
                 _headword(row), form.text
             )
-            if "-" in form.audio_word:
+            if "-" in form.audio_word and "-" not in _headword(row):
                 assert _headword(row) == "самый"
                 assert form.audio_word.endswith("-самый")
             else:
@@ -2026,9 +2048,9 @@ def test_pronoun_card_count_derivation(
 ):
     word_cards = 2 * len(pronouns)
     form_cards = 2 * sum(len(p.forms()) for p in pronouns)
-    assert word_cards == 60
-    assert form_cards == 410
-    assert word_cards + form_cards == 470
+    assert word_cards == 80
+    assert form_cards == 552
+    assert word_cards + form_cards == 632
     verbs_cards = sum(
         2 * (bool(v.imperfective.strip()) + bool(v.perfective.strip())) for v in verbs
     )
@@ -2041,7 +2063,7 @@ def test_pronoun_card_count_derivation(
         + form_cards
         + 2 * len(numerals)
     )
-    assert total == 6358
+    assert total == 6520
 
 
 def test_form_lines_stay_top_aligned_and_wrap_normally() -> None:

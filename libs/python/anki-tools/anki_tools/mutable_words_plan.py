@@ -643,7 +643,7 @@ class PronounRow:
         }
         base: list[_Cell] = []
         forms: list[_Cell] = []
-        if filled and headword != "себя":
+        if filled and headword not in ("себя", "друг друга"):
             has_other_nominative = any(
                 slot.case == "Nominative" and slot.field in filled
                 for slot in PRONOUN_SLOTS

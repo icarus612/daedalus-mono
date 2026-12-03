@@ -134,7 +134,7 @@ EXPECTED_LINE_COUNTS = {
     "verbs.tsv": 224,
     "adjectives.tsv": 194,
     "adverbs.tsv": 168,
-    "pronouns.tsv": 31,
+    "pronouns.tsv": 41,
     "numerals.tsv": 56,
 }
 
@@ -386,13 +386,15 @@ def test_pronoun_slot_cells_hold_exactly_one_form():
     for record in _pronoun_records():
         for column, cell in _filled_slots(record).items():
             for banned in (" ", "/", ",", "·", "living", "ни о"):
+                if banned == " " and record["Russian"] == "друг друга":
+                    continue
                 assert banned not in cell, (record["Russian"], column, cell)
             assert cell == cell.strip(), (record["Russian"], column, cell)
 
 
-def test_pronoun_slot_cells_total_375():
+def test_pronoun_slot_cells_total_505():
     total = sum(len(_filled_slots(record)) for record in _pronoun_records())
-    assert total == 375
+    assert total == 505
 
 
 def test_pronoun_slot_column_order_and_width():

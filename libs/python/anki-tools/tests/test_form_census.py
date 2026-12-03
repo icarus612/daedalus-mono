@@ -877,7 +877,7 @@ class TestRealData:
             "Verbs": 223,
             "Adjectives": 193,
             "Adverbs": 147,
-            "Pronouns": 30,
+            "Pronouns": 40,
             "Numerals": 55,
         }
 

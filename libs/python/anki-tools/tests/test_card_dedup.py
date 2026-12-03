@@ -595,7 +595,7 @@ def test_segments_split_gloss_into_senses_parentheticals_and_the_whole():
     ]
 
 
-PRONOUN_CASE_CARDS = 410
+PRONOUN_CASE_CARDS = 552
 
 
 def test_case_cards_render_two_sides_for_every_filled_cell(tmp_path):

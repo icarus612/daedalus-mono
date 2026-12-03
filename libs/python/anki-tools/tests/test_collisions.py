@@ -543,7 +543,7 @@ def test_format_groups_table_empty_has_header_only() -> None:
 
 
 def test_load_notes_counts_and_order(notes: list[Note]) -> None:
-    assert len(notes) == 3140
+    assert len(notes) == 3150
     assert [n.family for n in notes[:371]] == ["immutable"] * 371
     assert [n.note_type for n in notes[350:371]] == [variant_pairs.NOTE_TYPE_NAME] * 21
     assert {n.family for n in notes[371:]} == {"mutable"}
@@ -557,7 +557,7 @@ def test_load_notes_counts_and_order(notes: list[Note]) -> None:
         "Numerals",
     ]
     counts = Counter(n.section for n in notes[229:])
-    assert [counts[s] for s in mutable_sections] == [2121, 223, 193, 147, 30, 55]
+    assert [counts[s] for s in mutable_sections] == [2121, 223, 193, 147, 40, 55]
 
 
 def test_load_notes_fields(notes: list[Note]) -> None:
@@ -576,7 +576,7 @@ def test_load_notes_fields(notes: list[Note]) -> None:
         assert note.english_distinction == ENGLISH_DISTINCTIONS.get(note.headword, "")
         if note.family == "mutable":
             assert note.note_type == mutable_words_plan.NOTE_TYPE_NAMES[note.section]
-    assert len({n.guid for n in notes}) == 3140
+    assert len({n.guid for n in notes}) == 3150
 
 
 def test_every_english_distinction_key_matches_a_headword(notes: list[Note]) -> None:
@@ -621,12 +621,12 @@ def test_government_overrides_cases_for_any_section(notes: list[Note]) -> None:
 
 
 def test_collision_totals(groups: list[collisions.CollisionGroup]) -> None:
-    assert len(groups) == 863
-    assert sum(len(g.members) for g in groups) == 2402
-    assert len({m.guid for g in groups for m in g.members}) == 1671
+    assert len(groups) == 866
+    assert sum(len(g.members) for g in groups) == 2415
+    assert len({m.guid for g in groups for m in g.members}) == 1677
     assert Counter(g.mechanism for g in groups) == {
-        "cue": 227,
-        "mutable": 561,
+        "cue": 228,
+        "mutable": 563,
         "crossover": 22,
         "crossover+mutable": 7,
         "crossover+header+mutable": 12,
@@ -1252,7 +1252,7 @@ def test_cli_groups_prints_table(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert code == 0
     assert out.splitlines()[0].split("\t")[:3] == ["sense", "mechanism", "members"]
-    assert len(out.splitlines()) == 864
+    assert len(out.splitlines()) == 867
 
 
 def test_cli_pos_counts_prints_fields(capsys: pytest.CaptureFixture[str]) -> None:
