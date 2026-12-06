@@ -4,13 +4,13 @@ about	про	Prepositions	about (whom/what)	Spoken, a story's subject	cue
 about	вот-вот	Base Adverbs	any moment now / just about to		cue	any | just | moment | now
 about	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	roughly | somewhere
 about	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	from | off | roughly | since
-about	о / об	Prepositions	about (whom/what)	Neutral	cue	
+about	о / об	Prepositions	about (whom/what) / against (what) /	Neutral	cue	against
 above	наверху	Base Adverbs	above / upstairs	being up there	cue	upstairs
 above	сверху	Base Adverbs	from above / on top	Upper side, or coming down	cue	top
 above	над / надо	Prepositions	above / over (where/what/whom)	Not touching	cue	over
 accident	случайность	Nouns	chance / accident	a coincidence	mutable	chance
 accident	авария	Nouns	accident / crash	a technical mishap with damage	mutable	
-according to	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	along | around
+according to	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	after | along | around | until | up | up to
 according to	согласно (preposition)	Prepositions	according to (what/whom)	Formal	cue	
 according to	согласно (adverb)	Derived Adverbs	according to	In harmony, together	cue	
 acquainted	знакомство	Nouns	getting acquainted / introduction	meeting someone for the first time	mutable	introduction
@@ -35,6 +35,7 @@ adult	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	he
 adult	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		crossover+header	grown-up | like | way
 advance	заранее	Base Adverbs	in advance / beforehand		crossover	
 advance	наступление	Nouns	offensive / advance		crossover	
+after	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | along | around | until | up | up to
 after	после	Prepositions	after (whom/what/when)	Following an event or moment	cue	
 after	спустя	Prepositions	later / after (how long)	Once a span has passed	cue	later
 after	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after all | all | see | you
@@ -51,6 +52,8 @@ again	снова	Base Adverbs	again / anew	afresh, a new start	cue	anew
 again	впрочем	Base Adverbs	however / then again	on second thought	cue	however | then | then again
 again	заново	Base Adverbs	anew / all over again	redo from scratch	cue	all | anew | over
 again	опять-таки	Base Adverbs	then again / what's more	and once more	cue	more | then | then again | what's
+against	против	Prepositions	against / opposite (whom/what/where)	in conflict with	cue	opposite
+against	о / об	Prepositions	about (whom/what) / against (what) /	Neutral	cue	about
 age	век	Nouns	century / age	An era	mutable	century
 age	возраст	Nouns	age	how old someone is	mutable	
 age	старость	Nouns	old age		mutable	old
@@ -80,7 +83,7 @@ all	никакой	Pronouns	no kind of / none at all		cue	kind | no
 all	весь	Pronouns	all / the whole / everything	determinative	cue	whole
 almost	почти	Base Adverbs	almost	nearly all the way	cue	
 almost	чуть	Base Adverbs	slightly / barely / almost	by a tiny amount	cue	barely | slightly
-along	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	according to | around
+along	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | around | until | up | up to
 along	вдоль	Prepositions	along (what/where)	Lengthwise	cue	
 also	тоже	Conjunctions	also / too	same action, different subject	cue	too
 also	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	cue	in addition
@@ -123,7 +126,7 @@ area	площадь	Nouns	square / area	an open city space, or size of a surface
 area	местность	Nouns	area / terrain	a stretch of countryside	mutable	
 army	армия	Nouns	army	a whole national military	mutable	
 army	войско	Nouns	army / troops	a historic or field force	mutable	
-around	по	Prepositions	along / around (where) / according to (what/whom)	Over a surface	cue	according to | along
+around	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | along | until | up | up to
 around	вокруг	Prepositions	around (whom/what/where)	all the way round	cue	
 around	около	Prepositions	near / around (whom/what/where/when)	Roughly	cue	near
 around	кругом	Base Adverbs	around / all around	On every side, everywhere	cue	all
@@ -225,7 +228,7 @@ become	гордиться	Verbs	be proud / become arrogant		mutable
 become	становиться (verb)	Verbs	to become / to start (doing)	Entering a state	mutable	start
 bed	кровать	Nouns	bed	the furniture frame	mutable	
 bed	постель	Nouns	bed / bedding	the made-up sleeping place	mutable	
-before	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	until | up
+before	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	until | up | up to
 before	накануне	Prepositions	on the eve of (what) / the day before		cue	day
 before	прежде (preposition)	Prepositions	before (what)	formal	cue	
 before	до того, как	Conjunctions	before	Any time earlier	cue	
@@ -243,7 +246,7 @@ behind	позади	Prepositions	behind (whom/what/where)	At the back	cue
 behind	следом	Base Adverbs	right after / close behind		cue	after | close | right
 below	внизу	Base Adverbs	below / downstairs	being down there	cue	downstairs
 below	снизу	Base Adverbs	from below / at the bottom	Underside, or coming up	cue	bottom
-below	под / подо	Prepositions	under / below (where/what/whom)	Beneath some object	cue	under
+below	под / подо	Prepositions	under / below (where) / under (where to) /	Beneath some object	cue	under
 belt	пояс	Nouns	belt	a waistband, or a geographic zone	mutable	
 belt	ремень	Nouns	belt / strap	with a buckle	mutable	
 benefit	польза	Nouns	benefit / use	the gain it brings	mutable	use
@@ -1065,7 +1068,7 @@ it	он	Pronouns	he / it	masculine	cue
 it	она	Pronouns	she / it	feminine	cue	
 it	оно	Pronouns	it	neutral	cue	
 it's	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | no | ok | problem
-it's	жаль	Base Adverbs	it's a pity / sorry		cue	pity | sorry
+it's	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		cue	pity | shame | sorry
 it's	пора (adverb)	Base Adverbs	it's time (to)		cue	time
 item	пункт	Nouns	point / item	a numbered entry in a list	mutable	point
 item	штука	Nouns	piece / item	a single thing, colloquial	mutable	piece
@@ -1462,7 +1465,7 @@ opening	открытие	Nouns	discovery / opening	a revelation or ceremonial la
 opening	отверстие	Nouns	opening	a hole in a surface	mutable	
 operation	операция	Nouns	operation / surgery	a surgical or military procedure	mutable	
 operation	эксплуатация	Nouns	exploitation / operation	using equipment or labor over time	mutable	
-opposite	против	Prepositions	against / opposite (whom/what/where)	in conflict with	cue	
+opposite	против	Prepositions	against / opposite (whom/what/where)	in conflict with	cue	against
 opposite	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	contrary
 or	либо	Conjunctions	either / or	Formal	cue	
 or	или / иль	Conjunctions	or	Everyday	cue	
@@ -1578,7 +1581,7 @@ pilot	пилот	Nouns	pilot	a flyer or racer at the controls	mutable
 pilot	лётчик	Nouns	pilot	an aviator by profession	mutable	
 pipe	трубка	Nouns	pipe / receiver	a small tube; a handset	mutable	
 pipe	труба	Nouns	pipe	a large conduit or chimney	mutable	
-pity	жаль	Base Adverbs	it's a pity / sorry		crossover	it's | sorry
+pity	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		crossover	it's | shame | sorry
 pity	жалость	Nouns	pity		crossover	
 plan	план	Nouns	plan	a detailed scheme	mutable	
 plan	замысел	Nouns	plan / intention	an artistic or secret concept	mutable	intention
@@ -1840,6 +1843,8 @@ seven	семьсот	Numerals	seven hundred		mutable	hundred
 seven	семь тысяч	Numerals	seven thousand		mutable	thousand
 shade	тень	Nouns	shadow / shade	the dark area where light is blocked	mutable	
 shade	оттенок	Nouns	shade / tint	a subtle variation of colour	mutable	
+shame	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		crossover	it's | pity | sorry
+shame	стыд	Nouns	shame		crossover	
 share	доля	Nouns	share / portion	one's part of a whole	mutable	
 share	акция	Nouns	share / campaign	a company stock; also a one-off event	mutable	campaign
 share	делиться	Verbs	(to) share		mutable	
@@ -1945,7 +1950,7 @@ somewhere	откуда-то	Base Adverbs	from somewhere		cue
 soon	как только	Conjunctions	as soon as		cue	
 soon	вскоре	Base Adverbs	soon after / before long		cue	after | before | long
 sorry	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	excuse | excuse me
-sorry	жаль	Base Adverbs	it's a pity / sorry		cue	it's | pity
+sorry	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		cue	it's | pity | shame
 sorry	жалеть	Verbs	(to) regret / feel sorry for		cue	feel | regret
 sort	вроде	Base Adverbs	like / kind of / sort of	hedging	crossover	kind | like
 sort	сорт	Nouns	sort / grade	a quality category of goods	crossover	grade
@@ -2236,7 +2241,7 @@ two	две тысячи	Numerals	two thousand		cue	thousand
 ugly	уродливый	Adjectives	ugly		header	
 ugly	уродливо	Derived Adverbs	ugly		header	
 under	из-под	Prepositions	from under (what/where)		cue	
-under	под / подо	Prepositions	under / below (where/what/whom)	Beneath some object	cue	below
+under	под / подо	Prepositions	under / below (where) / under (where to) /	Beneath some object	cue	below
 union	союз	Nouns	union	an alliance or pact	mutable	
 union	объединение	Nouns	association / union	a combined body; the joining of groups	mutable	association
 unit	подразделение	Nouns	division / unit	a sub-part of an organization	mutable	division
@@ -2244,9 +2249,11 @@ unit	единица	Nouns	one / unit	the digit; a single measure	mutable	one
 university	университет	Nouns	university	a broad academic institution with many faculties	mutable	
 university	вуз	Nouns	university / college	abbreviated: any place of higher learning	mutable	
 university	кафедра	Nouns	university department		mutable	department
-until	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | up
+until	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | along | around | up | up to
+until	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | up | up to
 until	пока (conjunction)	Conjunctions	while / until (for as long as)	For the duration	cue	while
-up	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | until
+up	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | along | around | until | up to
+up	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | until | up to
 up	вверх	Base Adverbs	up / upwards	in an upward direction	cue	
 up	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	close | in earnest | right
 up	наверх	Base Adverbs	up / upstairs	going up to the top	cue	upstairs
@@ -2258,6 +2265,8 @@ up	оказываться	Verbs	turn out / end up	prove to be	cue	end | end up |
 up	копить	Verbs	save up		cue	save
 up	подходить	Verbs	to approach / come up to		cue	approach | come
 up	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	cue	end | end up | find
+up to	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | along | around | until | up
+up to	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | until | up
 upstairs	наверх	Base Adverbs	up / upstairs	going up to the top	cue	up
 upstairs	наверху	Base Adverbs	above / upstairs	being up there	cue	above
 us	вдвоём	Base Adverbs	the two of us / two together		cue	together | two

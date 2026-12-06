@@ -621,13 +621,13 @@ def test_government_overrides_cases_for_any_section(notes: list[Note]) -> None:
 
 
 def test_collision_totals(groups: list[collisions.CollisionGroup]) -> None:
-    assert len(groups) == 866
-    assert sum(len(g.members) for g in groups) == 2415
-    assert len({m.guid for g in groups for m in g.members}) == 1677
+    assert len(groups) == 869
+    assert sum(len(g.members) for g in groups) == 2424
+    assert len({m.guid for g in groups for m in g.members}) == 1678
     assert Counter(g.mechanism for g in groups) == {
-        "cue": 228,
+        "cue": 230,
         "mutable": 563,
-        "crossover": 22,
+        "crossover": 23,
         "crossover+mutable": 7,
         "crossover+header+mutable": 12,
         "header": 33,
@@ -640,7 +640,7 @@ def test_immutable_only_collisions(notes: list[Note]) -> None:
     immutable = [n for n in notes if n.family == "immutable"]
     assert len(immutable) == 371
     result = collisions.find_collisions(immutable)
-    assert len(result) == 160
+    assert len(result) == 162
     assert len({m.guid for g in result for m in g.members}) == 278
     assert all(g.mechanism == "cue" for g in result)
 
@@ -1252,7 +1252,7 @@ def test_cli_groups_prints_table(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert code == 0
     assert out.splitlines()[0].split("\t")[:3] == ["sense", "mechanism", "members"]
-    assert len(out.splitlines()) == 867
+    assert len(out.splitlines()) == 870
 
 
 def test_cli_pos_counts_prints_fields(capsys: pytest.CaptureFixture[str]) -> None:

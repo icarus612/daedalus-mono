@@ -322,3 +322,18 @@ def test_a_hit_without_a_row_is_caught(routing):
         ("Russian - Immutable Words (Ellis Version)", "нет-такого", "Additional Info")
     }
     assert not unrouted <= keys
+
+
+def test_every_multi_case_immutable_pill_has_a_meaning_line():
+    with GOVERNMENT.open(encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle, delimiter="\t"))
+    government = case_field.load_case_government(GOVERNMENT)
+    unlit = {
+        row["headword"]: sorted(set(entry.cases) - set(entry.line_cases.values()))
+        for row in rows
+        if row["family"] == "immutable"
+        and (entry := government.get(row["guid"])) is not None
+        and len(entry.cases) > 1
+        and set(entry.cases) - set(entry.line_cases.values())
+    }
+    assert unlit == {}

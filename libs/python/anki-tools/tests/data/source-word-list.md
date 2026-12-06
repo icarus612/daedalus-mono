@@ -12,7 +12,7 @@ Prepositions never change themselves, though they dictate the case of the noun t
 | Rank | Russian | English | Info | Examples |
 |---|---|---|---|---|
 | 1 | на | on / at (where)<br>onto (where/what) | Accusative for motion onto; Prepositional for location | — |
-| 2 | по | along / around (where)<br>according to (what/whom) | Dative | — |
+| 2 | по | along / around (where)<br>according to (what/whom)<div>up to / until (and including)</div><div>upon / after (when)</div> | Dative | — |
 | 3 | у | by / at (where/whom)<br>to have (possessed by whom) | Genitive | — |
 | 4 | за | behind (where/whom/what)<br>for (whom/what) | Accusative for motion; Instrumental for location | — |
 | 5 | до | up to (where/what)<br>until / before (when) | Genitive | — |
@@ -306,7 +306,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 97 | даром | for free<br>in vain | Colloquial; contrast зря for the "in vain" sense | Мне э́то доста́лось да́ром |
 | 98 | дважды | twice | Bookish; neutral is два ра́за | Я звони́л два́жды |
 | 99 | еле | barely / hardly | Colloquial; often doubled with a hyphen | Я е́ле успе́л |
-| 100 | жаль | it's a pity / sorry | Predicative: мне жаль | Мне жаль тебя́ |
+| 100 | жаль | it's a pity / sorry (to whom)<div>sorry for (whom)</div><div>a shame to waste (what)</div> | Predicative: мне жаль | Мне жаль тебя́ |
 | 101 | заново | anew / all over again | From the very beginning; contrast сно́ва | Начнём всё за́ново |
 | 102 | заодно | while you're at it / at the same time | Colloquial | Купи́ заодно́ хле́ба |
 | 103 | запросто | easily / just like that | Colloquial | Я за́просто э́то сде́лаю |

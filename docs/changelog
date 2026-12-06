@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 — anki-tools: every case pill on о / об, по, под / подо and жаль has its meaning
+
+- о / об gains "against (what)" (Accusative). по gains "up to / until (and including)" (Accusative) and "upon / after (when)" (Prepositional). под / подо splits into "under / below (where)" (Instrumental) and "under (where to)" (Accusative). жаль reads "it's a pity / sorry (to whom)" (Dative), "sorry for (whom)" (Accusative) and "a shame to waste (what)" (Genitive).
+- Each line is coloured by its case, so no Immutable card lights a pill without a coloured meaning. New look-alike groups (against, until / up to, shame) are already separated by the existing cues.
+
 ## 2026-12-03 — anki-tools: ten more pronouns (some-, any-, each other, whose)
 
 - New Pronouns notes: что́-то, кто́-то, како́й-то, дру́г дру́га, любо́й, не́который, что́-нибудь, кто́-нибудь, че́й, како́й-нибудь — 81 forms, 162 cards, same note type and layout as the existing pronouns, with f1/m2 audio (162 clips, gap-checked).
