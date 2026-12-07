@@ -126,7 +126,7 @@ def real_words():
 
 
 def test_load_base_words_matches_the_real_3179_word_set(real_words):
-    assert len(real_words) == 3260
+    assert len(real_words) == 3263
 
 
 HOMOGRAPH_FORMS = {"самого", "самой", "самому", "самом"}
@@ -151,7 +151,7 @@ def _pronoun_extra_forms():
 def test_pronoun_forms_add_205_audio_words_to_the_old_2974(real_words):
     extras = _pronoun_extra_forms()
     assert len(extras) == 276
-    assert len(real_words) == 2984 + len(extras)
+    assert len(real_words) == 2987 + len(extras)
     assert set(extras) <= set(real_words)
 
 
@@ -162,7 +162,7 @@ def test_homograph_forms_of_samyj_get_their_own_audio_words(real_words):
 
 def test_plan_requests_total_pairs_over_the_real_word_set(real_words, tmp_path):
     plan = plan_requests(real_words, ("f1", "m2"), media_dir=str(tmp_path))
-    assert plan.total_pairs == 6520
+    assert plan.total_pairs == 6526
 
 
 def test_plan_requests_pending_excludes_present_pairs(tmp_path):
@@ -230,7 +230,7 @@ def test_main_dry_run_prints_the_real_environment_totals(real_words, tmp_path, c
     out = capsys.readouterr().out
     total_pairs = len(real_words) * 2
     present = len(present_pairs)
-    assert total_pairs == 6520
+    assert total_pairs == 6526
     assert (
         f"total {total_pairs} / present {present} / pending {total_pairs - present}"
         in out

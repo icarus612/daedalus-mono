@@ -106,7 +106,7 @@ def test_row_counts(nouns, verbs, adjectives, adverbs, pronouns, numerals):
     assert len(nouns) == 2121
     assert len(verbs) == 223
     assert len(adjectives) == 193
-    assert len(adverbs) == 147
+    assert len(adverbs) == 150
     assert len(pronouns) == 40
     assert len(numerals) == 55
 
@@ -170,7 +170,7 @@ def test_card_count_derivation(nouns, verbs, adjectives, adverbs, pronouns, nume
     assert nouns_cards == 4242
     assert verbs_cards == 856
     assert adjectives_cards == 386
-    assert adverbs_cards == 294
+    assert adverbs_cards == 300
     assert pronouns_cards == 632
     assert numerals_cards == 110
     assert (
@@ -180,7 +180,7 @@ def test_card_count_derivation(nouns, verbs, adjectives, adverbs, pronouns, nume
         + adverbs_cards
         + pronouns_cards
         + numerals_cards
-        == 6520
+        == 6526
     )
 
 
@@ -269,12 +269,12 @@ def test_no_slug_collisions_across_all_base_words(
         + [w for row in pronouns for w in row.base_words]
         + [w for row in numerals for w in row.base_words]
     )
-    assert len(all_words) == 2984
+    assert len(all_words) == 2987
 
     slugs = [sanitize_word_slug(w) for w in all_words]
     dupes = {slug: c for slug, c in Counter(slugs).items() if c > 1}
     assert set(dupes) == _EXPECTED_DUPLICATE_SLUGS, dupes
-    assert len(set(slugs)) == 2969
+    assert len(set(slugs)) == 2972
 
 
 def test_named_media_overlap_slugs_present(nouns, verbs, adjectives, adverbs):
@@ -1299,7 +1299,7 @@ def test_parse_adverbs_reads_the_case_column_including_split_rows(adverbs, tmp_p
     parsed = mutable_words_plan.parse_adverbs(
         _tsv_with_case(ADVERBS_TSV, tmp_path, "Genitive")
     )
-    assert len(parsed) == len(adverbs) == 147
+    assert len(parsed) == len(adverbs) == 150
     assert {row.case for row in parsed} == {"Genitive"}
     by_adverb = {row.adverb: row for row in parsed}
     for word in ("направо", "справа", "налево", "слева"):
@@ -2063,7 +2063,7 @@ def test_pronoun_card_count_derivation(
         + form_cards
         + 2 * len(numerals)
     )
-    assert total == 6520
+    assert total == 6526
 
 
 def test_form_lines_stay_top_aligned_and_wrap_normally() -> None:

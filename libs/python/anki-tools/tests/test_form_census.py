@@ -818,7 +818,7 @@ REAL_DATA_DIR = Path(fc.__file__).resolve().parent / "data" / "russian-vocabular
 PLANNED_EMPTY_COUNTS = {
     "Nouns": {"Plural": 206, "Genitive Sg": 639, "Genitive Pl": 677},
     "Adjectives": {"Short Form": 170, "Comparative": 181},
-    "Adverbs": {"Comparative": 48},
+    "Adverbs": {"Comparative": 51},
     "Numerals": {"Gender Forms": 44},
     "Verbs": {
         "Perfective": 17,
@@ -876,7 +876,7 @@ class TestRealData:
             "Nouns": 2121,
             "Verbs": 223,
             "Adjectives": 193,
-            "Adverbs": 147,
+            "Adverbs": 150,
             "Pronouns": 40,
             "Numerals": 55,
         }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — anki-tools: three missing derived adverbs (классически, единственно, знаменито)
+
+- New Derived Adverbs notes: класси́чески "classically", еди́нственно "solely", знамени́то "splendidly (colloquial)", each paired with its existing adjective, with f1/m2 audio (gap-checked).
+- длинный, круглый, лишний and готовый keep their "no adverb" rows.
+- Live: знаменито is due at once (its adjective is already studied); классически and единственно continue the one-word-a-day Derived Adverbs chain (Apr 9 and Apr 10, English side 5 days later), with their adjectives on the same days.
+
 ## 2026-12-06 — anki-tools: every case pill on о / об, по, под / подо and жаль has its meaning
 
 - о / об gains "against (what)" (Accusative). по gains "up to / until (and including)" (Accusative) and "upon / after (when)" (Prepositional). под / подо splits into "under / below (where)" (Instrumental) and "under (where to)" (Accusative). жаль reads "it's a pity / sorry (to whom)" (Dative), "sorry for (whom)" (Accusative) and "a shame to waste (what)" (Genitive).
