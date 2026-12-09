@@ -115,7 +115,7 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 7 | ведь | you see / after all | — | — |
 | 8 | разве | really? | — | — |
 | 9 | именно | exactly / precisely | Pinpoints exactly which one | — |
-| 10 | просто (particle) | simply / just | Plays it down — "it's just that..." | — |
+| 10 | просто (particle) | just / merely | Plays it down — "it's just that..." | — |
 | 11 | всё-таки | still / nevertheless | Concessive | — |
 | 12 | вон | over there | — | — |
 | 13 | уж | really / indeed | — | — |

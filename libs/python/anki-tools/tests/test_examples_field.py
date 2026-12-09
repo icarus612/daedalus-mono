@@ -29,6 +29,7 @@ ROUTED_AWAY_RUNS = {
     "m>nZf.h=<Y": ["у́"],
     "n90~?!Y=KI": ["у́"],
     "q4yM*E)F$*": ["у́"],
+    "v*^Y^8o93j": ["я", "уста́л"],
 }
 ASPECT_SPLIT_RUNS = {
     "HZM.2*$v>c": ["узнать"],

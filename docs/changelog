@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — anki-tools: про́сто particle and adverb no longer share a gloss
+
+- Particle про́сто: "simply / just" → "just / merely" (its restrictive sense, то́лько / всего́ лишь); cue "plays it down" unchanged.
+- Derived adverb про́сто (from просто́й): "simply / just" → "it's simple / simply"; its "also 'just'" Info line is dropped (that sense is the particle's); cue "manner: simply" → "not complicated", since a cue may not repeat the English and по́просту "simply" still needs one.
+
 ## 2026-12-07 — anki-tools: three missing derived adverbs (классически, единственно, знаменито)
 
 - New Derived Adverbs notes: класси́чески "classically", еди́нственно "solely", знамени́то "splendidly (colloquial)", each paired with its existing adjective, with f1/m2 audio (gap-checked).

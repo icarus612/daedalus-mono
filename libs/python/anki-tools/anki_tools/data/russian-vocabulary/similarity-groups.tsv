@@ -1070,6 +1070,7 @@ it	оно	Pronouns	it	neutral	cue
 it's	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | no | ok | problem
 it's	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		cue	pity | shame | sorry
 it's	пора (adverb)	Base Adverbs	it's time (to)		cue	time
+it's	просто (adverb)	Derived Adverbs	it's simple / simply	not complicated	cue	simple | simply
 item	пункт	Nouns	point / item	a numbered entry in a list	mutable	point
 item	штука	Nouns	piece / item	a single thing, colloquial	mutable	piece
 jacket	куртка	Nouns	jacket	casual, short outdoor wear	mutable	
@@ -1079,13 +1080,12 @@ joke	анекдот	Nouns	joke / anecdote	a short story with a punchline	mutable
 joke	шутить	Verbs	(to) joke		mutable	
 just	подобно	Prepositions	like / just as (whom/what)	Bookish, a likeness	cue	like
 just	перед тем, как	Conjunctions	just before	Shortly earlier	cue	before
-just	просто (particle)	Particles & Interjections	simply / just	plays it down	cue	simply
+just	просто (particle)	Particles & Interjections	just / merely	plays it down	cue	merely
 just	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	only | total
 just	тут	Base Adverbs	here / just then	casual	cue	here | then
 just	вот-вот	Base Adverbs	any moment now / just about to		cue	about | any | moment | now
 just	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | like | that
 just	кстати	Base Adverbs	by the way / handy / just right		cue	right | way
-just	просто (adverb)	Derived Adverbs	simply / just	manner: simply	cue	simply
 justice	правда (noun)	Nouns	truth / justice	what really happened; moral rightness	mutable	truth
 justice	справедливость	Nouns	justice / fairness	equal treatment under the rules	mutable	
 keep	молчать	Verbs	be silent / keep quiet		mutable	quiet
@@ -1270,6 +1270,8 @@ meeting	собрание	Nouns	meeting / assembly	a gathering of members	mutable
 meeting	совещание	Nouns	meeting / conference	a working discussion of officials	mutable	conference
 memory	память	Nouns	memory	the faculty of retaining	mutable	
 memory	воспоминание	Nouns	memory / recollection	one remembered episode	mutable	
+merely	просто (particle)	Particles & Interjections	just / merely	plays it down	cue	just
+merely	лишь	Particles & Interjections	merely / only	Bookish	cue	only
 merit	достоинство	Nouns	dignity / merit	self-respect, or a good quality	mutable	
 merit	заслуга	Nouns	merit	earned credit for achievements	mutable	
 message	сообщение	Nouns	message / report	a short notice passed on	mutable	report
@@ -1456,7 +1458,7 @@ once	разом	Base Adverbs	all at once / at the same time	all in one go	cue	al
 one	единица	Nouns	one / unit	the digit; a single measure	mutable	unit
 one	один	Numerals	one		mutable	
 only	только	Particles & Interjections	only	Neutral	cue	
-only	лишь	Particles & Interjections	merely / only	Bookish	cue	
+only	лишь	Particles & Interjections	merely / only	Bookish	cue	merely
 only	всего (particle)	Particles & Interjections	only / just / in total	just this much	cue	just | total
 only	единственный	Adjectives	only / sole	Describes a noun	cue	
 open	открывать	Verbs	to open		mutable	
@@ -1878,9 +1880,10 @@ sign	знак	Nouns	sign / mark	a deliberate symbol	mutable
 sign	признак	Nouns	sign / symptom	a telltale quality	mutable	symptom
 silence	тишина	Nouns	silence	absence of sound	mutable	
 silence	молчание	Nouns	silence	choosing not to speak	mutable	
-simply	просто (particle)	Particles & Interjections	simply / just	plays it down	cue	just
+simple	простой	Adjectives	simple		header	
+simple	просто (adverb)	Derived Adverbs	it's simple / simply	not complicated	header	it's | simply
 simply	попросту	Base Adverbs	simply / plainly	Put bluntly	cue	
-simply	просто (adverb)	Derived Adverbs	simply / just	manner: simply	cue	just
+simply	просто (adverb)	Derived Adverbs	it's simple / simply	not complicated	cue	it's | simple
 since	так как	Conjunctions	since / as	because	cue	as
 since	с тех пор, как	Conjunctions	since	from that time	cue	
 since	поскольку	Conjunctions	since / because	given that	cue	because

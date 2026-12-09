@@ -257,7 +257,7 @@ ENGLISH_DISTINCTIONS: dict[str, str] = {
     "причина": "the why",
     "происходить": "take place",
     "просить": "ask for something",
-    "просто (adverb)": "manner: simply",
+    "просто (adverb)": "not complicated",
     "просто (particle)": "plays it down",
     "проходить": "move past or through",
     "прошлый": "the one just gone",
