@@ -208,8 +208,9 @@ def test_examples_form_one_aligned_grid_and_cards_are_coloured():
     assert "display: grid" in grammar_deck.CSS
     assert ".ex-line { display: contents; }" in grammar_deck.CSS
     assert ".case-pill.case-genitive" in grammar_deck.CSS
+    assert grammar_deck.QFMT.count("<script>") == 2
+    assert grammar_deck.AFMT.count("<script>") == 3
     for template in (grammar_deck.QFMT, grammar_deck.AFMT):
-        assert template.count("<script>") == 2
         assert template.startswith('<div id="path"></div>')
         assert '<div id="deck">Russian - Grammar</div>' in template
         assert '<div id="subtitle">{{Deck}}</div>' in template
@@ -337,3 +338,12 @@ def test_stressed_display_marks_text_but_keeps_the_clips():
         + _button("ём-окончание_f1.mp3")
         + "-ём (stressed)</div>"
     )
+
+
+def test_back_autoplays_only_the_target_clips_in_order_with_a_half_second_gap():
+    from anki_tools.grammar_deck import AFMT, ENDING_GAP_MS, QFMT
+
+    assert ENDING_GAP_MS == 500
+    assert "querySelector('.g-card .target')" in AFMT
+    assert "setTimeout(next, 500)" in AFMT
+    assert ".play()" not in QFMT

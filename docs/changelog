@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — anki-tools: grammar card endings autoplay
+
+- Turning a grammar card over plays its ending clips on their own, in order, half a second apart. The example words don't autoplay; their ▶ buttons still play them on tap. Cards with no ending play nothing.
+
 ## 2026-12-10 — anki-tools: grammar card endings are playable
 
 - Each ending on a grammar card's back has a ▶ before it. One-letter endings play the alphabet card's clip for that letter (which says the letter's name: -ь is "мягкий знак"); the 50 longer endings each have one new clip in a female or male voice, chosen per ending. -ого and -его are spoken as they are pronounced, "о́ва" / "е́ва".

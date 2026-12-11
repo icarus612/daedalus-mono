@@ -177,6 +177,32 @@ QFMT = (
     _HEADER_HTML + '<div class="g-card">\n'
     '<div class="front">{{Front}}</div></div>\n' + _HEADER_SCRIPT + _COLOUR_SCRIPT
 )
+ENDING_GAP_MS = 500
+_ENDING_AUTOPLAY_SCRIPT = """<script>(function () {
+  var target = document.querySelector('.g-card .target');
+  if (!target) return;
+  var clips = target.getElementsByTagName('audio');
+  if (!clips.length) return;
+  var run = (window.gEndingRun || 0) + 1;
+  window.gEndingRun = run;
+  var i = 0;
+  function next() {
+    if (window.gEndingRun !== run || i >= clips.length) return;
+    var clip = clips[i++];
+    var done = false;
+    function after() {
+      if (done) return;
+      done = true;
+      setTimeout(next, @@GAP@@);
+    }
+    clip.onended = after;
+    clip.onerror = after;
+    clip.currentTime = 0;
+    var playing = clip.play();
+    if (playing && playing.catch) playing.catch(after);
+  }
+  setTimeout(next, 0);
+})();</script>""".replace("@@GAP@@", str(ENDING_GAP_MS))
 AFMT = (
     _HEADER_HTML + '<div class="g-card">\n'
     '<div class="front">{{Front}}</div>\n<hr id=answer>\n'
@@ -185,6 +211,7 @@ AFMT = (
     '{{#Notes}}<div class="notes">{{Notes}}</div>{{/Notes}}</div>\n'
     + _HEADER_SCRIPT
     + _COLOUR_SCRIPT
+    + _ENDING_AUTOPLAY_SCRIPT
 )
 
 

@@ -205,7 +205,8 @@ small play button right before it; text in brackets that names the letter being 
 stable across runs. The spoken text is stressed on the first vowel; `-ого` / `-его` are spoken
 "о́ва" / "е́ва", and `-то`, `-ка`, `-ся`, `-сь`, `-нибудь` are left unmarked. A target with more than
 one ending stacks them one per line, never wrapping within a line. The displayed endings carry no
-stress marks (`STRESS_DISPLAYED_ENDINGS = False`).
+stress marks (`STRESS_DISPLAYED_ENDINGS = False`). The back autoplays the `Target` clips in order, `ENDING_GAP_MS` (500 ms)
+apart; the example clips only play on tap.
 
 ## `anki-source-drift`
 
