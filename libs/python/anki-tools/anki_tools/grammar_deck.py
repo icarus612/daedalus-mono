@@ -10,6 +10,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,6 +25,14 @@ from anki_tools.audio_naming import (
     build_filename,
     get_anki_collection_path,
     strip_stress,
+)
+from anki_tools.grammar_endings import (
+    alphabet_file,
+    displayed_ending,
+    ending_audio_word,
+    ending_slot,
+    ending_spans,
+    ending_tokens,
 )
 
 DATA_PATH = Path(__file__).parent / "data" / "russian-grammar" / "case-endings.tsv"
@@ -48,6 +57,7 @@ NOTE_TYPE_ID = notetype_id_for_name(NOTE_TYPE_NAME)
 GUID_NAMESPACE = "Grammar"
 FIELD_NAMES = ("Type", "Front", "Target", "Example", "Notes")
 MALE_SLOT = "m2"
+STRESS_DISPLAYED_ENDINGS = False
 FEMALE_SLOT = "f1"
 TABLE_SUBDECKS = {
     "Singular Noun Endings": "a. Singular Noun Endings",
@@ -205,6 +215,8 @@ CSS = """.card { font-family: arial; font-size: 22px; text-align: center;
 .nightMode #subtitle { color: #bbb; }
 .front { margin-top: 8px; }
 .target { font-size: 34px; font-weight: bold; margin: 12px 0; }
+.t-line { white-space: nowrap; font-size: min(1em, 6.5vw); }
+.target .audio-play-sm { margin-right: .3em; }
 .example { font-size: min(22px, 5vw); color: black; display: grid;
   grid-template-columns: repeat(5, max-content);
   align-items: center; column-gap: 8px; row-gap: 8px;
@@ -232,12 +244,49 @@ class Example:
     slot: str
 
 
-def _play(word: str, slot: str) -> str:
+def _play_file(filename: str) -> str:
     return (
         f'<button class="{card_audio.BUTTON_CLASS} {card_audio.SMALL_BUTTON_CLASS}" '
         'onclick="this.nextElementSibling.play()">&#9654;</button>'
-        f'<audio src="{build_filename(word, slot)}" preload="none"></audio>'
+        f'<audio src="{filename}" preload="none"></audio>'
     )
+
+
+def _play(word: str, slot: str) -> str:
+    return _play_file(build_filename(word, slot))
+
+
+def ending_file(ending: str) -> str:
+    if len(ending) == 1:
+        return alphabet_file(ending)
+    return build_filename(ending_audio_word(ending), ending_slot(ending))
+
+
+_TARGET_BREAK = re.compile(r" / | (?=\(-)")
+
+
+def target_html(target: str, stress: bool | None = None) -> str:
+    """`target` with a small play button right before each ending; more than
+    one ending stacks one per line."""
+    lines = _TARGET_BREAK.split(target)
+    if len(ending_spans(target)) > 1:
+        return "".join(
+            f'<div class="t-line">{_target_line(line, stress)}</div>' for line in lines
+        )
+    return _target_line(target, stress)
+
+
+def _target_line(target: str, stress: bool | None) -> str:
+    if stress is None:
+        stress = STRESS_DISPLAYED_ENDINGS
+    parts = []
+    start = 0
+    for index, ending in ending_spans(target):
+        shown = displayed_ending(ending) if stress else ending
+        parts.append(target[start:index] + _play_file(ending_file(ending)))
+        parts.append("-" + shown)
+        start = index + 1 + len(ending)
+    return "".join(parts) + target[start:]
 
 
 def example_line(example: Example) -> str:
@@ -275,7 +324,7 @@ class GrammarRow:
 
     def fields(self) -> list[str]:
         example = "".join(example_line(e) for e in self.examples)
-        return [self.type, self.front, self.target, example, self.notes]
+        return [self.type, self.front, target_html(self.target), example, self.notes]
 
 
 class SourceError(Exception):
@@ -381,6 +430,9 @@ def audio_words(rows: list[GrammarRow]) -> dict[str, set[str]]:
     for row in rows:
         for example in row.examples:
             needed[example.slot].update((example.base, example.form))
+        for ending in ending_tokens(row.target):
+            if len(ending) > 1:
+                needed[ending_slot(ending)].add(ending_audio_word(ending))
     return needed
 
 

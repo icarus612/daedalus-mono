@@ -10,13 +10,19 @@ from anki_tools.audio_naming import strip_stress
 from anki_tools.grammar_deck import (
     DATA_PATH,
     DECK_ROOT,
+    FEMALE_SLOT,
     GUID_NAMESPACE,
+    MALE_SLOT,
     NOTE_TYPE_ID,
+    STRESS_DISPLAYED_ENDINGS,
     TABLE_SUBDECKS,
     SourceError,
     apply_rows,
+    audio_words,
     parse_rows,
+    target_html,
 )
+from anki_tools.grammar_endings import ending_slot, ending_spans
 
 VOCAB = DATA_PATH.parent.parent / "russian-vocabulary"
 
@@ -218,3 +224,116 @@ def test_every_gender_has_its_own_colour():
 
     colours = list(grammar_deck._GENDER_COLOURS.values())
     assert len(set(colours)) == len(colours)
+
+
+def _button(src):
+    return (
+        '<button class="audio-play audio-play-sm" '
+        'onclick="this.nextElementSibling.play()">&#9654;</button>'
+        f'<audio src="{src}" preload="none"></audio>'
+    )
+
+
+_PLAY_FRAGMENT = re.compile(
+    r'<button class="audio-play audio-play-sm" '
+    r'onclick="this\.nextElementSibling\.play\(\)">&#9654;</button>'
+    r'<audio src="[^"]+" preload="none"></audio>'
+)
+
+
+def test_target_field_keeps_its_text_around_the_buttons():
+    for row in parse_rows():
+        shown = _PLAY_FRAGMENT.sub("", row.fields()[2])
+        lines = re.findall(r'<div class="t-line">(.*?)</div>', shown) or [shown]
+        assert " / ".join(lines).replace(" / (", " (") == row.target
+
+
+@pytest.mark.parametrize(
+    "target, lines",
+    [
+        ("-е / -и (for -ь)", ["-е", "-и (for -ь)"]),
+        ("-ы (-и after к, г, х, ж, ш, ч, щ)", ["-ы", "(-и after к, г, х, ж, ш, ч, щ)"]),
+        (
+            "-ей (for -ь) / -ев (for -й) / -ь (for -я)",
+            ["-ей (for -ь)", "-ев (for -й)", "-ь (for -я)"],
+        ),
+        ("-ого", None),
+    ],
+)
+def test_more_than_one_ending_stacks_one_per_line(target, lines):
+    shown = _PLAY_FRAGMENT.sub("", target_html(target, stress=False))
+    found = re.findall(r'<div class="t-line">(.*?)</div>', shown)
+    assert found == (lines or [])
+
+
+def test_target_field_has_one_button_per_ending_occurrence():
+    rows = parse_rows()
+    counts = [row.fields()[2].count("audio-play-sm") for row in rows]
+    for row, count in zip(rows, counts):
+        assert count == len(ending_spans(row.target))
+    assert len(rows) == 135
+    assert sum(1 for c in counts if c == 0) == 25
+    assert sum(1 for c in counts if c > 0) == 110
+    assert sum(counts) == 118
+
+
+@pytest.mark.parametrize(
+    "target, expected",
+    [
+        ("-ого", _button("ого-окончание_m2.mp3") + "-ого"),
+        ("-а", _button("Аа.mp3") + "-а"),
+        ("ты form + -те", "ты form + " + _button("те-окончание_f1.mp3") + "-те"),
+        (
+            "-ей (for -ь) / -ев (for -й) / -ь (for -я)",
+            '<div class="t-line">'
+            + _button("ей-окончание_f1.mp3")
+            + '-ей (for -ь)</div><div class="t-line">'
+            + _button("ев-окончание_f1.mp3")
+            + '-ев (for -й)</div><div class="t-line">'
+            + _button("Ь.mp3")
+            + "-ь (for -я)</div>",
+        ),
+        ("no change", "no change"),
+    ],
+)
+def test_target_html(target, expected):
+    assert target_html(target) == expected
+
+
+def test_audio_words_lists_each_ending_clip_under_its_voice():
+    needed = audio_words(parse_rows())
+    endings = {
+        slot: {w for w in words if w.endswith("-окончание")}
+        for slot, words in needed.items()
+    }
+    assert set(needed) == {MALE_SLOT, FEMALE_SLOT}
+    assert len(endings[FEMALE_SLOT]) == 21
+    assert len(endings[MALE_SLOT]) == 29
+    assert "ого-окончание" in endings[MALE_SLOT]
+    assert "ём-окончание" in endings[FEMALE_SLOT]
+    for slot, words in endings.items():
+        assert all(ending_slot(w.split("-")[0]) == slot for w in words)
+
+
+def test_stressed_display_is_off_by_default():
+    assert STRESS_DISPLAYED_ENDINGS is False
+
+
+def test_stressed_display_marks_text_but_keeps_the_clips():
+    for row in parse_rows():
+        plain = target_html(row.target)
+        stressed = target_html(row.target, stress=True)
+        assert _PLAY_FRAGMENT.findall(stressed) == _PLAY_FRAGMENT.findall(plain)
+        assert strip_stress(_PLAY_FRAGMENT.sub("", stressed)) == strip_stress(
+            _PLAY_FRAGMENT.sub("", plain)
+        )
+    assert target_html("-ого", stress=True) == (
+        _button("ого-окончание_m2.mp3") + "-о\u0301го"
+    )
+    assert target_html("-ем / -ём (stressed)", stress=True) == (
+        '<div class="t-line">'
+        + _button("ем-окончание_m2.mp3")
+        + '-е\u0301м</div><div class="t-line">'
+        + _button("ём-окончание_f1.mp3")
+        + "-ём (stressed)</div>"
+    )

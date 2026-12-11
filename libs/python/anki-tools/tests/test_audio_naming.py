@@ -24,9 +24,11 @@ from pathlib import Path
 import pytest
 
 from anki_tools.audio_naming import (
+    AUDIO_WORD_OVERRIDES,
     SLOTS,
     SPOKEN_TEXT_OVERRIDES,
     audio_field_value,
+    audio_word,
     build_filename,
     get_anki_collection_path,
     get_anki_media_dir,
@@ -37,6 +39,7 @@ from anki_tools.audio_naming import (
 )
 from anki_tools.elevenlabs_tts import VOICES
 from anki_tools.elevenlabs_tts import build_filename as tts_build_filename
+from anki_tools.grammar_endings import SPOKEN_BY_AUDIO_WORD
 from anki_tools.immutable_words_plan import FIELD_NAMES, parse_word_list
 
 REAL_SOURCE_PATH = Path(__file__).resolve().parent / "data" / "source-word-list.md"
@@ -158,6 +161,33 @@ def test_spoken_text_for_passthrough_for_unlisted_words(word):
     # upstream and therefore never appear as combined strings here -- each
     # speaks itself.
     assert spoken_text_for(word) == word[0].upper() + word[1:] + "."
+
+
+def test_spoken_text_for_ending_clips_reads_the_ending_table():
+    assert spoken_text_for("ого-окончание") == "О\u0301ва."
+    assert spoken_text_for("его-окончание") == "Е\u0301ва."
+
+
+@pytest.mark.parametrize("word,spoken", list(SPOKEN_BY_AUDIO_WORD.items()))
+def test_spoken_text_for_every_ending_audio_word(word, spoken):
+    assert spoken_text_for(word) == spoken[0].upper() + spoken[1:] + "."
+    assert audio_word(word) == word
+
+
+def test_ending_audio_words_never_shadow_an_override():
+    assert not set(SPOKEN_BY_AUDIO_WORD) & set(SPOKEN_TEXT_OVERRIDES)
+    assert not set(SPOKEN_BY_AUDIO_WORD) & set(AUDIO_WORD_OVERRIDES)
+
+
+@pytest.mark.parametrize(
+    "word,spoken", [("-то", "То."), ("его", "Его."), ("ей", "Ей.")]
+)
+def test_spoken_text_for_existing_names_are_unchanged_by_endings(word, spoken):
+    assert spoken_text_for(word) == spoken
+
+
+def test_ending_clip_filename():
+    assert build_filename("ого-окончание", "m2") == "ого-окончание_m2.mp3"
 
 
 # ---------------------------------------------------------------------------

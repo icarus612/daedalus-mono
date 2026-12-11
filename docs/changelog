@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — anki-tools: grammar card endings are playable
+
+- Each ending on a grammar card's back has a ▶ before it. One-letter endings play the alphabet card's clip for that letter (which says the letter's name: -ь is "мягкий знак"); the 50 longer endings each have one new clip in a female or male voice, chosen per ending. -ого and -его are spoken as they are pronounced, "о́ва" / "е́ва".
+- Cards with more than one ending (-е / -и, -ем / -ём, -ей / -ев / -ь, -ы (-и …), …) show one ending per line instead of wrapping.
+- Live: 110 of the 135 grammar cards updated, the 25 with no ending unchanged; scheduling untouched.
+
 ## 2026-12-08 — anki-tools: про́сто particle and adverb no longer share a gloss
 
 - Particle про́сто: "simply / just" → "just / merely" (its restrictive sense, то́лько / всего́ лишь); cue "plays it down" unchanged.

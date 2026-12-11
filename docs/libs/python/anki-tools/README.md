@@ -197,6 +197,16 @@ derived from `Front` for a new row, so a re-run updates changed fields in place 
 scheduling; new decks take the `Languages::Russian` deck's options. Pronoun forms live in the
 vocabulary deck, not here. The TSV is hand-edited — nothing regenerates it.
 
+**Ending audio.** Every ending in `Target` (a `-` followed by Cyrillic letters, e.g. `-ого`) gets a
+small play button right before it; text in brackets that names the letter being replaced, like
+`(for -ь)`, gets none. A one-letter ending plays the existing `Russian - Alphabet` clip (`Аа.mp3`,
+`Ь.mp3`, …), which says the letter's name. A longer ending plays its own clip,
+`<ending>-окончание_<slot>.mp3`, in one voice — `f1` or `m2`, picked by a hash of the ending so it is
+stable across runs. The spoken text is stressed on the first vowel; `-ого` / `-его` are spoken
+"о́ва" / "е́ва", and `-то`, `-ка`, `-ся`, `-сь`, `-нибудь` are left unmarked. A target with more than
+one ending stacks them one per line, never wrapping within a line. The displayed endings carry no
+stress marks (`STRESS_DISPLAYED_ENDINGS = False`).
+
 ## `anki-source-drift`
 
 ```

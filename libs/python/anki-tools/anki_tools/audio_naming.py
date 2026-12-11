@@ -1,8 +1,8 @@
 """Shared audio-naming convention for the Russian immutable-words lane.
 
-Pure module -- `os`, `re`, `unicodedata` only. No Anki imports, no
-`requests`. Both `anki_tools/immutable_words_plan.py` (the deck-building
-side, itself Anki-free) and `anki_tools/elevenlabs_tts.py` (the
+Pure module -- stdlib plus the pure `grammar_endings` table. No Anki
+imports, no `requests`. Both `anki_tools/immutable_words_plan.py` (the
+deck-building side, itself Anki-free) and `anki_tools/elevenlabs_tts.py` (the
 Anki-agnostic TTS side) import from here, so the filename a note *predicts*
 and the filename the TTS side actually *writes* are computed by the exact
 same code path and can never drift apart.
@@ -23,6 +23,8 @@ import os
 import re
 import unicodedata
 from collections.abc import Iterable
+
+from anki_tools.grammar_endings import SPOKEN_BY_AUDIO_WORD
 
 # The four default roster slots -- see `elevenlabs_tts.Voice.slot` for the
 # full voice roster this pairs with. Kept here, not there, because
@@ -225,7 +227,10 @@ def spoken_text_for(source_text: str) -> str:
     "как" resolve through the same entry rather than needing one each.
     """
     stripped = audio_word(source_text)
-    return _sentence_form(SPOKEN_TEXT_OVERRIDES.get(stripped, stripped))
+    spoken = SPOKEN_TEXT_OVERRIDES.get(stripped)
+    if spoken is None:
+        spoken = SPOKEN_BY_AUDIO_WORD.get(stripped, stripped)
+    return _sentence_form(spoken)
 
 
 def _sentence_form(text: str) -> str:
