@@ -1,9 +1,9 @@
 Deck	Russian	Variant	Register	Translation	Additional Info	Examples	Russian Distinction	English Distinction	GUID	Russian Stressed	Variant Stressed
-Particles	пусть	пускай	conversational	let			particle		Oy}R4$*3)M	пу́сть	пуска́й
-Conjunctions	пусть	пускай	conversational	even though / even if			conjunction	granting it	u]I&eN3T=v	пу́сть	пуска́й
+Particles	пусть	пускай	conversational	let	пу́сть can also mean even though / even if as a conjunction.		particle		Oy}R4$*3)M	пу́сть	пуска́й
+Conjunctions	пусть	пускай	conversational	even though / even if	пу́сть can also mean let as a particle.		conjunction	granting it	u]I&eN3T=v	пу́сть	пуска́й
 Conjunctions	чтобы	чтоб	conversational	so that / in order to	The verb after it takes the PAST form; infinitive if the subject does not change				l,,#bWA*.5	что́бы	что́б
 Particles	мол	дескать	slightly old-fashioned	supposedly / reportedly	Colloquial; repeats someone's words, often doubting them, or puts a gesture or look into words			reporting speech	I@5YQBFJ1Z	мо́л	де́скать
-Prepositions	в	во	before some consonant clusters	in / at (where)<br>into (where/what)	Accusative for motion in; Prepositional for location		preposition	inside	NyZhE)yQL;	в	во́
+Prepositions	в	во	before some consonant clusters	in / at (where)<br>into (where/what)	Accusative for motion in; Prepositional for location — во́ can also mean wow / look at that as a particle.		preposition	inside	NyZhE)yQL;	в	во́
 Prepositions	с	со	before some consonant clusters	with (whom/what)<br>from / off of (where/what)<div>since (when)</div><div>about / roughly (how much)</div>	Instrumental for "with"; Genitive for "from / since"			Off a surface	glCs7HO_81	с	со́
 Prepositions	к	ко	before some consonant clusters	to / toward (whom/what/where)	Dative — always			Plain direction	cgFjJ$GiX*	к	ко́
 Prepositions	о	об	before a vowel	about (whom/what)<div>against (what)</div>	Prepositional — о́бо before мне / всём			Neutral	ef}Y#mp3{g	о́	о́б
@@ -11,7 +11,7 @@ Prepositions	без	безо	before some consonant clusters	without (whom/what)	
 Prepositions	из	изо	before some consonant clusters	from (where)<br>out of (what/where)	Genitive			From inside	kWpFW%g>/T	и́з	и́зо
 Prepositions	от	ото	before some consonant clusters	from / away from (whom/what/where)	Genitive			From beside	xP+xM!q31L	о́т	о́то
 Prepositions	под	подо	before some consonant clusters	under / below (where)<div>under (where to)</div>	Accusative for motion; Instrumental for location			Beneath some object	i^%k&akS;S	по́д	по́до
-Prepositions	над	надо	before some consonant clusters	above / over (where/what/whom)	Instrumental		preposition	Not touching	B=*m(FzW.n	на́д	на́до
+Prepositions	над	надо	before some consonant clusters	above / over (where/what/whom)	Instrumental — на́до can also mean it is necessary / one must / needs to as an adverb.		preposition	Not touching	B=*m(FzW.n	на́д	на́до
 Prepositions	перед	передо	before some consonant clusters	in front of / before (where/whom/what/when)	Instrumental			Right in front	C+FyacC3k<	пе́ред	пе́редо
 Particles	бы	б	after a vowel, casual	would					n+Vp?5WPNT	бы́	б
 Particles	же	ж	after a vowel, casual	but / then / after all				Emphasis, not time	fB]voros#k	же́	ж

@@ -149,7 +149,7 @@
 148	окно	window	окно́	n	о́кна	окна́	о́кон	No	Home & Household			New	3
 149	стекло	glass	стекло́	n	стёкла	стекла́	стёкол	No	Home & Household			New	3
 150	ключ	key	клю́ч	m	ключи́	ключа́	ключе́й	No	Home & Household			New	3
-151	замок (stressed о)	lock	замо́к	m	замки́	замка́	замко́в	No	Home & Household	different word: за́мок (stressed а) = castle		New	3
+151	замок (stressed о)	lock	замо́к	m	замки́	замка́	замко́в	No	Home & Household	за́мок can also mean castle as a noun.		New	3
 152	стол	table	сто́л	m	столы́	стола́	столо́в	No	Home & Household			New	3
 153	стул	chair / stool	сту́л	m	сту́лья	сту́ла	сту́льев	No	Home & Household	plural: сту́лья		New	3
 154	кровать	bed	крова́ть	f	крова́ти	крова́ти	крова́тей	No	Home & Household			New	3
@@ -342,7 +342,7 @@
 346	разговор	conversation	разгово́р	m	разгово́ры	разгово́ра	разгово́ров	No	Life & Mind			New	3
 347	вопрос	question	вопро́с	m	вопро́сы	вопро́са	вопро́сов	No	Life & Mind			New	3
 348	ответ	(an) answer	отве́т	m	отве́ты	отве́та	отве́тов	No	Life & Mind			New	3
-349	правда (noun)	truth / justice	пра́вда	f	—	пра́вды	правд	No	Life & Mind			New	3
+349	правда (noun)	truth / justice	пра́вда	f	—	пра́вды	правд	No	Life & Mind	пра́вда can also mean really / indeed / actually as an adverb.		New	3
 350	ложь	(a) lie	ло́жь	f	—	лжи	лжей	No	Life & Mind			New	3
 351	ошибка	mistake	оши́бка	f	оши́бки	оши́бки	оши́бок	No	Life & Mind			New	3
 352	секрет	secret	секре́т	m	секре́ты	секре́та	секре́тов	No	Life & Mind			New	0
@@ -630,11 +630,11 @@
 634	скидка	discount	ски́дка	f	ски́дки	ски́дки	ски́док	No	Money & Economy			New	3
 635	встреча	meeting	встре́ча	f	встре́чи	встре́чи	встреч	No	People			New	3
 636	добро	good (as opposed to evil) / kindness	добро́	n	—	добра́		No	Character & Values	abstract noun; the everyday opposite is зло		New	3
-637	тысяча (noun)	thousand	ты́сяча	f	ты́сячи	ты́сячи	ты́сяч	No	Groups & Quantity			New	3
+637	тысяча (noun)	thousand	ты́сяча	f	ты́сячи	ты́сячи	ты́сяч	No	Groups & Quantity	ты́сяча can also mean one thousand as a numeral.		New	3
 638	область	region / province	о́бласть	f	о́бласти	о́бласти	областе́й	No	City & Places			New	3
 639	статья	article / clause	статья́	f	статьи́	статьи́	стате́й	No	Knowledge & Culture			New	3
 640	развитие	development	разви́тие	n	разви́тия	разви́тия	разви́тий	No	Concepts			New	3
-641	пора (noun)	time / season	пора́	f	по́ры	поры́	пор	No	Time			New	3
+641	пора (noun)	time / season	пора́	f	по́ры	поры́	пор	No	Time	пора́ can also mean it's time (to) as an adverb.		New	3
 642	действие	action / act	де́йствие	n	де́йствия	де́йствия	де́йствий	No	Concepts			New	3
 643	деятельность	activity	де́ятельность	f	де́ятельности	де́ятельности	де́ятельностей	No	Work, Law & Rules			New	3
 644	порядок	order	поря́док	m	поря́дки	поря́дка	поря́дков	No	Concepts			New	3
@@ -764,7 +764,7 @@
 768	обеспечение	provision / support	обеспе́чение	n	обеспе́чения	обеспе́чения	обеспе́чений	No	Concepts			New	3
 769	фамилия	surname	фами́лия	f	фами́лии	фами́лии	фами́лий	No	People			New	2
 770	выборы	elections	вы́боры	pl-only	—		вы́боров	No	Society & Politics	plural-only noun		New	3
-771	учёный (noun)	scientist	учёный	m	учёные	учёного	учёных	Yes	Jobs & Roles	declines like an adjective		New	3
+771	учёный (noun)	scientist	учёный	m	учёные	учёного	учёных	Yes	Jobs & Roles	declines like an adjective<br>учёный can also mean learned / scholarly as an adjective.		New	3
 772	теория	theory	тео́рия	f	тео́рии	тео́рии	тео́рий	No	Knowledge & Culture			New	1
 773	зона	zone	зо́на	f	зо́ны	зо́ны	зон	No	City & Places			New	1
 774	отдел	department	отде́л	m	отде́лы	отде́ла	отде́лов	No	Work, Law & Rules			New	3
@@ -864,7 +864,7 @@
 868	храм	temple	хра́м	m	хра́мы	хра́ма	хра́мов	No	Beliefs & Emotions			New	3
 869	наличие	presence	нали́чие	n	нали́чия	нали́чия	нали́чий	No	Concepts			New	3
 870	кресло	armchair	кре́сло	n	кре́сла	кре́сла	кре́сел	No	Home & Household			New	3
-871	больной (noun)	patient	больно́й	m	больны́е	больно́го	больны́х	Yes	People	declines like an adjective		New	3
+871	больной (noun)	patient	больно́й	m	больны́е	больно́го	больны́х	Yes	People	declines like an adjective<br>больно́й can also mean sick / ill as an adjective.		New	3
 872	традиция	tradition	тради́ция	f	тради́ции	тради́ции	тради́ций	No	Knowledge & Culture			New	1
 873	декабрь	December	дека́брь	m	декабри́	декабря́	декабре́й	No	Time			New	1
 874	ладонь	palm	ладо́нь	f	ладо́ни	ладо́ни	ладо́ней	No	Body			New	3
@@ -941,7 +941,7 @@
 945	организм	organism	органи́зм	m	органи́змы	органи́зма	органи́змов	No	Body			New	1
 946	учреждение	institution	учрежде́ние	n	учрежде́ния	учрежде́ния	учрежде́ний	No	Society & Politics			New	3
 947	открытие	discovery / opening	откры́тие	n	откры́тия	откры́тия	откры́тий	No	Concepts			New	3
-948	том (noun)	volume	то́м	m	тома́	то́ма	томо́в	No	Knowledge & Culture			New	2
+948	том (noun)	volume	то́м	m	тома́	то́ма	томо́в	No	Knowledge & Culture	то́м can also mean that (one) as a form of то́т.		New	2
 949	черта	feature / line	черта́	f	черты́	черты́	черт	No	Concepts			New	3
 950	характеристика	characteristic	характери́стика	f	характери́стики	характери́стики	характери́стик	No	Concepts			New	1
 951	выполнение	performance / completion	выполне́ние	n	выполне́ния	выполне́ния	выполне́ний	No	Work, Law & Rules			New	3
@@ -970,7 +970,7 @@
 974	чиновник	official	чино́вник	m	чино́вники	чино́вника	чино́вников	Yes	Jobs & Roles			New	3
 975	соглашение	agreement	соглаше́ние	n	соглаше́ния	соглаше́ния	соглаше́ний	No	Work, Law & Rules			New	3
 976	деталь	detail / part	дета́ль	f	дета́ли	дета́ли	дета́лей	No	Objects			New	1
-977	русский (noun)	Russian person	ру́сский	m	ру́сские	ру́сского	ру́сских	Yes	People			New	1
+977	русский (noun)	Russian person	ру́сский	m	ру́сские	ру́сского	ру́сских	Yes	People	ру́сский can also mean Russian as an adjective.		New	1
 978	тюрьма	prison	тюрьма́	f	тю́рьмы	тюрьмы́	тю́рем	No	Work, Law & Rules			New	3
 979	ящик	box / drawer	я́щик	m	я́щики	я́щика	я́щиков	No	Objects			New	3
 980	конкурс	competition	ко́нкурс	m	ко́нкурсы	ко́нкурса	ко́нкурсов	No	Sports & Games			New	2
@@ -993,7 +993,7 @@
 997	дно	bottom	дно́	n	до́нья	дна	до́ньев	No	Shapes & Measures	fleeting vowel: дна		New	3
 998	реальность	reality	реа́льность	f	реа́льности	реа́льности	реа́льностей	No	Concepts			New	1
 999	канал	channel / canal	кана́л	m	кана́лы	кана́ла	кана́лов	No	Objects			New	1
-1000	знакомый (noun)	acquaintance	знако́мый	m	знако́мые	знако́мого	знако́мых	Yes	People	declines like an adjective		New	3
+1000	знакомый (noun)	acquaintance	знако́мый	m	знако́мые	знако́мого	знако́мых	Yes	People	declines like an adjective<br>знако́мый can also mean familiar as an adjective.		New	3
 1001	щека	cheek	щека́	f	щёки	щеки́	щёк	No	Body			New	3
 1002	конфликт	conflict	конфли́кт	m	конфли́кты	конфли́кта	конфли́ктов	No	Conflict			New	0
 1003	переговоры	negotiations / talks	перегово́ры	pl-only	—		перегово́ров	No	Society & Politics	plural-only noun		New	3
@@ -1139,7 +1139,7 @@
 1143	краска	paint	кра́ска	f	кра́ски	кра́ски	кра́сок	No	Objects			New	3
 1144	расстояние	distance	расстоя́ние	n	расстоя́ния	расстоя́ния	расстоя́ний	No	Shapes & Measures			New	3
 1145	село	village	село́	n	сёла	села́	сёл	No	City & Places			New	3
-1146	зло (noun)	evil	зло́	n	зла	зла	зол	No	Beliefs & Emotions			New	3
+1146	зло (noun)	evil	зло́	n	зла	зла	зол	No	Beliefs & Emotions	зло́ can also mean spitefully / angrily as an adverb.		New	3
 1147	подразделение	division / unit	подразделе́ние	n	подразделе́ния	подразделе́ния	подразделе́ний	No	Work, Law & Rules			New	3
 1148	сюжет	plot / subject	сюже́т	m	сюже́ты	сюже́та	сюже́тов	No	Knowledge & Culture			New	2
 1149	рубеж	border / boundary	рубе́ж	m	рубежи́	рубежа́	рубеже́й	No	City & Places			New	3
@@ -1250,7 +1250,7 @@
 1254	поступок	act / deed	посту́пок	m	посту́пки	посту́пка	посту́пков	No	Character & Values	fleeting vowel: посту́пка		New	3
 1255	ствол	trunk / barrel	ство́л	m	стволы́	ствола́	стволо́в	No	Nature & Weather			New	3
 1256	готовность	readiness	гото́вность	f	гото́вности	гото́вности	гото́вностей	No	Character & Values			New	3
-1257	тепло (noun)	warmth / heat	тепло́	n	—	тепла́		No	Nature & Weather			New	3
+1257	тепло (noun)	warmth / heat	тепло́	n	—	тепла́		No	Nature & Weather	тепло́ can also mean warm as an adverb.		New	3
 1258	академик	academician	акаде́мик	m	акаде́мики	акаде́мика	акаде́миков	Yes	Jobs & Roles			New	1
 1259	кампания	campaign	кампа́ния	f	кампа́нии	кампа́нии	кампа́ний	No	Society & Politics			New	1
 1260	оборот	turn / turnover	оборо́т	m	оборо́ты	оборо́та	оборо́тов	No	Money & Economy			New	3
@@ -1343,7 +1343,7 @@
 1347	тётка	aunt	тётка	f	тётки	тётки	тёток	Yes	Family			New	3
 1348	цикл	cycle	ци́кл	m	ци́клы	ци́кла	ци́клов	No	Concepts			New	1
 1349	эпизод	episode	эпизо́д	m	эпизо́ды	эпизо́да	эпизо́дов	No	Knowledge & Culture			New	1
-1350	взрослый (noun)	adult	взро́слый	m	взро́слые	взро́слого	взро́слых	Yes	People	declines like an adjective		New	3
+1350	взрослый (noun)	adult	взро́слый	m	взро́слые	взро́слого	взро́слых	Yes	People	declines like an adjective<br>взро́слый can also mean adult / grown-up as an adjective.		New	3
 1351	обида	resentment / offense	оби́да	f	оби́ды	оби́ды	оби́д	No	Beliefs & Emotions			New	3
 1352	обслуживание	service	обслу́живание	n	обслу́живания	обслу́живания	обслу́живаний	No	Work, Law & Rules			New	3
 1353	потенциал	potential	потенциа́л	m	потенциа́лы	потенциа́ла	потенциа́лов	No	Concepts			New	1
@@ -1546,7 +1546,7 @@
 1550	аспект	aspect	аспе́кт	m	аспе́кты	аспе́кта	аспе́ктов	No	Concepts			New	0
 1551	интеллигенция	intelligentsia	интеллиге́нция	f	интеллиге́нции	интеллиге́нции	интеллиге́нций	No	Society & Politics			New	1
 1552	противоречие	contradiction	противоре́чие	n	противоре́чия	противоре́чия	противоре́чий	No	Concepts			New	3
-1553	военный (noun)	soldier	вое́нный	m	вое́нные	вое́нного	вое́нных	Yes	Jobs & Roles	declines like an adjective		New	3
+1553	военный (noun)	soldier	вое́нный	m	вое́нные	вое́нного	вое́нных	Yes	Jobs & Roles	declines like an adjective<br>вое́нный can also mean military as an adjective.		New	3
 1554	преступник	criminal	престу́пник	m	престу́пники	престу́пника	престу́пников	Yes	People			New	3
 1555	строение	structure / building	строе́ние	n	строе́ния	строе́ния	строе́ний	No	City & Places			New	3
 1556	ущерб	damage	уще́рб	m	уще́рбы	уще́рба	уще́рбов	No	Weapons & Hazards			New	3
@@ -1646,7 +1646,7 @@
 1650	француз	Frenchman	францу́з	m	францу́зы	францу́за	францу́зов	Yes	People			New	2
 1651	холм	hill	хо́лм	m	холмы́	холма́	холмо́в	No	Nature & Weather			New	3
 1652	большевик	Bolshevik	большеви́к	m	большевики́	большевика́	большевико́в	Yes	People			New	1
-1653	печь (noun)	stove / oven	пе́чь	f	пе́чи	пе́чи	пече́й	No	Home & Household			New	3
+1653	печь (noun)	stove / oven	пе́чь	f	пе́чи	пе́чи	пече́й	No	Home & Household	пе́чь can also mean bake as a verb.		New	3
 1654	сиденье	seat	сиде́нье	n	сиде́нья	сиде́нья	сиде́ний	No	Objects			New	3
 1655	выплата	payment / payout	вы́плата	f	вы́платы	вы́платы	вы́плат	No	Money & Economy			New	3
 1656	отставка	resignation	отста́вка	f	отста́вки	отста́вки	отста́вок	No	Work, Law & Rules			New	3
@@ -1682,7 +1682,7 @@
 1686	взаимоотношения	relations	взаимоотноше́ния	pl-only	—		взаимоотноше́ний	No	Society & Politics	plural-only noun		New	3
 1687	посольство	embassy	посо́льство	n	посо́льства	посо́льства	посо́льств	No	City & Places			New	3
 1688	старушка	old woman	стару́шка	f	стару́шки	стару́шки	стару́шек	Yes	People			New	3
-1689	стать (noun)	(a) build / physique	ста́ть	f	ста́ти	ста́ти	ста́тей	No	Body			New	3
+1689	стать (noun)	(a) build / physique	ста́ть	f	ста́ти	ста́ти	ста́тей	No	Body	ста́ть can also mean to become as a verb (perfective of станови́ться).		New	3
 1690	ступень	step / stage	ступе́нь	f	ступе́ни	ступе́ни	ступе́ней	No	Shapes & Measures			New	3
 1691	борода	beard	борода́	f	бо́роды	бороды́	боро́д	No	Body			New	3
 1692	дисциплина	discipline	дисципли́на	f	дисципли́ны	дисципли́ны	дисципли́н	No	Knowledge & Culture			New	1
@@ -1917,7 +1917,7 @@
 1921	провод	wire	про́вод	m	провода́	про́вода	проводо́в	No	Objects	plural провода́ is end-stressed		New	3
 1922	близость	closeness	бли́зость	f	—	бли́зости		No	Concepts			New	3
 1923	возрождение	revival	возрожде́ние	n	возрожде́ния	возрожде́ния	возрожде́ний	No	Concepts			New	3
-1924	заключённый (noun)	prisoner	заключённый	m	заключённые	заключённого	заключённых	Yes	People	declines like an adjective		New	3
+1924	заключённый (noun)	prisoner	заключённый	m	заключённые	заключённого	заключённых	Yes	People	declines like an adjective<br>заключённый can also mean imprisoned / concluded as an adjective.		New	3
 1925	кружка	mug	кру́жка	f	кру́жки	кру́жки	кру́жек	No	Home & Household			New	3
 1926	мяч	ball	мя́ч	m	мячи́	мяча́	мяче́й	No	Sports & Games			New	3
 1927	референдум	referendum	рефере́ндум	m	рефере́ндумы	рефере́ндума	рефере́ндумов	No	Society & Politics			New	0
@@ -2001,7 +2001,7 @@
 2005	намёк	hint	намёк	m	намёки	намёка	намёков	No	Concepts			New	3
 2006	раб	slave	ра́б	m	рабы́	раба́	рабо́в	Yes	People			New	3
 2007	раздражение	irritation	раздраже́ние	n	раздраже́ния	раздраже́ния	раздраже́ний	No	Beliefs & Emotions			New	3
-2008	раненый (noun)	wounded person	ра́неный	m	ра́неные	ра́неного	ра́неных	Yes	People	declines like an adjective		New	3
+2008	раненый (noun)	wounded person	ра́неный	m	ра́неные	ра́неного	ра́неных	Yes	People	declines like an adjective<br>ра́неный can also mean wounded / injured as an adjective.		New	3
 2009	котёл	boiler	котёл	m	котлы́	котла́	котло́в	No	Home & Household			New	2
 2010	мастерство	skill	мастерство́	n	—	мастерства́		No	Character & Values			New	1
 2011	освоение	mastering	освое́ние	n	освое́ния	освое́ния	освое́ний	No	Concepts			New	3
@@ -2056,7 +2056,7 @@
 2060	ад	hell	а́д	m	—	а́да		No	Beliefs & Emotions			New	3
 2061	вена	vein	ве́на	f	ве́ны	ве́ны	вен	No	Body			New	1
 2062	обследование	examination	обсле́дование	n	обсле́дования	обсле́дования	обсле́дований	No	Health			New	3
-2063	святой (noun)	saint	свято́й	m	святы́е	свято́го	святы́х	Yes	Beliefs & Emotions	declines like an adjective		New	3
+2063	святой (noun)	saint	свято́й	m	святы́е	свято́го	святы́х	Yes	Beliefs & Emotions	declines like an adjective<br>свято́й can also mean holy / saintly as an adjective.		New	3
 2064	шкура	(a) hide	шку́ра	f	шку́ры	шку́ры	шкур	No	Animals			New	3
 2065	антитело	antibody	антите́ло	n	антитела́	антите́ла	антите́л	No	Health			New	1
 2066	близкие	loved ones	бли́зкие	pl-only	—		бли́зких	Yes	People	declines like an adjective; plural-only noun		New	3
@@ -2119,4 +2119,4 @@
 2123	рюкзак	backpack	рюкза́к	m	рюкзаки́	рюкзака́	рюкзако́в	No	Objects	from German Rucksack		New	1
 2124	коляска	pram	коля́ска	f	коля́ски	коля́ски	коля́сок	No	Transport & Travel	also a wheelchair (инвали́дная коля́ска)		New	3
 2125	мультфильм	cartoon	мультфи́льм	m	мультфи́льмы	мультфи́льма	мультфи́льмов	No	Knowledge & Culture	short: мульт; from мультипликацио́нный фильм		New	2
-2126	замок (stressed а)	castle	за́мок	m	за́мки	за́мка	за́мков	No	City & Places	different word: замо́к (stressed о) = lock		New	3
+2126	замок (stressed а)	castle	за́мок	m	за́мки	за́мка	за́мков	No	City & Places	замо́к can also mean lock as a noun.		New	3

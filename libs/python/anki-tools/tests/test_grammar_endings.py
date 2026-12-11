@@ -242,7 +242,8 @@ def test_ending_audio_word():
 
 def test_spoken_endings_cover_exactly_the_multi_letter_tokens():
     assert set(SPOKEN_ENDINGS) == set(F1) | set(M2)
-    assert SPOKEN_ENDINGS["ого"] == "о́ва"
+    assert SPOKEN_ENDINGS["ого"] == "а́ва"
+    assert not any("о" in s for s in SPOKEN_ENDINGS.values())
     assert SPOKEN_ENDINGS["его"] == "е́ва"
     for spoken in SPOKEN_ENDINGS.values():
         assert re.fullmatch("[а-яё́]+", spoken)

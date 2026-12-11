@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-11 — anki-tools: "can also mean" lines; endings with о re-voiced with а
+
+- Every card with a Russian Distinction (79) now says in Additional Info what its look-alike means: "[word] can also mean [meaning] as a [part of speech]", with ", or …" for several. Where the clash comes from an inflected form, the line names it (всё can also mean everything as a form of ве́сь). The older "also a noun: '…'" and "different word: …" notes it repeats are gone.
+- The eight grammar endings with о (-ом, -ой, -ов, -ло, -то, -ое, -ого, -ому) are voiced with а, as unstressed о sounds; same filenames, old clips archived.
+
 ## 2026-12-11 — anki-tools: grammar card endings autoplay
 
 - Turning a grammar card over plays its ending clips on their own, in order, half a second apart. The example words don't autoplay; their ▶ buttons still play them on tap. Cards with no ending play nothing.

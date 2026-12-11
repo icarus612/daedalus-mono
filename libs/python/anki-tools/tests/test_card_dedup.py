@@ -104,10 +104,7 @@ ALLOWED = {
         dedup.RULE_CONTAINED,
         (
             "asserts the whole clause",
-            (
-                "asserts the truth of the whole clause not the manner of the verb "
-                "also a noun правда truth"
-            ),
+            "asserts the truth of the whole clause not the manner of the verb",
         ),
     ): _ELABORATES,
     (

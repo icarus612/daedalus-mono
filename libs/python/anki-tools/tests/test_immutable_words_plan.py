@@ -1232,7 +1232,7 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
             populated += 1
 
     # Exact count: the rest are em-dash rows or restatements the classification dropped.
-    assert populated == 159
+    assert populated == 161
 
 
 # Populated info cells per section. Every section is four-column now:
@@ -1243,10 +1243,10 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
 # explains itself -- info that merely restates the gloss is noise.
 EXPECTED_INFO_COUNTS = {
     "Prepositions": (49, 49),
-    "Conjunctions": (35, 21),
-    "Particles": (43, 31),
+    "Conjunctions": (35, 23),
+    "Particles": (43, 32),
     "Indeclinable Nouns": (42, 42),
-    "Base Adverbs": (181, 159),
+    "Base Adverbs": (181, 161),
 }
 
 

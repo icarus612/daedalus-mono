@@ -164,7 +164,7 @@ def test_spoken_text_for_passthrough_for_unlisted_words(word):
 
 
 def test_spoken_text_for_ending_clips_reads_the_ending_table():
-    assert spoken_text_for("ого-окончание") == "О\u0301ва."
+    assert spoken_text_for("ого-окончание") == "А\u0301ва."
     assert spoken_text_for("его-окончание") == "Е\u0301ва."
 
 

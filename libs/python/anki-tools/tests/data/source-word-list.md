@@ -38,7 +38,7 @@ Prepositions never change themselves, though they dictate the case of the noun t
 | 25 | из-под | from under (what/where) | Genitive | — |
 | 26 | вопреки | despite / contrary to (what/whom) | Dative | — |
 | 27 | благодаря | thanks to (whom/what) | Dative | — |
-| 28 | согласно (preposition) | according to (what/whom) | Dative | — |
+| 28 | согласно (preposition) | according to (what/whom) | Dative — согла́сно can also mean according to as an adverb. | — |
 | 29 | навстречу | towards (whom/what) | Dative | — |
 | 30 | позади | behind (whom/what/where) | Genitive | — |
 | 31 | посреди | in the middle of (what/where) | Genitive | — |
@@ -59,7 +59,7 @@ Prepositions never change themselves, though they dictate the case of the noun t
 | 46 | свыше | over / more than (how many) | Genitive — Formal; with numbers and amounts | Пришло́ свы́ше ста челове́к |
 | 47 | подобно | like / just as (whom/what) | Dative — Bookish; neutral is как | Подо́бно отцу́, он стал врачо́м |
 | 48 | посредством | by means of (what) | Genitive — Formal, bookish; neutral is с по́мощью | Связь посре́дством электро́нной по́чты |
-| 49 | прежде (preposition) | before (what) | Genitive — Bookish; common in the set phrase пре́жде всего́ | Пре́жде всего́, успоко́йся |
+| 49 | прежде (preposition) | before (what) | Genitive — Bookish; common in the set phrase пре́жде всего́<br>пре́жде can also mean before / previously / formerly as an adverb. | Пре́жде всего́, успоко́йся |
 
 ### Conjunctions (Союзы)
 Used to connect clauses, sentences, or concepts.
@@ -67,12 +67,12 @@ Used to connect clauses, sentences, or concepts.
 | Rank | Russian | English | Info | Examples |
 |---|---|---|---|---|
 | 1 | и | and | — | — |
-| 2 | что (conjunction) | that | Subordinating — always a comma before it | — |
+| 2 | что (conjunction) | that | Subordinating — always a comma before it<br>что́ can also mean what as a pronoun. | — |
 | 3 | а | but / and | — | — |
 | 4 | но | but | — | — |
-| 5 | как (conjunction) | like / as | — | бе́лый как снег |
+| 5 | как (conjunction) | like / as | ка́к can also mean how as an adverb. | бе́лый как снег |
 | 6 | если | if | Subordinating — often paired with то: е́сли..., то... | — |
-| 7 | когда (conjunction) | when / while / as | — | Когда́ я пришёл, он спал |
+| 7 | когда (conjunction) | when / while / as | когда́ can also mean when as an adverb. | Когда́ я пришёл, он спал |
 | 8 | хотя | although | Subordinating — comma before it | — |
 | 9 | потому что | because | States the cause after the result | — |
 | 10 | так как | since / as | States the cause first; more formal than потому́ что | — |
@@ -83,8 +83,8 @@ Used to connect clauses, sentences, or concepts.
 | 15 | зато | but on the other hand | But on the plus side | — |
 | 16 | тоже / также | also / too | — | — |
 | 17 | либо | either / or | Bookish alternative to и́ли | — |
-| 18 | пока (conjunction) | while / until (for as long as) | пока́ не means "until" | — |
-| 19 | чем (conjunction) | than | Comparative — comma before it | — |
+| 18 | пока (conjunction) | while / until (for as long as) | пока́ не means "until"<br>пока́ can also mean for now / so far as an adverb, or bye as a particle. | — |
+| 19 | чем (conjunction) | than | Comparative — comma before it<br>че́м can also mean what as a form of что́. | — |
 | 20 | ни... ни... | neither... nor... | Needs a negated verb in the same clause | — |
 | 21 | то... то... | now (this)… now (that)… | — | — |
 | 22 | как только | as soon as | "The moment that" — comma before it | — |
@@ -96,8 +96,8 @@ Used to connect clauses, sentences, or concepts.
 | 28 | как будто | as if / as though | — | — |
 | 29 | поскольку | since / because | Comma before it | Я оста́лся, поско́льку уста́л |
 | 30 | итак | so / thus | Sums up or moves on; comma after it | Ита́к, начнём |
-| 31 | хоть (conjunction) | although / even if | Colloquial form of хотя́ | Хоть он и уста́л, он рабо́тал |
-| 32 | то (conjunction) | then | Second half of е́сли…, то… | Е́сли на́до, то приду́ |
+| 31 | хоть (conjunction) | although / even if | Colloquial form of хотя́<br>хо́ть can also mean at least / even as a particle. | Хоть он и уста́л, он рабо́тал |
+| 32 | то (conjunction) | then | Second half of е́сли…, то…<br>то́ can also mean that (one) as a form of то́т. | Е́сли на́до, то приду́ |
 | 33 | ибо | for / because | Comma before it | Молчи́, и́бо ты не прав |
 | 34 | плюс | plus / and besides | Colloquial | Дёшево, плюс ря́дом с до́мом |
 
@@ -115,18 +115,18 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 7 | ведь | you see / after all | — | — |
 | 8 | разве | really? | — | — |
 | 9 | именно | exactly / precisely | Pinpoints exactly which one | — |
-| 10 | просто (particle) | just / merely | Plays it down — "it's just that..." | — |
+| 10 | просто (particle) | just / merely | Plays it down — "it's just that..."<br>про́сто can also mean it's simple / simply as an adverb. | — |
 | 11 | всё-таки | still / nevertheless | Concessive | — |
 | 12 | вон | over there | — | — |
 | 13 | уж | really / indeed | — | — |
 | 14 | да | yes | — | — |
 | 15 | нет | no | Answers "no" | — |
 | 16 | лишь | merely / only | Similar to то́лько, but more bookish and less flexible | — |
-| 17 | всё (particle) | still / constantly (keeps on) | Continuative — "keeps on, still" | — |
+| 17 | всё (particle) | still / constantly (keeps on) | Continuative — "keeps on, still"<br>всё can also mean everything as a form of ве́сь. | — |
 | 18 | таки | after all / nevertheless | often hyphenated: всё-таки | — |
 | 19 | пожалуй | perhaps / I suppose | Hedges — "I suppose, perhaps" | — |
 | 20 | будто | as if / as though | — | — |
-| 21 | во (particle) | wow / look at that | Very colloquial exclamation | — |
+| 21 | во (particle) | wow / look at that | Very colloquial exclamation<br>во can also mean in / at / into as a preposition (a form of в). | — |
 | 22 | ну и | what a... | e.g., ну и день = what a day | — |
 | 23 | здравствуйте | hello | Formal/plural greeting; lit. imperative "be healthy" | — |
 | 24 | спасибо | thank you | — | — |
@@ -136,19 +136,19 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 28 | привет | hello / hi | Informal only; do not use with strangers or superiors | — |
 | 29 | конечно | of course / certainly | Written with ч but pronounced [ш]: коне́шно | — |
 | 30 | ладно | OK / all right | Signals agreement or resignation ("fine, whatever") | — |
-| 31 | ничего (particle) | it's OK / not bad / no problem | Also a stand-alone reassuring reply | — |
+| 31 | ничего (particle) | it's OK / not bad / no problem | Also a stand-alone reassuring reply<br>ничего́ can also mean nothing as a form of ничто́. | — |
 | 32 | поздравляю | congratulations! | 1st-person present of поздравля́ть; often + с (с днём рожде́ния!) | — |
 | 33 | помогите | help! | Imperative pl./formal of помо́чь; shouted in an emergency | — |
-| 34 | это (particle) | this (is) / that (is) / it (is) | Subject-less linking word: Э́то кни́га = This is a book. Invariable, unlike the pronoun э́тот (э́та, э́то, э́ти) which agrees with its noun | Э́то моя́ сестра́ |
-| 35 | так (particle) | well then / alright | Colloquial — close to зна́чит or хорошо́; set off by a comma | Так, начнём |
+| 34 | это (particle) | this (is) / that (is) / it (is) | Subject-less linking word: Э́то кни́га = This is a book. Invariable, unlike the pronoun э́тот (э́та, э́то, э́ти) which agrees with its noun<br>э́то can also mean this (one) as a form of э́тот. | Э́то моя́ сестра́ |
+| 35 | так (particle) | well then / alright | Colloquial — close to зна́чит or хорошо́; set off by a comma<br>та́к can also mean so / like this as an adverb. | Так, начнём |
 | 36 | аж | even / as much as | Colloquial | Жда́ли аж три часа́ |
 | 37 | вообще-то | actually / as a matter of fact | Colloquial | Вообще́-то, я за́нят |
-| 38 | всего (particle) | only / just / in total | With numbers | Всего́ пять мину́т |
-| 39 | хоть (particle) | at least / even | Lowers the bar to the least one would accept | Позвони́ хоть раз |
+| 38 | всего (particle) | only / just / in total | With numbers<br>всего́ can also mean all / everything as a form of ве́сь. | Всего́ пять мину́т |
+| 39 | хоть (particle) | at least / even | Lowers the bar to the least one would accept<br>хо́ть can also mean although / even if as a conjunction. | Позвони́ хоть раз |
 | 40 | угодно | -ever / any … at all | After кто/что/где/когда́: что уго́дно = anything at all | Бери́ что уго́дно |
 | 41 | якобы | supposedly / allegedly | Signals doubt about someone's claim | Он я́кобы бо́лен |
 | 42 | может быть | maybe |  | — |
-| 43 | пока (particle) | bye |  | — |
+| 43 | пока (particle) | bye | пока́ can also mean while / until as a conjunction, or for now / so far as an adverb. | — |
 
 ### Indeclinable Nouns (Несклоняемые существительные)
 Foreign loan words that are frozen in their base form.
@@ -223,7 +223,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 14 | оттуда | from there | — | — |
 | 15 | назад | backwards (direction)<br>ago (time past) | — | — |
 | 16 | вперёд | forwards | Motion forward | — |
-| 17 | когда (adverb) | when | — | — |
+| 17 | когда (adverb) | when | когда́ can also mean when / while / as as a conjunction. | — |
 | 18 | тогда | then / in that case (at that time) | Pointing to past/future, or conditional | — |
 | 19 | сейчас | now / right now | — | — |
 | 20 | теперь | now / nowadays | Current reality contrasted with the past | — |
@@ -236,7 +236,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 27 | никогда | never | Requires a negative verb (не) | — |
 | 28 | уже | already | Marks a completed status | — |
 | 29 | ещё | still / yet (ongoing)<br>more (asking for more) | — | — |
-| 30 | пока (adverb) | for now / so far |  | — |
+| 30 | пока (adverb) | for now / so far | пока́ can also mean while / until as a conjunction, or bye as a particle. | — |
 | 31 | опять | again | — | — |
 | 32 | снова | again / anew | Repeating, often implying a fresh start | — |
 | 33 | вдруг | suddenly | — | — |
@@ -253,8 +253,8 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 44 | вместе | together | — | — |
 | 45 | почему | why | Asking for the reason | — |
 | 46 | зачем | what for / why | Asking for the goal | — |
-| 47 | как (adverb) | how | Asking for the method | — |
-| 48 | так (adverb) | so / like this | Demonstrating the method | — |
+| 47 | как (adverb) | how | Asking for the method<br>ка́к can also mean like / as as a conjunction. | — |
+| 48 | так (adverb) | so / like this | Demonstrating the method<br>та́к can also mean well then / alright as a particle. | — |
 | 49 | пешком | on foot | The method of travel (walking) | — |
 | 50 | зря | in vain / for nothing | Wasted effort | — |
 | 51 | наоборот | vice versa / backwards | The exact opposite of what was expected | — |
@@ -269,11 +269,11 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 60 | мало | little / few | — | ма́ло вре́мени |
 | 61 | много | many / much / a lot | — | мно́го люде́й |
 | 62 | можно | one may / it is possible/allowed to | Impersonal predicate word, not a true adverb of manner | Мне мо́жно войти́? |
-| 63 | надо (adverb) | it is necessary / one must/needs to | Impersonal predicate word; synonym ну́жно | Мне на́до идти́ |
+| 63 | надо (adverb) | it is necessary / one must/needs to | Impersonal predicate word; synonym ну́жно<br>на́до can also mean above / over as a preposition (a form of на́д). | Мне на́до идти́ |
 | 64 | однажды | once / one day | Introduces a narrative event, like English "once upon a time" | — |
 | 65 | сколько | how much / how many | Also used in exclamations | ско́лько люде́й! |
 | 66 | сначала | at first / at the beginning | Contrast with сно́ва ("again") — do not confuse | — |
-| 67 | правда (adverb) | really / indeed / actually | Asserts the truth of the whole clause, not the manner of the verb; also a noun (пра́вда = truth) | Он пра́вда пришёл |
+| 67 | правда (adverb) | really / indeed / actually | Asserts the truth of the whole clause, not the manner of the verb<br>пра́вда can also mean truth / justice as a noun. | Он пра́вда пришёл |
 | 68 | поблизости | nearby / in the vicinity | Adverb of place; answers где, not куда́ | — |
 | 69 | более | more | Bookish; builds comparatives | Жда́ли бо́лее двух часо́в |
 | 70 | вверх | up / upwards | Answers куда́; opposite of вниз | Посмотри́ вверх |
@@ -367,10 +367,10 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 158 | понемногу | little by little | Gradual, in small steps or amounts | Он понемно́гу привыка́ет |
 | 159 | пополам | in half / fifty-fifty | Often with дели́ть or ре́зать | Разре́жь я́блоко попола́м |
 | 160 | попросту | simply / plainly | Colloquial; stresses saying it plainly | Он по́просту забы́л |
-| 161 | пора (adverb) | it's time (to) | Predicative: пора́ идти́ | Нам пора́ домо́й |
+| 161 | пора (adverb) | it's time (to) | Predicative: пора́ идти́<br>пора́ can also mean time / season as a noun. | Нам пора́ домо́й |
 | 162 | по-своему | in one's own way | Always hyphenated | Ка́ждый по-сво́ему прав |
 | 163 | почему-то | for some reason | Answers почему́; a real reason the speaker can't name | Он почему́-то молчи́т |
-| 164 | прежде (adverb) | before / previously / formerly | Bookish; neutral is ра́ньше | Пре́жде здесь был лес |
+| 164 | прежде (adverb) | before / previously / formerly | Bookish; neutral is ра́ньше<br>пре́жде can also mean before as a preposition. | Пре́жде здесь был лес |
 | 165 | прочь | away / off | Answers куда́; with motion verbs or alone as a command | Уходи́ прочь! |
 | 166 | разом | all at once / at the same time | Colloquial; everything simultaneously | Все ра́зом замолча́ли |
 | 167 | разумеется | of course / naturally | Parenthetical, set off by commas; slightly formal | Разуме́ется, я приду́ |

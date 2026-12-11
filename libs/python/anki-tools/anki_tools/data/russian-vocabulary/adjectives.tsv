@@ -47,7 +47,7 @@
 46	богатый	rich	бога́тый	бога́тая	бога́тое	бога́тые	бога́т, бога́та, бога́то, бога́ты	бога́че	бе́дный	hard			New
 47	бедный	poor	бе́дный	бе́дная	бе́дное	бе́дные	бе́ден, бедна́, бе́дно, бедны́	бедне́е	бога́тый	hard			New
 48	здоровый	healthy	здоро́вый	здоро́вая	здоро́вое	здоро́вые	здоро́в, здоро́ва, здоро́во, здоро́вы	здорове́е	больно́й	hard	short form здоро́в = 'well, healthy'		New
-49	больной (adjective)	sick / ill	больно́й	больна́я	больно́е	больны́е	бо́лен, больна́, больно́, больны́	больне́е	здоро́вый	stressed ending (-ой)	also a noun: 'a patient'		New
+49	больной (adjective)	sick / ill	больно́й	больна́я	больно́е	больны́е	бо́лен, больна́, больно́, больны́	больне́е	здоро́вый	stressed ending (-ой)	больно́й can also mean patient as a noun.		New
 50	молодой	young	молодо́й	молода́я	молодо́е	молоды́е	мо́лод, молода́, мо́лодо, мо́лоды	моло́же	ста́рый	stressed ending (-ой)			New
 51	весёлый	cheerful / fun	весёлый	весёлая	весёлое	весёлые	ве́сел, весела́, ве́село, веселы́	веселе́е	гру́стный	hard			New
 52	грустный	sad	гру́стный	гру́стная	гру́стное	гру́стные	гру́стен, грустна́, гру́стно, грустны́	грустне́е	весёлый	hard			New
@@ -74,7 +74,7 @@
 73	серый	gray	се́рый	се́рая	се́рое	се́рые	сер, сера́, се́ро, се́ры	сере́е		hard			New
 74	коричневый	brown	кори́чневый	кори́чневая	кори́чневое	кори́чневые	кори́чнев, кори́чнева, кори́чнево, кори́чневы			hard			New
 75	главный	main / chief	гла́вный	гла́вная	гла́вное	гла́вные	гла́вен, главна́, гла́вно, гла́вны	главне́е		hard			New
-76	первый (adjective)	first	пе́рвый	пе́рвая	пе́рвое	пе́рвые			после́дний	hard			New
+76	первый (adjective)	first	пе́рвый	пе́рвая	пе́рвое	пе́рвые			после́дний	hard	пе́рвый can also mean first as a numeral.		New
 77	последний	last	после́дний	после́дняя	после́днее	после́дние			пе́рвый	soft	soft-stem adjective		New
 78	следующий	next / following	сле́дующий	сле́дующая	сле́дующее	сле́дующие	сле́дующ, сле́дующа, сле́дующе, сле́дующи		предыду́щий	sibilant stem (-жий/-ший/-чий/-щий)			New
 79	предыдущий	previous	предыду́щий	предыду́щая	предыду́щее	предыду́щие			сле́дующий	sibilant stem (-жий/-ший/-чий/-щий)			New
@@ -92,7 +92,7 @@
 91	настоящий	real / genuine / present	настоя́щий	настоя́щая	настоя́щее	настоя́щие				sibilant stem (-жий/-ший/-чий/-щий)	also 'present' (настоя́щее вре́мя = present tense)		New
 92	будущий	future	бу́дущий	бу́дущая	бу́дущее	бу́дущие			про́шлый	sibilant stem (-жий/-ший/-чий/-щий)	в бу́дущем году́ = next year		New
 93	современный	modern	совреме́нный	совреме́нная	совреме́нное	совреме́нные	совреме́нен, совреме́нна, совреме́нно, совреме́нны	совреме́ннее		hard			New
-94	русский (adjective)	Russian	ру́сский	ру́сская	ру́сское	ру́сские				velar stem (-кий/-гий/-хий)	lowercase in Russian; also a noun: 'a Russian (person)'		New
+94	русский (adjective)	Russian	ру́сский	ру́сская	ру́сское	ру́сские				velar stem (-кий/-гий/-хий)	lowercase in Russian<br>ру́сский can also mean Russian person as a noun.		New
 95	разный	different / various	ра́зный	ра́зная	ра́зное	ра́зные	ра́зен, ра́зна, ра́зно, ра́зны	ра́знее	одина́ковый	hard			New
 96	одинаковый	identical / the same	одина́ковый	одина́ковая	одина́ковое	одина́ковые	одина́ков, одина́кова, одина́ково, одина́ковы		ра́зный	hard			New
 97	похожий	similar	похо́жий	похо́жая	похо́жее	похо́жие	похо́ж, похо́жа, похо́же, похо́жи			sibilant stem (-жий/-ший/-чий/-щий)	похо́ж на + what/whom		New
@@ -144,7 +144,7 @@
 143	необычный	unusual	необы́чный	необы́чная	необы́чное	необы́чные	необы́чен, необы́чна, необы́чно, необы́чны		обы́чный	hard			New
 144	возможный	possible	возмо́жный	возмо́жная	возмо́жное	возмо́жные	возмо́жен, возмо́жна, возмо́жно, возмо́жны		невозмо́жный	hard			New
 145	невозможный	impossible	невозмо́жный	невозмо́жная	невозмо́жное	невозмо́жные	невозмо́жен, невозмо́жна, невозмо́жно, невозмо́жны		возмо́жный	hard			New
-146	знакомый (adjective)	familiar	знако́мый	знако́мая	знако́мое	знако́мые	знако́м, знако́ма, знако́мо, знако́мы			hard	also a noun: 'an acquaintance'		New
+146	знакомый (adjective)	familiar	знако́мый	знако́мая	знако́мое	знако́мые	знако́м, знако́ма, знако́мо, знако́мы			hard	знако́мый can also mean acquaintance as a noun.		New
 147	любимый	favorite / beloved	люби́мый	люби́мая	люби́мое	люби́мые	люби́м, люби́ма, люби́мо, люби́мы			hard			New
 148	понятный	clear / understandable	поня́тный	поня́тная	поня́тное	поня́тные	поня́тен, поня́тна, поня́тно, поня́тны	поня́тнее		hard			New
 149	полезный	useful	поле́зный	поле́зная	поле́зное	поле́зные	поле́зен, поле́зна, поле́зно, поле́зны	поле́знее	вре́дный	hard			New
@@ -174,18 +174,18 @@
 173	приятный	pleasant / nice	прия́тный	прия́тная	прия́тное	прия́тные	прия́тен, прия́тна, прия́тно, прия́тны	прия́тнее	неприя́тный	hard		прия́тный ве́чер	New
 174	английский	English	англи́йский	англи́йская	англи́йское	англи́йские				velar stem (-кий/-гий/-хий)	lowercase in Russian	англи́йский язы́к	New
 175	данный	given / present / particular	да́нный	да́нная	да́нное	да́нные	дан, дана́, дано́, даны́			hard	past passive participle of дать; mostly attributive: в да́нный моме́нт = at the present moment		New
-176	учёный (adjective)	learned / scholarly	учёный	учёная	учёное	учёные				hard	also a noun: 'a scientist'		New
+176	учёный (adjective)	learned / scholarly	учёный	учёная	учёное	учёные				hard	учёный can also mean scientist as a noun.		New
 177	основной	basic / main / fundamental	основно́й	основна́я	основно́е	основны́е				stressed ending (-ой)	в основно́м = mainly, basically		New
-178	взрослый (adjective)	adult / grown-up	взро́слый	взро́слая	взро́слое	взро́слые		взросле́е		hard	also a noun: 'an adult'		New
+178	взрослый (adjective)	adult / grown-up	взро́слый	взро́слая	взро́слое	взро́слые		взросле́е		hard	взро́слый can also mean adult as a noun.		New
 179	столовый	table / dining (as a modifier)	столо́вый	столо́вая	столо́вое	столо́вые				hard	relational adjective: столо́вая ло́жка = tablespoon; столо́вое вино́ = table wine		New
-180	военный (adjective)	military	вое́нный	вое́нная	вое́нное	вое́нные				hard	also a noun: 'a serviceman'		New
+180	военный (adjective)	military	вое́нный	вое́нная	вое́нное	вое́нные				hard	вое́нный can also mean soldier as a noun.		New
 181	мастерской	masterly / skilful	мастерско́й	мастерска́я	мастерско́е	мастерски́е				stressed ending (-ой)	literary; also workshop-related (relational to мастерска́я)		New
 182	сборный	composite / assembled / combined	сбо́рный	сбо́рная	сбо́рное	сбо́рные				hard	сбо́рная кома́нда = a combined or national team		New
 183	средний	middle / average / medium	сре́дний	сре́дняя	сре́днее	сре́дние				soft	soft-stem adjective		New
-185	заключённый (adjective)	imprisoned / concluded	заключённый	заключённая	заключённое	заключённые	заключён, заключена́, заключено́, заключены́			hard	past passive participle of заключи́ть; also a noun: 'a prisoner'		New
+185	заключённый (adjective)	imprisoned / concluded	заключённый	заключённая	заключённое	заключённые	заключён, заключена́, заключено́, заключены́			hard	past passive participle of заключи́ть<br>заключённый can also mean prisoner as a noun.		New
 186	ванный	bath (as a modifier)	ва́нный	ва́нная	ва́нное	ва́нные				hard	relational adjective: ва́нная ко́мната = bathroom		New
-187	раненый (adjective)	wounded / injured	ра́неный	ра́неная	ра́неное	ра́неные	ра́нен, ра́нена, ра́нено, ра́нены			hard	participle of ра́нить; also a noun: 'a wounded person'		New
-189	святой (adjective)	holy / saintly	свято́й	свята́я	свято́е	святы́е	свят, свята́, свято́, святы́	святе́е		stressed ending (-ой)	also a noun: 'a saint'		New
+187	раненый (adjective)	wounded / injured	ра́неный	ра́неная	ра́неное	ра́неные	ра́нен, ра́нена, ра́нено, ра́нены			hard	participle of ра́нить<br>ра́неный can also mean wounded person as a noun.		New
+189	святой (adjective)	holy / saintly	свято́й	свята́я	свято́е	святы́е	свят, свята́, свято́, святы́	святе́е		stressed ending (-ой)	свято́й can also mean saint as a noun.		New
 190	близкий	close / near / dear	бли́зкий	бли́зкая	бли́зкое	бли́зкие	бли́зок, близка́, бли́зко, близки́	бли́же	далёкий	velar stem (-кий/-гий/-хий)			New
 191	шампанский	champagne (as a modifier)	шампа́нский	шампа́нская	шампа́нское	шампа́нские				velar stem (-кий/-гий/-хий)	relational adjective; the neuter шампа́нское is the noun 'champagne'		New
 192	оранжевый	orange	ора́нжевый	ора́нжевая	ора́нжевое	ора́нжевые	ора́нжев, ора́нжева, ора́нжево, ора́нжевы			hard			New
