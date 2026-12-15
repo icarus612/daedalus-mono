@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 — repo instructions: work lands by pull request
+
+- CLAUDE.md no longer says to merge locally and push `main` without pull requests. Changes land through a branch and a pull request into `main`, the base branch.
+
 ## 2026-12-11 — anki-tools: "can also mean" lines; endings with о re-voiced with а
 
 - Every card with a Russian Distinction (79) now says in Additional Info what its look-alike means: "[word] can also mean [meaning] as a [part of speech]", with ", or …" for several. Where the clash comes from an inflected form, the line names it (всё can also mean everything as a form of ве́сь). The older "also a noun: '…'" and "different word: …" notes it repeats are gone.
