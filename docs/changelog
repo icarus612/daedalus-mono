@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-15 — anki-tools: pronoun forms and detail rows show no stress marks
+
+- The plain-headword switch missed every form: pronoun form cards used the stressed `Form N` field as the main word, and the form rows (plural, genitive, conjugations, short forms, …) showed marks on all mutable decks. The templates now drop the marks on display; the fields still store them. Additional Info and Examples are unchanged.
+
 ## 2026-12-14 — repo instructions: work lands by pull request
 
 - CLAUDE.md no longer says to merge locally and push `main` without pull requests. Changes land through a branch and a pull request into `main`, the base branch.
