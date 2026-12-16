@@ -1,5 +1,7 @@
 """Headword fields hold the plain word, which is what the card templates
-display; each has a `... Stressed` partner holding the stressed form.
+display; each has a `... Stressed` partner holding the stressed form. Form
+fields (plural, conjugation, pronoun forms, ...) hold only the stressed form,
+so the cards drop its marks when they render.
 
 Pure text -- no Anki imports.
 """
@@ -39,3 +41,37 @@ def show_stressed(template_html: str, field: str) -> str:
         .replace(f"{{{{{field}}}}}", markup)
         .replace(placeholder, markup)
     )
+
+
+PLAIN_WORDS_SCRIPT = """<script>
+(function () {
+\tvar words = document.querySelectorAll(
+\t\t'#russian, [id^="form-"][id$="-word"], .detail-value'
+\t);
+\tfor (var i = 0; i < words.length; i++) {
+\t\tvar walker = document.createTreeWalker(words[i], NodeFilter.SHOW_TEXT);
+\t\twhile (walker.nextNode()) {
+\t\t\tvar node = walker.currentNode;
+\t\t\tif (node.nodeValue.indexOf("\\u0301") !== -1)
+\t\t\t\tnode.nodeValue = node.nodeValue.replace(/\\u0301/g, "");
+\t\t}
+\t}
+})();
+</script>"""
+
+_WORD_MARKUP = ('id="russian"', '-word"', 'class="detail-value"')
+
+
+def add_plain_words_script(template_html: str) -> str:
+    """Show every word and form on this side without stress marks. Idempotent.
+
+    Goes right after the side's last script, so it stays inside any
+    `{{#field}}` guard around the whole side.
+    """
+    if PLAIN_WORDS_SCRIPT in template_html or not any(
+        markup in template_html for markup in _WORD_MARKUP
+    ):
+        return template_html
+    head, end, tail = template_html.rpartition("</script>")
+    assert end, "a side showing a word always has a script"
+    return f"{head}{end}\n{PLAIN_WORDS_SCRIPT}{tail}"
