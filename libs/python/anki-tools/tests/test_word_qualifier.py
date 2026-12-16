@@ -1,7 +1,5 @@
 """Contract tests for the headword qualifier's display styling."""
 
-import re
-
 from anki_tools import word_qualifier
 
 RUSSIAN_DIV = '<div id="russian">{{Russian}}</div>'
