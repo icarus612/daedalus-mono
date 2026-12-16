@@ -3,7 +3,9 @@ import pytest
 from anki_tools import mutable_words_plan as mwp
 from anki_tools import variant_pairs
 from anki_tools.stressed_field import (
+    PLAIN_WORDS_SCRIPT,
     STRESSED_FIELDS,
+    add_plain_words_script,
     headword_pair,
     show_stressed,
     shown,
@@ -69,3 +71,31 @@ def test_variant_pair_cards_show_both_stressed_words():
     sides = "".join(q + a for q, a in variant_pairs.TEMPLATES.values())
     assert "{{Russian}}" not in sides.replace(shown("Russian"), "")
     assert "{{Variant}}" not in sides.replace(shown("Variant"), "")
+
+
+@pytest.mark.parametrize("sheet", list(mwp.FIELD_NAMES))
+def test_every_side_showing_a_word_hides_its_stress_marks(sheet):
+    count = {"Verbs": 4}.get(sheet) or mwp.TEMPLATES_PER_SHEET.get(sheet, 2)
+    for card_index in range(count):
+        for side in mwp.build_template(sheet, card_index):
+            shows_word = any(
+                markup in side
+                for markup in ('id="russian"', 'class="detail-value"', '-word"')
+            )
+            assert side.count(PLAIN_WORDS_SCRIPT) == int(shows_word)
+            if shows_word:
+                before, after = side.split(PLAIN_WORDS_SCRIPT)
+                assert "<div" not in after
+                assert add_plain_words_script(side) == side
+
+
+def test_plain_words_script_stays_inside_the_side_guard():
+    html = '{{#Perfective}}<div id="russian">x</div><script>a</script>{{/Perfective}}'
+    out = add_plain_words_script(html)
+    assert out.endswith(PLAIN_WORDS_SCRIPT + "{{/Perfective}}")
+
+
+def test_plain_words_script_skips_a_side_without_words():
+    assert add_plain_words_script("<div>{{Translation}}</div>") == (
+        "<div>{{Translation}}</div>"
+    )

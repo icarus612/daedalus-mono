@@ -54,6 +54,11 @@ audio filenames, TTS text and cue/case keys are all built from the plain word, s
 none of them. The source columns are described in the vocabulary
 [README](../../../../libs/python/anki-tools/anki_tools/data/russian-vocabulary/README.md#stress-marks).
 
+Form fields (pronoun `Form 1`–`Form 11`, plural, genitive, conjugation, short form, …) store only
+the stressed form. The mutable card templates drop the marks when they render
+(`stressed_field.add_plain_words_script`), so no word or form on a card shows one. Additional Info
+and Examples keep theirs.
+
 ## `anki-rebalance-due`
 
 Rebalances the due dates of review cards in an Anki deck **and all of its subdecks** (Anki's `::` hierarchy) so that **every day of the window** holds between `--min` and `--max` cards. Both bounds are hard in every mode: if they cannot be met the run fails and writes nothing.

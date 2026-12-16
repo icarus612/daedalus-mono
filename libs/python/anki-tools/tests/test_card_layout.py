@@ -600,10 +600,10 @@ def test_tem_back_shows_the_masculine_and_plural_forms(fresh_page, real_sides):
         "тот",
         "то",
         "те",
-        f"того{ACUTE}",
+        "того",
         "тех",
-        f"тому{ACUTE}",
-        f"те{ACUTE}ми",
+        "тому",
+        "теми",
         "том",
     ]
     for ord_ in _form_ords(fields["тот"], "тем"):
@@ -659,7 +659,7 @@ def test_toi_back_shows_only_the_feminine_forms(fresh_page, real_sides):
 
 def test_tot_word_cards_show_the_masculine_forms(fresh_page, real_sides):
     sides, css, _fields = real_sides
-    words = ["то", f"того{ACUTE}", f"тому{ACUTE}", "тем", "том"]
+    words = ["то", "того", "тому", "тем", "том"]
     for ord_ in (0, 1):
         m = _load(fresh_page, sides[("тот", ord_)][1], css, MOBILE)
         assert m["rows"] == ["nominative(masculine)", "accusative(masculine,notliving)"]

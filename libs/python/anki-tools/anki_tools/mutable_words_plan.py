@@ -22,7 +22,12 @@ from anki_tools.audio_naming import (
     strip_stress,
 )
 from anki_tools.examples_field import EXAMPLES_FIELD
-from anki_tools.stressed_field import STRESSED_FIELDS, headword_pair, shown
+from anki_tools.stressed_field import (
+    STRESSED_FIELDS,
+    add_plain_words_script,
+    headword_pair,
+    shown,
+)
 
 DECK_ROOT = "Languages::Russian::4. Mutable Words"
 
@@ -1671,6 +1676,13 @@ def _wrap(element_id: str, *parts: str, attrs: str = "") -> str:
 
 
 def build_template(sheet: str, card_index: int) -> tuple[str, str]:
+    """The (qfmt, afmt) pair for `sheet`'s `card_index`-th card (0-based),
+    with every word and form shown without stress marks."""
+    qfmt, afmt = _marked_template(sheet, card_index)
+    return add_plain_words_script(qfmt), add_plain_words_script(afmt)
+
+
+def _marked_template(sheet: str, card_index: int) -> tuple[str, str]:
     """The (qfmt, afmt) pair for `sheet`'s `card_index`-th card (0-based).
 
     Mirrors the reference note type's own structure -- front content in
