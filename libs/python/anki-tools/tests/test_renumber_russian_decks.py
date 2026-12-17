@@ -86,9 +86,7 @@ def test_deck_prefix_is_the_russian_subtree_path():
 
 
 def test_full_deck_name_prefixes_the_short_name():
-    assert full_deck_name("2. Immutable Words") == (
-        DECK_PREFIX + "2. Immutable Words"
-    )
+    assert full_deck_name("2. Immutable Words") == (DECK_PREFIX + "2. Immutable Words")
 
 
 def test_renames_tuple_matches_the_contracted_pairs_and_order():

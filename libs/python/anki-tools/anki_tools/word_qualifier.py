@@ -22,11 +22,7 @@ QUALIFIER_CLASS = "qualifier"
 # 0.5em against `#russian`'s own 2.2rem lands near `#part-of-speech`'s
 # 1.2rem -- clearly secondary to the headword rather than competing with it.
 QUALIFIER_CSS = (
-    ".qualifier {\n"
-    "\tfont-size: 20px;\n"
-    "\tcolor: #7f7f7f;\n"
-    "\twhite-space: nowrap;\n"
-    "}"
+    ".qualifier {\n\tfont-size: 20px;\n\tcolor: #7f7f7f;\n\twhite-space: nowrap;\n}"
 )
 
 # Anchored to the end, so a `#russian` that already ends in the `Case`
