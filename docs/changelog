@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — anki-tools: grammar animacy cards and one example per ending
+
+- The 8 animacy (Accusative) cards answer in two lines: "things: no change" and "people & animals: <ending> (same as Genitive)". Lines with a colon wrap at a smaller size.
+- The TSV accepts optional `Example N Noun` / `Example N Noun Form` columns (shown in grey under the adjective, no audio) and an optional third example (male voice m2).
+- Four cards gained a third example so every listed ending has one: словарём, книги, музеев, зданий.
+
 ## 2026-12-15 — anki-tools: pronoun forms and detail rows show no stress marks
 
 - The plain-headword switch missed every form: pronoun form cards used the stressed `Form N` field as the main word, and the form rows (plural, genitive, conjugations, short forms, …) showed marks on all mutable decks. The templates now drop the marks on display; the fields still store them. Additional Info and Examples are unchanged.

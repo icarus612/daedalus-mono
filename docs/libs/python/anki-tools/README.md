@@ -213,6 +213,12 @@ one ending stacks them one per line, never wrapping within a line. The displayed
 stress marks (`STRESS_DISPLAYED_ENDINGS = False`). The back autoplays the `Target` clips in order, `ENDING_GAP_MS` (500 ms)
 apart; the example clips only play on tap.
 
+**Animacy cards.** The 8 Accusative animacy cards answer in two lines, "things: no change" and
+"people & animals: `<ending>` (same as Genitive)"; any line containing ": " wraps at a smaller size
+(class `t-wrap`). The TSV takes optional `Example N Noun` / `Example N Noun Form` columns, shown in
+grey under the adjective (class `ex-noun`, no audio), and an optional third example (`Example 3
+Base/Form/Note`, voice `m2`), so each listed ending gets an example.
+
 ## `anki-source-drift`
 
 ```
