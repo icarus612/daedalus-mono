@@ -184,6 +184,10 @@ trailing space typo (`"Russian - Common Words (Ellis Version) "`). The audio-pic
 this deck's cards use lives in `anki_tools/card_audio.py` (shared with the Mutable Words deck); the
 GUID/notetype-id derivation lives in `anki_tools/anki_identity.py` (same).
 
+## Intentionally omitted words
+
+36 immutable words were removed on purpose: 26 Derived Adverbs and 10 Indeclinable Nouns that are rare in the Russian National Corpus frequency dictionary (Lyashevskaya & Sharoff 2009, dict.ruslang.ru; under 10 ipm) and were never studied. They are listed in `anki_tools/data/russian-vocabulary/omitted-words.tsv` and guarded by `tests/test_omitted_words.py`. When the decks differ from the original word list, check this file first: the gaps are intentional, including broken adjective-adverb pairs (e.g. безопасный stays, безопасно is gone). Regenerating `similarity-groups.tsv` dropped 9 one-member groups and left some groups mutable-only.
+
 ## `anki-grammar-deck`
 
 ```
