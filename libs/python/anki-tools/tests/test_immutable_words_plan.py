@@ -71,7 +71,7 @@ EXPECTED_SECTION_COUNTS = [
     ("Prepositions", 49),
     ("Conjunctions", 35),
     ("Particles", 43),
-    ("Indeclinable Nouns", 42),
+    ("Indeclinable Nouns", 32),
     ("Base Adverbs", 181),
 ]
 EXPECTED_TOTAL_ROWS = sum(count for _, count in EXPECTED_SECTION_COUNTS)
@@ -185,7 +185,7 @@ def _remove_section(text, heading_name):
 
 
 def test_parse_real_document_total_row_count(real_rows):
-    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 350
+    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 340
 
 
 def test_parse_real_document_section_order_counts_and_ranks(real_rows):
@@ -230,7 +230,7 @@ def test_parse_real_document_part_two_produces_no_spurious_rows(real_rows):
     AwesomeTTS / HyperTTS / add-on-install subsections) has no tables and
     must not contribute rows or raise.
     """
-    assert len(real_rows) == 350
+    assert len(real_rows) == 340
     assert all(row.pos in SUBDECK_LEAVES for row in real_rows)
 
 
@@ -1245,7 +1245,7 @@ EXPECTED_INFO_COUNTS = {
     "Prepositions": (49, 49),
     "Conjunctions": (35, 23),
     "Particles": (43, 32),
-    "Indeclinable Nouns": (42, 42),
+    "Indeclinable Nouns": (32, 32),
     "Base Adverbs": (181, 161),
 }
 
@@ -1627,7 +1627,7 @@ EXPECTED_EXAMPLES_COUNTS = {
     "Prepositions": 15,
     "Conjunctions": 10,
     "Particles": 8,
-    "Indeclinable Nouns": 40,
+    "Indeclinable Nouns": 30,
     "Base Adverbs": 119,
 }
 
@@ -1757,7 +1757,7 @@ def test_every_source_row_carrying_a_qualifier_is_in_the_table(real_rows):
 
 
 def test_no_russian_field_in_the_real_document_carries_a_parenthetical(real_rows):
-    assert len(real_rows) == 350
+    assert len(real_rows) == 340
     assert len(QUALIFIED_ROWS) == 26
     offenders = [row.russian for row in real_rows if "(" in row.fields()[RUSSIAN_INDEX]]
     assert offenders == []

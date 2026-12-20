@@ -25,7 +25,7 @@ NEW_NOTE_TYPE_NAME = "Russian - Immutable Words (Ellis Version)"
 
 def test_guid_for_row_matches_golden_fixture_for_every_row():
     entries = json.loads(_GUIDS_FIXTURE.read_text(encoding="utf-8"))
-    assert len(entries) == 207
+    assert len(entries) == 197
     for entry in entries:
         assert guid_for_row(entry["russian"], entry["pos"]) == entry["guid"]
 

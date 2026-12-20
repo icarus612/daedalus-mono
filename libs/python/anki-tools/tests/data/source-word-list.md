@@ -182,18 +182,8 @@ Foreign loan words that are frozen in their base form.
 | 25 | бюро | bureau / office | Neutral | спра́вочное бюро́ |
 | 26 | купе | train compartment | Neutral | свобо́дное купе́ |
 | 27 | пари | bet / wager | Neutral | глу́пое пари́ |
-| 28 | алиби | alibi | Neutral | желе́зное а́либи |
-| 29 | жалюзи | blinds / shutters | Neutral, indeclinable — usually agrees in the plural | но́вые жалюзи́ |
-| 30 | рагу | stew | Neutral | овощно́е рагу́ |
-| 31 | депо | depot | Neutral | трамва́йное депо́ |
-| 32 | маэстро | maestro | Masculine (animate) | изве́стный маэ́стро |
 | 33 | пенальти | penalty | Neutral (masculine agreement also heard) | назна́чено пена́льти |
-| 34 | соло | solo | Neutral | гита́рное со́ло |
-| 35 | табло | scoreboard / display board | Neutral | электро́нное табло́ |
-| 36 | фортепиано | piano | Neutral | стари́нное фортепиа́но |
-| 37 | бра | wall sconce / lamp | Neutral | насте́нное бра |
 | 38 | регби | rugby | Neutral | люби́мое ре́гби |
-| 39 | цунами | tsunami | Neutral | разруши́тельное цуна́ми |
 | 40 | хаки | khaki | Neutral as a noun; also an invariable colour adjective | — |
 | 41 | киви | kiwi | Neutral as the fruit; feminine as the bird | — |
 | 42 | манго | mango | Neutral | спе́лое ма́нго |

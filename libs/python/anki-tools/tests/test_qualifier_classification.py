@@ -54,7 +54,6 @@ UNBUILT_BASELINE_GUIDS = {
     "O0]+_v[FK=",
 }
 NEW_HEADWORDS = {
-    "классически",
     "единственно",
     "знаменито",
     "что-то",
@@ -219,7 +218,7 @@ def routing():
 
 
 def test_artifact_sizes():
-    assert len(read_tsv(VOCAB / "qualifier-classification.tsv")) == 954
+    assert len(read_tsv(VOCAB / "qualifier-classification.tsv")) == 931
     assert len(read_tsv(DATA / "case-text-routing.tsv")) == 105
 
 
@@ -373,7 +372,7 @@ def read_baseline() -> dict[str, str]:
 
 def test_guid_set_changes_only_by_the_pin_and_the_new_words(notes):
     baseline = read_baseline()
-    assert len(baseline) == 3094
+    assert len(baseline) == 3059
     assert set(baseline) - set(notes) == UNBUILT_BASELINE_GUIDS
     added = set(notes) - set(baseline)
     assert {notes[g]["headword"] for g in added} == NEW_HEADWORDS

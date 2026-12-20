@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — anki-tools: 36 rare immutable words dropped on purpose
+
+- 26 Derived Adverbs and 10 Indeclinable Nouns under 10 ipm in the Russian National Corpus frequency dictionary, never studied, were removed from the Immutable Words decks and the repo sources. They are recorded in `omitted-words.tsv` (guarded by `test_omitted_words.py`), so gaps against the original word list are known to be intentional. 9 one-member similarity groups were dropped and some groups became mutable-only.
+
 ## 2026-12-15 — anki-tools: pronoun forms and detail rows show no stress marks
 
 - The plain-headword switch missed every form: pronoun form cards used the stressed `Form N` field as the main word, and the form rows (plural, genitive, conjugations, short forms, …) showed marks on all mutable decks. The templates now drop the marks on display; the fields still store them. Additional Info and Examples are unchanged.
