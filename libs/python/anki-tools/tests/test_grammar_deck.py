@@ -182,7 +182,7 @@ def test_animacy_examples_show_the_noun_beside_the_adjective():
     assert '<span class="ex-noun">челове́ка</span>' in html
     assert "(person)" in html and "(thing)" in html
     target = rows["Hard Masculine → Accusative ending?"].fields()[2]
-    assert target.count('class="t-line"') == 2
+    assert target.count('class="t-line t-wrap"') == 2
 
 
 def test_rejects_duplicate_front(tmp_path):
@@ -260,7 +260,9 @@ _PLAY_FRAGMENT = re.compile(
 def test_target_field_keeps_its_text_around_the_buttons():
     for row in parse_rows():
         shown = _PLAY_FRAGMENT.sub("", row.fields()[2])
-        lines = re.findall(r'<div class="t-line">(.*?)</div>', shown) or [shown]
+        lines = re.findall(r'<div class="t-line(?: t-wrap)?">(.*?)</div>', shown) or [
+            shown
+        ]
         assert " / ".join(lines).replace(" / (", " (") == row.target
 
 
