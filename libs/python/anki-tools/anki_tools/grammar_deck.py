@@ -131,7 +131,9 @@ _COLOUR_SCRIPT = """<script>(function () {
     }
   }
   root.querySelectorAll('.ex-line').forEach(function (line) {
-    var spans = line.querySelectorAll(':scope > span:not(.ex-note)');
+    var spans = Array.prototype.map.call(
+      line.querySelectorAll(':scope > span:not(.ex-note)'),
+      function (s) { return s.querySelector('.ex-w') || s; });
     if (spans.length < 3) return;
     var a = plain(spans[0].textContent), b = plain(spans[2].textContent);
     if (b.indexOf('-') > 0) {
@@ -243,6 +245,7 @@ CSS = """.card { font-family: arial; font-size: 22px; text-align: center;
 .front { margin-top: 8px; }
 .target { font-size: 34px; font-weight: bold; margin: 12px 0; }
 .t-line { white-space: nowrap; font-size: min(1em, 6.5vw); }
+.t-wrap { white-space: normal; font-size: min(.6em, 5vw); }
 .target .audio-play-sm { margin-right: .3em; }
 .example { font-size: min(22px, 5vw); color: black; display: grid;
   grid-template-columns: repeat(5, max-content);
@@ -253,6 +256,8 @@ CSS = """.card { font-family: arial; font-size: 22px; text-align: center;
 .ex-line > :first-child { grid-column: 1; }
 .ex-line > span { justify-self: start; text-align: left; }
 .ex-note { grid-column: 5; margin-top: -6px; font-size: 15px; color: #888; }
+.ex-noun { display: block; font-size: .8em; color: #888; }
+.nightMode .ex-noun { color: #aaa; }
 .nightMode .card, .card.nightMode { color: white; background-color: #2f2f31; }
 .nightMode .notes { color: #aaa; }
 .nightMode .example { color: white; }
@@ -269,6 +274,8 @@ class Example:
     form: str
     note: str
     slot: str
+    noun: str = ""
+    noun_form: str = ""
 
 
 def _play_file(filename: str) -> str:
@@ -296,11 +303,16 @@ def target_html(target: str, stress: bool | None = None) -> str:
     """`target` with a small play button right before each ending; more than
     one ending stacks one per line."""
     lines = _TARGET_BREAK.split(target)
-    if len(ending_spans(target)) > 1:
+    if len(ending_spans(target)) > 1 or ": " in target:
         return "".join(
-            f'<div class="t-line">{_target_line(line, stress)}</div>' for line in lines
+            f'<div class="{_line_class(line)}">{_target_line(line, stress)}</div>'
+            for line in lines
         )
     return _target_line(target, stress)
+
+
+def _line_class(line: str) -> str:
+    return "t-line t-wrap" if ": " in line else "t-line"
 
 
 def _target_line(target: str, stress: bool | None) -> str:
@@ -316,15 +328,25 @@ def _target_line(target: str, stress: bool | None) -> str:
     return "".join(parts) + target[start:]
 
 
+def _example_word(word: str, noun: str) -> str:
+    shown = EXAMPLE_STRESS.get(word, word)
+    if not noun:
+        return f"<span>{shown}</span>"
+    return (
+        f'<span><span class="ex-w">{shown}</span>'
+        f'<span class="ex-noun">{noun}</span></span>'
+    )
+
+
 def example_line(example: Example) -> str:
     note = f' <span class="ex-note">({example.note})</span>' if example.note else ""
     return (
         '<div class="ex-line">'
         f"{_play(example.base, example.slot)}"
-        f"<span>{EXAMPLE_STRESS.get(example.base, example.base)}</span>"
+        f"{_example_word(example.base, example.noun)}"
         "<span>&rarr;</span>"
         f"{_play(example.form, example.slot)}"
-        f"<span>{EXAMPLE_STRESS.get(example.form, example.form)}</span>{note}"
+        f"{_example_word(example.form, example.noun_form)}{note}"
         "</div>"
     )
 
@@ -335,7 +357,7 @@ class GrammarRow:
     type: str
     front: str
     target: str
-    examples: tuple[Example, Example]
+    examples: tuple[Example, ...]
     notes: str
     pinned_guid: str = ""
 
@@ -358,6 +380,32 @@ class SourceError(Exception):
     pass
 
 
+EXAMPLE_SLOTS = (MALE_SLOT, FEMALE_SLOT, MALE_SLOT)
+
+
+def _examples(record: dict[str, str | None]) -> tuple[Example, ...]:
+    """Examples 1 and 2 are required; example 3 only when its base is filled."""
+    examples = []
+    for number, slot in enumerate(EXAMPLE_SLOTS, start=1):
+        cell = {
+            key: record.get(f"Example {number} {key}") or ""
+            for key in ("Base", "Form", "Note", "Noun", "Noun Form")
+        }
+        if number == 3 and not (cell["Base"] or cell["Form"]):
+            continue
+        examples.append(
+            Example(
+                cell["Base"],
+                cell["Form"],
+                cell["Note"],
+                slot,
+                cell["Noun"],
+                cell["Noun Form"],
+            )
+        )
+    return tuple(examples)
+
+
 def parse_rows(path: str | os.PathLike = DATA_PATH) -> list[GrammarRow]:
     """Parse the TSV, rejecting unknown tables, blank targets, duplicate GUIDs
     and fronts repeated within a table."""
@@ -369,20 +417,7 @@ def parse_rows(path: str | os.PathLike = DATA_PATH) -> list[GrammarRow]:
                 type=r["Type"],
                 front=r["Front"],
                 target=r["Target"],
-                examples=(
-                    Example(
-                        r["Example 1 Base"],
-                        r["Example 1 Form"],
-                        r["Example 1 Note"],
-                        MALE_SLOT,
-                    ),
-                    Example(
-                        r["Example 2 Base"],
-                        r["Example 2 Form"],
-                        r["Example 2 Note"],
-                        FEMALE_SLOT,
-                    ),
-                ),
+                examples=_examples(r),
                 notes=r["Notes"],
                 pinned_guid=r.get("GUID") or "",
             )

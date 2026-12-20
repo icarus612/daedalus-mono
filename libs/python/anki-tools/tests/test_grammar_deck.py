@@ -160,14 +160,29 @@ def test_noun_example_forms_match_the_deck_columns():
         for example in row.examples:
             assert _plain(example.form) == _plain(nouns[example.base][column])
             checked += 1
-    assert checked == 28
+    assert checked == 31
 
 
 def test_each_card_has_a_male_and_a_female_example_line():
+    third = 0
     for row in parse_rows():
         html = row.fields()[3]
-        assert html.count('class="ex-line"') == 2
-        assert html.count("_m2.mp3") == 2 and html.count("_f1.mp3") == 2
+        lines = len(row.examples)
+        third += lines == 3
+        assert html.count('class="ex-line"') == lines
+        assert html.count("_m2.mp3") == 2 * (lines - 1)
+        assert html.count("_f1.mp3") == 2
+    assert third == 4
+
+
+def test_animacy_examples_show_the_noun_beside_the_adjective():
+    rows = {row.front: row for row in parse_rows()}
+    html = rows["Hard Masculine → Accusative ending?"].fields()[3]
+    assert '<span class="ex-w">интере́сного</span>' in html
+    assert '<span class="ex-noun">челове́ка</span>' in html
+    assert "(person)" in html and "(thing)" in html
+    target = rows["Hard Masculine → Accusative ending?"].fields()[2]
+    assert target.count('class="t-line"') == 2
 
 
 def test_rejects_duplicate_front(tmp_path):
@@ -273,9 +288,9 @@ def test_target_field_has_one_button_per_ending_occurrence():
     for row, count in zip(rows, counts):
         assert count == len(ending_spans(row.target))
     assert len(rows) == 135
-    assert sum(1 for c in counts if c == 0) == 25
-    assert sum(1 for c in counts if c > 0) == 110
-    assert sum(counts) == 118
+    assert sum(1 for c in counts if c == 0) == 17
+    assert sum(1 for c in counts if c > 0) == 118
+    assert sum(counts) == 128
 
 
 @pytest.mark.parametrize(
