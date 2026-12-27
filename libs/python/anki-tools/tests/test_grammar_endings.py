@@ -18,6 +18,18 @@ from anki_tools.grammar_endings import (
 )
 
 EXPECTED_TOKENS = {
+    "things: no change / people & animals: -а (same as Genitive)": ("а",),
+    "things: no change / people & animals: -я (same as Genitive)": ("я",),
+    "things: no change / people & animals: same as Genitive, -ов or no ending": ("ов",),
+    "things: no change / people & animals: same as Genitive, -ей, -ев or -ь": (
+        "ей",
+        "ев",
+        "ь",
+    ),
+    "things: no change / people & animals: -ого (same as Genitive)": ("ого",),
+    "things: no change / people & animals: -его (same as Genitive)": ("его",),
+    "things: no change / people & animals: -ых (same as Genitive)": ("ых",),
+    "things: no change / people & animals: -их (same as Genitive)": ("их",),
     "no change": (),
     "-а": ("а",),
     "-я": ("я",),
@@ -27,7 +39,6 @@ EXPECTED_TOKENS = {
     "-ю": ("ю",),
     "-е": ("е",),
     "-е / -и (for -ь)": ("е", "и"),
-    "no change (inanimate) / = Genitive (animate)": (),
     "-ю / no change (for -ь)": ("ю",),
     "-ом": ("ом",),
     "-ем / -ём (stressed)": ("ем", "ём"),
@@ -41,7 +52,6 @@ EXPECTED_TOKENS = {
     "-ей / -ий (for -ие)": ("ей", "ий"),
     "-ам": ("ам",),
     "-ям": ("ям",),
-    "= Nominative (inanimate) / = Genitive (animate)": (),
     "= Nominative": (),
     "-ами": ("ами",),
     "-ями": ("ями",),
@@ -148,8 +158,6 @@ NO_TOKENS = (
     "no change",
     "no ending",
     "= Nominative",
-    "= Nominative (inanimate) / = Genitive (animate)",
-    "no change (inanimate) / = Genitive (animate)",
     "бу́ду + infinitive",
 )
 
@@ -166,8 +174,8 @@ def test_token_counts():
     rows = parse_rows(DATA_PATH)
     tokens = {t for row in rows for t in ending_tokens(row.target)}
     assert len(rows) == 135
-    assert len(_targets()) == 70
-    assert sum(1 for row in rows if ending_tokens(row.target)) == 110
+    assert len(_targets()) == 76
+    assert sum(1 for row in rows if ending_tokens(row.target)) == 118
     assert len({t for t in tokens if len(t) == 1}) == 10
     assert len({t for t in tokens if len(t) > 1}) == 50
 

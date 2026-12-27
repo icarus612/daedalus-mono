@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — anki-tools: grammar animacy cards and one example per ending
+
+- The 8 animacy (Accusative) cards answer in two lines: "things: no change" and "people & animals: <ending> (same as Genitive)". Lines with a colon wrap at a smaller size.
+- The TSV accepts optional `Example N Noun` / `Example N Noun Form` columns (shown in grey under the adjective, no audio) and an optional third example (male voice m2).
+- Four cards gained a third example so every listed ending has one: словарём, книги, музеев, зданий.
+
 ## 2026-12-20 — anki-tools: 36 rare immutable words dropped on purpose
 
 - 26 Derived Adverbs and 10 Indeclinable Nouns under 10 ipm in the Russian National Corpus frequency dictionary, never studied, were removed from the Immutable Words decks and the repo sources. They are recorded in `omitted-words.tsv` (guarded by `test_omitted_words.py`), so gaps against the original word list are known to be intentional. 9 one-member similarity groups were dropped and some groups became mutable-only.
