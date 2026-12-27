@@ -133,7 +133,7 @@ EXPECTED_LINE_COUNTS = {
     "nouns.tsv": 2122,
     "verbs.tsv": 224,
     "adjectives.tsv": 194,
-    "adverbs.tsv": 171,
+    "adverbs.tsv": 145,
     "pronouns.tsv": 41,
     "numerals.tsv": 56,
 }
@@ -149,7 +149,7 @@ EXPECTED_DASH_COUNTS = {
     ("adjectives.tsv", "Short Form"): 7,
     ("adjectives.tsv", "Comparative"): 9,
     ("adjectives.tsv", "Opposite"): 8,
-    ("adverbs.tsv", "Comparative"): 48,
+    ("adverbs.tsv", "Comparative"): 40,
     ("adverbs.tsv", "Adverb"): 22,
     ("adverbs.tsv", "Russian Stressed"): 22,
     ("numerals.tsv", "Gender Forms"): 44,

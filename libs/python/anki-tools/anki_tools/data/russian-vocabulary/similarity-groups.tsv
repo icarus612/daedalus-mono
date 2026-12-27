@@ -30,9 +30,8 @@ address	обращение	Nouns	appeal / address	a plea to authorities; a salut
 address	обращаться	Verbs	turn to / address (direct words to someone) / treat (behave towards)		mutable	treat | turn
 administration	управление	Nouns	management / administration	the act of directing; also a department	mutable	management
 administration	администрация	Nouns	administration	the executive body of an institution	mutable	
-adult	взрослый (noun)	Nouns	adult	As opposed to children	crossover+mutable	
-adult	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	header+mutable	grown-up
-adult	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		crossover+header	grown-up | like | way
+adult	взрослый (noun)	Nouns	adult	As opposed to children	mutable	
+adult	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	mutable	
 advance	заранее	Base Adverbs	in advance / beforehand		crossover	
 advance	наступление	Nouns	offensive / advance		crossover	
 after	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | along | around | until | up | up to
@@ -270,10 +269,9 @@ block	квартал	Nouns	block / quarter	a city area; three months	mutable	qua
 block	кубик	Nouns	toy block		mutable	toy
 blue	синий	Adjectives	blue		mutable	
 blue	голубой	Adjectives	light blue		mutable	light
-board	табло	Indeclinable Nouns	scoreboard / display board		cue	
-board	доска	Nouns	board / plank	a flat piece of wood	cue	
-board	борт	Nouns	side / board	the edge of a ship or plane	cue	side
-board	правление	Nouns	board / rule	a governing committee	cue	rule
+board	доска	Nouns	board / plank	a flat piece of wood	mutable	
+board	борт	Nouns	side / board	the edge of a ship or plane	mutable	side
+board	правление	Nouns	board / rule	a governing committee	mutable	rule
 body	тело	Nouns	body	a person's physical form	mutable	
 body	корпус	Nouns	building / hull / body	a wing of a complex; torso; shell	mutable	building
 book	книга	Nouns	book	standard, full-size	mutable	
@@ -597,8 +595,6 @@ directly	напрямую	Base Adverbs	directly / straight	Without go-betweens	c
 directly	прямо	Derived Adverbs	straight / directly	Physical path, or bluntly	cue	straight
 director	директор	Nouns	director / principal	head of an organization	mutable	
 director	режиссёр	Nouns	director	one who directs stage or film	mutable	
-dirty	грязный	Adjectives	dirty		header	
-dirty	грязно	Derived Adverbs	dirty		header	
 discussion	обсуждение	Nouns	discussion	going over a topic together	mutable	
 discussion	дискуссия	Nouns	discussion	a structured exchange of opposing views	mutable	
 distance	вдали	Base Adverbs	in the distance		crossover	
@@ -741,8 +737,6 @@ fall	падать	Verbs	(to) fall		mutable
 fall	болеть	Verbs	be ill / fall ill		mutable	ill
 fall	засыпать	Verbs	fall asleep		mutable	
 fall	приходиться	Verbs	to have to / to fit / fall to	impersonal	mutable	have | have to
-familiar	знакомый (adjective)	Adjectives	familiar		header	
-familiar	знакомо	Derived Adverbs	familiar		header	
 famous	известный	Adjectives	famous / well-known	widely known	mutable	
 famous	знаменитый	Adjectives	famous	celebrated	mutable	
 far	пока (adverb)	Base Adverbs	for now / so far		cue	now | so
@@ -898,8 +892,6 @@ good	по-доброму	Derived Adverbs	kindly / in a good way		cue	way
 grade	класс	Nouns	class / grade / classroom	school group or rank	mutable	class
 grade	оценка	Nouns	assessment / grade	a mark for work done	mutable	
 grade	сорт	Nouns	sort / grade	a quality category of goods	mutable	sort
-grown-up	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	header	adult
-grown-up	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		header	adult | like | way
 guard	охрана	Nouns	guard / protection	standing watch over people or property	mutable	protection
 guard	охранник	Nouns	guard	a hired person at a post	mutable	
 half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	in half | twice
@@ -987,8 +979,6 @@ how much	сколько	Base Adverbs	how much / how many	counting	cue	how | many
 how much	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how | much
 however	однако	Conjunctions	however	Formal	cue	
 however	впрочем	Base Adverbs	however / then again	on second thought	cue	again | then | then again
-humid	влажный	Adjectives	damp / humid		header	
-humid	влажно	Derived Adverbs	humid		header	
 hundred	сотня	Nouns	hundred		mutable	
 hundred	сто один	Numerals	one hundred one		mutable	
 hundred	девятьсот девяносто девять	Numerals	nine hundred ninety-nine		mutable	nine | ninety-nine
@@ -1099,8 +1089,6 @@ kind	никакой	Pronouns	no kind of / none at all		cue	all | no
 kind	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	so | such | that
 know	знать	Verbs	know		mutable	
 know	уметь	Verbs	can / be able to / know how to	a learned skill	mutable	be able to | can | how
-lamp	бра	Indeclinable Nouns	wall sconce / lamp	Wall-mounted	cue	wall
-lamp	лампа	Nouns	lamp	a free-standing lamp	cue	
 last	последний	Adjectives	last	final in a series	mutable	
 last	прошлый	Adjectives	past / last	the one just gone	mutable	past
 late	поздний	Adjectives	late		header	
@@ -1157,8 +1145,6 @@ like	вроде	Base Adverbs	like / kind of / sort of	hedging	cue	kind | sort
 like	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | just | that
 like	любить	Verbs	to love / to like	you do the liking	cue	love
 like	нравиться	Verbs	to enjoy / to like	It appeals to you	cue	
-like	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	adult | grown-up | way
-like	по-военному	Derived Adverbs	in a military way / like a soldier		cue	military | soldier | way
 limit	предел	Nouns	limit	the furthest point reachable	mutable	
 limit	ограничение	Nouns	restriction / limit	a rule that holds something back	mutable	
 line	линия	Nouns	line	a geometric line	mutable	
@@ -1282,9 +1268,8 @@ method	методика	Nouns	method / methodology	a worked-out set of procedure
 middle	посреди	Prepositions	in the middle of (what/where)		cue	
 middle	середина	Nouns	middle	Halfway point	cue	
 middle	средний	Adjectives	middle / average / medium	Midway in size or rank	cue	average
-military	рота	Nouns	military company		crossover+mutable	company
-military	военный (adjective)	Adjectives	military		header+mutable	
-military	по-военному	Derived Adverbs	in a military way / like a soldier		crossover+header	like | soldier | way
+military	рота	Nouns	military company		mutable	company
+military	военный (adjective)	Adjectives	military		mutable	
 mine	мина	Nouns	(a) mine / grimace		mutable	
 mine	мой	Pronouns	my / mine		mutable	
 minister	министр	Nouns	minister		mutable	
@@ -1293,8 +1278,6 @@ misfortune	беда	Nouns	trouble / misfortune	a real calamity	mutable	trouble
 misfortune	несчастье	Nouns	misfortune	bad luck striking	mutable	
 mistake	ошибка	Nouns	mistake		mutable	
 mistake	ошибаться	Verbs	make a mistake / be wrong		mutable	make | wrong
-modern	современный	Adjectives	modern		header	
-modern	по-современному	Derived Adverbs	in a modern way		header	way
 moment	вот-вот	Base Adverbs	any moment now / just about to		crossover	about | any | just | now
 moment	момент	Nouns	moment	a point in time	crossover+mutable	
 moment	миг	Nouns	moment / instant	poetic: a mere blink	crossover+mutable	instant
@@ -1570,8 +1553,6 @@ personality	личность	Nouns	personality	an individual with their own iden
 photograph	фотография	Nouns	photograph	the art, or a printed picture	mutable	
 photograph	снимок	Nouns	photograph	a single shot, scans included	mutable	
 photograph	фотографировать	Verbs	take photos / (to) photograph		mutable	take
-piano	пианино	Indeclinable Nouns	piano	upright	cue	
-piano	фортепиано	Indeclinable Nouns	piano	the instrument in general	cue	
 picture	картина	Nouns	picture / painting	a single framed artwork	mutable	painting
 picture	изображение	Nouns	image / picture	a depiction on a surface or screen	mutable	image
 picture	картинка	Nouns	picture	a small illustration	mutable	
@@ -1926,9 +1907,8 @@ so	чтобы / чтоб	Conjunctions	so that / in order to		cue	order | that
 so	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | such | that
 so much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so | such
 so much	столько	Base Adverbs	so much / so many	this many	cue	many | much | so
-soldier	солдат	Nouns	soldier	a rank-and-file fighter	crossover+mutable	
-soldier	военный (noun)	Nouns	soldier	any member of the forces, any rank	crossover+mutable	
-soldier	по-военному	Derived Adverbs	in a military way / like a soldier		crossover	like | military | way
+soldier	солдат	Nouns	soldier	a rank-and-file fighter	mutable	
+soldier	военный (noun)	Nouns	soldier	any member of the forces, any rank	mutable	
 solution	решение	Nouns	decision / solution	an answer to a problem, or a choice made	mutable	
 solution	раствор	Nouns	solution / mortar	a liquid mix, or building paste	mutable	
 some	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little
@@ -2241,8 +2221,6 @@ two	вдвоём	Base Adverbs	the two of us / two together		cue	together | us
 two	два	Numerals	two		cue	
 two	двести	Numerals	two hundred		cue	hundred
 two	две тысячи	Numerals	two thousand		cue	thousand
-ugly	уродливый	Adjectives	ugly		header	
-ugly	уродливо	Derived Adverbs	ugly		header	
 under	из-под	Prepositions	from under (what/where)		cue	
 under	под / подо	Prepositions	under / below (where) / under (where to) /	Beneath some object	cue	below
 union	союз	Nouns	union	an alliance or pact	mutable	
@@ -2302,9 +2280,8 @@ visit	посещение	Nouns	visit	going to a place or institution, even regul
 visit	жаловать	Verbs	come / visit	formal invitation	mutable	come
 volume	объём	Nouns	volume	the space occupied, amount	mutable	
 volume	том (noun)	Nouns	volume	one book of a set	mutable	
-wall	бра	Indeclinable Nouns	wall sconce / lamp	Wall-mounted	cue	lamp
-wall	стена	Nouns	wall	a large, solid barrier	cue	
-wall	стенка	Nouns	wall / side	thin, of a container or box	cue	side
+wall	стена	Nouns	wall	a large, solid barrier	mutable	
+wall	стенка	Nouns	wall / side	thin, of a container or box	mutable	side
 warm	тёплый	Adjectives	warm		header	
 warm	тепло (adverb)	Derived Adverbs	warm		header	
 wash	мыть	Verbs	wash		mutable	
@@ -2321,12 +2298,9 @@ way	выход	Nouns	(an) exit / way out		crossover+mutable	exit | out
 way	по-новому	Derived Adverbs	in a new way		cue	new
 way	по-старому	Derived Adverbs	the old way / as before		cue	before | old
 way	по-доброму	Derived Adverbs	kindly / in a good way		cue	good
-way	по-современному	Derived Adverbs	in a modern way		cue	modern
 way	по-русски	Derived Adverbs	in Russian / the Russian way		cue	russian
 way	одинаково	Derived Adverbs	equally / the same way		cue	same
 way	по-другому	Derived Adverbs	differently / another way	conversational	cue	another | differently
-way	по-взрослому	Derived Adverbs	like an adult / in a grown-up way		cue	adult | grown-up | like
-way	по-военному	Derived Adverbs	in a military way / like a soldier		cue	like | military | soldier
 weight	вес	Nouns	weight	how much it measures on scales	mutable	
 weight	тяжесть	Nouns	heaviness / weight	the felt burden, physical or emotional	mutable	
 well	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come | come on
@@ -2334,8 +2308,6 @@ well	так (particle)	Particles & Interjections	well then / alright	Moving on	c
 well	колодец	Nouns	(a) well	Water shaft	cue	
 well	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	out | turn
 well	хорошо	Derived Adverbs	well	done well	cue	
-wet	мокрый	Adjectives	wet		header	
-wet	мокро	Derived Adverbs	wet		header	
 what	ну и	Particles & Interjections	what a...	Colloquial	cue	what a
 what	зачем	Base Adverbs	what for / why	purpose	cue	why
 what	общее	Nouns	what is shared		cue	shared
@@ -2416,11 +2388,10 @@ you	ты	Pronouns	you	one person, casual	cue
 you	вы	Pronouns	you	several people, or polite	cue	
 you're	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	go | here | you
 you're	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | same | time | while
-young	девушка	Nouns	young woman / girlfriend		crossover+mutable	woman
-young	молодёжь	Nouns	young people		crossover+mutable	people
-young	юноша	Nouns	youth / young man	a teenage boy	crossover+mutable	man | youth
-young	молодой	Adjectives	young		header+mutable	
-young	молодо	Derived Adverbs	young	looking	crossover+header	
+young	девушка	Nouns	young woman / girlfriend		mutable	woman
+young	молодёжь	Nouns	young people		mutable	people
+young	юноша	Nouns	youth / young man	a teenage boy	mutable	man | youth
+young	молодой	Adjectives	young		mutable	
 your	твой	Pronouns	your / yours	one person's, casual	mutable	
 your	ваш	Pronouns	your / yours	several people's, or polite	mutable	
 youth	молодость	Nouns	youth	being young, in general	mutable	
