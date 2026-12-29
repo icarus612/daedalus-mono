@@ -817,8 +817,8 @@ REAL_DATA_DIR = Path(fc.__file__).resolve().parent / "data" / "russian-vocabular
 
 PLANNED_EMPTY_COUNTS = {
     "Nouns": {"Plural": 206, "Genitive Sg": 639, "Genitive Pl": 677},
-    "Adjectives": {"Short Form": 170, "Comparative": 181},
-    "Adverbs": {"Comparative": 43},
+    "Adjectives": {"Short Form": 185, "Comparative": 223},
+    "Adverbs": {"Comparative": 101},
     "Numerals": {"Gender Forms": 44},
     "Verbs": {
         "Perfective": 17,
@@ -875,8 +875,8 @@ class TestRealData:
         assert fc.note_counts(tsv_notes) == {
             "Nouns": 2121,
             "Verbs": 223,
-            "Adjectives": 193,
-            "Adverbs": 124,
+            "Adjectives": 293,
+            "Adverbs": 225,
             "Pronouns": 40,
             "Numerals": 55,
         }
@@ -951,4 +951,4 @@ class TestRealData:
         loose = fc.reconcile(tsv_notes, collection, dash_rule=True)
         strict = fc.reconcile(tsv_notes, collection, dash_rule=False)
         assert loose.tsv_counts != strict.tsv_counts
-        assert loose.tsv_counts["Adjectives"]["Short Form"] == 40
+        assert loose.tsv_counts["Adjectives"]["Short Form"] == 55
