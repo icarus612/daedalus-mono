@@ -633,18 +633,18 @@ mutable	Russian - Mutable Adverbs (Ellis Version)	жарко	K^|k)PmgKt	Translat
 mutable	Russian - Mutable Adverbs (Ellis Version)	жарко	K^|k)PmgKt	English Distinction	adv. (weather)	whole word	drop-header-duplicate	hot	weather	мне жа́рко = I'm hot	repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	горячо	o-~%TYf-s/	Translation	to the touch	sense 1 of 2	move-to-distinction	hot<br>passionately	To the touch		separates a collision	
 mutable	Russian - Mutable Adverbs (Ellis Version)	горячо	o-~%TYf-s/	English Distinction	adv. (to the touch)	whole word	keep	hot<br>passionately	To the touch		separates a collision	
-mutable	Russian - Mutable Adverbs (Ellis Version)	прохладно	I&eN@lwr4y	Translation	it is cool out	whole word	move-to-distinction	cool			single sense; qualifies the whole word	
-mutable	Russian - Mutable Adverbs (Ellis Version)	прохладно	I&eN@lwr4y	English Distinction	adv.	whole word	drop-header-duplicate	cool			repeats the deck header	
+mutable	Russian - Mutable Adverbs (Ellis Version)	прохладно	I&eN@lwr4y	Translation	it is cool out	whole word	move-to-distinction	cool	temperature, or an aloof manner		single sense; qualifies the whole word	
+mutable	Russian - Mutable Adverbs (Ellis Version)	прохладно	I&eN@lwr4y	English Distinction	adv.	whole word	drop-header-duplicate	cool	temperature, or an aloof manner		repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	странно	CsCi/F0(+v	Translation	it's odd	sense 1 of 2	keep-inline	strange (it's odd)<br>strangely			qualifies one sense of several	
 mutable	Russian - Mutable Adverbs (Ellis Version)	странно	CsCi/F0(+v	English Distinction	adv.	whole word	drop-header-duplicate	strange (it's odd)<br>strangely			repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	глупо	t9&/>mzoWY	Translation	it's stupid to	sense 1 of 2	keep-inline	stupid (it's stupid to)<br>stupidly			qualifies one sense of several	
 mutable	Russian - Mutable Adverbs (Ellis Version)	глупо	t9&/>mzoWY	English Distinction	adv.	whole word	drop-header-duplicate	stupid (it's stupid to)<br>stupidly			repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	богато	bD/75w:7xp	Translation	looking expensive	whole word	move-to-distinction	lavishly (richly)			single sense; qualifies the whole word	
-mutable	Russian - Mutable Adverbs (Ellis Version)	здорово	P`HF6to?-7	Translation	colloquial	whole word	move-to-distinction	great / awesome		здо́рово! (different stress) = great! (colloquial)	covers every sense; qualifies the whole word	
-mutable	Russian - Mutable Adverbs (Ellis Version)	здорово	P`HF6to?-7	English Distinction	colloquial	whole word	keep	great / awesome		здо́рово! (different stress) = great! (colloquial)	serves no pair (none)	
+mutable	Russian - Mutable Adverbs (Ellis Version)	здорово	P`HF6to?-7	Translation	colloquial	whole word	move-to-distinction	great / awesome	upbeat praise	здо́рово! (different stress) = great! (colloquial)	covers every sense; qualifies the whole word	
+mutable	Russian - Mutable Adverbs (Ellis Version)	здорово	P`HF6to?-7	English Distinction	colloquial	whole word	keep	great / awesome	upbeat praise	здо́рово! (different stress) = great! (colloquial)	serves no pair (none)	
 mutable	Russian - Mutable Adverbs (Ellis Version)	больно	L;RLpf9z1Y	Translation	I'm in pain	sense 1 of 2	keep-inline	it hurts (I'm in pain)<br>painfully		мне бо́льно = it hurts	qualifies one sense of several	
-mutable	Russian - Mutable Adverbs (Ellis Version)	весело	J[J3a97=1:	Translation	it's fun	sense 1 of 2	keep-inline	fun (it's fun)<br>cheerfully		нам ве́село = we're having fun	qualifies one sense of several	
-mutable	Russian - Mutable Adverbs (Ellis Version)	весело	J[J3a97=1:	English Distinction	adv.	whole word	drop-header-duplicate	fun (it's fun)<br>cheerfully		нам ве́село = we're having fun	repeats the deck header	
+mutable	Russian - Mutable Adverbs (Ellis Version)	весело	J[J3a97=1:	Translation	it's fun	sense 1 of 2	keep-inline	fun (it's fun)<br>cheerfully	lively and merry	нам ве́село = we're having fun	qualifies one sense of several	
+mutable	Russian - Mutable Adverbs (Ellis Version)	весело	J[J3a97=1:	English Distinction	adv.	whole word	drop-header-duplicate	fun (it's fun)<br>cheerfully	lively and merry	нам ве́село = we're having fun	repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	грустно	QI~]/~Kp$}	Translation	I feel sad	whole word	move-to-distinction	sad		мне гру́стно = I'm sad	single sense; qualifies the whole word	
 mutable	Russian - Mutable Adverbs (Ellis Version)	грустно	QI~]/~Kp$}	English Distinction	adv.	whole word	drop-header-duplicate	sad		мне гру́стно = I'm sad	repeats the deck header	
 mutable	Russian - Mutable Adverbs (Ellis Version)	нежно	yvoHH|[uE0	Translation	with tenderness	whole word	move-to-distinction	tenderly / gently	with affection		covers every sense; qualifies the whole word	
@@ -755,7 +755,7 @@ immutable	Russian - Immutable Words (Ellis Version)	причём	I!6EXg{nQ<	Engl
 immutable	Russian - Immutable Words (Ellis Version)	не	K[K^R[ZIJj	English Distinction	negates the next word	whole word	keep	not / don’t	Plain negation	Negates the word directly after it	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	даже	uPc8)MWx5L	English Distinction	something surprising: even that	whole word	keep	even	plain emphasis	Marks something unexpected	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	ни	wSCO$p>D+4	English Distinction	emphatic negative: not a single one	whole word	keep	neither / not a single / not one	Not even one	Reinforces a negation; needs не or нет in the clause	serves no pair (none)	
-immutable	Russian - Immutable Words (Ellis Version)	именно	fd`w{/Wj5O	English Distinction	points to exactly that one	whole word	keep	exactly / precisely		Pinpoints exactly which one	serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	именно	fd`w{/Wj5O	English Distinction	points to exactly that one	whole word	keep	exactly / precisely	singling out the very one	Pinpoints exactly which one	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	нет	jY!=9;TFcY	English Distinction	the answer no; or there is none	whole word	keep	no		Answers "no"	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	во (particle)	yl>Di.+#$H	English Distinction	colloquial exclamation: wow / look	whole word	keep	wow / look at that		Very colloquial exclamation<br>во can also mean in / at / into as a preposition (a form of в).	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	метро	p##v>((%2-	English Distinction	the underground railway	whole word	keep	subway / metro		Neutral	serves no pair (none)	
@@ -797,7 +797,7 @@ immutable	Russian - Immutable Words (Ellis Version)	вперёд	m:9me%[M:K	Engl
 immutable	Russian - Immutable Words (Ellis Version)	сегодня	E-$|]Xb%2(	English Distinction	this day	whole word	keep	today			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	завтра	nfE4AZNq55	English Distinction	the day after today	whole word	keep	tomorrow			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	вчера	BZ(M#N.;k>	English Distinction	the day before today	whole word	keep	yesterday			serves no pair (none)	
-immutable	Russian - Immutable Words (Ellis Version)	всегда	P`m!;$%:+C	English Distinction	at all times	whole word	keep	always			serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	всегда	P`m!;$%:+C	English Distinction	at all times	whole word	keep	always	on every occasion		serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	иногда	ux(9Suvgq[	English Distinction	now and then	whole word	keep	sometimes			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	никогда	kSyj8d6Z^0	English Distinction	at no time	whole word	keep	never		Requires a negative verb (не)	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	уже	Q4])vvWb`M	English Distinction	earlier than expected	whole word	keep	already		Marks a completed status	serves no pair (none)	
@@ -812,7 +812,7 @@ immutable	Russian - Immutable Words (Ellis Version)	чуть-чуть	ll-M]Y>Gn8
 immutable	Russian - Immutable Words (Ellis Version)	вместе	OA/it09@>Z	English Distinction	with each other	whole word	keep	together			serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	пешком	Mu,W;78B5{	English Distinction	walking, not riding	whole word	keep	on foot		The method of travel (walking)	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	зря	rTUaCTAu5+	English Distinction	to no purpose	whole word	keep	in vain / for nothing	needlessly	Wasted effort	serves no pair (none)	
-immutable	Russian - Immutable Words (Ellis Version)	нарочно	Pc^VZ(.UD*	English Distinction	deliberately	whole word	keep	on purpose		Intentional action	serves no pair (none)	
+immutable	Russian - Immutable Words (Ellis Version)	нарочно	Pc^VZ(.UD*	English Distinction	deliberately	whole word	keep	on purpose	deliberately, often to annoy	Intentional action	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	вслух	o_<{V-,~(A	English Distinction	aloud, not silently	whole word	keep	out loud		Spoken so others can hear	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	наизусть	H+Af#.;(~;	English Distinction	from memory	whole word	keep	by heart		Memorized perfectly	serves no pair (none)	
 immutable	Russian - Immutable Words (Ellis Version)	спасибо	Q*9Ljk9m/J	English Distinction	for a favour, a gift or help	whole word	keep	thank you			serves no pair (none)	
