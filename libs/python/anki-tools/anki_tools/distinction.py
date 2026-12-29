@@ -1249,6 +1249,18 @@ ENGLISH_DISTINCTIONS: dict[str, str] = {
     "точно": "spot on, no doubt about it",
     "чётко": "crisp and well defined",
     "ясно": "in a plain, lucid way",
+    "весело": "lively and merry",
+    "здорово": "upbeat praise",
+    "именно": "singling out the very one",
+    "нарочно": "deliberately, often to annoy",
+    "твёрдо": "without wavering",
+    "всегда": "on every occasion",
+    "навсегда": "with no return ever",
+    "остро": "keenly, with an edge",
+    "жаль": "neutral, also said of a waste",
+    "внимательно": "watching and noticing closely",
+    "понемногу": "in small portions",
+    "прохладно": "temperature, or an aloof manner",
 }
 
 
