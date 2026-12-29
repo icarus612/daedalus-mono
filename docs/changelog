@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — anki-tools: 249 common spoken words added
+
+- The source lists had never been checked for gaps against spoken Russian; a scan against a spoken-frequency list found common words such as сзади missing.
+- Added 100 Adjectives, 101 Derived Adverbs, 35 Base Adverbs, 12 Particles & Interjections and 1 Preposition (несмотря на), with stress, case government, cues and waivers.
+- 12 existing words that now share English with a new word got a cue; no existing translation changed. понемногу is in the sources but no longer in the live deck, so 11 cues were applied live.
+- Comparatives and short forms that no dictionary backs are recorded as "—" (26 cells).
+- Live: the 249 notes were added directly under their source GUIDs, not through a package import, so existing notes, note types and schedules were untouched. 13 (the particles and interjections, and несмотря на) are due one front a day from 2026-12-30, each back 3 days after its front; the adverbs and adjectives stay new. Immutable Words notes have 4 voices (f1, f2, m1, m2); Derived Adverbs and Adjectives have 2 (f1, m2).
+
 ## 2026-12-20 — anki-tools: grammar animacy cards and one example per ending
 
 - The 8 animacy (Accusative) cards answer in two lines: "things: no change" and "people & animals: <ending> (same as Genitive)". Lines with a colon wrap at a smaller size.
