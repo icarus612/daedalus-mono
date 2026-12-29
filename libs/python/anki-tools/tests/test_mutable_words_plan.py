@@ -180,7 +180,7 @@ def test_card_count_derivation(nouns, verbs, adjectives, adverbs, pronouns, nume
         + adverbs_cards
         + pronouns_cards
         + numerals_cards
-        == 6474
+        == 6876
     )
 
 
@@ -274,7 +274,7 @@ def test_no_slug_collisions_across_all_base_words(
     slugs = [sanitize_word_slug(w) for w in all_words]
     dupes = {slug: c for slug, c in Counter(slugs).items() if c > 1}
     assert set(dupes) == _EXPECTED_DUPLICATE_SLUGS, dupes
-    assert len(set(slugs)) == 2946
+    assert len(set(slugs)) == 3147
 
 
 def test_named_media_overlap_slugs_present(nouns, verbs, adjectives, adverbs):

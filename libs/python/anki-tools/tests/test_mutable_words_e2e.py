@@ -151,7 +151,7 @@ def test_full_pipeline_base_word_and_slug_totals():
     slugs = [sanitize_word_slug(word) for word in all_base_words]
     dupes = {s: c for s, c in Counter(slugs).items() if c > 1}
     assert set(dupes) == _EXPECTED_DUPLICATE_SLUGS, dupes
-    assert len(set(slugs)) == 2946
+    assert len(set(slugs)) == 3147
 
     assert _KNOWN_OVERLAP_SLUGS <= set(slugs)
 

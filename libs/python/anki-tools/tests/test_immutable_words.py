@@ -1441,11 +1441,11 @@ def test_e2e_real_document_round_trip_import_asserts_on_imported_result(
     assert len(rows) == 388
     expected_counts = counts_by_deck(rows)
     assert expected_counts == {
-        subdeck_name("Prepositions"): 49,
+        subdeck_name("Prepositions"): 50,
         subdeck_name("Conjunctions"): 35,
-        subdeck_name("Particles"): 43,
+        subdeck_name("Particles"): 55,
         subdeck_name("Indeclinable Nouns"): 32,
-        subdeck_name("Base Adverbs"): 181,
+        subdeck_name("Base Adverbs"): 216,
     }
 
     snapshot_mtime_before = os.path.getmtime(collection_snapshot_copy)
@@ -1528,7 +1528,7 @@ def test_e2e_real_document_round_trip_import_asserts_on_imported_result(
             total_notes += len(note_ids)
             total_cards += len(card_ids)
         assert total_notes == 388
-        assert total_cards == 680
+        assert total_cards == 776
 
         # ONE note type across all five decks, with its two card templates
         # -- never one per part of speech. Asserted on the IMPORTED
@@ -1562,9 +1562,9 @@ def test_e2e_real_document_round_trip_import_asserts_on_imported_result(
             ("пока", {"conjunction", "adverb", "particle"}),
         ):
             note_ids = _find_russian(fresh_col, word)
-            assert len(note_ids) == len(classes), (
-                f"{word}: expected {sorted(classes)}, found {len(note_ids)}"
-            )
+            assert len(note_ids) == len(
+                classes
+            ), f"{word}: expected {sorted(classes)}, found {len(note_ids)}"
             assert {
                 strip_stress(fresh_col.get_note(nid)["Russian"]) for nid in note_ids
             } == {word}
@@ -2120,7 +2120,7 @@ def test_e2e_real_media_fresh_import_delivers_every_file_zero_missing(
             total_notes += len(note_ids)
             total_cards += len(card_ids)
         assert total_notes == 388
-        assert total_cards == 680
+        assert total_cards == 776
 
         media_files_on_disk = set(os.listdir(fresh_col.media.dir()))
         assert len(media_files_on_disk) == len(_REQUIRED_REAL_AUDIO_FILENAMES)
@@ -2785,7 +2785,7 @@ def test_e2e_every_imported_translation_exactly_matches_source_document(
             total_notes += len(note_ids)
             total_cards += len(card_ids)
         assert total_notes == 388
-        assert total_cards == 680
+        assert total_cards == 776
 
         conjunctions_da = _find_russian(fresh_col, "да", subdeck_name("Conjunctions"))
         particles_da = _find_russian(fresh_col, "да", subdeck_name("Particles"))

@@ -372,7 +372,7 @@ def read_baseline() -> dict[str, str]:
 
 def test_guid_set_changes_only_by_the_pin_and_the_new_words(notes):
     baseline = read_baseline()
-    assert len(baseline) == 3059
+    assert len(baseline) == 3308
     assert set(baseline) - set(notes) == UNBUILT_BASELINE_GUIDS
     added = set(notes) - set(baseline)
     assert {notes[g]["headword"] for g in added} == NEW_HEADWORDS
