@@ -395,9 +395,9 @@ def test_dual_class_rows_share_one_recording_per_slot(real_rows):
         assert len({row.pos for row in rows}) == classes
 
         audio_fields = {row.fields()[audio_index] for row in rows}
-        assert (
-            len(audio_fields) == 1
-        ), f"{word}: the two rows predict different Audio fields {audio_fields}"
+        assert len(audio_fields) == 1, (
+            f"{word}: the two rows predict different Audio fields {audio_fields}"
+        )
         assert audio_fields == {
             audio_field_value(f"{word}_{slot}.mp3" for slot in SLOTS)
         }

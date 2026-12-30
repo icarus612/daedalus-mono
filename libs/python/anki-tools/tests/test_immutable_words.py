@@ -1562,9 +1562,9 @@ def test_e2e_real_document_round_trip_import_asserts_on_imported_result(
             ("пока", {"conjunction", "adverb", "particle"}),
         ):
             note_ids = _find_russian(fresh_col, word)
-            assert len(note_ids) == len(
-                classes
-            ), f"{word}: expected {sorted(classes)}, found {len(note_ids)}"
+            assert len(note_ids) == len(classes), (
+                f"{word}: expected {sorted(classes)}, found {len(note_ids)}"
+            )
             assert {
                 strip_stress(fresh_col.get_note(nid)["Russian"]) for nid in note_ids
             } == {word}

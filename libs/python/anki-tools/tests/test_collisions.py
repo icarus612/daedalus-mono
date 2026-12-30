@@ -1299,9 +1299,9 @@ def test_core_imports_no_anki_module() -> None:
 
 def test_similarity_table_is_current() -> None:
     committed = collisions.SIMILARITY_TABLE.read_text(encoding="utf-8")
-    assert committed == collisions.similarity_table(
-        SOURCE_LIST, DATA_DIR
-    ), "run: uv run python -m anki_tools.collisions --write-similarity-table"
+    assert committed == collisions.similarity_table(SOURCE_LIST, DATA_DIR), (
+        "run: uv run python -m anki_tools.collisions --write-similarity-table"
+    )
 
 
 def test_similarity_table_ignores_a_leading_to() -> None:

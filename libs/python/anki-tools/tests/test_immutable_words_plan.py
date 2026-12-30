@@ -173,9 +173,9 @@ def _remove_section(text, heading_name):
         re.MULTILINE | re.DOTALL,
     )
     new_text, count = pattern.subn("", text)
-    assert (
-        count == 1
-    ), f"fixture setup: expected to remove exactly one {heading_name!r} section"
+    assert count == 1, (
+        f"fixture setup: expected to remove exactly one {heading_name!r} section"
+    )
     return new_text
 
 
@@ -201,9 +201,9 @@ def test_parse_real_document_section_order_counts_and_ranks(real_rows):
         EXPECTED_SECTION_COUNTS, grouped
     ):
         assert pos == name
-        assert (
-            len(rows_in_section) == expected_count
-        ), f"{name}: expected {expected_count} rows, got {len(rows_in_section)}"
+        assert len(rows_in_section) == expected_count, (
+            f"{name}: expected {expected_count} rows, got {len(rows_in_section)}"
+        )
         assert [r.rank for r in rows_in_section] == list(range(1, expected_count + 1))
 
 
