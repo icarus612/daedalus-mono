@@ -8,8 +8,12 @@ about	о / об	Prepositions	about (whom/what) / against (what) /	Neutral	cue	ag
 above	наверху	Base Adverbs	above / upstairs	being up there	cue	upstairs
 above	сверху	Base Adverbs	from above / on top	Upper side, or coming down	cue	top
 above	над / надо	Prepositions	above / over (where/what/whom)	Not touching	cue	over
-accident	случайность	Nouns	chance / accident	a coincidence	mutable	chance
-accident	авария	Nouns	accident / crash	a technical mishap with damage	mutable	
+accident	случайность	Nouns	chance / accident	a coincidence	crossover+mutable	chance
+accident	авария	Nouns	accident / crash	a technical mishap with damage	crossover+mutable	
+accident	случайно	Derived Adverbs	by accident / by chance		cue	by accident | chance
+accident	нечаянно	Derived Adverbs	by accident / I didn't mean to		cue	by accident | mean
+accidental	случайный	Adjectives	accidental / random		mutable	
+accidental	нечаянный	Adjectives	accidental / unintentional		mutable	
 according to	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	after | along | around | until | up | up to
 according to	согласно (preposition)	Prepositions	according to (what/whom)	Formal	cue	
 according to	согласно (adverb)	Derived Adverbs	according to	In harmony, together	cue	
@@ -23,7 +27,9 @@ action	боевик	Nouns	militant / action movie		mutable	movie
 activity	деятельность	Nouns	activity	ongoing work in a field	mutable	
 activity	занятие	Nouns	activity / class	a pastime or a lesson	mutable	class
 activity	активность	Nouns	activity	level of energetic action	mutable	
-actually	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	fact | matter
+actual	действительный	Adjectives	actual / valid		mutable	
+actual	фактический	Adjectives	actual / factual		mutable	
+actually	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	as a matter of fact | fact | matter
 actually	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	indeed | really
 address	адрес	Nouns	address	the postal kind	mutable	
 address	обращение	Nouns	appeal / address	a plea to authorities; a salutation	mutable	appeal
@@ -33,7 +39,7 @@ administration	администрация	Nouns	administration	the executive bod
 adult	взрослый (noun)	Nouns	adult	As opposed to children	mutable	
 adult	взрослый (adjective)	Adjectives	adult / grown-up	Mature, of age	mutable	
 advance	заранее	Base Adverbs	in advance / beforehand		crossover	
-advance	наступление	Nouns	offensive / advance		crossover	
+advance	наступление	Nouns	offensive / advance		crossover	offensive
 after	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | along | around | until | up | up to
 after	после	Prepositions	after (whom/what/when)	Following an event or moment	cue	
 after	спустя	Prepositions	later / after (how long)	Once a span has passed	cue	later
@@ -42,6 +48,7 @@ after	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue
 after	затем	Base Adverbs	then / after that	Next, formal	cue	that | then
 after	вскоре	Base Adverbs	soon after / before long		cue	before | long | soon
 after	следом	Base Adverbs	right after / close behind		cue	behind | close | right
+after	послезавтра	Base Adverbs	the day after tomorrow		cue	day | tomorrow
 after	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after all | all | but | then
 after all	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | all | see | you
 after all	таки	Particles & Interjections	after all / nevertheless	Colloquial	cue	after | all | nevertheless
@@ -59,6 +66,9 @@ age	старость	Nouns	old age		mutable	old
 agency	орган	Nouns	organ / agency	an organ, or any official body	mutable	
 agency	ведомство	Nouns	department / agency	government department running a field	mutable	department
 agency	агентство	Nouns	agency	a business acting for clients	mutable	
+ago	назад	Base Adverbs	backwards (direction) / ago (time past)	The way you came	cue	backwards
+ago	давно	Base Adverbs	long ago / for a long time	since way back	cue	for a long time | long | time
+ago	давным-давно	Base Adverbs	long long ago		cue	long
 agreement	договор	Nouns	agreement / contract	a treaty or accord	mutable	contract
 agreement	соглашение	Nouns	agreement	an understanding reached by parties	mutable	
 agreement	согласие	Nouns	consent / agreement	giving the go-ahead, or harmony	mutable	
@@ -77,17 +87,24 @@ all	кругом	Base Adverbs	around / all around	On every side, everywhere	cue	
 all	нисколько	Base Adverbs	not at all / not in the least	Degree; works as a reply	cue	least
 all	разом	Base Adverbs	all at once / at the same time	all in one go	cue	at the same time | once | same | time
 all	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	but | completely | nothing | over
+all	всё равно	Base Adverbs	all the same / I don't care		cue	care | don't | same
 all	же / ж	Particles & Interjections	but / then / after all	Emphasis, not time	cue	after | after all | but | then
+all	окончательно	Derived Adverbs	for good / once and for all		cue	for good | good | once
 all	никакой	Pronouns	no kind of / none at all		cue	kind | no
 all	весь	Pronouns	all / the whole / everything	determinative	cue	whole
 almost	почти	Base Adverbs	almost	nearly all the way	cue	
 almost	чуть	Base Adverbs	slightly / barely / almost	by a tiny amount	cue	barely | slightly
+almost	практически	Derived Adverbs	practically / almost		cue	
 along	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | around | until | up | up to
 along	вдоль	Prepositions	along (what/where)	Lengthwise	cue	
 also	тоже	Conjunctions	also / too	same action, different subject	cue	too
 also	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	cue	in addition
 although	хотя	Conjunctions	although	Neutral	cue	
 although	хоть (conjunction)	Conjunctions	although / even if	casual	cue	even | even if | if
+always	всегда	Base Adverbs	always	on every occasion	cue	
+always	вечно	Derived Adverbs	forever / always	endlessly, often as a complaint	cue	forever
+amazing	удивительный	Adjectives	surprising / amazing		header	
+amazing	удивительно	Derived Adverbs	surprisingly / amazing		header	
 among	между	Prepositions	between / among (whom/what)	Between two	cue	
 among	среди	Prepositions	among (whom/what)	Surrounded by	cue	
 and	и	Conjunctions	and	Joins equal items	cue	
@@ -104,6 +121,7 @@ answer	ответ	Nouns	(an) answer		mutable
 answer	отвечать	Verbs	to answer		mutable	
 any	угодно	Particles & Interjections	-ever / any … at all		cue	all | ever
 any	вот-вот	Base Adverbs	any moment now / just about to		cue	about | just | moment | now
+any	нету	Base Adverbs	there isn't any (casual)		cue	there
 any	любой	Pronouns	any / whichever		cue	
 any	какой-нибудь	Pronouns	any (kind of) / some … or other		cue	other | some
 anywhere	где-нибудь	Base Adverbs	somewhere / anywhere	any place at all	cue	somewhere
@@ -121,6 +139,8 @@ appointment	приём	Nouns	reception / appointment	being received by a doctor 
 appointment	назначение	Nouns	appointment / purpose	assignment to a post; intended role	mutable	purpose
 approach	подход	Nouns	(an) approach		mutable	
 approach	подходить	Verbs	to approach / come up to		mutable	come | up
+approximate	примерный	Adjectives	approximate / exemplary		mutable	
+approximate	приблизительный	Adjectives	approximate / rough		mutable	rough
 area	площадь	Nouns	square / area	an open city space, or size of a surface	mutable	
 area	местность	Nouns	area / terrain	a stretch of countryside	mutable	
 army	армия	Nouns	army	a whole national military	mutable	
@@ -141,6 +161,8 @@ artist	артист	Nouns	performer / artist	a stage or screen entertainer	mutab
 as	как (conjunction)	Conjunctions	like / as	Real comparison	cue	like
 as	когда (conjunction)	Conjunctions	when / while / as	at the time that	cue	when | while
 as	так как	Conjunctions	since / as	because	cue	since
+as a matter of fact	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | fact | matter
+as a matter of fact	собственно	Derived Adverbs	as a matter of fact	getting to the point itself	cue	fact | matter
 as if	словно	Conjunctions	as if / like	literary — a poetic simile	cue	if | like
 as if	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as though | if | though
 as if	будто	Particles & Interjections	as if / as though	often implies doubt	cue	as though | if | though
@@ -163,10 +185,14 @@ at all	вовсе	Base Adverbs	at all	Colloquial, negatives only	cue	all
 at all	вообще	Base Adverbs	in general / at all (generally speaking)	Neutral	cue	all | general
 at first	сначала	Base Adverbs	at first / at the beginning	first step	cue	beginning | first
 at first	поначалу	Base Adverbs	at first	until things changed	cue	first
+at first	сперва	Base Adverbs	at first	casual; before the rest	cue	first
 at the same time	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	same | time | while | you're
 at the same time	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | once | same | time
+at the same time	одновременно	Derived Adverbs	at the same time	simultaneous events	cue	same | time
 attack	атака	Nouns	(an) attack		mutable	
 attack	нападать	Verbs	to attack		mutable	
+audible	слышный	Adjectives	audible		header	
+audible	слышно	Derived Adverbs	audible (you can hear it)		header	
 audience	публика	Nouns	audience / public	spectators gathered at an event	mutable	public
 audience	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	mutable	hall | lecture
 aunt	тётя	Nouns	aunt	everyday, warm	mutable	
@@ -187,14 +213,25 @@ away	от / ото	Prepositions	from / away from (whom/what/where)	From beside	c
 away	уносить	Verbs	carry away		cue	carry
 away	убирать	Verbs	clean up / tidy / put away		cue	clean | up
 away	отдавать	Verbs	give back / give away		cue	back | give
-back	спина	Nouns	back		mutable	
-back	затылок	Nouns	back of the head		mutable	head
-back	возвращаться	Verbs	(to) return / come back		mutable	come | return
-back	отдавать	Verbs	give back / give away		mutable	away | give
-backwards	назад	Base Adverbs	backwards (direction) / ago (time past)	The way you came	cue	
+away	далеко	Derived Adverbs	far away		cue	far
+awesome	крутой	Adjectives	awesome / steep		header+mutable	
+awesome	клёвый	Adjectives	cool / awesome		header+mutable	cool
+awesome	здорово	Derived Adverbs	great / awesome	upbeat praise	cue	great
+awesome	круто	Derived Adverbs	awesome	slang; impressive, intense	cue	
+back	туда-сюда	Base Adverbs	back and forth		cue	
+back	туда-обратно	Base Adverbs	there and back		cue	there
+back	спина	Nouns	back		crossover+mutable	
+back	затылок	Nouns	back of the head		crossover+mutable	head
+back	возвращаться	Verbs	(to) return / come back		crossover+mutable	come | return
+back	отдавать	Verbs	give back / give away		crossover+mutable	away | give
+back	обратно	Derived Adverbs	back (return)		cue	
+backwards	назад	Base Adverbs	backwards (direction) / ago (time past)	The way you came	cue	ago
 backwards	наоборот	Base Adverbs	vice versa / backwards	the other way round	cue	
-bad	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	it's | no | ok | problem
+bad	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	it's | no | not bad | ok | problem
 bad	плохой	Adjectives	bad		cue	
+bad	неплохой	Adjectives	not bad / decent		cue	decent | not bad
+bad	неплохо	Derived Adverbs	not bad	a verdict on how things went	cue	not bad
+bad	невкусно	Derived Adverbs	it tastes bad		cue	
 bag	сумка	Nouns	bag	carried by handle or strap	mutable	
 bag	пакет	Nouns	package / bag	thin disposable sack	mutable	
 ball	шар	Nouns	ball / sphere	a perfectly round solid body	mutable	sphere
@@ -217,11 +254,11 @@ beautiful	красивый	Adjectives	beautiful / handsome	good-looking	mutable
 beautiful	прекрасный	Adjectives	wonderful / beautiful	Fine, excellent	mutable	wonderful
 beauty	красота	Nouns	beauty	loveliness as a quality	mutable	
 beauty	красавица	Nouns	beauty / beautiful woman	admired for her looks	mutable	beautiful | woman
-because	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	behind
+because	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	behind | from behind
 because	потому что	Conjunctions	because	Neutral	cue	
 because	поскольку	Conjunctions	since / because	given that	cue	since
 because	ибо	Conjunctions	for / because	bookish	cue	for
-because	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	that | why
+because	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	that | that's | why
 become	радоваться	Verbs	be glad / become glad		mutable	glad
 become	гордиться	Verbs	be proud / become arrogant		mutable	
 become	становиться (verb)	Verbs	to become / to start (doing)	Entering a state	mutable	start
@@ -235,14 +272,17 @@ before	перед тем, как	Conjunctions	just before	Shortly earlier	cue	ju
 before	вскоре	Base Adverbs	soon after / before long		cue	after | long | soon
 before	напоследок	Base Adverbs	at the end / before parting		cue	end
 before	прежде (adverb)	Base Adverbs	before / previously / formerly	In earlier times, or first	cue	
+before	позавчера	Base Adverbs	the day before yesterday		cue	day | yesterday
 before	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	cue	front | in front of
 before	по-старому	Derived Adverbs	the old way / as before		cue	old | way
-beginning	сначала	Base Adverbs	at first / at the beginning	first step	crossover	at first | first
+beginning	сначала	Base Adverbs	at first / at the beginning	first step	cue	at first | first
+beginning	вначале	Base Adverbs	in the beginning	at the opening stage	cue	
 beginning	начало	Nouns	beginning		crossover	
 behind	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	cue	for
-behind	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	because
+behind	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	because | from behind
 behind	позади	Prepositions	behind (whom/what/where)	At the back	cue	
 behind	следом	Base Adverbs	right after / close behind		cue	after | close | right
+behind	сзади	Base Adverbs	behind / from behind	at the rear end of a line or thing	cue	from behind
 below	внизу	Base Adverbs	below / downstairs	being down there	cue	downstairs
 below	снизу	Base Adverbs	from below / at the bottom	Underside, or coming up	cue	bottom
 below	под / подо	Prepositions	under / below (where) / under (where to) /	Beneath some object	cue	under
@@ -254,6 +294,7 @@ besides	кроме	Prepositions	except / besides (whom/what)	Excluding	cue
 besides	помимо	Prepositions	besides / apart from (whom/what)	on top of	cue	
 besides	притом	Conjunctions	besides	and besides that	cue	
 besides	плюс	Conjunctions	plus / and besides	Casual, adding a point	cue	
+bet	небось	Particles & Interjections	I bet		cue	
 bet	пари	Indeclinable Nouns	bet / wager	a wager on an outcome	cue	
 bet	ставка	Nouns	bet / rate	a wager or fixed charge	cue	rate
 bet	спорить	Verbs	to argue / to bet		cue	
@@ -261,9 +302,10 @@ bill	счёт	Nouns	bill / account	an invoice or tally	mutable
 bill	законопроект	Nouns	bill / draft law	not yet passed	mutable	law
 birth	рождение	Nouns	birth		mutable	
 birth	рожать	Verbs	give birth		mutable	give
-bit	немного	Base Adverbs	a little bit / some / few	Neutral	cue	few | little | some
+bit	немного	Base Adverbs	a little bit / some / few	Neutral	cue	few | little | little bit | some
 bit	чуть-чуть	Base Adverbs	a tiny bit	Colloquial, tiny	cue	
 bit	ничуть	Base Adverbs	not a bit / not in the slightest		cue	
+bit	немножко	Base Adverbs	a little bit	warm and chatty	cue	little | little bit
 block	блок	Nouns	block	a unit of a system	mutable	
 block	квартал	Nouns	block / quarter	a city area; three months	mutable	quarter
 block	кубик	Nouns	toy block		mutable	toy
@@ -300,6 +342,8 @@ brave	смелый	Adjectives	brave		mutable
 break	перемена	Nouns	change / break	a school recess, or a turn in circumstances	mutable	change
 break	перерыв	Nouns	(a) break	a pause in work or activity	mutable	
 break	ломать	Verbs	(to) break		mutable	
+bright	яркий	Adjectives	bright / vivid		mutable	
+bright	светлый	Adjectives	light / bright		mutable	light
 brush	кисть	Nouns	brush / hand	the end part past the wrist	mutable	hand
 brush	щётка	Nouns	brush	for cleaning, hair or teeth	mutable	
 brush	чистить	Verbs	to clean / to brush / to peel		mutable	clean
@@ -320,6 +364,8 @@ but	же / ж	Particles & Interjections	but / then / after all	Emphasis, not tim
 by	у	Prepositions	by / at (where/whom) / to have (possessed by whom)	at someone's; to have	cue	at | have
 by	возле	Prepositions	by / near (whom/what/where)	right beside	cue	near
 by	мимо	Prepositions	past / by (whom/what/where)	Going past	cue	past
+by accident	случайно	Derived Adverbs	by accident / by chance		cue	accident | chance
+by accident	нечаянно	Derived Adverbs	by accident / I didn't mean to		cue	accident | mean
 by means of	путём	Prepositions	by means of (what)	through a process	cue	means
 by means of	посредством	Prepositions	by means of (what)	using a tool	cue	means
 call	звонок	Nouns	bell / call	a short ringing signal	mutable	
@@ -340,8 +386,15 @@ car	машина	Nouns	machine / car	a big mechanism or road vehicle	mutable	mac
 car	вагон	Nouns	railway car / carriage		mutable	
 card	карта	Nouns	map / card	chart of terrain; also a payment or game piece	mutable	
 card	карточка	Nouns	card	small record slip	mutable	
-care	забота	Nouns	care / concern	looking after someone's wellbeing	mutable	concern
-care	уход	Nouns	care / leaving	tending upkeep, or going away	mutable	
+care	всё равно	Base Adverbs	all the same / I don't care		crossover	all | don't | same
+care	забота	Nouns	care / concern	looking after someone's wellbeing	crossover+mutable	concern
+care	уход	Nouns	care / leaving	tending upkeep, or going away	crossover+mutable	
+careful	внимательный	Adjectives	attentive / careful		mutable	
+careful	аккуратный	Adjectives	neat / careful		mutable	
+careful	осторожный	Adjectives	careful / cautious		mutable	
+carefully	внимательно	Derived Adverbs	attentively / carefully	watching and noticing closely	cue	
+carefully	аккуратно	Derived Adverbs	neatly / carefully		cue	
+carefully	осторожно	Derived Adverbs	carefully / watch out		cue	out | watch
 carry	носить	Verbs	carry / wear	habitually, round trips	mutable	
 carry	уносить	Verbs	carry away		mutable	away
 carry	нести	Verbs	carry	on foot, one way	mutable	
@@ -356,7 +409,7 @@ century	столетие	Nouns	century	exactly one hundred years	mutable
 certain	какой-то	Pronouns	some (kind of) / a certain		mutable	some
 certain	некоторый	Pronouns	some / certain		mutable	some
 certainly	конечно	Particles & Interjections	of course / certainly	obviously so	cue	course | of course
-certainly	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	sure
+certainly	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	for sure | sure
 certificate	свидетельство	Nouns	certificate / testimony	official proof, or evidence in general	mutable	testimony
 certificate	справка	Nouns	certificate / reference	quick note from an office	mutable	reference
 chain	цепь	Nouns	chain	a heavy or large-scale one	mutable	
@@ -364,8 +417,9 @@ chain	звено	Nouns	chain link		mutable	link
 chain	цепочка	Nouns	chain	a delicate or short one	mutable	
 champagne	шампанское	Nouns	champagne		mutable	
 champagne	шампанский	Adjectives	champagne (as a modifier)		mutable	
-chance	случайность	Nouns	chance / accident	a coincidence	mutable	accident
-chance	шанс	Nouns	chance	an opportunity	mutable	
+chance	случайность	Nouns	chance / accident	a coincidence	crossover+mutable	accident
+chance	шанс	Nouns	chance	an opportunity	crossover+mutable	
+chance	случайно	Derived Adverbs	by accident / by chance		crossover	accident | by accident
 change	изменение	Nouns	change	an alteration made or undergone	mutable	
 change	смена	Nouns	change / shift	one thing replacing another	mutable	
 change	перемена	Nouns	change / break	a school recess, or a turn in circumstances	mutable	break
@@ -374,6 +428,8 @@ change	менять	Verbs	(to) change / exchange		mutable	exchange
 character	характер	Nouns	character / personality	temperament and moods	mutable	personality
 character	персонаж	Nouns	character	a figure in a story	mutable	
 character	натура	Nouns	nature / character	inborn makeup	mutable	nature
+charge	обвинение	Nouns	accusation / charge		mutable	
+charge	бесплатный	Adjectives	free of charge		mutable	free
 cheap	дешёвый	Adjectives	cheap		header	
 cheap	дёшево	Derived Adverbs	cheap		header	
 check	чек	Nouns	receipt / check	a printed slip of payment proof	mutable	receipt
@@ -397,8 +453,14 @@ class	занятие	Nouns	activity / class	a pastime or a lesson	mutable	activi
 clean	убирать	Verbs	clean up / tidy / put away		mutable	away | up
 clean	чистить	Verbs	to clean / to brush / to peel		mutable	brush
 clean	чистый	Adjectives	clean / pure		mutable	
+clear	понятный	Adjectives	clear / understandable		mutable	
+clear	ясный	Adjectives	clear		mutable	
+clear	чёткий	Adjectives	clear / precise		mutable	
 clearly	толком	Base Adverbs	properly / clearly	Colloquial, mostly negated	cue	
 clearly	понятно	Derived Adverbs	clearly	Easy to grasp	cue	
+clearly	ясно	Derived Adverbs	clearly	in a plain, lucid way	cue	
+clearly	чётко	Derived Adverbs	clearly / precisely	crisp and well defined	cue	precisely
+clearly	явно	Derived Adverbs	clearly / evidently		cue	
 client	клиент	Nouns	client	user of a service or firm	mutable	
 client	заказчик	Nouns	customer / client	one who commissions work	mutable	customer
 close	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	in earnest | right | up
@@ -426,13 +488,13 @@ collective	колхоз	Nouns	collective farm		mutable
 colonel	полковник	Nouns	colonel		mutable	
 colonel	подполковник	Nouns	lieutenant colonel		mutable	lieutenant
 come	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come on | well
-come	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come on
+come	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come on | let's
 come	приходить	Verbs	come / arrive	on foot	cue	arrive
 come	возвращаться	Verbs	(to) return / come back		cue	back | return
 come	подходить	Verbs	to approach / come up to		cue	approach | up
 come	жаловать	Verbs	come / visit	formal invitation	cue	visit
 come on	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come | well
-come on	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come
+come on	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come | let's
 command	приказ	Nouns	order / command	a superior's binding demand	mutable	order
 command	команда	Nouns	team / command	a squad; also a spoken signal	mutable	team
 command	командование	Nouns	command	the officers in charge	mutable	
@@ -449,6 +511,7 @@ complaint	претензия	Nouns	claim / complaint	a demand to put right a fau
 completely	совсем	Base Adverbs	completely / entirely	utterly	cue	entirely
 completely	сплошь	Base Adverbs	completely / all over / nothing but	all over, no gaps	cue	all | but | nothing | over
 completely	полностью	Derived Adverbs	completely / fully	in full	cue	fully
+completely	совершенно	Derived Adverbs	completely	stresses a quality to the maximum	cue	
 completion	выполнение	Nouns	performance / completion	carrying out a task or plan	mutable	performance
 completion	окончание	Nouns	end / completion	a process coming to a close	mutable	end
 completion	завершение	Nouns	completion	wrapping up fully and successfully	mutable	
@@ -473,13 +536,15 @@ consequence	следствие	Nouns	consequence / investigation	a logical effec
 consequence	последствие	Nouns	consequence	the aftermath, often harmful	mutable	
 consideration	рассмотрение	Nouns	consideration / review	formal review of a matter	mutable	review
 consideration	соображение	Nouns	consideration	a reason weighed in a decision	mutable	
+constantly	всё (particle)	Particles & Interjections	still / constantly (keeps on)	Repeatedly	cue	still
+constantly	постоянно	Derived Adverbs	constantly	steadily, without any break	cue	
 construction	строительство	Nouns	construction	the process of erecting	mutable	
 construction	конструкция	Nouns	construction / structure	the assembled framework	mutable	structure
 construction	построение	Nouns	construction	the abstract act of assembling	mutable	
 construction	сооружение	Nouns	structure / construction	a large engineering work	mutable	structure
 contract	договор	Nouns	agreement / contract	a treaty or accord	mutable	agreement
 contract	контракт	Nouns	contract	the formal document	mutable	
-contrary	вопреки	Prepositions	despite / contrary to (what/whom)	Against someone's will	cue	
+contrary	вопреки	Prepositions	despite / contrary to (what/whom)	Against someone's will	cue	despite
 contrary	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	opposite
 conversation	разговор	Nouns	conversation	everyday talk between people	mutable	
 conversation	беседа	Nouns	conversation	unhurried serious talk	mutable	
@@ -488,22 +553,36 @@ conversation	разговаривать	Verbs	talk / have a conversation	With so
 cook	повар	Nouns	cook / chef	the person	mutable	chef
 cook	готовить	Verbs	prepare / cook	any cooking method	mutable	prepare
 cook	варить	Verbs	boil / cook	In water	mutable	
-cool	прохладный	Adjectives	cool		header	
-cool	прохладно	Derived Adverbs	cool		header	
+cool	прохладный	Adjectives	cool		header+mutable	
+cool	прикольный	Adjectives	cool / fun		header+mutable	fun
+cool	классный	Adjectives	great / cool		header+mutable	great
+cool	клёвый	Adjectives	cool / awesome		header+mutable	awesome
+cool	прохладно	Derived Adverbs	cool	temperature, or an aloof manner	cue	
+cool	прикольно	Derived Adverbs	cool / fun	slang; amusing, quirky	cue	fun
+cool	клёво	Derived Adverbs	cool	slang; a bit old-school	cue	
 copy	экземпляр	Nouns	copy / specimen	one of many identical items	mutable	
 copy	копия	Nouns	copy	a reproduction of an original	mutable	
 corner	угол	Nouns	corner / angle	where two edges meet	mutable	
 corner	уголок	Nouns	corner / nook	a small cozy place	mutable	
+correct	правильный	Adjectives	correct / right	Not wrong	header+mutable	right
+correct	верный	Adjectives	correct / faithful / loyal		header+mutable	
+correct	верно	Derived Adverbs	correct / that's right		header	right | that's
+correspondence	соответствие	Nouns	correspondence		crossover+mutable	
+correspondence	заочный	Adjectives	correspondence / in absentia		header+mutable	in absentia
+correspondence	заочно	Derived Adverbs	by correspondence / in absentia		crossover+header	in absentia
 cost	стоимость	Nouns	(the) cost		mutable	
 cost	стоить	Verbs	to cost / to be worth		mutable	
 count	граф	Nouns	(a) count		mutable	
 count	считать	Verbs	(to) count / consider		mutable	
 course	конечно	Particles & Interjections	of course / certainly	obviously so	cue	certainly | of course
-course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	of course
+course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	naturally | of course
 course	ход	Nouns	move / course	a step in a game or process	cue	move
 course	курс	Nouns	course / rate	heading, study programme, currency price	cue	rate
+course	естественно	Derived Adverbs	naturally / of course	as one would expect	cue	naturally | of course
 cream	крем	Nouns	cream		mutable	
 cream	мороженое	Nouns	ice cream		mutable	ice
+creepy	жуткий	Adjectives	creepy / terrible		header	terrible
+creepy	жутко	Derived Adverbs	creepy / terribly		header	terribly
 crew	бригада	Nouns	crew / team / brigade	a work gang under a foreman	mutable	team
 crew	экипаж	Nouns	crew	people aboard a ship or aircraft	mutable	
 crying	плач	Nouns	weeping / crying	The noun	mutable	
@@ -515,6 +594,8 @@ customer	покупатель	Nouns	buyer / customer	one who buys goods in a sho
 customer	заказчик	Nouns	customer / client	one who commissions work	mutable	client
 dance	танец	Nouns	(a) dance		mutable	
 dance	танцевать	Verbs	(to) dance		mutable	
+dark	тёмный	Adjectives	dark		header	
+dark	темно	Derived Adverbs	dark (it is dark)		header	
 darkness	темнота	Nouns	darkness	everyday: absence of light	mutable	
 darkness	тьма	Nouns	darkness	literary: deep gloom	mutable	
 date	число	Nouns	number / date	A numeral; calendar day	mutable	number
@@ -527,6 +608,8 @@ day	накануне	Prepositions	on the eve of (what) / the day before		cue	bef
 day	однажды	Base Adverbs	once / one day	one particular time	cue	once
 day	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	some | some day | somehow
 day	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	ever | some | some day
+day	позавчера	Base Adverbs	the day before yesterday		cue	before | yesterday
+day	послезавтра	Base Adverbs	the day after tomorrow		cue	after | tomorrow
 day	день	Nouns	day	A calendar unit	cue	
 day	дневной	Adjectives	day / daytime		cue	daytime
 daytime	дневной	Adjectives	day / daytime		header	day
@@ -535,6 +618,8 @@ dear	дорогой	Adjectives	expensive / dear	high-priced, or cherished	mutabl
 dear	близкий	Adjectives	close / near / dear	bound by family or friendship	mutable	close | near
 death	смерть	Nouns	death	the end of a life	mutable	
 death	гибель	Nouns	death / destruction	perishing in a disaster, often sudden	mutable	destruction
+decent	неплохой	Adjectives	not bad / decent		mutable	bad | not bad
+decent	приличный	Adjectives	decent		mutable	
 decree	постановление	Nouns	decree	issued by a council or court	mutable	
 decree	указ	Nouns	decree	issued by the head of state	mutable	
 deed	поступок	Nouns	act / deed	seen as a mark of character	mutable	act
@@ -564,11 +649,14 @@ deputy	депутат	Nouns	deputy	an elected legislator	mutable
 deputy	заместитель	Nouns	deputy / assistant	second-in-command	mutable	assistant
 design	разработка	Nouns	development / design	working out in detail	mutable	development
 design	оформление	Nouns	processing / design	giving a finished look or official form	mutable	processing
+despite	вопреки	Prepositions	despite / contrary to (what/whom)	Against someone's will	cue	contrary
+despite	несмотря на	Prepositions	despite	regardless of an obstacle	cue	
 destruction	гибель	Nouns	death / destruction	perishing in a disaster, often sudden	mutable	death
 destruction	уничтожение	Nouns	destruction	deliberate wiping out	mutable	
-detail	частность	Nouns	detail / particular	a single minor point within a bigger matter	mutable	particular
-detail	деталь	Nouns	detail / part	a single component, or a fine feature	mutable	part
-detail	подробность	Nouns	detail	fine points of a full account	mutable	
+detail	частность	Nouns	detail / particular	a single minor point within a bigger matter	crossover+mutable	particular
+detail	деталь	Nouns	detail / part	a single component, or a fine feature	crossover+mutable	part
+detail	подробность	Nouns	detail	fine points of a full account	crossover+mutable	
+detail	подробно	Derived Adverbs	in detail		crossover	
 development	развитие	Nouns	development	growth over time	mutable	
 development	разработка	Nouns	development / design	working out in detail	mutable	design
 device	устройство	Nouns	device / structure	a mechanism, or how it is arranged	mutable	structure
@@ -591,12 +679,17 @@ dining	столовая	Nouns	canteen / dining room		mutable	room
 dining	столовый	Adjectives	table / dining (as a modifier)		mutable	table
 dinner	обед	Nouns	lunch / dinner	the main meal around midday	mutable	
 dinner	ужин	Nouns	dinner	the late evening meal	mutable	
+direct	прямой	Adjectives	straight / direct		mutable	straight
+direct	непосредственный	Adjectives	direct / immediate / spontaneous		mutable	
 directly	напрямую	Base Adverbs	directly / straight	Without go-betweens	cue	straight
 directly	прямо	Derived Adverbs	straight / directly	Physical path, or bluntly	cue	straight
+directly	непосредственно	Derived Adverbs	directly	formal; first-hand, in person	cue	
 director	директор	Nouns	director / principal	head of an organization	mutable	
 director	режиссёр	Nouns	director	one who directs stage or film	mutable	
 discussion	обсуждение	Nouns	discussion	going over a topic together	mutable	
 discussion	дискуссия	Nouns	discussion	a structured exchange of opposing views	mutable	
+disgusting	противный	Adjectives	disgusting / nasty		header	nasty
+disgusting	противно	Derived Adverbs	disgusting		header	
 distance	вдали	Base Adverbs	in the distance		crossover	
 distance	расстояние	Nouns	distance		crossover	
 distribution	распределение	Nouns	distribution	sharing out in portions	mutable	
@@ -613,8 +706,12 @@ dog	собака	Nouns	dog		mutable
 dog	пёс	Nouns	male dog		mutable	male
 don	не	Particles & Interjections	not / don’t	Plain negation	cue	
 don	дон	Nouns	don		cue	
+don't	всё равно	Base Adverbs	all the same / I don't care		cue	all | care | same
+don't	неохота	Base Adverbs	don't feel like it		cue	feel | like
 door	дверь	Nouns	door		mutable	
 door	дверца	Nouns	small door		mutable	small
+doubt	вряд ли	Base Adverbs	unlikely / I doubt it		crossover	
+doubt	сомнение	Nouns	doubt		crossover	
 down	вниз	Base Adverbs	down / downwards / downstairs	going down	crossover	downstairs
 down	садиться	Verbs	to sit down	Motion	crossover	sit
 downstairs	вниз	Base Adverbs	down / downwards / downstairs	going down	cue	down
@@ -646,13 +743,18 @@ edge	край	Nouns	edge / region	outer rim; a distant land	mutable	region
 edge	грань	Nouns	edge / facet	a side of a solid, or a fine line	mutable	
 education	образование	Nouns	education	the level of schooling achieved	mutable	
 education	обучение	Nouns	training / education	the process of being taught	mutable	
-effect	воздействие	Nouns	influence / effect	direct action upon something	mutable	influence
-effect	эффект	Nouns	effect	a result produced	mutable	
+effect	воздействие	Nouns	influence / effect	direct action upon something	crossover+mutable	influence
+effect	эффект	Nouns	effect	a result produced	crossover+mutable	
+effect	фактически	Derived Adverbs	in fact / in effect		crossover	fact
 egg	яйцо	Nouns	egg		mutable	
 egg	белок	Nouns	protein / egg white		mutable	white
 eight	восемь	Numerals	eight		mutable	
 eight	восемьсот	Numerals	eight hundred		mutable	hundred
 eight	восемь тысяч	Numerals	eight thousand		mutable	thousand
+either	либо	Conjunctions	either / or	Formal	cue	or
+either	по-любому	Base Adverbs	either way / for sure	casual; no matter what	cue	for sure | sure | way
+emotional	переживание	Nouns	worry / emotional experience		mutable	experience
+emotional	эмоциональный	Adjectives	emotional		mutable	
 empty	пустой	Adjectives	empty		header	
 empty	пусто	Derived Adverbs	empty		header	
 end	напоследок	Base Adverbs	at the end / before parting		crossover	before
@@ -665,8 +767,11 @@ end up	оказываться	Verbs	turn out / end up	prove to be	mutable	end | 
 end up	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	mutable	end | find | up
 english	английский	Adjectives	English		header	
 english	по-английски	Derived Adverbs	in English		header	
+enough	хватать	Verbs	be enough / grab		crossover+mutable	
+enough	достаточный	Adjectives	sufficient / enough		header+mutable	
+enough	достаточно	Derived Adverbs	enough / fairly		crossover+header	
 entirely	совсем	Base Adverbs	completely / entirely	utterly	cue	completely
-entirely	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	fully
+entirely	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	fully | quite
 entirely	целиком	Derived Adverbs	entirely / whole	In one piece	cue	whole
 entrance	вход	Nouns	entrance		mutable	
 entrance	подъезд	Nouns	building entrance		mutable	building
@@ -685,6 +790,7 @@ even	даже	Particles & Interjections	even	plain emphasis	cue
 even	аж	Particles & Interjections	even / as much as	a surprising amount	cue	much
 even	хоть (particle)	Particles & Interjections	at least / even	as a bare minimum	cue	least
 even	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even if | if | though
+even	ровный	Adjectives	even / level		cue	level
 even if	хоть (conjunction)	Conjunctions	although / even if	casual	cue	although | even | if
 even if	пусть / пускай	Conjunctions	even though / even if	granting it	cue	even | if | though
 evening	вечер	Nouns	(the) evening		crossover+mutable	
@@ -696,8 +802,13 @@ ever	угодно	Particles & Interjections	-ever / any … at all		cue	all | an
 ever	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | some | some day
 everywhere	везде	Base Adverbs	everywhere	everyday	cue	
 everywhere	всюду	Base Adverbs	everywhere	a touch bookish	cue	
+evident	налицо	Base Adverbs	evident / on hand		crossover	hand
+evident	явный	Adjectives	obvious / evident		crossover	obvious
 evil	зло (noun)	Nouns	evil	A moral force	mutable	
 evil	злой	Adjectives	mean / evil / angry		mutable	mean
+exactly	именно	Particles & Interjections	exactly / precisely	singling out the very one	cue	precisely
+exactly	точно	Derived Adverbs	exactly / for sure	spot on, no doubt about it	cue	for sure | sure
+exactly	ровно	Derived Adverbs	evenly / exactly (time, amount)	smooth, or dead on the mark	cue	
 examination	экзамен	Nouns	exam / examination	a test of knowledge	mutable	
 examination	обследование	Nouns	examination	a medical check or survey	mutable	
 example	например	Base Adverbs	for example		crossover	
@@ -718,7 +829,7 @@ expense	затрата	Nouns	expense / expenditure	an outlay of resources for a 
 expensive	дорогой	Adjectives	expensive / dear	high-priced, or cherished	header	dear
 expensive	дорого	Derived Adverbs	expensive		header	
 experience	опыт	Nouns	experience / experiment	gained know-how; a small trial	mutable	experiment
-experience	переживание	Nouns	worry / emotional experience		mutable	
+experience	переживание	Nouns	worry / emotional experience		mutable	emotional
 experiment	опыт	Nouns	experience / experiment	gained know-how; a small trial	mutable	experience
 experiment	эксперимент	Nouns	experiment	a formal scientific test	mutable	
 expert	эксперт	Nouns	expert		mutable	
@@ -726,8 +837,10 @@ expert	экспертиза	Nouns	expert review		mutable	review
 extent	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	crossover	much | so | so much | such
 extent	степень	Nouns	degree / extent	a level reached; also academic rank	crossover+mutable	degree
 extent	протяжение	Nouns	extent / stretch	span of length or time	crossover+mutable	
-fact	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | matter
+fact	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | as a matter of fact | matter
 fact	факт	Nouns	fact		cue	
+fact	собственно	Derived Adverbs	as a matter of fact	getting to the point itself	cue	as a matter of fact | matter
+fact	фактически	Derived Adverbs	in fact / in effect		cue	effect
 faction	группировка	Nouns	grouping / faction	informal bloc, often criminal or military	mutable	
 faction	фракция	Nouns	faction	a party's bloc in parliament	mutable	
 factory	завод	Nouns	factory / plant	large industrial works	mutable	plant
@@ -745,15 +858,22 @@ far	издалека	Base Adverbs	from afar / from far away		cue	away
 far	намного	Base Adverbs	much / far	by a wide margin	cue	much
 far	насколько	Base Adverbs	how much / as far as	to what degree	cue	how | how much | much
 far	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	away | nearby
+far	далёкий	Adjectives	far / distant		crossover+header	
+far	далеко	Derived Adverbs	far away		cue	away
+far	недалеко	Derived Adverbs	not far	everyday; a modest distance	cue	
 feature	особенность	Nouns	feature / peculiarity	a distinguishing quality	mutable	
 feature	черта	Nouns	feature / line	a trait; also a drawn stroke	mutable	line
-feel	чувствовать	Verbs	feel		mutable	
-feel	жалеть	Verbs	(to) regret / feel sorry for		mutable	regret | sorry
+fee	плата	Nouns	payment / fee	a fixed charge for a service	crossover	payment
+fee	платно	Derived Adverbs	for a fee		crossover	
+feel	неохота	Base Adverbs	don't feel like it		cue	don't | like
+feel	чувствовать	Verbs	feel		crossover+mutable	
+feel	жалеть	Verbs	(to) regret / feel sorry for		crossover+mutable	regret | sorry
+feel	жалко	Derived Adverbs	it's a pity / I feel sorry for	casual; sympathy or regret	cue	it's | it's a pity | pity | sorry
 feeling	чувство	Nouns	feeling	an emotion or inner sense	mutable	
 feeling	ощущение	Nouns	sensation / feeling	a bodily or vague impression	mutable	
 female	соседка	Nouns	female neighbor		mutable	neighbor
 female	учительница	Nouns	female teacher		mutable	teacher
-few	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | little | some
+few	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | little | little bit | some
 few	мало	Base Adverbs	little / few	not much	cue	little
 fianc	невеста	Nouns	bride / fiancée		mutable	
 fianc	жених	Nouns	groom / fiancé		mutable	
@@ -768,6 +888,8 @@ figure	деятель	Nouns	public figure		mutable	public
 figure	догадываться	Verbs	guess / figure out		mutable	out
 film	фильм	Nouns	film / movie	a particular film	mutable	movie
 film	плёнка	Nouns	film / tape	thin layer or recording medium	mutable	tape
+final	финал	Nouns	final		mutable	
+final	окончательный	Adjectives	final / definitive		mutable	
 find	находить	Verbs	find		mutable	
 find	попадать	Verbs	to hit / to end up / find oneself	Landing somewhere by chance	mutable	end | end up | up
 find	узнавать	Verbs	find out / recognize	know by sight	mutable	out | recognize
@@ -778,9 +900,12 @@ fire	огонь	Nouns	fire	fire as such	mutable
 fire	пожар	Nouns	fire	blaze	mutable	
 firm	фирма	Nouns	firm	a company	mutable	
 firm	твёрдый	Adjectives	hard / firm	solid, not soft	mutable	hard
+firmly	твёрдо	Derived Adverbs	firmly	without wavering	cue	
+firmly	крепко	Derived Adverbs	firmly / tightly		cue	
 first	сначала	Base Adverbs	at first / at the beginning	first step	cue	at first | beginning
 first	впервые	Base Adverbs	for the first time		cue	time
 first	поначалу	Base Adverbs	at first	until things changed	cue	at first
+first	сперва	Base Adverbs	at first	casual; before the rest	cue	at first
 first	первый (adjective)	Adjectives	first	Earliest or foremost	crossover+mutable	
 first	первый (numeral)	Numerals	first	Position in a count	cue	
 five	пять	Numerals	five		mutable	
@@ -803,10 +928,24 @@ foot	нога	Nouns	leg / foot		crossover	leg
 for	за	Prepositions	behind (where/whom/what) / for (whom/what)	Beyond; in exchange	cue	behind
 for	для	Prepositions	for / for the sake of (whom/what)	intended for	cue	for the sake of
 for	ибо	Conjunctions	for / because	bookish	cue	because
+for a long time	надолго	Base Adverbs	for a long time	One lasting stretch	cue	long | time
+for a long time	давно	Base Adverbs	long ago / for a long time	since way back	cue	ago | long | time
+for a long time	долго	Derived Adverbs	for a long time	the whole while it lasts	cue	long | time
+for free	даром	Base Adverbs	for free / in vain	for no return	cue	free | in vain
+for free	бесплатно	Derived Adverbs	for free	at no charge	cue	free
+for good	навсегда	Base Adverbs	forever / for good	with no return ever	cue	forever | good
+for good	окончательно	Derived Adverbs	for good / once and for all		cue	all | good | once
+for real	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	real | really
+for real	реально	Derived Adverbs	for real	slangy; actually true	cue	real
 for some reason	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	reason | some
 for some reason	почему-то	Base Adverbs	for some reason	unknown cause	cue	reason | some
+for sure	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	certainly | sure
+for sure	по-любому	Base Adverbs	either way / for sure	casual; no matter what	cue	either | sure | way
+for sure	точно	Derived Adverbs	exactly / for sure	spot on, no doubt about it	cue	exactly | sure
 for the sake of	ради	Prepositions	for the sake of (whom/what)	As a motive	cue	
 for the sake of	для	Prepositions	for / for the sake of (whom/what)	intended for	cue	for
+forever	навсегда	Base Adverbs	forever / for good	with no return ever	cue	for good | good
+forever	вечно	Derived Adverbs	forever / always	endlessly, often as a complaint	cue	always
 forgive	простите	Particles & Interjections	excuse me / forgive me	deepest apologies / major	cue	excuse | excuse me
 forgive	прощать	Verbs	forgive / excuse	Granting it, not asking	cue	excuse
 formation	формирование	Nouns	formation	the process of forming	mutable	
@@ -816,14 +955,18 @@ four	четыреста	Numerals	four hundred		mutable	hundred
 four	четыре тысячи	Numerals	four thousand		mutable	thousand
 frame	рамка	Nouns	frame	a border holding a picture	mutable	
 frame	кадр	Nouns	frame / shot	one still image of a film	mutable	shot
-free	даром	Base Adverbs	for free / in vain	for no return	crossover	in vain
-free	свободный	Adjectives	free		crossover	
+free	даром	Base Adverbs	for free / in vain	for no return	cue	for free | in vain
+free	свободный	Adjectives	free		crossover+header+mutable	
+free	бесплатный	Adjectives	free of charge		crossover+header+mutable	charge
+free	бесплатно	Derived Adverbs	for free	at no charge	cue	for free
 friend	друг	Nouns	friend	male	mutable	
 friend	подруга	Nouns	friend	female	mutable	
 friend	приятель	Nouns	friend / buddy	a pleasant acquaintance, not close	mutable	
 from	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | off | roughly | since
 from	из / изо	Prepositions	from (where) / out of (what/where)	From inside	cue	out
 from	от / ото	Prepositions	from / away from (whom/what/where)	From beside	cue	away
+from behind	из-за	Prepositions	because of (whom/what) / from behind (what/where)	Bad cause	cue	because | behind
+from behind	сзади	Base Adverbs	behind / from behind	at the rear end of a line or thing	cue	behind
 front	впереди	Prepositions	ahead of / in front of (whom/what) / ahead	Leading the pack	cue	in front of
 front	перед / передо	Prepositions	in front of / before (where/whom/what/when)	Right in front	cue	before | in front of
 front	фронт	Nouns	front	Battle line or weather	cue	
@@ -831,10 +974,12 @@ fruit	фрукт	Nouns	fruit	sweet and edible	mutable
 fruit	плод	Nouns	fruit	botanical product, or a result	mutable	
 full	вовсю	Base Adverbs	with all one's might / in full swing		crossover	all | swing
 full	полный	Adjectives	full		crossover	
-fully	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	entirely
+fully	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	entirely | quite
 fully	полностью	Derived Adverbs	completely / fully	in full	cue	completely
-fun	весёлый	Adjectives	cheerful / fun		header	
-fun	весело	Derived Adverbs	fun (it's fun) / cheerfully		header	
+fun	весёлый	Adjectives	cheerful / fun		header+mutable	
+fun	прикольный	Adjectives	cool / fun		header+mutable	cool
+fun	весело	Derived Adverbs	fun (it's fun) / cheerfully	lively and merry	cue	
+fun	прикольно	Derived Adverbs	cool / fun	slang; amusing, quirky	cue	cool
 funny	смешной	Adjectives	funny		header	
 funny	смешно	Derived Adverbs	funny		header	
 future	будущее	Nouns	the future		mutable	
@@ -850,15 +995,18 @@ general	генерал	Nouns	(a) general		crossover+mutable
 general	общий	Adjectives	general / common / shared		crossover+mutable	shared
 gently	нежно	Derived Adverbs	tenderly / gently	with affection	cue	
 gently	мягко	Derived Adverbs	softly / gently	Not harshly	cue	
-get	получать	Verbs	receive / get		mutable	
-get	жениться	Verbs	marry (of a man) / get married (couple)		mutable	
-get	разводиться	Verbs	get divorced		mutable	
-get	уставать	Verbs	get tired		mutable	
-get	вставать	Verbs	get up / stand up	Motion	mutable	stand | up
-get	привыкать	Verbs	get used to		mutable	
-get	знакомиться	Verbs	get acquainted / meet	for the first time	mutable	acquainted | meet
-get	заблудиться	Verbs	get lost		mutable	
-get	пугаться	Verbs	get scared / be frightened	Becoming scared	mutable	
+get	замуж	Base Adverbs	get married	said of a woman tying the knot	crossover	get married | married
+get	получать	Verbs	receive / get		crossover+mutable	
+get	жениться	Verbs	marry (of a man) / get married (couple)		crossover+mutable	get married | married
+get	разводиться	Verbs	get divorced		crossover+mutable	
+get	уставать	Verbs	get tired		crossover+mutable	
+get	вставать	Verbs	get up / stand up	Motion	crossover+mutable	stand | up
+get	привыкать	Verbs	get used to		crossover+mutable	used
+get	знакомиться	Verbs	get acquainted / meet	for the first time	crossover+mutable	acquainted | meet
+get	заблудиться	Verbs	get lost		crossover+mutable	
+get	пугаться	Verbs	get scared / be frightened	Becoming scared	crossover+mutable	
+get married	замуж	Base Adverbs	get married	said of a woman tying the knot	crossover	get | married
+get married	жениться	Verbs	marry (of a man) / get married (couple)		crossover	get | married
 gift	подарок	Nouns	gift	everyday: a present you give	mutable	
 gift	дар	Nouns	gift	elevated: bestowed talent or offering	mutable	
 girl	девочка	Nouns	girl	polite, young child	mutable	
@@ -869,7 +1017,7 @@ give	рожать	Verbs	give birth		mutable	birth
 give	отдавать	Verbs	give back / give away		mutable	away | back
 give	кричать	Verbs	(to) shout / give a shout		mutable	shout
 glad	радоваться	Verbs	be glad / become glad		mutable	become
-glad	рад	Adjectives	glad / pleased		mutable	
+glad	рад	Adjectives	glad / pleased		mutable	pleased
 glass	стекло	Nouns	glass	material	mutable	
 glass	стакан	Nouns	glass	drinking	mutable	
 glass	рюмка	Nouns	shot glass		mutable	shot
@@ -883,15 +1031,26 @@ go	ехать	Verbs	to go / ride / drive / travel	by vehicle, one way	cue	drive 
 go	ходить	Verbs	go	on foot, habitually	cue	
 goal	цель	Nouns	goal / target	an aim one works towards	mutable	
 goal	ворота	Nouns	gate / goal	the net frame on a pitch, or a large entrance	mutable	
-good	навсегда	Base Adverbs	forever / for good		cue	
+god	господи	Particles & Interjections	oh my God		cue	my | oh
+god	бог	Nouns	god		cue	
+good	навсегда	Base Adverbs	forever / for good	with no return ever	cue	for good | forever
 good	недаром	Base Adverbs	not for nothing / with good reason		cue	nothing | reason
 good	добро	Nouns	good (as opposed to evil) / kindness	moral rightness, caring deeds	crossover+mutable	
 good	благо	Nouns	good / benefit	bookish: welfare, wellbeing	crossover+mutable	benefit
 good	хороший	Adjectives	good		crossover+header+mutable	
+good	нехороший	Adjectives	not good / nasty		crossover+header+mutable	nasty | not good
 good	по-доброму	Derived Adverbs	kindly / in a good way		cue	way
+good	нехорошо	Derived Adverbs	not good / unwell		cue	not good
+good	окончательно	Derived Adverbs	for good / once and for all		cue	all | for good | once
+good	по-хорошему	Derived Adverbs	nicely / on good terms		cue	
+gorgeous	шикарный	Adjectives	gorgeous / chic		header	
+gorgeous	шикарно	Derived Adverbs	gorgeous / in style		header	style
 grade	класс	Nouns	class / grade / classroom	school group or rank	mutable	class
 grade	оценка	Nouns	assessment / grade	a mark for work done	mutable	
 grade	сорт	Nouns	sort / grade	a quality category of goods	mutable	sort
+great	классный	Adjectives	great / cool		header	cool
+great	здорово	Derived Adverbs	great / awesome	upbeat praise	cue	awesome
+great	классно	Derived Adverbs	great	casual praise	cue	
 guard	охрана	Nouns	guard / protection	standing watch over people or property	mutable	protection
 guard	охранник	Nouns	guard	a hired person at a post	mutable	
 half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	in half | twice
@@ -903,7 +1062,7 @@ half	полчаса	Nouns	half an hour		crossover+mutable	hour
 hall	зал	Nouns	hall		mutable	
 hall	аудитория	Nouns	lecture hall / audience	a teaching room, or a target group of listeners	mutable	audience | lecture
 hand	зато	Conjunctions	but on the other hand	Compensating	cue	but | other
-hand	налицо	Base Adverbs	evident / on hand		cue	
+hand	налицо	Base Adverbs	evident / on hand		cue	evident
 hand	рука	Nouns	hand / arm	the whole limb from the shoulder	cue	
 hand	кисть	Nouns	brush / hand	the end part past the wrist	cue	brush
 hand	передавать	Verbs	pass / hand over / convey	To someone else	cue	over | pass
@@ -932,6 +1091,7 @@ height	рост	Nouns	height / growth	how tall a person is, or growing	mutable
 height	высота	Nouns	height	how far up something extends	mutable	
 hello	здравствуйте	Particles & Interjections	hello	formal	cue	
 hello	привет	Particles & Interjections	hello / hi	informal	cue	
+hello	алло	Particles & Interjections	hello	on the phone	cue	
 help	помогите	Particles & Interjections	help!	Shouting for help	cue	
 help	помощь	Nouns	help	The noun	cue	
 help	помогать	Verbs	to help	The verb	cue	
@@ -973,10 +1133,12 @@ household	семейство	Nouns	household	a family, bookish; or a biological 
 how	как (adverb)	Base Adverbs	how		cue	
 how	сколько	Base Adverbs	how much / how many	counting	cue	how much | many | much
 how	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how much | much
+how	почём	Base Adverbs	how much	asking a price	cue	how much | much
 how	учиться	Verbs	(to) study / learn how to		crossover+mutable	learn | study
 how	уметь	Verbs	can / be able to / know how to	a learned skill	crossover+mutable	be able to | can | know
 how much	сколько	Base Adverbs	how much / how many	counting	cue	how | many | much
 how much	насколько	Base Adverbs	how much / as far as	to what degree	cue	far | how | much
+how much	почём	Base Adverbs	how much	asking a price	cue	how | much
 however	однако	Conjunctions	however	Formal	cue	
 however	впрочем	Base Adverbs	however / then again	on second thought	cue	again | then | then again
 hundred	сотня	Nouns	hundred		mutable	
@@ -991,12 +1153,16 @@ hundred	шестьсот	Numerals	six hundred		mutable	six
 hundred	семьсот	Numerals	seven hundred		mutable	seven
 hundred	восемьсот	Numerals	eight hundred		mutable	eight
 hundred	девятьсот	Numerals	nine hundred		mutable	nine
+hurtful	обидный	Adjectives	hurtful / offensive		header	offensive
+hurtful	обидно	Derived Adverbs	hurtful / it's a shame		header	it's | shame
 husband	муж	Nouns	husband	everyday: marriage partner	mutable	
 husband	супруг	Nouns	husband / spouse	formal: marriage partner	mutable	
 ice	лёд	Nouns	ice		mutable	
 ice	мороженое	Nouns	ice cream		mutable	cream
 idea	идея	Nouns	idea	a thought or plan	mutable	
 idea	представление	Nouns	idea / performance	a mental picture, or a show for an audience	mutable	performance
+ideal	идеал	Nouns	ideal		mutable	
+ideal	идеальный	Adjectives	ideal / perfect		mutable	perfect
 if	если	Conjunctions	if	conditional	cue	
 if	словно	Conjunctions	as if / like	literary — a poetic simile	cue	as if | like
 if	как будто	Conjunctions	as if / as though	neutral, unreal comparison	cue	as if | as though | though
@@ -1012,6 +1178,8 @@ implementation	осуществление	Nouns	implementation / realization	mak
 implementation	внедрение	Nouns	implementation	bringing a new method into practice	mutable	
 in	через	Prepositions	through / across (what/where) / in (when/time)	Crossing	cue	through
 in	в / во	Prepositions	in / at (where) / into (where/what)	inside	cue	at
+in absentia	заочный	Adjectives	correspondence / in absentia		header	correspondence
+in absentia	заочно	Derived Adverbs	by correspondence / in absentia		header	correspondence
 in addition	также	Conjunctions	also / in addition	same subject, an extra thing; more formal	cue	also
 in addition	вдобавок	Base Adverbs	in addition / on top of that	Casual, piling up more	cue	that | top
 in earnest	вплотную	Base Adverbs	right up close / in earnest	getting down to it	cue	close | right | up
@@ -1021,13 +1189,14 @@ in front of	перед / передо	Prepositions	in front of / before (where/w
 in half	вдвое	Base Adverbs	twice as / in half	by a factor of two	cue	half | twice
 in half	пополам	Base Adverbs	in half / fifty-fifty	into two equal parts	cue	half
 in vain	зря	Base Adverbs	in vain / for nothing	needlessly	cue	nothing
-in vain	даром	Base Adverbs	for free / in vain	for no return	cue	free
+in vain	даром	Base Adverbs	for free / in vain	for no return	cue	for free | free
 income	доход	Nouns	income	earnings, profit made	mutable	
 income	приход	Nouns	arrival / income	coming on foot; money received	mutable	arrival
 increase	повышение	Nouns	increase / promotion	a step up in level or rank	mutable	
 increase	увеличение	Nouns	increase	growing larger in amount	mutable	
 indeed	уж	Particles & Interjections	really / indeed	adds intensity	cue	really
 indeed	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	actually | really
+indeed	действительно	Derived Adverbs	really / indeed	confirming it is so	cue	really
 industry	отрасль	Nouns	branch / industry	a sector of economy or science	mutable	branch
 industry	промышленность	Nouns	industry	factories and manufacturing as a whole	mutable	
 influence	влияние	Nouns	influence	gradual sway	mutable	
@@ -1038,6 +1207,7 @@ inside	внутри	Prepositions	inside (what/where)		cue
 inside	изнутри	Base Adverbs	from inside / from within		cue	
 instant	миг	Nouns	moment / instant	poetic: a mere blink	mutable	moment
 instant	мгновение	Nouns	moment / instant	literary: a fleeting span	mutable	moment
+instant	моментальный	Adjectives	instant		mutable	
 instruction	указание	Nouns	instruction	guidance on how to proceed	mutable	
 instruction	распоряжение	Nouns	order / instruction	an official administrative directive	mutable	order
 instrument	инструмент	Nouns	tool / instrument	for hands or music	mutable	tool
@@ -1045,7 +1215,8 @@ instrument	прибор	Nouns	device / instrument	a measuring or household appar
 intention	намерение	Nouns	intention	what one means to do	mutable	
 intention	замысел	Nouns	plan / intention	an artistic or secret concept	mutable	plan
 interesting	интересный	Adjectives	interesting		header	
-interesting	интересно	Derived Adverbs	interesting		header	
+interesting	интересно	Derived Adverbs	interesting		cue	
+interesting	неинтересно	Derived Adverbs	not interesting		cue	
 introduction	введение	Nouns	introduction	a scholarly preface, or putting a rule in place	mutable	
 introduction	знакомство	Nouns	getting acquainted / introduction	meeting someone for the first time	mutable	acquainted
 introduction	вступление	Nouns	introduction / entry	a spoken or musical opening, or joining a group	mutable	
@@ -1057,10 +1228,16 @@ it	это (particle)	Particles & Interjections	this (is) / that (is) / it (is)	P
 it	он	Pronouns	he / it	masculine	cue	
 it	она	Pronouns	she / it	feminine	cue	
 it	оно	Pronouns	it	neutral	cue	
-it's	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | no | ok | problem
-it's	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		cue	pity | shame | sorry
+it's	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | no | not bad | ok | problem
+it's	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /	neutral, also said of a waste	cue	it's a pity | pity | shame | sorry
 it's	пора (adverb)	Base Adverbs	it's time (to)		cue	time
+it's	стыдно	Base Adverbs	ashamed / it's shameful		cue	
 it's	просто (adverb)	Derived Adverbs	it's simple / simply	not complicated	cue	simple | simply
+it's	жалко	Derived Adverbs	it's a pity / I feel sorry for	casual; sympathy or regret	cue	feel | it's a pity | pity | sorry
+it's	обидно	Derived Adverbs	hurtful / it's a shame		cue	hurtful | shame
+it's	бесполезно	Derived Adverbs	it's useless		cue	useless
+it's a pity	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /	neutral, also said of a waste	cue	it's | pity | shame | sorry
+it's a pity	жалко	Derived Adverbs	it's a pity / I feel sorry for	casual; sympathy or regret	cue	feel | it's | pity | sorry
 item	пункт	Nouns	point / item	a numbered entry in a list	mutable	point
 item	штука	Nouns	piece / item	a single thing, colloquial	mutable	piece
 jacket	куртка	Nouns	jacket	casual, short outdoor wear	mutable	
@@ -1120,8 +1297,14 @@ left	налево	Derived Adverbs	to the left	Direction	cue	the left
 left	слева	Derived Adverbs	on the left	Location	cue	
 leg	нога	Nouns	leg / foot		mutable	foot
 leg	ножка	Nouns	little leg		mutable	little
+less	менее	Base Adverbs	less		cue	
+less	более-менее	Base Adverbs	more or less		cue	more
+let's	скажем	Base Adverbs	let's say		cue	say
+let's	давай / давайте	Particles & Interjections	let's / come on	inviting someone to act together	cue	come | come on
 letter	письмо	Nouns	letter	written message sent to someone	mutable	
 letter	буква	Nouns	letter	a character of the alphabet	mutable	
+level	уровень	Nouns	level		mutable	
+level	ровный	Adjectives	even / level		mutable	even
 lie	ложь	Nouns	(a) lie	an untruth	mutable	
 lie	лежать	Verbs	(to) lie	be lying down	mutable	
 lie	лгать	Verbs	(to) lie	tell untruths	mutable	
@@ -1131,10 +1314,12 @@ life	жизнь	Nouns	life		mutable
 life	быт	Nouns	everyday life		mutable	
 lift	лифт	Nouns	(a) lift / elevator		mutable	
 lift	поднимать	Verbs	lift / raise / pick up	lift physically	mutable	raise | up
-light	свет	Nouns	light	illumination	mutable	
-light	огонёк	Nouns	little light		mutable	little
-light	лёгкий	Adjectives	light (not heavy) / easy		mutable	
-light	голубой	Adjectives	light blue		mutable	blue
+light	свет	Nouns	light	illumination	crossover+mutable	
+light	огонёк	Nouns	little light		crossover+mutable	little
+light	лёгкий	Adjectives	light (not heavy) / easy		header+mutable	
+light	голубой	Adjectives	light blue		header+mutable	blue
+light	светлый	Adjectives	light / bright		header+mutable	bright
+light	светло	Derived Adverbs	light (it is light out)		crossover+header	
 lightly	слегка	Base Adverbs	slightly / lightly	a little bit	cue	slightly
 lightly	легко	Derived Adverbs	easily / lightly	Little effort or weight	cue	easily
 like	подобно	Prepositions	like / just as (whom/what)	Bookish, a likeness	cue	just
@@ -1143,8 +1328,11 @@ like	словно	Conjunctions	as if / like	literary — a poetic simile	cue	as 
 like	так (adverb)	Base Adverbs	so / like this	in this way	cue	so | this
 like	вроде	Base Adverbs	like / kind of / sort of	hedging	cue	kind | sort
 like	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | just | that
+like	неохота	Base Adverbs	don't feel like it		cue	don't | feel
 like	любить	Verbs	to love / to like	you do the liking	cue	love
 like	нравиться	Verbs	to enjoy / to like	It appeals to you	cue	
+likely	вероятный	Adjectives	likely / probable		header	
+likely	вероятно	Derived Adverbs	likely		header	
 limit	предел	Nouns	limit	the furthest point reachable	mutable	
 limit	ограничение	Nouns	restriction / limit	a rule that holds something back	mutable	
 line	линия	Nouns	line	a geometric line	mutable	
@@ -1160,23 +1348,34 @@ link	ссылка	Nouns	link / reference / exile	pointer to a source, or banishm
 link	звено	Nouns	chain link		mutable	chain
 list	список	Nouns	list	a series of names	mutable	
 list	перечень	Nouns	list / inventory	an official enumeration	mutable	
-little	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | some
+little	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little bit | some
 little	мало	Base Adverbs	little / few	not much	cue	few
-little	понемногу	Base Adverbs	little by little		cue	
+little	понемногу	Base Adverbs	little by little	in small portions	cue	little by little
+little	немножко	Base Adverbs	a little bit	warm and chatty	cue	bit | little bit
+little	потихоньку	Base Adverbs	little by little	gently, without drawing notice	cue	little by little
 little	домик	Nouns	little house		crossover+mutable	house
 little	малыш	Nouns	little kid		crossover+mutable	
 little	ножка	Nouns	little leg		crossover+mutable	leg
 little	огонёк	Nouns	little light		crossover+mutable	light
 little	маленький	Adjectives	small / little	not big	crossover+mutable	small
+little bit	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little | some
+little bit	немножко	Base Adverbs	a little bit	warm and chatty	cue	bit | little
+little by little	понемногу	Base Adverbs	little by little	in small portions	cue	little
+little by little	потихоньку	Base Adverbs	little by little	gently, without drawing notice	cue	little
 lively	живой	Adjectives	alive / lively		header	
 lively	живо	Derived Adverbs	vividly / lively		header	
 load	груз	Nouns	cargo / load	freight carried	mutable	
 load	нагрузка	Nouns	load / workload	burden imposed on a system	mutable	
 long	вскоре	Base Adverbs	soon after / before long		cue	after | before | soon
-long	надолго	Base Adverbs	for a long time	One lasting stretch	cue	time
+long	надолго	Base Adverbs	for a long time	One lasting stretch	cue	for a long time | time
 long	подолгу	Base Adverbs	for long periods	Repeatedly, each time	cue	
+long	давно	Base Adverbs	long ago / for a long time	since way back	cue	ago | for a long time | time
+long	давным-давно	Base Adverbs	long long ago		cue	ago
 long	поэма	Nouns	long poem		crossover+mutable	poem
-long	длинный	Adjectives	long		crossover+mutable	
+long	длинный	Adjectives	long		crossover+header+mutable	
+long	долгий	Adjectives	long / lengthy		crossover+header+mutable	
+long	долго	Derived Adverbs	for a long time	the whole while it lasts	cue	for a long time | time
+long	недолго	Derived Adverbs	not for long		cue	
 look	во (particle)	Particles & Interjections	wow / look at that		cue	that
 look	взгляд	Nouns	look / glance / view	A gaze; opinion	cue	view
 look	облик	Nouns	appearance / look	overall image, literary	cue	appearance
@@ -1227,19 +1426,26 @@ many	сколько	Base Adverbs	how much / how many	counting	cue	how | how much
 many	столько	Base Adverbs	so much / so many	this many	cue	much | so | so much
 march	март	Nouns	March	the third month	mutable	
 march	поход	Nouns	hike / march	a long walk or military journey	mutable	
+married	замуж	Base Adverbs	get married	said of a woman tying the knot	cue	get | get married
+married	замужем	Base Adverbs	married	a woman's current status	cue	
+married	жениться	Verbs	marry (of a man) / get married (couple)		crossover	get | get married
 material	материал	Nouns	material		mutable	
 material	сырьё	Nouns	raw material		mutable	
-matter	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | fact
+matter	вообще-то	Particles & Interjections	actually / as a matter of fact	Softens a correction	cue	actually | as a matter of fact | fact
 matter	дело	Nouns	matter / affair / business	An undertaking	cue	business
+matter	собственно	Derived Adverbs	as a matter of fact	getting to the point itself	cue	as a matter of fact | fact
+matter	неважно	Derived Adverbs	it doesn't matter		cue	
 may	можно	Base Adverbs	one may / it is possible/allowed to	Allowed, no subject	crossover	possible
 may	май	Nouns	May		crossover	
-mean	значить	Verbs	mean / signify		mutable	
-mean	злой	Adjectives	mean / evil / angry		mutable	evil
+mean	значить	Verbs	mean / signify		crossover+mutable	
+mean	злой	Adjectives	mean / evil / angry		header+mutable	evil
+mean	нечаянно	Derived Adverbs	by accident / I didn't mean to		crossover+header	accident | by accident
 meaning	смысл	Nouns	meaning / sense	the point of it	mutable	sense
 meaning	значение	Nouns	meaning / significance	what it signifies	mutable	
 means	путём	Prepositions	by means of (what)	through a process	cue	by means of
 means	посредством	Prepositions	by means of (what)	using a tool	cue	by means of
 means	никак	Base Adverbs	no way / by no means		cue	no | way
+means	значит	Base Adverbs	so / that means		cue	so | that
 means	средство	Nouns	means / remedy		cue	
 measure	мера	Nouns	measure	a unit of quantity, or a step taken	mutable	
 measure	мероприятие	Nouns	event / measure	a planned official activity	mutable	event
@@ -1271,7 +1477,7 @@ middle	средний	Adjectives	middle / average / medium	Midway in size or ran
 military	рота	Nouns	military company		mutable	company
 military	военный (adjective)	Adjectives	military		mutable	
 mine	мина	Nouns	(a) mine / grimace		mutable	
-mine	мой	Pronouns	my / mine		mutable	
+mine	мой	Pronouns	my / mine		mutable	my
 minister	министр	Nouns	minister		mutable	
 minister	премьер	Nouns	prime minister		mutable	
 misfortune	беда	Nouns	trouble / misfortune	a real calamity	mutable	trouble
@@ -1287,6 +1493,7 @@ more	причём	Conjunctions	moreover / and what's more	Tacks on a detail	cue	
 more	ещё	Base Adverbs	still / yet (ongoing) / more (asking for more)	Not over yet	cue	still
 more	более	Base Adverbs	more	formal comparison	cue	
 more	опять-таки	Base Adverbs	then again / what's more	and once more	cue	again | then | then again | what's
+more	более-менее	Base Adverbs	more or less		cue	less
 morning	наутро	Base Adverbs	the next morning		cue	next
 morning	утро	Nouns	(the) morning		crossover+mutable	
 morning	утренний	Adjectives	morning		crossover+header+mutable	
@@ -1312,15 +1519,23 @@ much	насколько	Base Adverbs	how much / as far as	to what degree	cue	far
 much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | so | so much | such
 much	столько	Base Adverbs	so much / so many	this many	cue	many | so | so much
 much	чересчур	Base Adverbs	too / too much	way over the top	cue	too | too much
+much	почём	Base Adverbs	how much	asking a price	cue	how | how much
 must	надо (adverb)	Base Adverbs	it is necessary / one must/needs to	Duty, colloquial	crossover	necessary
 must	должен	Adjectives	must / have to / obliged to	Obliged, has a subject	crossover	have | have to
+my	господи	Particles & Interjections	oh my God		cue	god | oh
+my	по-моему	Base Adverbs	in my opinion		cue	opinion
+my	мой	Pronouns	my / mine		cue	mine
 naive	наивный	Adjectives	naive		header	
 naive	наивно	Derived Adverbs	naive (it's naive) / naively		header	
 name	имя	Nouns	name	the first one, given at birth	mutable	
 name	название	Nouns	name / title	the label of a thing or work	mutable	title
 name	называть	Verbs	name / call	give a name to	mutable	call
+nasty	нехороший	Adjectives	not good / nasty		mutable	good | not good
+nasty	противный	Adjectives	disgusting / nasty		mutable	disgusting
 nation	народ	Nouns	people / nation	The populace	mutable	people
 nation	нация	Nouns	nation	a nation state	mutable	
+naturally	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	course | of course
+naturally	естественно	Derived Adverbs	naturally / of course	as one would expect	cue	course | of course
 nature	природа	Nouns	nature	the natural world	mutable	
 nature	натура	Nouns	nature / character	inborn makeup	mutable	character
 near	около	Prepositions	near / around (whom/what/where/when)	Roughly	cue	around
@@ -1332,6 +1547,7 @@ nearby	вблизи	Prepositions	near (whom/what/where) / nearby	in the vicinity
 nearby	поблизости	Base Adverbs	nearby / in the vicinity	somewhere around here	cue	
 nearby	неподалёку	Base Adverbs	not far away / nearby	a short way off	cue	away | far
 nearby	рядом	Base Adverbs	next to / nearby / side by side	right next to	cue	next | side
+nearby	недалёкий	Adjectives	nearby / narrow-minded		cue	
 necessary	надо (adverb)	Base Adverbs	it is necessary / one must/needs to	Duty, colloquial	cue	must
 necessary	нужный	Adjectives	needed / necessary		crossover+header	
 necessary	нужно	Derived Adverbs	necessary	Need, a bit softer	cue	
@@ -1351,6 +1567,7 @@ news	известие	Nouns	news / notice	a formal notification received	mutable
 news	новость	Nouns	news	a fresh item of information	mutable	
 next	наутро	Base Adverbs	the next morning		cue	morning
 next	рядом	Base Adverbs	next to / nearby / side by side	right next to	cue	nearby | side
+next	далее	Base Adverbs	further / next		cue	
 next	следующий	Adjectives	next / following		crossover	
 nice	приятный	Adjectives	pleasant / nice		header	
 nice	приятно	Derived Adverbs	nice(ly) / pleasant(ly)		header	
@@ -1364,10 +1581,16 @@ nine	девять тысяч	Numerals	nine thousand		mutable	thousand
 ninety-nine	девяносто девять	Numerals	ninety-nine		mutable	
 ninety-nine	девятьсот девяносто девять	Numerals	nine hundred ninety-nine		mutable	hundred | nine
 no	нет	Particles & Interjections	no		cue	
-no	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | ok | problem
+no	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | not bad | ok | problem
 no	никак	Base Adverbs	no way / by no means		cue	means | way
+no	некогда	Base Adverbs	no time (to do it)		cue	time
 no	никакой	Pronouns	no kind of / none at all		cue	all | kind
 no	никто	Pronouns	nobody / no one		cue	
+not bad	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | ok | problem
+not bad	неплохой	Adjectives	not bad / decent		cue	bad | decent
+not bad	неплохо	Derived Adverbs	not bad	a verdict on how things went	cue	bad
+not good	нехороший	Adjectives	not good / nasty		header	good | nasty
+not good	нехорошо	Derived Adverbs	not good / unwell		header	good
 note	записка	Nouns	note	a short letter to someone	mutable	
 note	заметка	Nouns	note	a jotted record or press item	mutable	
 note	нота	Nouns	musical note		mutable	
@@ -1393,11 +1616,14 @@ number	номер	Nouns	number / hotel room	an assigned number	mutable	hotel | r
 number	численность	Nouns	number / size	headcount of a group	mutable	size
 object	предмет	Nouns	object / school subject	a physical thing; a course of study	mutable	school | subject
 object	объект	Nouns	object	a target of study or action, formal	mutable	
+obvious	очевидный	Adjectives	obvious		mutable	
+obvious	явный	Adjectives	obvious / evident		mutable	evident
 occasion	случай	Nouns	case / occasion	an instance	mutable	case
 occasion	раз	Nouns	time / occasion	counting occurrences	mutable	time
 occasion	повод	Nouns	reason / occasion	a trigger or pretext	mutable	reason
 of course	конечно	Particles & Interjections	of course / certainly	obviously so	cue	certainly | course
-of course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	course
+of course	разумеется	Base Adverbs	of course / naturally	Formal, taken for granted	cue	course | naturally
+of course	естественно	Derived Adverbs	naturally / of course	as one would expect	cue	course | naturally
 off	прочь	Base Adverbs	away / off		cue	away
 off	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | from | roughly | since
 off	идти	Verbs	go / set off	on foot, one way	cue	go | set
@@ -1405,6 +1631,8 @@ off	провожать	Verbs	see off / accompany		cue	see
 off	бежать	Verbs	to run / to set off running	one way	cue	run | running | set
 offense	обида	Nouns	resentment / offense	a hurt feeling	mutable	
 offense	правонарушение	Nouns	offense	breaking of a law	mutable	
+offensive	наступление	Nouns	offensive / advance		mutable	advance
+offensive	обидный	Adjectives	hurtful / offensive		mutable	hurtful
 offer	предложение	Nouns	sentence / offer	words forming a complete thought; or a proposal	mutable	sentence
 offer	предлагать	Verbs	offer / suggest		mutable	
 office	бюро	Indeclinable Nouns	bureau / office	Agency	cue	
@@ -1417,12 +1645,18 @@ office	контора	Nouns	office	old-fashioned: a small business premises	cue
 office	филиал	Nouns	branch office		cue	branch
 officer	полицейский	Nouns	police officer		mutable	police
 officer	офицер	Nouns	officer		mutable	
+official	чиновник	Nouns	official		mutable	
+official	официальный	Adjectives	official / formal		mutable	
 often	зачастую	Base Adverbs	often / frequently	Written style	cue	
 often	часто	Derived Adverbs	often	Everyday	cue	
+oh	господи	Particles & Interjections	oh my God		cue	god | my
+oh	ох	Particles & Interjections	oh	a sigh	cue	
+oh	эх	Particles & Interjections	oh well		cue	well
 oil	масло	Nouns	butter / oil	fat for cooking or engines	mutable	
 oil	нефть	Nouns	oil / petroleum	crude fuel from underground	mutable	
 ok	ладно	Particles & Interjections	OK / all right	Agreeing	cue	all | right
-ok	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | problem
+ok	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | not bad | problem
+ok	ок	Particles & Interjections	OK	very casual, borrowed	cue	
 old	старость	Nouns	old age		crossover+mutable	age
 old	старик	Nouns	old man		crossover+mutable	man
 old	баба	Nouns	old woman	coarse slang, often a village wife	crossover+mutable	old woman | woman
@@ -1433,11 +1667,14 @@ old	по-старому	Derived Adverbs	the old way / as before		crossover+heade
 old woman	баба	Nouns	old woman	coarse slang, often a village wife	mutable	old | woman
 old woman	старуха	Nouns	old woman	plain, sometimes harsh	mutable	old | woman
 old woman	старушка	Nouns	old woman	affectionate, gentle	mutable	old | woman
+on purpose	нарочно	Base Adverbs	on purpose	deliberately, often to annoy	cue	purpose
+on purpose	специально	Derived Adverbs	on purpose / specially		cue	purpose
 once	сразу	Base Adverbs	immediately / at once	Without waiting	cue	
 once	однажды	Base Adverbs	once / one day	one particular time	cue	day
 once	как-то	Base Adverbs	somehow / once (in the past) / somewhat	casual and vague	cue	somehow | somewhat
 once	когда-то	Base Adverbs	once / at one time	long ago	cue	time
 once	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | same | time
+once	окончательно	Derived Adverbs	for good / once and for all		cue	all | for good | good
 one	единица	Nouns	one / unit	the digit; a single measure	mutable	unit
 one	один	Numerals	one		mutable	
 only	только	Particles & Interjections	only	Neutral	cue	
@@ -1450,9 +1687,11 @@ opening	открытие	Nouns	discovery / opening	a revelation or ceremonial la
 opening	отверстие	Nouns	opening	a hole in a surface	mutable	
 operation	операция	Nouns	operation / surgery	a surgical or military procedure	mutable	
 operation	эксплуатация	Nouns	exploitation / operation	using equipment or labor over time	mutable	
+opinion	по-моему	Base Adverbs	in my opinion		crossover	my
+opinion	мнение	Nouns	opinion		crossover	
 opposite	против	Prepositions	against / opposite (whom/what/where)	in conflict with	cue	against
 opposite	напротив	Prepositions	opposite (whom/what/where) / on the contrary	across from	cue	contrary
-or	либо	Conjunctions	either / or	Formal	cue	
+or	либо	Conjunctions	either / or	Formal	cue	either
 or	или / иль	Conjunctions	or	Everyday	cue	
 orange	апельсин	Nouns	orange	The fruit	mutable	
 orange	оранжевый	Adjectives	orange	The colour	mutable	
@@ -1465,6 +1704,8 @@ order	орден	Nouns	medal / order	a star or cross honour; also a brotherhood	
 order	приказывать	Verbs	to order / to command		cue	command
 origin	происхождение	Nouns	origin	where something comes from, ancestry	mutable	
 origin	возникновение	Nouns	emergence / origin	the moment of coming into being	mutable	
+original	оригинальный	Adjectives	original		header	
+original	оригинально	Derived Adverbs	in an original way		header	way
 other	зато	Conjunctions	but on the other hand	Compensating	cue	but | hand
 other	другой	Adjectives	other / different	another one	cue	different
 other	иной	Adjectives	different / other	of another kind	cue	different
@@ -1483,6 +1724,7 @@ out	догадываться	Verbs	guess / figure out		cue	figure
 out	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	turn | well
 out	вызывать	Verbs	call out / summon / cause	Send for	cue	call | cause | summon
 out	узнавать	Verbs	find out / recognize	know by sight	cue	find | recognize
+out	осторожно	Derived Adverbs	carefully / watch out		cue	carefully | watch
 outside	вне	Prepositions	outside of (what/where)	Beyond the bounds	cue	
 outside	наружу	Base Adverbs	out / outside	going out	cue	out
 outside	снаружи	Base Adverbs	outside / from the outside	on the outer side	cue	
@@ -1494,6 +1736,7 @@ over	сплошь	Base Adverbs	completely / all over / nothing but	all over, no 
 over	над / надо	Prepositions	above / over (where/what/whom)	Not touching	cue	above
 over	передавать	Verbs	pass / hand over / convey	To someone else	cue	hand | pass
 own	по-своему	Base Adverbs	in one's own way		cue	way
+own	собственный	Adjectives	own		crossover+mutable	
 own	свой	Pronouns	one's own		cue	
 owner	хозяин	Nouns	owner / host	the master of a household	mutable	
 owner	владелец	Nouns	owner	whoever holds a possession	mutable	
@@ -1502,10 +1745,13 @@ painting	картина	Nouns	picture / painting	a single framed artwork	mutable
 painting	живопись	Nouns	painting	the art as a discipline	mutable	
 paper	бумага	Nouns	paper		mutable	
 paper	бумажка	Nouns	slip of paper		mutable	
+parallel	параллельный	Adjectives	parallel		header	
+parallel	параллельно	Derived Adverbs	in parallel		header	
 part	часть	Nouns	part	a portion of a whole	mutable	
 part	деталь	Nouns	detail / part	a single component, or a fine feature	mutable	detail
 particular	частность	Nouns	detail / particular	a single minor point within a bigger matter	mutable	detail
 particular	данный	Adjectives	given / present / particular	the one under discussion	mutable	present
+particular	особый	Adjectives	particular / special		mutable	special
 partner	партнёр	Nouns	partner		mutable	
 partner	собеседник	Nouns	conversation partner		mutable	conversation
 pass	проходить	Verbs	pass / go through	move past or through	mutable	go | through
@@ -1519,7 +1765,7 @@ path	дорожка	Nouns	path / lane	a narrow walkway outdoors	mutable
 patient	больной (noun)	Nouns	patient	everyday: a sick person	mutable	
 patient	пациент	Nouns	patient	formal: a person under medical care	mutable	
 payment	оплата	Nouns	payment	the act of settling a bill	mutable	
-payment	плата	Nouns	payment / fee	a fixed charge for a service	mutable	
+payment	плата	Nouns	payment / fee	a fixed charge for a service	mutable	fee
 payment	выплата	Nouns	payment / payout	money paid out to a recipient	mutable	
 payment	платёж	Nouns	payment	a single transaction	mutable	
 peace	мир	Nouns	world / peace	absence of war	mutable	
@@ -1533,6 +1779,8 @@ penalty	штраф	Nouns	fine / penalty	a money punishment	cue	fine
 people	люди	Nouns	people	persons, individuals	mutable	
 people	народ	Nouns	people / nation	The populace	mutable	nation
 people	молодёжь	Nouns	young people		mutable	young
+perfect	совершенный	Adjectives	perfect / complete		mutable	
+perfect	идеальный	Adjectives	ideal / perfect		mutable	ideal
 performance	спектакль	Nouns	performance / show	a staged theatrical production	mutable	show
 performance	представление	Nouns	idea / performance	a mental picture, or a show for an audience	mutable	idea
 performance	исполнение	Nouns	execution / performance	an artist's rendition of a piece	mutable	
@@ -1564,8 +1812,9 @@ pilot	пилот	Nouns	pilot	a flyer or racer at the controls	mutable
 pilot	лётчик	Nouns	pilot	an aviator by profession	mutable	
 pipe	трубка	Nouns	pipe / receiver	a small tube; a handset	mutable	
 pipe	труба	Nouns	pipe	a large conduit or chimney	mutable	
-pity	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		crossover	it's | shame | sorry
+pity	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /	neutral, also said of a waste	cue	it's | it's a pity | shame | sorry
 pity	жалость	Nouns	pity		crossover	
+pity	жалко	Derived Adverbs	it's a pity / I feel sorry for	casual; sympathy or regret	cue	feel | it's | it's a pity | sorry
 plan	план	Nouns	plan	a detailed scheme	mutable	
 plan	замысел	Nouns	plan / intention	an artistic or secret concept	mutable	intention
 plant	завод	Nouns	factory / plant	large industrial works	mutable	factory
@@ -1578,6 +1827,8 @@ platform	платформа	Nouns	platform	raised structure or technology base	m
 play	игра	Nouns	game / play	an activity with rules	mutable	
 play	пьеса	Nouns	(a) play	a written stage drama	mutable	
 play	играть	Verbs	(to) play		mutable	
+pleased	рад	Adjectives	glad / pleased		mutable	glad
+pleased	довольный	Adjectives	pleased / satisfied		mutable	
 plot	участок	Nouns	plot / section	a defined piece of land or work area	mutable	section
 plot	сюжет	Nouns	plot / subject	the storyline or topic of a work	mutable	subject
 poem	стихотворение	Nouns	poem		mutable	
@@ -1587,6 +1838,8 @@ point	пункт	Nouns	point / item	a numbered entry in a list	mutable	item
 police	полицейский	Nouns	police officer		mutable	officer
 police	полиция	Nouns	police	the present-day force	mutable	
 police	милиция	Nouns	police	the Soviet-era force	mutable	
+poor	бедный	Adjectives	poor		mutable	
+poor	неважный	Adjectives	unimportant / poor		mutable	
 position	положение	Nouns	position / situation	overall standing or state of things	mutable	situation
 position	позиция	Nouns	position	a stance, or a place in a list	mutable	
 position	должность	Nouns	position / post	the job one holds in an organization	mutable	post
@@ -1599,6 +1852,8 @@ post	пост	Nouns	post	a guarded station or a high office	mutable
 post	столб	Nouns	pole / post	an upright pillar of wood or concrete	mutable	
 power	власть	Nouns	power / authority	ruling control over people	mutable	authority
 power	мощность	Nouns	power / capacity	rated output of equipment	mutable	
+precisely	именно	Particles & Interjections	exactly / precisely	singling out the very one	cue	exactly
+precisely	чётко	Derived Adverbs	clearly / precisely	crisp and well defined	cue	clearly
 preparation	подготовка	Nouns	preparation	getting ready or trained ahead of time	mutable	
 preparation	препарат	Nouns	preparation / drug	a medical or lab product	mutable	drug
 prepare	готовить	Verbs	prepare / cook	any cooking method	mutable	cook
@@ -1613,7 +1868,7 @@ prince	князь	Nouns	prince	historic Russian title	mutable
 prince	принц	Nouns	prince	a foreign royal's son	mutable	
 private	наедине	Base Adverbs	alone (with) / in private		crossover	
 private	личный	Adjectives	personal / private		crossover	
-problem	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | ok
+problem	ничего (particle)	Particles & Interjections	it's OK / not bad / no problem	Reassuring someone	cue	bad | it's | no | not bad | ok
 problem	проблема	Nouns	problem	a difficulty causing trouble	cue	
 problem	задача	Nouns	task / problem	an aim, or a puzzle to be solved	cue	task
 processing	обработка	Nouns	processing / treatment	working a material over technically	mutable	treatment
@@ -1639,8 +1894,9 @@ public	деятель	Nouns	public figure		mutable	figure
 public	общественность	Nouns	the public	citizens as a whole, official wording	mutable	
 publication	издание	Nouns	publication / edition	the issued printed work from a publisher	mutable	
 publication	публикация	Nouns	publication	making something public, or a single article	mutable	
-purpose	нарочно	Base Adverbs	on purpose		crossover	
+purpose	нарочно	Base Adverbs	on purpose	deliberately, often to annoy	cue	on purpose
 purpose	назначение	Nouns	appointment / purpose	assignment to a post; intended role	crossover	appointment
+purpose	специально	Derived Adverbs	on purpose / specially		cue	on purpose
 quality	качество	Nouns	quality	how good something is	mutable	
 quality	свойство	Nouns	property / quality	a characteristic trait	mutable	property
 quantity	количество	Nouns	quantity	how many or how much	mutable	
@@ -1649,16 +1905,22 @@ quarter	четверть	Nouns	quarter	one of four equal parts	mutable
 quarter	квартал	Nouns	block / quarter	a city area; three months	mutable	block
 quiet	молчать	Verbs	be silent / keep quiet		mutable	keep
 quiet	тихий	Adjectives	quiet		mutable	
+quite	вполне	Base Adverbs	quite / fully / entirely	to a satisfying degree	cue	entirely | fully
+quite	довольно	Derived Adverbs	quite / rather	to a moderate degree	cue	rather
 raise	поднимать	Verbs	lift / raise / pick up	lift physically	mutable	lift | up
 raise	растить	Verbs	raise / grow	Bring up	mutable	
 rank	звание	Nouns	title / rank	a conferred status or honour	mutable	title
 rank	чин	Nouns	rank	a grade on an official ladder, old-fashioned	mutable	
 rate	курс	Nouns	course / rate	heading, study programme, currency price	mutable	course
 rate	ставка	Nouns	bet / rate	a wager or fixed charge	mutable	bet
+rather	вернее	Base Adverbs	or rather		cue	
+rather	довольно	Derived Adverbs	quite / rather	to a moderate degree	cue	quite
 reading	чтение	Nouns	reading	going through written text	mutable	
 reading	показание	Nouns	testimony / reading	a witness's account, or a gauge's figure	mutable	testimony
-real	настоящий	Adjectives	real / genuine / present	authentic, or current	header	present
-real	по-настоящему	Derived Adverbs	really / for real	genuinely	header	really
+real	настоящий	Adjectives	real / genuine / present	authentic, or current	header+mutable	present
+real	реальный	Adjectives	real / realistic		header+mutable	
+real	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	for real | really
+real	реально	Derived Adverbs	for real	slangy; actually true	cue	for real
 reality	реальность	Nouns	reality	what exists, everyday	mutable	
 reality	действительность	Nouns	reality	actual circumstances, bookish	mutable	
 realization	реализация	Nouns	realization	formal carrying out; also selling off	mutable	
@@ -1667,7 +1929,8 @@ really	разве	Particles & Interjections	really?	Doubting	cue
 really	уж	Particles & Interjections	really / indeed	adds intensity	cue	indeed
 really	правда (adverb)	Base Adverbs	really / indeed / actually	asserts the whole clause	cue	actually | indeed
 really	ужасно	Derived Adverbs	terribly / awfully / really	Very badly	cue	terribly
-really	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	real
+really	по-настоящему	Derived Adverbs	really / for real	genuinely	cue	for real | real
+really	действительно	Derived Adverbs	really / indeed	confirming it is so	cue	indeed
 reason	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	for some reason | some
 reason	недаром	Base Adverbs	not for nothing / with good reason		cue	good | nothing
 reason	почему-то	Base Adverbs	for some reason	unknown cause	cue	for some reason | some
@@ -1723,6 +1986,7 @@ result	результат	Nouns	result	what an action or test yields	cue
 result	итог	Nouns	result / total	the final sum-up	cue	total
 return	возвращение	Nouns	(a) return		mutable	
 return	возвращаться	Verbs	(to) return / come back		mutable	back | come
+return	обратный	Adjectives	reverse / return		mutable	
 review	рассмотрение	Nouns	consideration / review	formal review of a matter	mutable	consideration
 review	экспертиза	Nouns	expert review		mutable	expert
 ride	ездить	Verbs	go / ride	by vehicle, habitually	mutable	go
@@ -1737,10 +2001,11 @@ right	кстати	Base Adverbs	by the way / handy / just right		cue	just | way
 right	насквозь	Base Adverbs	right through / through and through		cue	through
 right	следом	Base Adverbs	right after / close behind		cue	after | behind | close
 right	право	Nouns	right / law	As a field	cue	law
-right	правильный	Adjectives	correct / right	Not wrong	cue	
+right	правильный	Adjectives	correct / right	Not wrong	cue	correct
 right	правый	Adjectives	right / right-wing	side	cue	
 right	направо	Derived Adverbs	to the right	Direction	cue	the right
 right	справа	Derived Adverbs	on the right	Location	cue	
+right	верно	Derived Adverbs	correct / that's right		cue	correct | that's
 ring	кольцо	Nouns	(a) ring		mutable	
 ring	звонить	Verbs	(to) call (phone) / ring		mutable	call
 river	река	Nouns	river		mutable	
@@ -1752,8 +2017,12 @@ room	номер	Nouns	number / hotel room	an assigned number	mutable	hotel | num
 room	помещение	Nouns	room / premises	an indoor space for any official purpose	mutable	
 room	столовая	Nouns	canteen / dining room		mutable	dining
 room	гостиная	Nouns	living room		mutable	
+rough	грубый	Adjectives	rude / rough		mutable	
+rough	приблизительный	Adjectives	approximate / rough		mutable	approximate
 roughly	где-то	Base Adverbs	somewhere / about / roughly	a place I can't name	cue	about | somewhere
 roughly	с / со	Prepositions	with (whom/what) / from / off of (where/what) / since (when) / / about / roughly (how much) /	Off a surface	cue	about | from | off | since
+roughly	грубо	Derived Adverbs	rudely / roughly		cue	
+roughly	приблизительно	Derived Adverbs	roughly	giving an estimate	cue	
 round	тур	Nouns	tour / round	A package trip, or a stage	mutable	tour
 round	круглый	Adjectives	round		mutable	
 route	маршрут	Nouns	route	planned path of a journey	mutable	
@@ -1762,8 +2031,9 @@ row	подряд	Base Adverbs	in a row / running		crossover	running
 row	ряд	Nouns	row / line	a row of things	crossover	line
 rule	правило	Nouns	rule	a principle to follow	mutable	
 rule	правление	Nouns	board / rule	a governing committee	mutable	board
-run	бегать	Verbs	run	habitually, round trips	mutable	
-run	бежать	Verbs	to run / to set off running	one way	mutable	off | running | set
+run	бегом	Base Adverbs	at a run		crossover	
+run	бегать	Verbs	run	habitually, round trips	crossover+mutable	
+run	бежать	Verbs	to run / to set off running	one way	crossover+mutable	off | running | set
 running	подряд	Base Adverbs	in a row / running		crossover	row
 running	бежать	Verbs	to run / to set off running	one way	crossover	off | run | set
 russian	русский (noun)	Nouns	Russian person	By ethnicity, not passport	crossover+mutable	person
@@ -1776,12 +2046,16 @@ sail	плавать	Verbs	swim / sail	habitually, round trips	mutable
 sail	плыть	Verbs	swim / sail	one way	mutable	
 same	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | time | while | you're
 same	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | once | time
+same	всё равно	Base Adverbs	all the same / I don't care		cue	all | care | don't
 same	одинаковый	Adjectives	identical / the same		crossover+header	
 same	одинаково	Derived Adverbs	equally / the same way		cue	way
+same	одновременно	Derived Adverbs	at the same time	simultaneous events	cue	at the same time | time
 sample	образец	Nouns	sample	a pattern to copy	mutable	
 sample	проба	Nouns	sample	a small portion taken for testing	mutable	
 save	спасать	Verbs	to save / to rescue		mutable	rescue
 save	копить	Verbs	save up		mutable	up
+say	скажем	Base Adverbs	let's say		crossover	let's
+say	говорить	Verbs	speak / talk / say / tell	the general verb	crossover	talk | tell
 scarf	шарф	Nouns	scarf	a long one for the neck	mutable	
 scarf	платок	Nouns	scarf / kerchief	a square one for head or shoulders	mutable	
 scary	страшный	Adjectives	terrible / frightful / scary	frightening	header	terrible
@@ -1826,13 +2100,18 @@ seven	семьсот	Numerals	seven hundred		mutable	hundred
 seven	семь тысяч	Numerals	seven thousand		mutable	thousand
 shade	тень	Nouns	shadow / shade	the dark area where light is blocked	mutable	
 shade	оттенок	Nouns	shade / tint	a subtle variation of colour	mutable	
-shame	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		crossover	it's | pity | sorry
+shame	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /	neutral, also said of a waste	cue	it's | it's a pity | pity | sorry
 shame	стыд	Nouns	shame		crossover	
+shame	обидно	Derived Adverbs	hurtful / it's a shame		cue	hurtful | it's
 share	доля	Nouns	share / portion	one's part of a whole	mutable	
 share	акция	Nouns	share / campaign	a company stock; also a one-off event	mutable	campaign
 share	делиться	Verbs	(to) share		mutable	
 shared	общее	Nouns	what is shared		mutable	what
 shared	общий	Adjectives	general / common / shared		mutable	general
+sharp	острый	Adjectives	sharp / spicy		mutable	
+sharp	резкий	Adjectives	sharp / abrupt		mutable	
+sharply	остро	Derived Adverbs	sharply / acutely	keenly, with an edge	cue	
+sharply	резко	Derived Adverbs	sharply / abruptly		cue	
 ship	корабль	Nouns	ship	large and seagoing	mutable	
 ship	судно	Nouns	ship / vessel	any watercraft, official term	mutable	vessel
 shop	магазин	Nouns	store / shop	a standard premises	mutable	
@@ -1903,6 +2182,7 @@ so	пока (adverb)	Base Adverbs	for now / so far		cue	far | now
 so	так (adverb)	Base Adverbs	so / like this	in this way	cue	like | this
 so	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so much | such
 so	столько	Base Adverbs	so much / so many	this many	cue	many | much | so much
+so	значит	Base Adverbs	so / that means		cue	means | that
 so	чтобы / чтоб	Conjunctions	so that / in order to		cue	order | that
 so	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | such | that
 so much	настолько	Base Adverbs	so / so much / to such an extent	to such a degree	cue	extent | much | so | such
@@ -1911,7 +2191,7 @@ soldier	солдат	Nouns	soldier	a rank-and-file fighter	mutable
 soldier	военный (noun)	Nouns	soldier	any member of the forces, any rank	mutable	
 solution	решение	Nouns	decision / solution	an answer to a problem, or a choice made	mutable	
 solution	раствор	Nouns	solution / mortar	a liquid mix, or building paste	mutable	
-some	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little
+some	немного	Base Adverbs	a little bit / some / few	Neutral	cue	bit | few | little | little bit
 some	зачем-то	Base Adverbs	for some reason	unknown purpose	cue	for some reason | reason
 some	как-нибудь	Base Adverbs	somehow / some day	any old way	cue	day | some day | somehow
 some	когда-нибудь	Base Adverbs	some day / ever	at any time	cue	day | ever | some day
@@ -1932,13 +2212,18 @@ somewhere	куда-то	Base Adverbs	somewhere	to a place I can't name	cue
 somewhere	откуда-то	Base Adverbs	from somewhere		cue	
 soon	как только	Conjunctions	as soon as		cue	
 soon	вскоре	Base Adverbs	soon after / before long		cue	after | before | long
+soon	скоро	Derived Adverbs	soon		cue	
 sorry	извините	Particles & Interjections	excuse me / sorry	excuse my action / minor	cue	excuse | excuse me
-sorry	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /		cue	it's | pity | shame
+sorry	жаль	Base Adverbs	it's a pity / sorry (to whom) / sorry for (whom) / / a shame to waste (what) /	neutral, also said of a waste	cue	it's | it's a pity | pity | shame
 sorry	жалеть	Verbs	(to) regret / feel sorry for		cue	feel | regret
+sorry	жалко	Derived Adverbs	it's a pity / I feel sorry for	casual; sympathy or regret	cue	feel | it's | it's a pity | pity
 sort	вроде	Base Adverbs	like / kind of / sort of	hedging	crossover	kind | like
 sort	сорт	Nouns	sort / grade	a quality category of goods	crossover	grade
 space	пространство	Nouns	space	an expanse to occupy	mutable	
 space	космос	Nouns	space / cosmos	the universe beyond Earth	mutable	
+special	особенный	Adjectives	special / peculiar		mutable	
+special	специальный	Adjectives	special / specialized		mutable	
+special	особый	Adjectives	particular / special		mutable	particular
 speech	речь	Nouns	speech	spoken language, or an address	mutable	
 speech	выступление	Nouns	speech / performance	a public appearance before an audience	mutable	performance
 sphere	сфера	Nouns	sphere	a realm of activity	mutable	
@@ -1976,7 +2261,7 @@ step	шаг	Nouns	step	a single stride	mutable
 step	ступень	Nouns	step / stage	a level on a rising scale	mutable	stage
 step	ступенька	Nouns	step / stair	a small riser you climb	mutable	
 still	всё-таки	Particles & Interjections	still / nevertheless	all the same	cue	nevertheless
-still	всё (particle)	Particles & Interjections	still / constantly (keeps on)	Repeatedly	cue	
+still	всё (particle)	Particles & Interjections	still / constantly (keeps on)	Repeatedly	cue	constantly
 still	ещё	Base Adverbs	still / yet (ongoing) / more (asking for more)	Not over yet	cue	more
 stop	остановка	Nouns	(a) stop		mutable	
 stop	останавливать	Verbs	(to) stop	stop something else	mutable	
@@ -1990,12 +2275,14 @@ stove	плита	Nouns	stove / slab	a kitchen cooking top; flat block	mutable
 stove	печь (noun)	Nouns	stove / oven	a large brick furnace	mutable	
 stove	печка	Nouns	stove	a small, homely one	mutable	
 straight	напрямую	Base Adverbs	directly / straight	Without go-betweens	cue	directly
-straight	прямой	Adjectives	straight / direct		crossover+header	
+straight	прямой	Adjectives	straight / direct		crossover+header	direct
 straight	прямо	Derived Adverbs	straight / directly	Physical path, or bluntly	cue	directly
 strange	странный	Adjectives	strange		header	
 strange	странно	Derived Adverbs	strange (it's odd) / strangely		header	
 street	улица	Nouns	street		mutable	
 street	переулок	Nouns	alley / side street		mutable	side
+strong	сильный	Adjectives	strong		mutable	
+strong	крепкий	Adjectives	strong / sturdy		mutable	
 structure	структура	Nouns	structure	internal organization	mutable	
 structure	устройство	Nouns	device / structure	a mechanism, or how it is arranged	mutable	device
 structure	конструкция	Nouns	construction / structure	the assembled framework	mutable	construction
@@ -2006,8 +2293,14 @@ study	исследование	Nouns	research / study	a scientific inquiry with 
 study	кабинет	Nouns	office / study	a private working room in a building	mutable	office
 study	изучение	Nouns	study	learning a subject in depth	mutable	
 study	учиться	Verbs	(to) study / learn how to		mutable	how | learn
+stuffy	душный	Adjectives	stuffy		header	
+stuffy	душно	Derived Adverbs	stuffy		header	
+stunning	потрясающий	Adjectives	stunning / tremendous		header	
+stunning	потрясающе	Derived Adverbs	stunning		header	
 stupid	глупый	Adjectives	stupid / silly		header	
 stupid	глупо	Derived Adverbs	stupid (it's stupid to) / stupidly		header	
+style	стиль	Nouns	style		crossover	
+style	шикарно	Derived Adverbs	gorgeous / in style		crossover	gorgeous
 subject	предмет	Nouns	object / school subject	a physical thing; a course of study	mutable	object | school
 subject	субъект	Nouns	subject	an acting party, bearer of an action	mutable	
 subject	сюжет	Nouns	plot / subject	the storyline or topic of a work	mutable	plot
@@ -2025,8 +2318,10 @@ support	обеспечение	Nouns	provision / support	making sure needs are c
 support	опора	Nouns	support	a load-bearing prop	mutable	
 supposedly	якобы	Particles & Interjections	supposedly / allegedly	doubting it	cue	
 supposedly	мол / дескать	Particles & Interjections	supposedly / reportedly	reporting speech	cue	
-sure	наверняка	Base Adverbs	for sure / certainly	confident of it	crossover	certainly
-sure	уверенный	Adjectives	confident / sure		crossover	
+sure	наверняка	Base Adverbs	for sure / certainly	confident of it	cue	certainly | for sure
+sure	по-любому	Base Adverbs	either way / for sure	casual; no matter what	cue	either | for sure | way
+sure	уверенный	Adjectives	confident / sure		crossover+header	
+sure	точно	Derived Adverbs	exactly / for sure	spot on, no doubt about it	cue	exactly | for sure
 suspect	подозреваемый	Nouns	(a) suspect		mutable	
 suspect	подозревать	Verbs	to suspect		mutable	
 swing	вовсю	Base Adverbs	with all one's might / in full swing		crossover	all | full
@@ -2043,7 +2338,7 @@ take	брать	Verbs	take	take hold of	mutable
 take	сдавать	Verbs	take / pass / hand in	submit for assessment	mutable	hand | pass
 take	фотографировать	Verbs	take photos / (to) photograph		mutable	photograph
 take	вести	Verbs	lead / take	on foot, one way	mutable	lead
-talk	говорить	Verbs	speak / talk / say / tell	the general verb	mutable	tell
+talk	говорить	Verbs	speak / talk / say / tell	the general verb	mutable	say | tell
 talk	разговаривать	Verbs	talk / have a conversation	With someone	mutable	conversation | have
 tape	лента	Nouns	ribbon / tape	a long narrow band	mutable	
 tape	плёнка	Nouns	film / tape	thin layer or recording medium	mutable	film
@@ -2057,7 +2352,7 @@ team	бригада	Nouns	crew / team / brigade	a work gang under a foreman	muta
 team	сборная	Nouns	national team		mutable	
 technology	технология	Nouns	technology	production process know-how	mutable	
 technology	техника	Nouns	technology / equipment	machines and gadgets; also skill	mutable	equipment
-tell	говорить	Verbs	speak / talk / say / tell	the general verb	mutable	talk
+tell	говорить	Verbs	speak / talk / say / tell	the general verb	mutable	say | talk
 tell	рассказывать	Verbs	tell / narrate	recount at length	mutable	
 ten	десяток	Nouns	set of ten		mutable	set
 ten	десять	Numerals	ten		mutable	
@@ -2066,8 +2361,10 @@ term	срок	Nouns	term / deadline	a span of time allowed	mutable
 term	термин	Nouns	term	a technical word	mutable	
 terrible	ужасный	Adjectives	terrible / awful	Bad quality	mutable	
 terrible	страшный	Adjectives	terrible / frightful / scary	frightening	mutable	scary
+terrible	жуткий	Adjectives	creepy / terrible		mutable	creepy
 terribly	ужасно	Derived Adverbs	terribly / awfully / really	Very badly	cue	really
 terribly	страшно	Derived Adverbs	scary (it's scary) / terribly (very)	frighteningly	cue	scary
+terribly	жутко	Derived Adverbs	creepy / terribly		cue	creepy
 test	испытание	Nouns	trial / test	of strength or endurance	mutable	
 test	тест	Nouns	test	a quick standardized quiz	mutable	
 testimony	свидетельство	Nouns	certificate / testimony	official proof, or evidence in general	mutable	certificate
@@ -2085,11 +2382,14 @@ that	тогда	Base Adverbs	then / in that case (at that time)	Not a sequence	c
 that	затем	Base Adverbs	then / after that	Next, formal	cue	after | then
 that	вдобавок	Base Adverbs	in addition / on top of that	Casual, piling up more	cue	in addition | top
 that	запросто	Base Adverbs	easily / just like that	Casual, without ceremony	cue	easily | just | like
-that	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | why
+that	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | that's | why
+that	значит	Base Adverbs	so / that means		cue	means | so
 that	чтобы / чтоб	Conjunctions	so that / in order to		cue	order | so
 that	тот	Pronouns	that (one) / that (over there)	pointing at something farther	cue	
 that	который	Pronouns	which / who / that	refers back to a noun	cue	which | who
 that	такой	Pronouns	such / that kind of / so (+ adjective)	Type, or degree of a quality	cue	kind | so | such
+that's	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | that | why
+that's	верно	Derived Adverbs	correct / that's right		cue	correct | right
 the left	влево	Base Adverbs	to the left	Sideways shift	cue	left
 the left	налево	Derived Adverbs	to the left	Direction	cue	left
 the right	вправо	Base Adverbs	to the right	Sideways shift	cue	right
@@ -2115,6 +2415,8 @@ there	кое-где	Base Adverbs	here and there / in places		cue	here
 there	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	nowhere | there is nowhere
 there	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	nowhere | there is nowhere
 there	нечего	Base Adverbs	there is nothing (to)		cue	nothing
+there	нету	Base Adverbs	there isn't any (casual)		cue	any
+there	туда-обратно	Base Adverbs	there and back		cue	back
 there is nowhere	негде	Base Adverbs	there is nowhere (to)	no place to be	cue	nowhere | there
 there is nowhere	некуда	Base Adverbs	there is nowhere (to go)	no place to go	cue	nowhere | there
 therefore	поэтому	Conjunctions	therefore	Everyday	cue	
@@ -2156,17 +2458,23 @@ time	вовремя	Base Adverbs	on time / in time		cue
 time	впервые	Base Adverbs	for the first time		cue	first
 time	заодно	Base Adverbs	while you're at it / at the same time	on the same trip	cue	at the same time | same | while | you're
 time	когда-то	Base Adverbs	once / at one time	long ago	cue	once
-time	надолго	Base Adverbs	for a long time	One lasting stretch	cue	long
+time	надолго	Base Adverbs	for a long time	One lasting stretch	cue	for a long time | long
 time	пора (adverb)	Base Adverbs	it's time (to)		cue	it's
 time	разом	Base Adverbs	all at once / at the same time	all in one go	cue	all | at the same time | once | same
+time	давно	Base Adverbs	long ago / for a long time	since way back	cue	ago | for a long time | long
+time	некогда	Base Adverbs	no time (to do it)		cue	no
 time	время	Nouns	time	time in general	crossover+mutable	
 time	раз	Nouns	time / occasion	counting occurrences	crossover+mutable	occasion
 time	пора (noun)	Nouns	time / season	a period; the right moment	crossover+mutable	season
+time	долго	Derived Adverbs	for a long time	the whole while it lasts	cue	for a long time | long
+time	одновременно	Derived Adverbs	at the same time	simultaneous events	cue	at the same time | same
 title	название	Nouns	name / title	the label of a thing or work	mutable	name
 title	звание	Nouns	title / rank	a conferred status or honour	mutable	rank
 together	вместе	Base Adverbs	together		cue	
 together	вдвоём	Base Adverbs	the two of us / two together		cue	two | us
 together	втроём	Base Adverbs	the three of us / three together		cue	three | us
+tomorrow	завтра	Base Adverbs	tomorrow		cue	
+tomorrow	послезавтра	Base Adverbs	the day after tomorrow		cue	after | day
 too	тоже	Conjunctions	also / too	same action, different subject	cue	also
 too	слишком	Base Adverbs	too / too much	excessively	cue	much | too much
 too	чересчур	Base Adverbs	too / too much	way over the top	cue	much | too much
@@ -2221,6 +2529,10 @@ two	вдвоём	Base Adverbs	the two of us / two together		cue	together | us
 two	два	Numerals	two		cue	
 two	двести	Numerals	two hundred		cue	hundred
 two	две тысячи	Numerals	two thousand		cue	thousand
+unclear	непонятный	Adjectives	unclear / incomprehensible		header	
+unclear	непонятно	Derived Adverbs	unclear (it makes no sense)		header	
+uncomfortable	неудобный	Adjectives	uncomfortable / inconvenient		header	
+uncomfortable	неудобно	Derived Adverbs	uncomfortable / awkward		header	
 under	из-под	Prepositions	from under (what/where)		cue	
 under	под / подо	Prepositions	under / below (where) / under (where to) /	Beneath some object	cue	below
 union	союз	Nouns	union	an alliance or pact	mutable	
@@ -2230,6 +2542,10 @@ unit	единица	Nouns	one / unit	the digit; a single measure	mutable	one
 university	университет	Nouns	university	a broad academic institution with many faculties	mutable	
 university	вуз	Nouns	university / college	abbreviated: any place of higher learning	mutable	
 university	кафедра	Nouns	university department		mutable	department
+unknown	неизвестный	Adjectives	unknown		header	
+unknown	неизвестно	Derived Adverbs	unknown (nobody knows)		header	
+unpleasant	неприятный	Adjectives	unpleasant		header	
+unpleasant	неприятно	Derived Adverbs	unpleasant (it is unpleasant)		header	
 until	по	Prepositions	along / around (where) / according to (what/whom) / up to / until (and including) / / upon / after (when) /	Over a surface	cue	according to | after | along | around | up | up to
 until	до	Prepositions	up to (where/what) / until / before (when)	As far as	cue	before | up | up to
 until	пока (conjunction)	Conjunctions	while / until (for as long as)	For the duration	cue	while
@@ -2257,6 +2573,10 @@ use	использование	Nouns	use	employing something as a resource	mutab
 use	применение	Nouns	application / use	putting a method to work	mutable	application
 use	пользование	Nouns	use	enjoying a facility over time	mutable	
 use	толк	Nouns	sense / use	worthwhile result; colloquial	mutable	sense
+used	бывало	Base Adverbs	used to (from time to time)		crossover	
+used	привыкать	Verbs	get used to		crossover	get
+useless	бесполезный	Adjectives	useless		header	
+useless	бесполезно	Derived Adverbs	it's useless		header	it's
 vacation	отдых	Nouns	rest / vacation	time spent relaxing	mutable	rest
 vacation	отпуск	Nouns	vacation / leave	official time off work	mutable	leave
 value	ценность	Nouns	(a) value		mutable	
@@ -2273,6 +2593,9 @@ view	вид	Nouns	view / appearance / kind	Scenery, looks	cue	appearance | kind
 view	взгляд	Nouns	look / glance / view	A gaze; opinion	cue	look
 village	деревня	Nouns	village	small, no church	mutable	
 village	село	Nouns	village	larger, with a church	mutable	
+visible	видный	Adjectives	visible / prominent		header+mutable	
+visible	видимый	Adjectives	visible / apparent		header+mutable	
+visible	видно	Derived Adverbs	visible (you can see it)		header	
 vision	зрение	Nouns	eyesight / vision	the sense of sight	mutable	
 vision	видение	Nouns	vision	an apparition or dream	mutable	
 visit	визит	Nouns	visit	an official or social call	mutable	
@@ -2286,12 +2609,14 @@ warm	тёплый	Adjectives	warm		header
 warm	тепло (adverb)	Derived Adverbs	warm		header	
 wash	мыть	Verbs	wash		mutable	
 wash	стирать	Verbs	do laundry / wash clothes		mutable	clothes | do
-watch	часы	Nouns	clock / watch	the timepiece	mutable	
-watch	смотреть	Verbs	look / watch	direct your eyes at	mutable	look
-watch	наблюдать	Verbs	observe / watch	study attentively	mutable	
+watch	часы	Nouns	clock / watch	the timepiece	crossover+mutable	
+watch	смотреть	Verbs	look / watch	direct your eyes at	crossover+mutable	look
+watch	наблюдать	Verbs	observe / watch	study attentively	crossover+mutable	
+watch	осторожно	Derived Adverbs	carefully / watch out		crossover	carefully | out
 way	кстати	Base Adverbs	by the way / handy / just right		cue	just | right
 way	никак	Base Adverbs	no way / by no means		cue	means | no
 way	по-своему	Base Adverbs	in one's own way		cue	own
+way	по-любому	Base Adverbs	either way / for sure	casual; no matter what	cue	either | for sure | sure
 way	путь	Nouns	way / path	a route	crossover+mutable	path
 way	способ	Nouns	way / method	Any way of doing it	crossover+mutable	method
 way	выход	Nouns	(an) exit / way out		crossover+mutable	exit | out
@@ -2301,13 +2626,16 @@ way	по-доброму	Derived Adverbs	kindly / in a good way		cue	good
 way	по-русски	Derived Adverbs	in Russian / the Russian way		cue	russian
 way	одинаково	Derived Adverbs	equally / the same way		cue	same
 way	по-другому	Derived Adverbs	differently / another way	conversational	cue	another | differently
+way	оригинально	Derived Adverbs	in an original way		cue	original
 weight	вес	Nouns	weight	how much it measures on scales	mutable	
 weight	тяжесть	Nouns	heaviness / weight	the felt burden, physical or emotional	mutable	
 well	ну	Particles & Interjections	well / come on (urging)	Filler	cue	come | come on
 well	так (particle)	Particles & Interjections	well then / alright	Moving on	cue	then
+well	эх	Particles & Interjections	oh well		cue	oh
 well	колодец	Nouns	(a) well	Water shaft	cue	
 well	удаваться	Verbs	to succeed / turn out well / manage	Pulling it off	cue	out | turn
 well	хорошо	Derived Adverbs	well	done well	cue	
+well	удачно	Derived Adverbs	successfully / it went well		cue	
 what	ну и	Particles & Interjections	what a...	Colloquial	cue	what a
 what	зачем	Base Adverbs	what for / why	purpose	cue	why
 what	общее	Nouns	what is shared		cue	shared
@@ -2340,7 +2668,7 @@ whole	целиком	Derived Adverbs	entirely / whole	In one piece	cue	entirely
 whole	весь	Pronouns	all / the whole / everything	determinative	cue	all
 why	почему	Base Adverbs	why	cause	cue	
 why	зачем	Base Adverbs	what for / why	purpose	cue	what
-why	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | that
+why	оттого	Base Adverbs	that's why / because of that	Refers to a reason just named	cue	because | that | that's
 why	отчего	Base Adverbs	why	what led to it	cue	
 wife	жена	Nouns	wife	everyday: a married woman	mutable	
 wife	супруга	Nouns	wife	formal: a spouse of a man	mutable	
@@ -2356,6 +2684,8 @@ wish	желать	Verbs	to wish		mutable
 with difficulty	кое-как	Base Adverbs	carelessly / with difficulty	Any old way, barely	cue	difficulty
 with difficulty	тяжело	Derived Adverbs	heavily / with difficulty	Burdensome	cue	difficulty
 with difficulty	трудно	Derived Adverbs	with difficulty	it is hard to do	cue	difficulty
+without	без / безо	Prepositions	without (whom/what)		cue	
+without	обязательно	Derived Adverbs	definitely / without fail		cue	
 woman	женщина	Nouns	woman		mutable	
 woman	девушка	Nouns	young woman / girlfriend		mutable	young
 woman	баба	Nouns	old woman	coarse slang, often a village wife	mutable	old | old woman
@@ -2381,6 +2711,8 @@ wrong	ошибаться	Verbs	make a mistake / be wrong		mutable	make | mistake
 wrong	неправильный	Adjectives	incorrect / wrong		mutable	
 year	год	Nouns	year		mutable	
 year	полгода	Nouns	half a year		mutable	half
+yesterday	вчера	Base Adverbs	yesterday		cue	
+yesterday	позавчера	Base Adverbs	the day before yesterday		cue	before | day
 you	ведь	Particles & Interjections	you see / after all	asserting a known fact	cue	after | after all | all | see
 you	спасибо	Particles & Interjections	thank you		cue	
 you	пожалуйста	Particles & Interjections	please / you're welcome / here you go		cue	go | here | you're

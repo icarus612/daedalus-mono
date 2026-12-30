@@ -68,11 +68,11 @@ REAL_SOURCE_PATH = Path(__file__).resolve().parent / "data" / "source-word-list.
 # The five sections in document order, with the exact counts the real
 # document contains after the l3 split/transform pass and lane l14's additions.
 EXPECTED_SECTION_COUNTS = [
-    ("Prepositions", 49),
+    ("Prepositions", 50),
     ("Conjunctions", 35),
-    ("Particles", 43),
+    ("Particles", 55),
     ("Indeclinable Nouns", 32),
-    ("Base Adverbs", 181),
+    ("Base Adverbs", 216),
 ]
 EXPECTED_TOTAL_ROWS = sum(count for _, count in EXPECTED_SECTION_COUNTS)
 
@@ -185,7 +185,7 @@ def _remove_section(text, heading_name):
 
 
 def test_parse_real_document_total_row_count(real_rows):
-    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 340
+    assert len(real_rows) == EXPECTED_TOTAL_ROWS == 388
 
 
 def test_parse_real_document_section_order_counts_and_ranks(real_rows):
@@ -211,7 +211,7 @@ def test_parse_real_document_row_order_endpoints(real_rows):
     assert real_rows[0].pos == "Prepositions"
     assert real_rows[0].rank == 1
     assert real_rows[-1].pos == "Base Adverbs"
-    assert real_rows[-1].rank == 181
+    assert real_rows[-1].rank == 216
 
 
 @pytest.mark.parametrize(
@@ -230,7 +230,7 @@ def test_parse_real_document_part_two_produces_no_spurious_rows(real_rows):
     AwesomeTTS / HyperTTS / add-on-install subsections) has no tables and
     must not contribute rows or raise.
     """
-    assert len(real_rows) == 340
+    assert len(real_rows) == 388
     assert all(row.pos in SUBDECK_LEAVES for row in real_rows)
 
 
@@ -1222,7 +1222,7 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
     cells, so the test cannot pass by finding nothing to check.
     """
     adverbs = [row for row in real_rows if row.pos == "Base Adverbs"]
-    assert len(adverbs) == 181
+    assert len(adverbs) == 216
 
     populated = 0
     for row in adverbs:
@@ -1242,11 +1242,11 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
 # usage note. The rows left blank are the ones whose English gloss already
 # explains itself -- info that merely restates the gloss is noise.
 EXPECTED_INFO_COUNTS = {
-    "Prepositions": (49, 49),
+    "Prepositions": (50, 50),
     "Conjunctions": (35, 23),
-    "Particles": (43, 32),
+    "Particles": (55, 32),
     "Indeclinable Nouns": (32, 32),
-    "Base Adverbs": (181, 161),
+    "Base Adverbs": (216, 161),
 }
 
 
@@ -1757,7 +1757,7 @@ def test_every_source_row_carrying_a_qualifier_is_in_the_table(real_rows):
 
 
 def test_no_russian_field_in_the_real_document_carries_a_parenthetical(real_rows):
-    assert len(real_rows) == 340
+    assert len(real_rows) == 388
     assert len(QUALIFIED_ROWS) == 26
     offenders = [row.russian for row in real_rows if "(" in row.fields()[RUSSIAN_INDEX]]
     assert offenders == []

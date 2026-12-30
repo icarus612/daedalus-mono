@@ -60,6 +60,7 @@ Prepositions never change themselves, though they dictate the case of the noun t
 | 47 | подобно | like / just as (whom/what) | Dative — Bookish; neutral is как | Подо́бно отцу́, он стал врачо́м |
 | 48 | посредством | by means of (what) | Genitive — Formal, bookish; neutral is с по́мощью | Связь посре́дством электро́нной по́чты |
 | 49 | прежде (preposition) | before (what) | Genitive — Bookish; common in the set phrase пре́жде всего́<br>пре́жде can also mean before / previously / formerly as an adverb. | Пре́жде всего́, успоко́йся |
+| 50 | несмотря на | despite | Accusative | — |
 
 ### Conjunctions (Союзы)
 Used to connect clauses, sentences, or concepts.
@@ -149,6 +150,18 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 41 | якобы | supposedly / allegedly | Signals doubt about someone's claim | Он я́кобы бо́лен |
 | 42 | может быть | maybe |  | — |
 | 43 | пока (particle) | bye | пока́ can also mean while / until as a conjunction, or for now / so far as an adverb. | — |
+| 44 | ага | yeah / uh-huh | — | — |
+| 45 | ок | OK | — | — |
+| 46 | небось | I bet | — | — |
+| 47 | угу | mm-hm | — | — |
+| 48 | ой | oops / ouch | — | — |
+| 49 | алло | hello | — | — |
+| 50 | господи | oh my God | — | — |
+| 51 | ах | ah | — | — |
+| 52 | ох | oh | — | — |
+| 53 | эх | oh well | — | — |
+| 54 | фу | yuck | — | — |
+| 55 | ай | ow | — | — |
 
 ### Indeclinable Nouns (Несклоняемые существительные)
 Foreign loan words that are frozen in their base form.
@@ -378,6 +391,41 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 179 | трижды | three times | Bookish; neutral is три ра́за | Я три́жды звони́л |
 | 180 | чересчур | too / too much | Colloquial; stronger than сли́шком | Э́то чересчу́р до́рого |
 | 181 | чуть | slightly / barely<br>almost | чуть не = almost | Я чуть не упа́л |
+| 182 | значит | so / that means | — | — |
+| 183 | нету | there isn't any (casual) | — | — |
+| 184 | давно | long ago / for a long time | — | — |
+| 185 | немножко | a little bit | — | — |
+| 186 | по-моему | in my opinion | — | — |
+| 187 | недавно | recently | — | — |
+| 188 | далее | further / next | — | — |
+| 189 | замуж | get married | — | — |
+| 190 | всё равно | all the same / I don't care | — | — |
+| 191 | скажем | let's say | — | — |
+| 192 | вряд ли | unlikely / I doubt it | — | — |
+| 193 | стыдно | ashamed / it's shameful | — | — |
+| 194 | сзади | behind / from behind | — | — |
+| 195 | по-любому | either way / for sure | — | — |
+| 196 | кажется | it seems | — | — |
+| 197 | вначале | in the beginning | — | — |
+| 198 | вернее | or rather | — | — |
+| 199 | туда-сюда | back and forth | — | — |
+| 200 | молча | silently | — | — |
+| 201 | лень | can't be bothered | — | — |
+| 202 | неохота | don't feel like it | — | — |
+| 203 | позавчера | the day before yesterday | — | — |
+| 204 | почём | how much | — | — |
+| 205 | бывало | used to (from time to time) | — | — |
+| 206 | потихоньку | little by little | — | — |
+| 207 | послезавтра | the day after tomorrow | — | — |
+| 208 | сперва | at first | — | — |
+| 209 | супер | super | — | — |
+| 210 | замужем | married | — | — |
+| 211 | бегом | at a run | — | — |
+| 212 | более-менее | more or less | — | — |
+| 213 | давным-давно | long long ago | — | — |
+| 214 | босиком | barefoot | — | — |
+| 215 | некогда | no time (to do it) | — | — |
+| 216 | туда-обратно | there and back | — | — |
 
 
 ---

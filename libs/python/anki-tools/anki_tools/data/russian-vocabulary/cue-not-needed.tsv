@@ -2,6 +2,9 @@ word	deck	reason
 возможный	Adjectives	bare possible; partners are the phrases it is possible and is it possible
 дневной	Adjectives	daytime names it
 плохой	Adjectives	bare bad; partner is not bad
+недалёкий	Adjectives	narrow-minded is unique
+неплохой	Adjectives	decent names it
+ровный	Adjectives	level pins it
 вдвоём	Base Adverbs	the two of us is unique
 вместе	Base Adverbs	bare together; partners are two together and three together
 вовремя	Base Adverbs	on time and in time are unique
@@ -12,14 +15,12 @@ word	deck	reason
 вслух	Base Adverbs	out loud is unique
 втроём	Base Adverbs	the three of us is unique
 дважды	Base Adverbs	bare twice; partner is twice as
-жаль	Base Adverbs	it's a pity pins it; partners are pity alone or excuse me
 издалека	Base Adverbs	from afar is unique; partners are not far away or phrasal verbs
 изнутри	Base Adverbs	from inside and from within are unique
 изредка	Base Adverbs	occasionally and now and then name it; partners are then or now alone
 как (adverb)	Base Adverbs	bare how; partners are how much, how many, learn how to
 кое-где	Base Adverbs	here and there and in places are unique
 кстати	Base Adverbs	by the way, handy and just right are unique
-навсегда	Base Adverbs	forever and for good are unique
 налицо	Base Adverbs	evident and on hand are unique
 наполовину	Base Adverbs	halfway pins it
 напоследок	Base Adverbs	at the end and before parting are unique
@@ -35,16 +36,59 @@ word	deck	reason
 оттуда	Base Adverbs	from there is unique
 по-своему	Base Adverbs	in one's own way is unique
 пока (adverb)	Base Adverbs	for now and so far are unique phrases
-понемногу	Base Adverbs	little by little is unique
 пора (adverb)	Base Adverbs	it's time to is unique
 прочь	Base Adverbs	the only bare away or off; partners are phrasal verbs or prepositions
 сбоку	Base Adverbs	from the side and on the side are unique
 следом	Base Adverbs	close behind and right after are glossed nowhere else
 трижды	Base Adverbs	three times is unique
+более-менее	Base Adverbs	more or less is unique
+вернее	Base Adverbs	or rather is unique
+всё равно	Base Adverbs	I don't care pins it
+давным-давно	Base Adverbs	long long ago is unique
+далее	Base Adverbs	further pins it
+значит	Base Adverbs	that means is unique
+некогда	Base Adverbs	no time is unique
+неохота	Base Adverbs	don't feel like it is unique
+нету	Base Adverbs	there isn't any is unique
+по-моему	Base Adverbs	in my opinion is unique
+позавчера	Base Adverbs	the day before yesterday is unique
+послезавтра	Base Adverbs	the day after tomorrow is unique
+скажем	Base Adverbs	let's say is unique
+стыдно	Base Adverbs	ashamed and shameful are unique
+туда-обратно	Base Adverbs	there and back is unique
+туда-сюда	Base Adverbs	back and forth is unique
 как только	Conjunctions	as soon as is unique
 то... то...	Conjunctions	now this, now that is unique
 чтобы / чтоб	Conjunctions	so that and in order to are unique
 одинаково	Derived Adverbs	equally pins it
+аккуратно	Derived Adverbs	neatly pins it
+бесполезно	Derived Adverbs	it's useless is unique
+верно	Derived Adverbs	that's right is unique
+грубо	Derived Adverbs	rudely pins it
+далеко	Derived Adverbs	bare far away; partner is from far away
+жутко	Derived Adverbs	creepy pins it
+крепко	Derived Adverbs	tightly pins it
+невкусно	Derived Adverbs	it tastes bad is unique
+неважно	Derived Adverbs	it doesn't matter is unique
+недолго	Derived Adverbs	not for long is unique
+неинтересно	Derived Adverbs	not interesting is unique
+нехорошо	Derived Adverbs	unwell pins it
+нечаянно	Derived Adverbs	I didn't mean to is unique
+обидно	Derived Adverbs	hurtful pins it
+обратно	Derived Adverbs	bare back; partners are back and forth and there and back
+обязательно	Derived Adverbs	definitely and without fail are unique
+окончательно	Derived Adverbs	once and for all is unique
+оригинально	Derived Adverbs	in an original way is unique
+осторожно	Derived Adverbs	watch out is unique
+по-хорошему	Derived Adverbs	nicely and on good terms are unique
+практически	Derived Adverbs	practically pins it
+резко	Derived Adverbs	abruptly pins it
+скоро	Derived Adverbs	bare soon; partners are soon after and as soon as
+случайно	Derived Adverbs	by chance pins it
+специально	Derived Adverbs	specially pins it
+удачно	Derived Adverbs	successfully and it went well are unique
+фактически	Derived Adverbs	in effect pins it
+явно	Derived Adverbs	evidently pins it
 по-доброму	Derived Adverbs	kindly and in a good way are unique
 по-новому	Derived Adverbs	in a new way is unique
 по-русски	Derived Adverbs	in Russian is unique; adjective/adverb exemption covers the adjective
@@ -77,6 +121,9 @@ word	deck	reason
 пожалуйста	Particles & Interjections	please and you're welcome are unique
 спасибо	Particles & Interjections	thank you is unique
 угодно	Particles & Interjections	-ever and any at all fit no partner
+господи	Particles & Interjections	oh my God is unique
+небось	Particles & Interjections	I bet is unique
+эх	Particles & Interjections	oh well is unique
 внутри	Prepositions	bare inside; partner is from inside
 вследствие	Prepositions	as a result of is unique
 из-под	Prepositions	from under is unique
@@ -108,3 +155,10 @@ word	deck	reason
 спорить	Verbs	to argue and to bet; partners are the wager itself
 убирать	Verbs	clean up, tidy, put away fit no partner
 уносить	Verbs	carry away is unique; partners carry plain
+без / безо	Prepositions	the English already tells them apart
+бог	Nouns	the English already tells them apart
+вчера	Base Adverbs	the English already tells them apart
+завтра	Base Adverbs	the English already tells them apart
+интересно	Derived Adverbs	the English already tells them apart
+менее	Base Adverbs	the English already tells them apart
+мой	Pronouns	the English already tells them apart
