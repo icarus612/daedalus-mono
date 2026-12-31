@@ -1,374 +1,43 @@
-"""Rendered-card duplicate check across all seven note types, every template.
+"""Rendered-card duplicate check across all eight note types, every template.
 
 Every note of the real sources is rendered (question and answer side of every
-card) and each side must hold every piece of information once. Three groups of
-data steer the verdict and are all listed here, none hidden in the helper:
-
-- STRUCTURAL: what the check never compares (headwords, labels, examples,
-  inflection cells, stop words, gloss-internal repeats).
-- ALLOWED: note-level pairs that overlap by approved decision or because one
-  segment elaborates the other. Each carries its reason.
-- OPEN: real repeats not yet resolved. A guard test fails when an entry
-  stops reproducing so the list cannot rot.
+card) and each side must hold every piece of information once. The exemptions
+live in `card_bench`, none hidden in the helper. Guard tests fail when an entry
+stops reproducing so the lists cannot rot.
 """
 
 import dataclasses
-import os
+import hashlib
 import re
-import sqlite3
-from pathlib import Path
 
 import pytest
-from anki.collection import Collection
+from card_bench import (
+    ALLOWED,
+    OPEN,
+    STRUCTURAL,
+    STRUCTURAL_REASONS,
+    VED_CORE_IDEA,
+    VED_CUE,
+    VED_TRANSLATION,
+    VED_USES,
+    Bench,
+    current_immutable_rows,
+    current_mutable_rows,
+    meaning_values,
+    use_row,
+    violation_key,
+    without_meaning_layout,
+)
+from test_word_meanings import meaning, use, write_tables
 
 from anki_tools import card_dedup as dedup
 from anki_tools import (
     distinction,
-    immutable_words,
-    immutable_words_plan,
     mutable_words,
-    mutable_words_plan,
-    phrase_words,
+    variant_pairs,
+    word_meanings,
 )
-from anki_tools.audio_naming import strip_qualifier, strip_stress
-
-_PACKAGE = Path(__file__).resolve().parents[1]
-_VOCAB_DIR = _PACKAGE / "anki_tools" / "data" / "russian-vocabulary"
-_WORD_LIST = _PACKAGE / "tests" / "data" / "source-word-list.md"
-
-STRUCTURAL = dedup.Exemptions(
-    ignored_labels=frozenset(phrase_words.INFLECTION_FIELDS),
-    equal_skip_kinds=frozenset({dedup.HEADWORD, dedup.LABEL, dedup.EXAMPLES}),
-    equal_skip_labels=frozenset({"Stem Type"}),
-    equal_skip_kind_pairs=frozenset(
-        {(dedup.SENSE, dedup.SENSE), (dedup.PAREN, dedup.PAREN)}
-    ),
-    stopwords=frozenset(
-        "a an the to of or and for in on at by with as be is it its s".split()
-    ),
-)
-
-STRUCTURAL_REASONS = {
-    "headword/label/examples kinds are never compared for equality": (
-        "a headword is the question, a label names a row, examples quote usage"
-    ),
-    "inflection cells (phrase_words.INFLECTION_FIELDS) are dropped entirely": (
-        "forms legitimately coincide (Plural == Genitive Sg) "
-        "and are filled concurrently"
-    ),
-    "Stem Type is not compared for equality": (
-        "'hard' there is a grammar class, not the gloss 'hard'"
-    ),
-    "sense/sense and paren/paren pairs inside one gloss are not compared": (
-        "two senses may share a head word or qualifier: 'take (exam) / pass (exam)'"
-    ),
-    "stop words are ignored when comparing content words": (
-        "grammar words carry no information"
-    ),
-}
-
-_APPROVED_KEEP = (
-    "approved qualifier-classification.tsv decision (keep / move-to-distinction)"
-)
-_ELABORATES = (
-    "the longer segment adds content beyond the short label, "
-    "so the label is not the same information"
-)
-
-_CATEGORY_LABEL = "Category is a classification label"
-_RUSSIAN_LABEL = "Russian-side look-alike label, approved 2026-11-24"
-_POS_LABEL = "Russian-side part-of-speech label, requested 2026-11-26"
-
-ALLOWED = {
-    (
-        "Immutable Words",
-        "лишь",
-        dedup.RULE_CONTAINED,
-        ("bookish", "similar to только but more bookish and less flexible"),
-    ): _ELABORATES,
-    (
-        "Immutable Words",
-        "просто",
-        dedup.RULE_CONTAINED,
-        ("plays it down", "plays it down it s just that"),
-    ): _ELABORATES,
-    (
-        "Immutable Words",
-        "здравствуйте",
-        dedup.RULE_CONTAINED,
-        ("formal", "formal plural greeting lit imperative be healthy"),
-    ): _ELABORATES,
-    (
-        "Immutable Words",
-        "правда",
-        dedup.RULE_CONTAINED,
-        (
-            "asserts the whole clause",
-            "asserts the truth of the whole clause not the manner of the verb",
-        ),
-    ): _ELABORATES,
-    (
-        "Mutable Adjectives",
-        "жаркий",
-        dedup.RULE_CONTAINED,
-        ("weather", "weather climate горячии hot to the touch"),
-    ): _ELABORATES,
-    (
-        "Mutable Adjectives",
-        "горячий",
-        dedup.RULE_CONTAINED,
-        ("to the touch", "hot to the touch жаркии hot weather"),
-    ): _ELABORATES,
-    ("Mutable Nouns", "время", dedup.RULE_EQUAL, ("time", "time")): _CATEGORY_LABEL,
-    ("Mutable Nouns", "пора", dedup.RULE_EQUAL, ("time", "time")): _CATEGORY_LABEL,
-    (
-        "Mutable Nouns",
-        "конфликт",
-        dedup.RULE_EQUAL,
-        ("conflict", "conflict"),
-    ): _CATEGORY_LABEL,
-    (
-        "Mutable Numerals",
-        "тысяча",
-        dedup.RULE_CONTAINED,
-        (
-            "numeral",
-            "declines and is counted like a feminine noun not a true numeral "
-            "a thousand of x genitive plural of x",
-        ),
-    ): _POS_LABEL,
-    (
-        "Mutable Nouns",
-        "люди",
-        dedup.RULE_EQUAL,
-        ("people", "people"),
-    ): _CATEGORY_LABEL,
-    (
-        "Mutable Nouns",
-        "семья",
-        dedup.RULE_EQUAL,
-        ("family", "family"),
-    ): _CATEGORY_LABEL,
-    ("Mutable Nouns", "тело", dedup.RULE_EQUAL, ("body", "body")): _CATEGORY_LABEL,
-    (
-        "Mutable Nouns",
-        "здоровье",
-        dedup.RULE_EQUAL,
-        ("health", "health"),
-    ): _CATEGORY_LABEL,
-    ("Mutable Nouns", "раз", dedup.RULE_EQUAL, ("time", "time")): _CATEGORY_LABEL,
-    (
-        "Immutable Words",
-        "привет",
-        dedup.RULE_CONTAINED,
-        (
-            "informal",
-            "informal only do not use with strangers or superiors",
-        ),
-    ): _ELABORATES,
-    (
-        "Mutable Verbs",
-        "приходиться",
-        dedup.RULE_CONTAINED,
-        (
-            "impersonal",
-            (
-                "irregular impersonal used only in 3sg neutral "
-                "придется пришлось and the infinitive"
-            ),
-        ),
-    ): _ELABORATES,
-    (
-        "Mutable Pronouns",
-        "его",
-        dedup.RULE_CONTAINED,
-        ("possessive", "possessive 3rd sg m n indeclinable"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "её",
-        dedup.RULE_CONTAINED,
-        ("possessive", "possessive 3rd sg f indeclinable"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "их",
-        dedup.RULE_CONTAINED,
-        ("possessive", "possessive 3rd pl indeclinable"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "самый",
-        dedup.RULE_CONTAINED,
-        (
-            "superlative",
-            (
-                "forms the analytic superlative with an adjective "
-                "самыи большои the biggest"
-            ),
-        ),
-    ): _RUSSIAN_LABEL,
-}
-
-OPEN: dict = {}
-
-_SOURCE_FIELDS = [
-    "Russian",
-    "Translation",
-    "Pronunciation",
-    "Part of Speech",
-    "Audio",
-    "Additional Info",
-]
-_CARD1_QFMT = (
-    '<div id="deck-header"></div>\n<div id="part-of-speech">{{Part of Speech}}</div>\n'
-    '<div id="russian">{{Russian}}</div>'
-)
-_CARD1_AFMT = (
-    '{{FrontSide}}\n<hr id=answer>\n<div id="translation">{{Translation}}</div>\n'
-    '<div id="audio">{{Audio}}</div>\n{{Pronunciation}}'
-)
-_CARD2_QFMT = (
-    '<div id="audio">{{Audio}}</div>\n<div id="translation">{{Translation}}</div>'
-)
-_CARD2_AFMT = (
-    '{{FrontSide}}\n<hr id=answer>\n<div id="part-of-speech">{{Part of Speech}}</div>\n'
-    '<div id="russian">{{Russian}}</div>\n'
-    '<div id="additional-info">{{Additional Info}}</div>\n'
-    '<script>\naddTitle("additional-info", "&#9432;");\n</script>'
-)
-
-
-def _make_source(path):
-    col = Collection(path)
-    try:
-        note_type = col.models.new("Fixture Source ")
-        for name in _SOURCE_FIELDS:
-            note_type["flds"].append(col.models.new_field(name))
-        for name, qfmt, afmt in (
-            ("Card 1", _CARD1_QFMT, _CARD1_AFMT),
-            ("Card 2", _CARD2_QFMT, _CARD2_AFMT),
-        ):
-            template = col.models.new_template(name)
-            template["qfmt"], template["afmt"] = qfmt, afmt
-            note_type["tmpls"].append(template)
-        note_type["css"] = ".card { color: black; }"
-        natural_id = col.models.add_dict(note_type).id
-    finally:
-        col.close()
-    conn = sqlite3.connect(path)
-    conn.create_collation(
-        "unicase", lambda a, b: (a.lower() > b.lower()) - (a.lower() < b.lower())
-    )
-    try:
-        for table, column in (
-            ("notetypes", "id"),
-            ("fields", "ntid"),
-            ("templates", "ntid"),
-        ):
-            conn.execute(
-                f"update {table} set {column} = ? where {column} = ?",
-                (immutable_words.SOURCE_NOTETYPE_ID, natural_id),
-            )
-        conn.commit()
-    finally:
-        conn.close()
-
-
-class Bench:
-    """A build collection holding the Immutable note type and the six Mutable ones."""
-
-    def __init__(self, directory):
-        source_path = os.path.join(directory, "source.anki2")
-        _make_source(source_path)
-        source = Collection(source_path)
-        self.col = Collection(os.path.join(directory, "build.anki2"))
-        try:
-            self.immutable = immutable_words.clone_note_type(
-                source, self.col, immutable_words.NEW_NOTE_TYPE_NAME
-            )
-            self.mutable = mutable_words.build_note_types(source, self.col)
-        finally:
-            source.close()
-        self.deck = self.col.decks.id("Dedup", create=True)
-
-    def close(self):
-        self.col.close()
-
-    def add_immutable(self, row, overrides=None):
-        values = dict(zip(immutable_words_plan.FIELD_NAMES, row.fields()))
-        values.update(overrides or {})
-        note = self.col.new_note(self.immutable)
-        note.guid = row.guid
-        for name, value in values.items():
-            note[name] = value
-        self.col.add_note(note, self.deck)
-
-    def add_all_current(self):
-        for row in current_immutable_rows():
-            self.add_immutable(row)
-        mutable_words.build_deck_tree(self.col, current_mutable_rows(), self.mutable)
-
-    def sides(self):
-        out = []
-        for note_id in self.col.find_notes(""):
-            note = self.col.get_note(note_id)
-            name = note.note_type()["name"]
-            name = name.removeprefix("Russian - ").removesuffix(" (Ellis Version)")
-            headword = strip_stress(re.sub(r"<[^>]*>", "", note.fields[0])).strip()
-            for card in note.cards():
-                output = card.render_output()
-                for side, html in (
-                    ("q", output.question_text),
-                    ("a", output.answer_text),
-                ):
-                    html = _as_the_card_script_shows(html)
-                    out.append((name, headword, f"card{card.ord + 1}/{side}", html))
-        return out
-
-
-def _as_the_card_script_shows(html):
-    """The form hint and form English the card scripts pick, applied to raw HTML."""
-    word = re.search(r'<span id="russian">(.*?)</span>', html, re.S)
-    if word:
-        spelling = strip_stress(word.group(1)).strip()
-
-        def narrow(match):
-            hint = distinction.hint_for(match.group(2), spelling)
-            return match.group(1) + (f"({hint})" if hint else "")
-
-        html = re.sub(
-            r'(<span id="russian-distinction">)\(([^()<]*:[^()<]*)\)', narrow, html
-        )
-    if "<span data-form-en>" in html:
-        html = re.sub(r"<span data-base-en>.*?</span>", "", html, flags=re.S)
-    return html
-
-
-def current_immutable_rows():
-    return immutable_words_plan.parse_word_list(_WORD_LIST.read_text(encoding="utf-8"))
-
-
-def current_mutable_rows():
-    return {
-        "Nouns": mutable_words_plan.parse_nouns(str(_VOCAB_DIR / "nouns.tsv")),
-        "Verbs": mutable_words_plan.parse_verbs(str(_VOCAB_DIR / "verbs.tsv")),
-        "Adjectives": mutable_words_plan.parse_adjectives(
-            str(_VOCAB_DIR / "adjectives.tsv")
-        ),
-        "Adverbs": mutable_words_plan.parse_adverbs(str(_VOCAB_DIR / "adverbs.tsv")),
-        "Pronouns": mutable_words_plan.parse_pronouns(str(_VOCAB_DIR / "pronouns.tsv")),
-        "Numerals": mutable_words_plan.parse_numerals(str(_VOCAB_DIR / "numerals.tsv")),
-    }
-
-
-def _key(name, headword, violation):
-    return (
-        name,
-        headword,
-        violation.rule,
-        tuple(dedup.normalize(text) for text in violation.texts),
-    )
+from anki_tools.audio_naming import strip_qualifier
 
 
 @pytest.fixture(scope="module")
@@ -382,15 +51,16 @@ def all_current_keys(tmp_path_factory):
     keys = {}
     for name, headword, where, html in sides:
         for violation in dedup.violations(html, STRUCTURAL):
-            keys.setdefault(_key(name, headword, violation), []).append(where)
+            keys.setdefault(violation_key(name, headword, violation), []).append(where)
     return len(sides), keys
 
 
 def test_every_note_type_and_template_is_rendered(all_current_keys):
     rendered, _ = all_current_keys
-    expected = 0
-    immutable_count = len(current_immutable_rows())
-    expected += immutable_count * 2 * 2
+    pairs = variant_pairs.load_pairs()
+    assert len(pairs) == 21 and len(variant_pairs.TEMPLATE_NAMES) == 3
+    expected = len(pairs) * 3 * 2
+    expected += len(current_immutable_rows()) * 2 * 2
     templates = mutable_words.TEMPLATE_COUNTS_BY_SHEET
     for sheet, rows in current_mutable_rows().items():
         if sheet == "Pronouns":
@@ -468,12 +138,17 @@ def _rows_by_russian():
     return {row.russian: row for row in current_immutable_rows()}
 
 
+def _violations_of(bench, headword):
+    return [
+        violation
+        for _, noted, _, html in bench.sides()
+        if noted == headword
+        for violation in dedup.violations(html, STRUCTURAL)
+    ]
+
+
 def _violation_rules(bench, headword):
-    rules = set()
-    for _, noted, _, html in bench.sides():
-        if noted == headword:
-            rules.update(v.rule for v in dedup.violations(html, STRUCTURAL))
-    return rules
+    return {violation.rule for violation in _violations_of(bench, headword)}
 
 
 @pytest.mark.parametrize("case", sorted(SEEDED_CASES))
@@ -512,6 +187,159 @@ def test_a_seeded_second_case_name_is_caught_on_a_case_pill_card(tmp_path):
 
 def test_the_distinction_table_is_untouched_by_the_seeded_runs():
     assert distinction.english_distinction("до") != "Genitive"
+
+
+def test_a_seeded_repeat_on_a_pair_note_is_reported(tmp_path):
+    pair = next(p for p in variant_pairs.load_pairs() if p.headword == "в / во")
+    seeded = {"Translation": "seeded marker", "Additional Info": "seeded marker"}
+    bench = Bench(str(tmp_path))
+    try:
+        bench.add_pair(pair, seeded)
+        sides = bench.sides()
+    finally:
+        bench.close()
+    hits = [
+        violation_key(name, headword, violation)
+        for name, headword, _, html in sides
+        for violation in dedup.violations(html, STRUCTURAL)
+    ]
+    assert any(
+        key[0] == "Variant Pairs" and key[1] == "в" and "seeded marker" in key[3]
+        for key in hits
+    )
+
+
+def _ved_overrides(uses=VED_USES):
+    return {
+        "Translation": VED_TRANSLATION,
+        "English Distinction": VED_CUE,
+        "Additional Info": "",
+        "Examples": "",
+        **meaning_values(VED_CORE_IDEA, uses),
+    }
+
+
+def _ved_row():
+    return next(
+        row
+        for row in current_immutable_rows()
+        if (row.pos, row.russian) == ("Particles", "ведь")
+    )
+
+
+def _ved_violations(directory, uses):
+    bench = Bench(str(directory))
+    try:
+        bench.add_immutable(_ved_row(), _ved_overrides(uses))
+        html = [side for *_, side in bench.sides()]
+        found = _violations_of(bench, "ведь")
+    finally:
+        bench.close()
+    assert any("use-row" in side for side in html)
+    return found
+
+
+def _renamed(index, name):
+    uses = list(VED_USES)
+    uses[index] = (name, *uses[index][1:])
+    return tuple(uses)
+
+
+def test_the_ved_sample_passes(tmp_path):
+    assert _ved_violations(tmp_path, VED_USES) == []
+
+
+def test_a_use_name_equal_to_the_cue_is_reported(tmp_path):
+    found = _ved_violations(tmp_path, _renamed(0, VED_CUE))
+    assert dedup.RULE_EQUAL in {violation.rule for violation in found}
+
+
+def test_a_use_name_equal_to_another_use_name_is_reported(tmp_path):
+    found = _ved_violations(tmp_path, _renamed(2, VED_USES[0][0]))
+    assert dedup.RULE_EQUAL in {violation.rule for violation in found}
+
+
+def _rules(html, exemptions=STRUCTURAL):
+    return [violation.rule for violation in dedup.violations(html, exemptions)]
+
+
+def test_use_markup_gets_its_own_kinds_and_is_never_joined():
+    html = use_row("Backing up", "since", "Accusative") + (
+        '<div class="use-ru">russian line</div><div class="use-en">english line</div>'
+        '<div class="watch-label">Watch out</div>'
+    )
+    found = [(segment.kind, segment.text) for segment in dedup.segments(html)]
+    assert (dedup.USE_NAME, "Backing up") in found
+    assert (dedup.USE_ENGLISH, "since") in found
+    assert (dedup.USE_CASE, "Accusative") in found
+    assert (dedup.EXAMPLES, "russian line") in found
+    assert (dedup.EXAMPLES, "english line") in found
+    assert {kind for kind, text in found if text == "Watch out"} <= {dedup.LABEL}
+    assert (
+        _rules(
+            '<div class="watch-label">Watch out</div>'
+            '<div id="translation">watch out</div>'
+        )
+        == []
+    )
+    assert not [text for _, text in found if "Backing up" in text and "since" in text]
+    assert (dedup.USE_NAME, dedup.USE_ENGLISH, dedup.USE_CASE) == (
+        "use-name",
+        "use-english",
+        "use-case",
+    )
+
+
+def test_the_uses_list_counts_on_the_question_side_only():
+    body = (
+        '<div id="translation">yes</div><div id="prompt-hint">(asking)</div>'
+        f'<div id="uses">{use_row("asking", "so")}</div>'
+    )
+    assert dedup.RULE_EQUAL in _rules(body)
+    assert _rules(body + '<div id="back"></div>') == []
+
+
+def test_two_uses_may_govern_the_same_case():
+    html = use_row("Toward", "to", "Accusative") + use_row(
+        "In return", "for", "Accusative"
+    )
+    assert _rules(html) == []
+    strict = dataclasses.replace(STRUCTURAL, equal_skip_kind_pairs=frozenset())
+    assert _rules(html, strict)
+
+
+def test_use_case_hits_of_one_name_count_once_beside_prose():
+    html = (
+        '<div id="additional-info">takes accusative</div>'
+        + use_row("Toward", "to", "Accusative")
+        + use_row("In return", "for", "Accusative")
+    )
+    assert _rules(html).count(dedup.RULE_CASE) == 1
+
+
+@pytest.mark.parametrize("sense_first", [True, False], ids=["before", "after"])
+def test_a_use_may_translate_as_a_sense_in_either_order(sense_first):
+    parts = ['<div id="translation">yes / right</div>', use_row("Checking", "right")]
+    html = "".join(parts if sense_first else parts[::-1])
+    assert dedup.RULE_EQUAL not in _rules(html)
+
+
+def test_a_use_is_compared_with_every_earlier_segment_not_only_the_first():
+    html = (
+        '<div id="translation">yes / right</div>'
+        + use_row("Checking", "right")
+        + use_row("Agreeing", "right")
+    )
+    assert dedup.RULE_EQUAL in _rules(html)
+
+
+def test_strip_use_pills_removes_only_the_pill_spans():
+    row = use_row("Toward", "to", "Accusative")
+    bare = use_row("Toward", "to")
+    assert dedup.strip_use_pills(row + row) == bare + bare
+    assert dedup.strip_use_pills("Takes the accusative") == "Takes the accusative"
+    tinted = '<span class="case-text case-accusative">into</span>'
+    assert dedup.strip_use_pills(tinted) == tinted
 
 
 _PILLS = (
@@ -587,3 +415,110 @@ def test_case_cards_render_two_sides_for_every_filled_cell(tmp_path):
         if "Pronoun" in name and int(re.match(r"card(\d+)/", where).group(1)) >= 3
     ]
     assert len(case_sides) == PRONOUN_CASE_CARDS * 2
+
+
+DRAFT_PAIR = ("Prepositions", "в / во")
+
+
+def _scratch_collection(directory):
+    """The two note types as the live collection holds them, one word each."""
+    pair = next(
+        p for p in variant_pairs.load_pairs() if (p.deck_leaf, p.headword) == DRAFT_PAIR
+    )
+    bench = Bench(str(directory))
+    try:
+        bench.immutable = without_meaning_layout(bench.col, bench.immutable)
+        bench.pair = without_meaning_layout(bench.col, bench.pair)
+        bench.add_immutable(
+            _ved_row(), {"English Distinction": VED_CUE, "Additional Info": ""}
+        )
+        bench.add_pair(pair)
+    finally:
+        bench.close()
+    return bench.path
+
+
+def _draft(directory, ved_names=None, core_idea=VED_CORE_IDEA, extra=()):
+    names = ved_names or [name for name, *_ in VED_USES]
+    meanings = [
+        meaning("Particles", "ведь", **{"Core Idea": core_idea, "Approved": ""}),
+        meaning(*DRAFT_PAIR, **{"Core Idea": "Being within a place or a moment"}),
+    ]
+    examples = ("Он ведь уста'л.", "Ведь я знал.", "Ты ведь тут?")
+    uses = [
+        use(
+            "Particles",
+            "ведь",
+            order,
+            name,
+            example,
+            English=sample[1],
+        )
+        for order, (name, sample, example) in enumerate(
+            zip(names, VED_USES, examples, strict=True), start=1
+        )
+    ]
+    uses.append(use(*DRAFT_PAIR, 1, "Place", "Я в до'ме.", "Prepositional"))
+    for section, russian, example in extra:
+        meanings.append(meaning(section, russian))
+        uses.append(use(section, russian, 1, "Behind", example, "Instrumental"))
+    folder = directory / "draft"
+    folder.mkdir()
+    return write_tables(folder, meanings, uses)
+
+
+def _run_check(tmp_path, capsys, **draft):
+    import check_meaning_draft
+
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    collection = _scratch_collection(scratch)
+    with open(collection, "rb") as handle:
+        before = hashlib.sha256(handle.read()).hexdigest()
+    folder = _draft(tmp_path, **draft)
+    status = check_meaning_draft.main([str(folder), str(collection)])
+    with open(collection, "rb") as handle:
+        assert hashlib.sha256(handle.read()).hexdigest() == before
+    captured = capsys.readouterr()
+    return status, captured.out + captured.err
+
+
+def test_check_draft_passes_a_clean_draft(tmp_path, capsys):
+    status, output = _run_check(tmp_path, capsys)
+    assert status == 0, output
+
+
+def test_check_draft_names_a_repeat(tmp_path, capsys):
+    names = [VED_CUE, VED_USES[1][0], VED_USES[2][0]]
+    status, output = _run_check(tmp_path, capsys, ved_names=names)
+    assert status != 0
+    assert "ведь" in output
+    assert VED_CUE in output.lower()
+
+
+def test_check_draft_names_a_case_name_in_free_text(tmp_path, capsys):
+    status, output = _run_check(
+        tmp_path, capsys, core_idea="Points back with the accusative"
+    )
+    assert status != 0
+    assert "ведь" in output
+    assert "accusative" in output.lower()
+
+
+def test_check_draft_fails_on_a_word_missing_from_the_copy(tmp_path, capsys):
+    status, output = _run_check(
+        tmp_path, capsys, extra=[("Prepositions", "за", "Сад за до'мом.")]
+    )
+    assert status == 1
+    assert "за" in output
+
+
+def test_check_draft_returns_non_zero_on_a_broken_table(tmp_path, capsys):
+    status, output = _run_check(tmp_path, capsys, core_idea="")
+    assert status != 0
+    assert "ведь" in output
+
+
+def test_the_draft_tables_used_above_load_in_draft_mode(tmp_path):
+    loaded = word_meanings.load_meanings(_draft(tmp_path), draft=True)
+    assert set(loaded) == {("Particles", "ведь"), DRAFT_PAIR}

@@ -9,6 +9,15 @@ from pathlib import Path
 import pytest
 from anki.collection import Collection
 from anki.utils import to_json_bytes
+from card_bench import (
+    VED_CORE_IDEA,
+    VED_CUE,
+    VED_USES,
+    Bench,
+    current_immutable_rows,
+    meaning_values,
+    without_meaning_layout,
+)
 
 from anki_tools import (
     card_audio,
@@ -16,6 +25,8 @@ from anki_tools import (
     examples_field,
     mutable_words_plan,
     prompt_hint,
+    variant_pairs,
+    word_meanings,
     word_qualifier,
     word_stack,
 )
@@ -714,6 +725,231 @@ def test_answer_case_rows_are_centred_on_the_headword(
     assert m["rowSpans"] or ord_ < 2
     for item in m["rowSpans"]:
         assert abs(_centre(item) - reference) <= PILL_TOLERANCE, m
+
+
+MEANING_PAGE_JS = """
+() => {
+  const width = window.innerWidth;
+  const shown = (e) => e.getBoundingClientRect().height > 0;
+  const textSpan = (el) => {
+    const root = el.parentElement.classList.contains('cue-row') ? el.parentElement : el;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const rects = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim() || n.parentElement.closest('script')) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      rects.push(...Array.from(range.getClientRects()).filter(r => r.width > 0));
+    }
+    return rects.length ? {
+      left: Math.min(...rects.map(r => r.left)),
+      right: Math.max(...rects.map(r => r.right)),
+    } : null;
+  };
+  const marks = Array.from(document.querySelectorAll(
+    '#russian, #core-idea, #translation, .case-pills, #uses, .pair-lines, ' +
+    '#use-examples, #watch-out, #additional-info, #examples'
+  )).filter(e => shown(e) && e.innerText.trim()).map(e => {
+    const r = e.getBoundingClientRect();
+    return {name: e.id || e.classList[0], top: r.top, bottom: r.bottom};
+  });
+  const centred = Array.from(document.querySelectorAll(
+    '#russian, #core-idea, #translation, .use-row, .use-ru, .use-en'
+  )).filter(shown).map(e => [e.id || e.classList[0], textSpan(e)])
+    .filter(([name, span]) => span);
+  const buttons = Array.from(document.querySelectorAll('#back button')).filter(shown);
+  const hint = Array.from(document.querySelectorAll('#prompt-hint')).filter(shown);
+  return {
+    marks,
+    centred,
+    buttonTop: buttons.length ? buttons[0].getBoundingClientRect().top : null,
+    hint: hint.map(e => e.textContent).join(' '),
+    overflow: document.documentElement.scrollWidth - width,
+    offenders: Array.from(document.body.querySelectorAll('*'))
+      .filter(e => !['SCRIPT', 'STYLE'].includes(e.tagName))
+      .map(e => [e, e.getBoundingClientRect()])
+      .filter(([e, r]) => r.width > 0 && (r.right > width + 0.5 || r.left < -0.5))
+      .map(([e, r]) => `${e.tagName}#${e.id}.${e.className}:${Math.round(r.right)}`),
+  };
+}
+"""
+
+SNAPSHOT_JS = """
+() => ({
+  elements: Array.from(document.body.querySelectorAll('*'))
+    .filter(e => !['SCRIPT', 'STYLE', 'BR'].includes(e.tagName))
+    .map(e => [e, e.getBoundingClientRect()])
+    .filter(([e, r]) => r.width > 0 && r.height > 0)
+    .map(([e, r]) => [e.tagName, e.id, e.getAttribute('class') || '',
+      Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]),
+  text: document.body.innerText.replace(/\\s+/g, ' ').trim(),
+})
+"""
+
+ONE_USE = (("Behind a thing", "behind", "Accusative", "Сад за до́мом.", "A garden."),)
+NOTE = {"Additional Info": "A short note", "Examples": ""}
+BLANK_MEANING = dict.fromkeys(word_meanings.FIELD_NAMES, "")
+LINE_BOX_OVERLAP = 2.0
+
+
+def _document(page, html, css):
+    page.set_viewport_size({"width": MOBILE, "height": 900})
+    page.set_content(
+        "<!doctype html><html><head>"
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<style>{css}</style></head><body class="card">{html}</body></html>'
+    )
+    page.wait_for_timeout(100)
+
+
+def _sides(note):
+    return {
+        card.ord: (card.render_output().question_text, card.render_output().answer_text)
+        for card in note.cards()
+    }
+
+
+@pytest.fixture(scope="module")
+def meaning_sides(tmp_path_factory):
+    rows = {(r.pos, r.russian): r for r in current_immutable_rows()}
+    pair = next(p for p in variant_pairs.load_pairs() if p.headword == "в / во")
+    bench = Bench(str(tmp_path_factory.mktemp("meaning-layout")))
+    try:
+        several = bench.add_immutable(
+            rows[("Particles", "ведь")],
+            {
+                **NOTE,
+                **meaning_values(VED_CORE_IDEA, VED_USES, "Not a question."),
+                "English Distinction": VED_CUE,
+            },
+        )
+        one = bench.add_immutable(
+            rows[("Prepositions", "за")],
+            {
+                **NOTE,
+                **meaning_values("Beyond something", ONE_USE, "Not before."),
+                "Case": "Accusative",
+            },
+        )
+        bare = bench.add_immutable(
+            rows[("Particles", "даже")], {**NOTE, **BLANK_MEANING}
+        )
+        paired = bench.add_pair(
+            pair,
+            {
+                **NOTE,
+                **meaning_values("Inside a place or a moment", VED_USES, "Spelling."),
+            },
+        )
+        css = {
+            "several": bench.immutable["css"],
+            "one": bench.immutable["css"],
+            "bare": bench.immutable["css"],
+            "pair": bench.pair["css"],
+        }
+        notes = {"several": several, "one": one, "bare": bare, "pair": paired}
+        yield {word: (_sides(note), css[word]) for word, note in notes.items()}
+    finally:
+        bench.close()
+
+
+_TAIL = ["use-examples", "watch-out", "additional-info"]
+_PILLS_ROW = ["case-pills"]
+IMMUTABLE_ORDER = {
+    ("several", "english-front"): ["core-idea", "translation", "uses"],
+    ("several", "english-back"): ["core-idea", "translation", "russian", *_TAIL],
+    ("several", "russian-back"): ["russian", "core-idea", "translation", *_TAIL],
+    ("one", "english-front"): ["core-idea", "translation", *_PILLS_ROW],
+    ("one", "english-back"): [
+        "core-idea",
+        "translation",
+        *_PILLS_ROW,
+        "russian",
+        *_TAIL,
+    ],
+    ("one", "russian-back"): [
+        "russian",
+        "core-idea",
+        "translation",
+        *_PILLS_ROW,
+        *_TAIL,
+    ],
+    ("bare", "english-front"): ["translation"],
+    ("bare", "english-back"): ["translation", "russian", "additional-info"],
+    ("bare", "russian-back"): ["russian", "translation", "additional-info"],
+}
+_PAIR_BACK = ["core-idea", "translation", "pair-lines", *_TAIL]
+PAIR_ORDER = {
+    ("pair", "english-front"): ["core-idea", "translation", "uses"],
+    ("pair", "english-back"): _PAIR_BACK,
+    ("pair", "russian-back"): _PAIR_BACK,
+    ("pair", "variant-back"): _PAIR_BACK,
+}
+ORDER = {**IMMUTABLE_ORDER, **PAIR_ORDER}
+
+
+def _side(meaning_sides, word, label):
+    sides, css = meaning_sides[word]
+    name, face = label.split("-")
+    if word == "pair":
+        ord_ = [n.lower() for n in variant_pairs.TEMPLATE_NAMES].index(name)
+    else:
+        english = next(o for o, (q, _a) in sides.items() if 'id="translation"' in q)
+        ord_ = english if name == "english" else 1 - english
+    return sides[ord_][face == "back"], css
+
+
+@pytest.mark.parametrize(
+    "word,label", ORDER, ids=[f"{word}-{label}" for word, label in ORDER]
+)
+def test_meaning_sides_show_the_order_and_fit_a_phone(
+    fresh_page, meaning_sides, word, label
+):
+    html, css = _side(meaning_sides, word, label)
+    _document(fresh_page, html, css)
+    m = fresh_page.evaluate(MEANING_PAGE_JS)
+
+    marks = m["marks"]
+    if word == "pair":
+        marks = [mark for mark in marks if mark["name"] != "russian"]
+    names = [mark["name"] for mark in marks]
+    expected = ORDER[(word, label)]
+    if word == "bare":
+        names = [name for name in names if name != "case-pills"]
+    assert names == expected, m
+    for above, below in zip(marks, marks[1:]):
+        assert below["top"] >= above["bottom"] - LINE_BOX_OVERLAP, (above, below)
+    assert m["overflow"] <= 0 and m["offenders"] == [], m
+    for name, span in m["centred"]:
+        assert abs(_centre(span) - MOBILE / 2) <= PILL_TOLERANCE, (name, span)
+    if word == "several" and label.startswith("english"):
+        assert VED_CUE in m["hint"]
+    if word != "pair" and label == "english-back":
+        russian = next(mark for mark in marks if mark["name"] == "russian")
+        assert m["buttonTop"] is not None, "no play button"
+        assert m["buttonTop"] < russian["bottom"]
+
+
+def test_an_indeclinable_noun_looks_the_same_without_the_layout(fresh_page, tmp_path):
+    row = next(r for r in current_immutable_rows() if r.pos == "Indeclinable Nouns")
+    bench = Bench(str(tmp_path))
+    try:
+        note = bench.add_immutable(row, {**NOTE, **BLANK_MEANING})
+        snapshots = []
+        for plain in (False, True):
+            if plain:
+                bench.immutable = without_meaning_layout(bench.col, bench.immutable)
+                note = bench.col.get_note(note.id)
+            seen = []
+            for pair in _sides(note).values():
+                for html in pair:
+                    _document(fresh_page, html, bench.immutable["css"])
+                    seen.append(fresh_page.evaluate(SNAPSHOT_JS))
+            snapshots.append(seen)
+    finally:
+        bench.close()
+    assert len(snapshots[0]) == 4 and snapshots[0][0]["elements"]
+    assert snapshots[0] == snapshots[1]
 
 
 HEADWORDS = [row.russian for row in mutable_words_plan.parse_pronouns(str(PRONOUN_TSV))]

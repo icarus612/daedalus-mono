@@ -1,8 +1,15 @@
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-from anki_tools import immutable_words_plan, variant_pairs, word_meanings
+from anki_tools import (
+    immutable_words_plan,
+    meaning_block,
+    variant_pairs,
+    word_meanings,
+)
 from anki_tools.audio_naming import strip_stress
 from anki_tools.stressed_field import shown
 
@@ -106,6 +113,40 @@ def test_templates_reference_only_real_fields():
     for front, back in variant_pairs.TEMPLATES.values():
         for ref in re.findall(r"\{\{[#/^]?(?:text:|hint:)?([^}]+)\}\}", front + back):
             assert ref in names, ref
+
+
+def test_templates_carry_the_meaning_blocks():
+    for name, (front, back) in variant_pairs.TEMPLATES.items():
+        if name == "English":
+            assert meaning_block.add_english_front(front) == front
+            assert meaning_block.add_english_back(back) == back
+            assert 'id="core-idea"' in front and 'id="uses"' in front
+            assert "{{^Uses}}" in front
+        else:
+            assert meaning_block.add_russian_back(back) == back
+            assert 'id="core-idea"' in back and "{{^Uses}}" in back
+            assert "<!--meaning-->" not in front
+        assert 'id="use-examples"' in back and 'id="watch-out"' in back
+
+
+def test_pair_css_ends_with_the_meaning_css():
+    assert variant_pairs.PAIR_CSS.endswith(meaning_block.MEANING_CSS)
+    assert variant_pairs.PAIR_CSS.count(meaning_block.MEANING_CSS) == 1
+
+
+def test_pair_module_stays_pure():
+    code = (
+        "import sys\n"
+        "from anki_tools import variant_pairs\n"
+        "assert 'anki' not in sys.modules\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=SOURCE.parents[2],
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr
 
 
 def test_play_button_comes_before_the_word():

@@ -8,6 +8,8 @@ split into labelled segments and three rules run over them:
   single segment, or (cues only) in the union of the side's other segments.
 - case-name: a case name appears more than once across the pills and the text.
 
+On an answer side (`id="back"`) the uses list is hidden, so it is not read.
+
 The helper carries no exemptions of its own; callers pass an `Exemptions`.
 Pure text -- no Anki imports.
 """
@@ -37,12 +39,18 @@ PILL = "pill"
 EXAMPLES = "examples"
 LABEL = "label"
 OTHER = "other"
+USE_NAME = "use-name"
+USE_ENGLISH = "use-english"
+USE_CASE = "use-case"
 
 RULE_EQUAL = "equal"
 RULE_CONTAINED = "contained"
 RULE_UNION = "union"
 RULE_CASE = "case-name"
 
+_USE_KINDS = (USE_NAME, USE_ENGLISH, USE_CASE)
+_USE_PILL = re.compile(r'<span class="case-pill case-[^"]*">.*?</span>', re.S)
+_ANSWER_SIDE = re.compile(r"""<[^>]*\sid=["']back["']""")
 _CUE_IDS = ("prompt-hint", "russian-distinction")
 _HEADWORD_IDS = ("russian", "perfective-word", "imperfective-word")
 _IGNORED_IDS = ("path", "deck")
@@ -103,9 +111,10 @@ def content_words(text: str, stopwords: frozenset[str] = frozenset()) -> set[str
 
 
 class _Collector(HTMLParser):
-    def __init__(self) -> None:
+    def __init__(self, answer_side: bool) -> None:
         super().__init__(convert_charrefs=True)
-        self.stack: list[tuple[str, str, bool]] = []
+        self.answer_side = answer_side
+        self.stack: list[tuple[str, str, bool, bool]] = []
         self.pieces: list[tuple[str, str]] = []
         self.segments: list[Segment] = []
         self.label = ""
@@ -115,7 +124,10 @@ class _Collector(HTMLParser):
         return self.stack[-1][1] if self.stack else OTHER
 
     def _ignored(self) -> bool:
-        return any(ignored for _, _, ignored in self.stack)
+        return any(ignored for _, _, ignored, _ in self.stack)
+
+    def _in_use_row(self) -> bool:
+        return any(use_row for _, _, _, use_row in self.stack)
 
     def _flush(self) -> None:
         merged: list[tuple[str, str]] = []
@@ -162,10 +174,19 @@ class _Collector(HTMLParser):
             or "hidden" in classes
             or "hidden" in attrs
             or element_id in _IGNORED_IDS
+            or (element_id == "uses" and self.answer_side)
         ):
             return OTHER, True
         if "case-pills" in classes:
             return PILL, True
+        if "use-name" in classes:
+            return USE_NAME, False
+        if "use-english" in classes:
+            return USE_ENGLISH, False
+        if "case-pill" in classes and self._in_use_row():
+            return USE_CASE, False
+        if "use-ru" in classes or "use-en" in classes:
+            return EXAMPLES, False
         if element_id == "translation":
             return SENSE, False
         if element_id in _CUE_IDS:
@@ -176,7 +197,7 @@ class _Collector(HTMLParser):
             return INFO, False
         if element_id == "examples":
             return EXAMPLES, False
-        if "detail-label" in classes or "aspect" in classes:
+        if {"detail-label", "aspect", "watch-label"} & set(classes):
             return LABEL, False
         if "detail-value" in classes:
             return DETAIL, False
@@ -194,7 +215,10 @@ class _Collector(HTMLParser):
                 name = name.strip()
                 if name:
                     self.segments.append(Segment(PILL, name))
-        self.stack.append((tag, kind, ignored))
+        if kind in _USE_KINDS:
+            self._flush()
+        use_row = "use-row" in attrs.get("class", "").split()
+        self.stack.append((tag, kind, ignored, use_row))
 
     def handle_startendtag(self, tag: str, attrs_list: list) -> None:
         if tag in _BREAK_TAGS:
@@ -205,6 +229,8 @@ class _Collector(HTMLParser):
             self._flush()
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index][0] == tag:
+                if self.stack[index][1] in _USE_KINDS:
+                    self._flush()
                 del self.stack[index:]
                 break
 
@@ -217,11 +243,16 @@ class _Collector(HTMLParser):
 
 
 def segments(side_html: str) -> list[Segment]:
-    collector = _Collector()
+    collector = _Collector(bool(_ANSWER_SIDE.search(side_html)))
     collector.feed(side_html)
     collector.close()
     collector._flush()
     return collector.segments
+
+
+def strip_use_pills(value: str) -> str:
+    """`value` without the case pills of its use rows."""
+    return _USE_PILL.sub("", value)
 
 
 def _case_count(text: str, name: str) -> int:
@@ -229,7 +260,7 @@ def _case_count(text: str, name: str) -> int:
 
 
 def _equal_violations(found: list[Segment], exempt: Exemptions) -> list[Violation]:
-    seen: dict[str, Segment] = {}
+    seen: dict[str, list[Segment]] = {}
     out: list[Violation] = []
     for segment in found:
         if segment.derived or segment.kind in exempt.equal_skip_kinds:
@@ -239,11 +270,13 @@ def _equal_violations(found: list[Segment], exempt: Exemptions) -> list[Violatio
         norm = segment.norm
         if not norm:
             continue
-        first = seen.get(norm)
-        if first is None:
-            seen[norm] = segment
-        elif (first.kind, segment.kind) not in exempt.equal_skip_kind_pairs:
-            out.append(Violation(RULE_EQUAL, (first.text, segment.text)))
+        earlier = seen.setdefault(norm, [])
+        for other in earlier if segment.kind in _USE_KINDS else earlier[:1]:
+            pair = (other.kind, segment.kind)
+            if not {pair, pair[::-1]} & exempt.equal_skip_kind_pairs:
+                out.append(Violation(RULE_EQUAL, (other.text, segment.text)))
+                break
+        earlier.append(segment)
     return out
 
 
@@ -278,15 +311,20 @@ def _contained_violations(found: list[Segment], exempt: Exemptions) -> list[Viol
 
 def _case_violations(found: list[Segment], exempt: Exemptions) -> list[Violation]:
     out: list[Violation] = []
+    once = (USE_CASE, USE_CASE) in exempt.equal_skip_kind_pairs
     for name in CASE_NAMES:
         if name.lower() in exempt.case_words_allowed:
             continue
-        hits = [
-            segment.text
-            for segment in found
-            if not segment.derived and segment.kind not in (HEADWORD, EXAMPLES)
-            for _ in range(_case_count(segment.text, name))
-        ]
+        hits: list[str] = []
+        use_case_counted = False
+        for segment in found:
+            if segment.derived or segment.kind in (HEADWORD, EXAMPLES):
+                continue
+            count = _case_count(segment.text, name)
+            if once and segment.kind == USE_CASE and count:
+                count = 0 if use_case_counted else 1
+                use_case_counted = True
+            hits += [segment.text] * count
         if len(hits) > 1:
             out.append(Violation(RULE_CASE, (name, *hits)))
     return out

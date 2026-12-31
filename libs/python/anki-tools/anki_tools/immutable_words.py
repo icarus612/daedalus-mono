@@ -28,6 +28,7 @@ from anki_tools import (
     case_pill,
     distinction,
     examples_field,
+    meaning_block,
     prompt_hint,
     stressed_field,
     word_meanings,
@@ -64,6 +65,31 @@ NEW_NOTE_TYPE_NAME = "Russian - Immutable Words (Ellis Version)"
 NEW_NOTE_TYPE_ID = _notetype_id_for_name(NEW_NOTE_TYPE_NAME)
 
 
+def add_meaning_layout(col: Collection, note_type: NotetypeDict) -> None:
+    """Add the meaning fields, card blocks and CSS to `note_type` in place.
+
+    Saves nothing, and applying it again changes nothing.
+    """
+    present = {field["name"] for field in note_type["flds"]}
+    for name in word_meanings.FIELD_NAMES:
+        if name not in present:
+            field = col.models.new_field(name)
+            field["id"] = None
+            note_type["flds"].append(field)
+    for ord_, field in enumerate(note_type["flds"]):
+        field["ord"] = ord_
+
+    english_front = f'id="{prompt_hint.TRANSLATION_ANCHOR}"'
+    for template in note_type["tmpls"]:
+        if english_front in template["qfmt"]:
+            template["qfmt"] = meaning_block.add_english_front(template["qfmt"])
+            template["afmt"] = meaning_block.add_english_back(template["afmt"])
+        else:
+            template["afmt"] = meaning_block.add_russian_back(template["afmt"])
+
+    note_type["css"] = meaning_block.add_meaning_css(note_type["css"])
+
+
 def clone_note_type(
     source_col: Collection, build_col: Collection, new_name: str
 ) -> NotetypeDict:
@@ -75,10 +101,10 @@ def clone_note_type(
     (in that order) to every template's `qfmt` and `afmt` -- 4 sides total
     across the note type's 2 templates, and shows `Russian Stressed` (falling
     back to `Russian`) wherever the headword is displayed. Inserts `Russian
-    Stressed` right after `Russian`. Appends `Examples`, `Case`, the
-    distinction fields and the meaning fields, invented here (not copied from
-    the source) via `build_col.models.new_field`, matching
-    `immutable_words_plan.FIELD_NAMES`.
+    Stressed` right after `Russian`. Appends `Examples`, `Case` and the
+    distinction fields, invented here (not copied from the source) via
+    `build_col.models.new_field`, then `add_meaning_layout` adds the meaning
+    fields and blocks, matching `immutable_words_plan.FIELD_NAMES`.
 
     Registers the transformed dict into `build_col` and returns the
     registered version, looked up fresh by id. The returned note type's
@@ -146,13 +172,11 @@ def clone_note_type(
         examples_field.EXAMPLES_FIELD,
         case_field.CASE_FIELD,
         *distinction.FIELDS,
-        *word_meanings.FIELD_NAMES,
     ):
         appended_field = build_col.models.new_field(appended_name)
         appended_field["id"] = None
         cloned["flds"].append(appended_field)
-    for ord_, field in enumerate(cloned["flds"]):
-        field["ord"] = ord_
+    add_meaning_layout(build_col, cloned)
 
     cloned["id"] = NEW_NOTE_TYPE_ID
     # Bump the modification time to "now" on every build. Anki's own
