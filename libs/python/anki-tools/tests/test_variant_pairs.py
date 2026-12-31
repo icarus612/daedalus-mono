@@ -1,6 +1,8 @@
 from pathlib import Path
 
-from anki_tools import immutable_words_plan, variant_pairs
+import pytest
+
+from anki_tools import immutable_words_plan, variant_pairs, word_meanings
 from anki_tools.audio_naming import strip_stress
 from anki_tools.stressed_field import shown
 
@@ -151,3 +153,64 @@ def test_case_pills_sit_where_the_immutable_cards_put_them():
         on_front = name == "English"
         assert ("case-pills" in front) == on_front, name
         assert ("case-pills" in back) == (not on_front), name
+
+
+MEANING = word_meanings.Meaning("core", "<div>uses</div>", "<div>ex</div>", "watch")
+BLANK = ["", "", "", ""]
+
+
+def _pair(leaf, headword):
+    by_key = {(p.deck_leaf, p.headword): p for p in variant_pairs.load_pairs()}
+    return by_key[(leaf, headword)]
+
+
+def test_meaning_fields_are_the_last_four():
+    assert variant_pairs.FIELD_NAMES[-4:] == (
+        "Core Idea",
+        "Uses",
+        "Use Examples",
+        "Watch Out",
+    )
+    assert variant_pairs.FIELD_NAMES[-4:] == word_meanings.FIELD_NAMES
+    assert not set(variant_pairs.FIELD_NAMES[:-4]) & set(word_meanings.FIELD_NAMES)
+    for pair in variant_pairs.load_pairs():
+        assert len(pair.fields()) == len(variant_pairs.FIELD_NAMES)
+
+
+def test_a_pair_carries_the_meaning_of_its_deck_and_headword():
+    pair = _pair("Particles", "пусть / пускай")
+    meanings = {("Particles", "пусть / пускай"): MEANING}
+
+    fields = pair.fields(meanings=meanings)
+
+    assert fields[-4:] == MEANING.fields()
+    assert fields[:-4] == pair.fields(meanings={})[:-4]
+    other = _pair("Conjunctions", "пусть / пускай")
+    assert other.fields(meanings=meanings)[-4:] == BLANK
+
+
+@pytest.mark.parametrize(
+    "key", [("Prepositions", "в"), ("Particles", "в / во"), ("Prepositions", "во")]
+)
+def test_a_pair_ignores_a_meaning_under_another_key(key):
+    fields = _pair("Prepositions", "в / во").fields(meanings={key: MEANING})
+
+    assert fields[-4:] == BLANK
+
+
+def test_pair_default_meanings_are_looked_up_when_none_is_passed(monkeypatch):
+    pair = _pair("Prepositions", "в / во")
+    guid = pair.guid
+    table = {("Prepositions", "в / во"): MEANING}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+
+    assert pair.fields()[-4:] == MEANING.fields()
+    assert pair.fields(meanings={})[-4:] == BLANK
+    assert pair.guid == guid
+
+
+def test_every_pair_carries_its_shipped_meaning_or_four_blanks():
+    shipped = word_meanings.default_meanings()
+    for pair in variant_pairs.load_pairs():
+        expected = shipped.get((pair.deck_leaf, pair.headword))
+        assert pair.fields()[-4:] == (expected.fields() if expected else BLANK)

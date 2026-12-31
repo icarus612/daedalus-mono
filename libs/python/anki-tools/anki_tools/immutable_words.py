@@ -30,6 +30,7 @@ from anki_tools import (
     examples_field,
     prompt_hint,
     stressed_field,
+    word_meanings,
     word_qualifier,
     word_stack,
 )
@@ -74,9 +75,9 @@ def clone_note_type(
     (in that order) to every template's `qfmt` and `afmt` -- 4 sides total
     across the note type's 2 templates, and shows `Russian Stressed` (falling
     back to `Russian`) wherever the headword is displayed. Inserts `Russian
-    Stressed` right after `Russian`. Appends `Examples` and `Case`,
-    invented here (not copied from the source) via
-    `build_col.models.new_field`, matching
+    Stressed` right after `Russian`. Appends `Examples`, `Case`, the
+    distinction fields and the meaning fields, invented here (not copied from
+    the source) via `build_col.models.new_field`, matching
     `immutable_words_plan.FIELD_NAMES`.
 
     Registers the transformed dict into `build_col` and returns the
@@ -145,6 +146,7 @@ def clone_note_type(
         examples_field.EXAMPLES_FIELD,
         case_field.CASE_FIELD,
         *distinction.FIELDS,
+        *word_meanings.FIELD_NAMES,
     ):
         appended_field = build_col.models.new_field(appended_name)
         appended_field["id"] = None

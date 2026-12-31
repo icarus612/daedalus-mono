@@ -1,0 +1,622 @@
+import dataclasses
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from anki_tools import word_meanings
+from anki_tools.word_meanings import Meaning, MeaningError
+
+MEANINGS = "word-meanings.tsv"
+USES = "word-uses.tsv"
+MEANING_COLUMNS = (
+    "Section",
+    "Russian",
+    "Core Idea",
+    "Watch Out",
+    "Approved",
+    "Sources",
+)
+USE_COLUMNS = (
+    "Section",
+    "Russian",
+    "Order",
+    "Use",
+    "English",
+    "Case",
+    "Example",
+    "Example English",
+    "Example Source",
+)
+OUT_OF_SCOPE_WORDS = (
+    "ввиду вдобавок вовсю вплотную вследствие налицо напоследок насквозь наутро "
+    "недаром подолгу понемногу посредством сбоку следовательно сплошь"
+).split()
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+
+
+def st(text):
+    return text.replace("'", "\u0301")
+
+
+def meaning(section, russian, **cells):
+    row = {
+        "Section": section,
+        "Russian": russian,
+        "Core Idea": "A core idea",
+        "Watch Out": "",
+        "Approved": "yes",
+        "Sources": "https://example.org/a | https://example.org/b",
+    }
+    row.update(cells)
+    return row
+
+
+def use(section, russian, order, name, example, case="", **cells):
+    row = {
+        "Section": section,
+        "Russian": russian,
+        "Order": str(order),
+        "Use": name,
+        "English": "for",
+        "Case": case,
+        "Example": st(example),
+        "Example English": "An example.",
+        "Example Source": "https://example.org/x",
+    }
+    row.update(cells)
+    return row
+
+
+def write_table(path, columns, rows):
+    lines = ["\t".join(columns)]
+    lines += ["\t".join(row[column] for column in columns) for row in rows]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_tables(folder, meanings, uses):
+    write_table(folder / MEANINGS, MEANING_COLUMNS, meanings)
+    write_table(folder / USES, USE_COLUMNS, uses)
+    return folder
+
+
+def good_tables():
+    meanings = [
+        meaning("Prepositions", "за", **{"Core Idea": "Beyond something"}),
+        meaning("Particles", "ведь", **{"Watch Out": "Not a question"}),
+    ]
+    uses = [
+        use(
+            "Prepositions",
+            "за",
+            1,
+            "In return for",
+            "Спаси'бо за по'мощь.",
+            "Accusative",
+            **{"Example English": "Thanks for the help."},
+        ),
+        use(
+            "Prepositions",
+            "за",
+            2,
+            "Behind",
+            "Сад за до'мом.",
+            "Instrumental",
+            English="behind",
+            **{"Example English": "The garden is behind the house."},
+        ),
+        use("Particles", "ведь", 1, "Reminder", "Он ведь уста'л."),
+        use("Particles", "ведь", 2, "Reminder", "Ведь я знал."),
+    ]
+    return meanings, uses
+
+
+def assert_fails(folder, meanings, uses, file, line, russian, draft=False):
+    write_tables(folder, meanings, uses)
+    with pytest.raises(MeaningError) as caught:
+        word_meanings.load_meanings(folder, draft=draft)
+    message = str(caught.value)
+    assert file in message
+    assert re.search(rf"\bline {line}\b", message), message
+    assert russian in message
+
+
+def assert_unknown_key(folder, section, russian):
+    meanings, uses = good_tables()
+    meanings.append(meaning(section, russian))
+    stressed = re.sub("([аеёиоуыэюя])", "\\1\u0301", russian, count=1, flags=re.I)
+    example = f"{stressed[0].upper()}{stressed[1:]}."
+    uses.append(use(section, russian, 1, "Use", example))
+    write_tables(folder, meanings, uses)
+    with pytest.raises(MeaningError) as caught:
+        word_meanings.load_meanings(folder)
+    message = str(caught.value)
+    assert russian in message
+    assert any(
+        file in message and re.search(rf"\bline {line}\b", message)
+        for file, line in ((MEANINGS, 4), (USES, 6))
+    ), message
+
+
+def load_one(folder, section, russian, uses, **cells):
+    write_tables(folder, [meaning(section, russian, **cells)], uses)
+    return word_meanings.load_meanings(folder)[(section, russian)]
+
+
+def test_public_constants():
+    assert word_meanings.FIELD_NAMES == (
+        "Core Idea",
+        "Uses",
+        "Use Examples",
+        "Watch Out",
+    )
+    assert word_meanings.MEANINGS_FILE == MEANINGS
+    assert word_meanings.USES_FILE == USES
+    package = Path(word_meanings.__file__).resolve().parent
+    assert word_meanings.DATA_DIR.resolve() == package / "data" / "russian-vocabulary"
+    assert word_meanings.OUT_OF_SCOPE.resolve() == (
+        PACKAGE_ROOT / "tests" / "data" / "meaning-out-of-scope.txt"
+    )
+    assert issubclass(MeaningError, ValueError)
+
+
+def test_meaning_defaults_fields_and_frozen():
+    assert Meaning().fields() == ["", "", "", ""]
+    value = Meaning("core", "uses", "examples", "watch")
+    assert value.fields() == ["core", "uses", "examples", "watch"]
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        value.core_idea = "other"
+
+
+def test_out_of_scope_list():
+    text = word_meanings.OUT_OF_SCOPE.read_text(encoding="utf-8")
+    assert text.strip().split("\n") == OUT_OF_SCOPE_WORDS
+
+
+@pytest.mark.parametrize(
+    "name, columns", [(MEANINGS, MEANING_COLUMNS), (USES, USE_COLUMNS)]
+)
+def test_shipped_table_header(name, columns):
+    text = (word_meanings.DATA_DIR / name).read_text(encoding="utf-8")
+    assert tuple(text.splitlines()[0].split("\t")) == columns
+
+
+def test_shipped_tables_load():
+    assert isinstance(word_meanings.load_meanings(), dict)
+
+
+def test_tables_reach_only_their_own_notes(tmp_path, monkeypatch):
+    from anki_tools import source_drift
+
+    text = (PACKAGE_ROOT / "tests" / "data" / "source-word-list.md").read_text(
+        encoding="utf-8"
+    )
+    vocabulary = str(word_meanings.DATA_DIR)
+    monkeypatch.setattr(word_meanings, "default_meanings", dict)
+    before = source_drift.expected_notes(text, vocabulary)
+
+    meanings, uses = good_tables()
+    meanings.append(meaning("Prepositions", "в / во"))
+    uses.append(
+        use("Prepositions", "в / во", 1, "Place", "Я в до'ме.", "Prepositional")
+    )
+    write_tables(tmp_path, meanings, uses)
+    table = word_meanings.load_meanings(tmp_path)
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+    after = source_drift.expected_notes(text, vocabulary)
+
+    filled = {}
+    for old, new in zip(before, after, strict=True):
+        assert (old.guid, old.note_type) == (new.guid, new.note_type)
+        changed = {k: v for k, v in new.fields.items() if old.fields[k] != v}
+        assert set(changed) <= set(word_meanings.FIELD_NAMES)
+        if changed:
+            assert list(new.fields)[-4:] == list(word_meanings.FIELD_NAMES)
+            filled[new.headword] = [new.fields[k] for k in word_meanings.FIELD_NAMES]
+    assert filled == {key[1]: value.fields() for key, value in table.items()}
+
+
+def test_default_meanings_is_cached():
+    first = word_meanings.default_meanings()
+    assert first is word_meanings.default_meanings()
+    assert first == word_meanings.load_meanings()
+
+
+def test_meaning_for_with_a_mapping():
+    value = Meaning(core_idea="x")
+    table = {("Particles", "ведь"): value}
+    assert word_meanings.meaning_for("Particles", "ведь", table) == value
+    assert word_meanings.meaning_for("Conjunctions", "ведь", table) == Meaning()
+    assert word_meanings.meaning_for("Particles", "нет такого", table) == Meaning()
+
+
+def test_meaning_for_without_a_mapping_uses_the_default(monkeypatch):
+    value = Meaning(core_idea="from default")
+    monkeypatch.setattr(
+        word_meanings, "default_meanings", lambda: {("Particles", "ведь"): value}
+    )
+    assert word_meanings.meaning_for("Particles", "ведь") == value
+    assert word_meanings.meaning_for("Particles", "даже") == Meaning()
+
+
+def test_header_only_tables_load_without_the_key_universe(tmp_path):
+    write_tables(tmp_path, [], [])
+    code = (
+        "import sys\n"
+        "from anki_tools import word_meanings\n"
+        "assert word_meanings.load_meanings(sys.argv[1]) == {}\n"
+        "for name in ('anki', 'anki_tools.immutable_words_plan',"
+        " 'anki_tools.variant_pairs'):\n"
+        "    assert name not in sys.modules, name\n"
+    )
+    done = subprocess.run(
+        [sys.executable, "-c", code, str(tmp_path)],
+        cwd=PACKAGE_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr
+
+
+def test_good_tables(tmp_path):
+    write_tables(tmp_path, *good_tables())
+    loaded = word_meanings.load_meanings(str(tmp_path))
+    assert set(loaded) == {("Prepositions", "за"), ("Particles", "ведь")}
+
+    first = (
+        '<div class="use-row"><span class="use-name">In return for</span>'
+        '<span class="use-english">for</span>'
+        '<span class="case-pill case-accusative">Accusative</span></div>'
+    )
+    second = (
+        '<div class="use-row"><span class="use-name">Behind</span>'
+        '<span class="use-english">behind</span>'
+        '<span class="case-pill case-instrumental">Instrumental</span></div>'
+    )
+    thanks, garden = "Спаси'бо за по'мощь.", "Сад за до'мом."
+    tired = "Он ведь уста'л."
+    za = loaded[("Prepositions", "за")]
+    assert za.core_idea == "Beyond something"
+    assert za.watch_out == ""
+    assert za.uses == first + second
+    assert za.use_examples == (
+        f'<div class="use-block">{first}'
+        f'<div class="use-ru">{st(thanks)}</div>'
+        '<div class="use-en">Thanks for the help.</div></div>'
+        f'<div class="use-block">{second}'
+        f'<div class="use-ru">{st(garden)}</div>'
+        '<div class="use-en">The garden is behind the house.</div></div>'
+    )
+
+    ved = loaded[("Particles", "ведь")]
+    assert ved.watch_out == "Not a question"
+    assert ved.uses == ""
+    assert ved.use_examples == (
+        f'<div class="use-block"><div class="use-ru">{st(tired)}'
+        '</div><div class="use-en">An example.</div></div>'
+        '<div class="use-block"><div class="use-ru">Ведь я знал.</div>'
+        '<div class="use-en">An example.</div></div>'
+    )
+
+
+def test_one_use_one_example(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Prepositions",
+        "за",
+        [use("Prepositions", "за", 1, "Behind", "Сад за до'мом.", "Instrumental")],
+    )
+    assert loaded.uses == ""
+    assert loaded.use_examples.count('class="use-block"') == 1
+    assert "use-row" not in loaded.use_examples
+
+
+def test_one_use_preposition_needs_no_case(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Prepositions",
+        "за",
+        [
+            use("Prepositions", "за", 1, "Behind", "Сад за до'мом."),
+            use("Prepositions", "за", 2, "Behind", "Он за столо'м."),
+        ],
+    )
+    assert loaded.uses == ""
+    assert loaded.use_examples.count('class="use-block"') == 2
+
+
+def test_use_without_a_case_has_no_pill(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Particles",
+        "ведь",
+        [
+            use("Particles", "ведь", 1, "Reminder", "Ведь я знал."),
+            use("Particles", "ведь", 2, "Reason", "Он ведь уста'л."),
+        ],
+    )
+    assert loaded.uses == (
+        '<div class="use-row"><span class="use-name">Reminder</span>'
+        '<span class="use-english">for</span></div>'
+        '<div class="use-row"><span class="use-name">Reason</span>'
+        '<span class="use-english">for</span></div>'
+    )
+    assert "case-pill" not in loaded.use_examples
+
+
+def test_rows_are_ordered_by_integer_order(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Particles",
+        "ведь",
+        [
+            use("Particles", "ведь", 10, "Tenth", "Ведь я знал."),
+            use("Particles", "ведь", 2, "Second", "Он ведь уста'л."),
+        ],
+    )
+    assert loaded.uses.index("Second") < loaded.uses.index("Tenth")
+    assert loaded.use_examples.index("Second") < loaded.use_examples.index("Tenth")
+
+
+def test_cell_text_is_escaped_and_quotes_stay_literal(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Particles",
+        "ведь",
+        [
+            use(
+                "Particles",
+                "ведь",
+                1,
+                "A <b> & c",
+                'Ведь "да" & <нет>.',
+                English='"so"',
+                **{"Example English": "x < y > z"},
+            ),
+            use("Particles", "ведь", 2, "Other", "Ведь я знал.", English="a & b"),
+        ],
+        **{"Core Idea": '"Quoted" <i> & more', "Watch Out": "'a' > b"},
+    )
+    assert loaded.core_idea == '"Quoted" &lt;i&gt; &amp; more'
+    assert loaded.watch_out == "'a' &gt; b"
+    assert '<span class="use-name">A &lt;b&gt; &amp; c</span>' in loaded.uses
+    assert '<span class="use-english">"so"</span>' in loaded.uses
+    assert '<span class="use-english">a &amp; b</span>' in loaded.uses
+    assert '<div class="use-ru">Ведь "да" &amp; &lt;нет&gt;.</div>' in (
+        loaded.use_examples
+    )
+    assert '<div class="use-en">x &lt; y &gt; z</div>' in loaded.use_examples
+
+
+def test_cells_are_stripped(tmp_path):
+    loaded = load_one(
+        tmp_path,
+        "Particles",
+        "ведь",
+        [use(" Particles ", " ведь ", " 1 ", " Reminder ", " Ведь я знал. ")],
+        **{"Core Idea": "  Padded  "},
+    )
+    assert loaded.core_idea == "Padded"
+    assert '<div class="use-ru">Ведь я знал.</div>' in loaded.use_examples
+
+
+def test_draft_accepts_a_blank_approval(tmp_path):
+    meanings, uses = good_tables()
+    meanings[0]["Approved"] = ""
+    write_tables(tmp_path, meanings, uses)
+    loaded = word_meanings.load_meanings(tmp_path, draft=True)
+    assert ("Prepositions", "за") in loaded
+
+
+def test_draft_still_runs_the_other_checks(tmp_path):
+    meanings, uses = good_tables()
+    meanings[0]["Approved"] = ""
+    meanings[0]["Sources"] = ""
+    assert_fails(tmp_path, meanings, uses, MEANINGS, 2, "за", draft=True)
+
+
+@pytest.mark.parametrize(
+    "section, russian",
+    [
+        ("Particles", "небывалое"),
+        ("Particles", "за"),
+        ("Indeclinable Nouns", "фойе"),
+        ("Particles", "просто"),
+        ("Base Adverbs", "в / во"),
+        ("Base Adverbs", "насквозь"),
+        ("Base Adverbs", "следовательно"),
+    ],
+)
+def test_unknown_key(tmp_path, section, russian):
+    assert_unknown_key(tmp_path, section, russian)
+
+
+def test_unknown_key_only_in_meanings(tmp_path):
+    meanings, uses = good_tables()
+    meanings.append(meaning("Particles", "небывалое"))
+    assert_fails(tmp_path, meanings, uses, MEANINGS, 4, "небывалое")
+
+
+@pytest.mark.parametrize("russian", OUT_OF_SCOPE_WORDS)
+def test_every_out_of_scope_word_is_rejected(tmp_path, russian):
+    from anki_tools import immutable_words_plan
+
+    source = PACKAGE_ROOT / "tests" / "data" / "source-word-list.md"
+    rows = immutable_words_plan.parse_word_list(source.read_text(encoding="utf-8"))
+    sections = [row.pos for row in rows if row.russian == russian]
+    section = sections[0] if sections else "Base Adverbs"
+    assert_unknown_key(tmp_path, section, russian)
+
+
+def test_unknown_key_only_in_uses(tmp_path):
+    meanings, uses = good_tables()
+    uses.append(use("Particles", "небывалое", 1, "Use", "Ведь я знал."))
+    assert_fails(tmp_path, meanings, uses, USES, 6, "небывалое")
+
+
+@pytest.mark.parametrize(
+    "section, russian, example",
+    [
+        ("Particles", "пусть / пускай", "Пусть он придёт."),
+        ("Conjunctions", "пусть / пускай", "Пуска'й идёт."),
+        ("Particles", "просто (particle)", "Э'то про'сто шу'тка."),
+        ("Prepositions", "за", "За что?"),
+        ("Prepositions", "за", "Он — «за», я знал."),
+        ("Prepositions", "в / во", "Мы идём в шко'лу."),
+        ("Prepositions", "в / во", "Во дворе' ти'хо."),
+        ("Prepositions", "несмотря на", "Несмотря' на дождь, мы идём."),
+        ("Conjunctions", "как только", "Как то'лько он придёт, позвони'."),
+        ("Conjunctions", "ни... ни...", "Ни ры'ба, ни мя'со."),
+        ("Prepositions", "из-за", "И'з-за дождя' мы до'ма."),
+    ],
+)
+def test_example_holding_the_word_is_accepted(tmp_path, section, russian, example):
+    loaded = load_one(
+        tmp_path, section, russian, [use(section, russian, 1, "Use", example)]
+    )
+    assert f'<div class="use-ru">{st(example)}</div>' in loaded.use_examples
+
+
+@pytest.mark.parametrize(
+    "section, russian, example",
+    [
+        ("Prepositions", "за", "Сад у до'ма."),
+        ("Prepositions", "за", "Наш заво'д тут."),
+        ("Prepositions", "за", "И'з-за дождя' мы до'ма."),
+        ("Prepositions", "в / во", "Он во'все не тут."),
+        ("Prepositions", "несмотря на", "Несмотря' ни на что."),
+        ("Conjunctions", "как только", "Как он то'лько мог?"),
+        ("Conjunctions", "как только", "То'лько как?"),
+        ("Conjunctions", "ни... ни...", "Ни ра'зу."),
+        ("Particles", "пусть / пускай", "Он придёт."),
+    ],
+)
+def test_example_lacking_the_word_fails(tmp_path, section, russian, example):
+    assert_fails(
+        tmp_path,
+        [meaning(section, russian)],
+        [use(section, russian, 1, "Use", example)],
+        USES,
+        2,
+        russian,
+    )
+
+
+@pytest.mark.parametrize(
+    "example",
+    ["Спасибо за всё.", "Это за нас.", "Он из-за нас за всех."],
+)
+def test_unstressed_long_word_fails(tmp_path, example):
+    meanings, uses = good_tables()
+    uses[1]["Example"] = st(example)
+    assert_fails(tmp_path, meanings, uses, USES, 3, "за")
+
+
+def test_second_meaning_row_for_a_key_fails(tmp_path):
+    meanings, uses = good_tables()
+    meanings.append(meaning("Prepositions", "за"))
+    assert_fails(tmp_path, meanings, uses, MEANINGS, 4, "за")
+
+
+def test_uses_without_a_meaning_row_fail(tmp_path):
+    meanings, uses = good_tables()
+    del meanings[1]
+    assert_fails(tmp_path, meanings, uses, USES, 4, "ведь")
+
+
+def test_meaning_without_uses_rows_fails(tmp_path):
+    meanings, uses = good_tables()
+    assert_fails(tmp_path, meanings, uses[:2], MEANINGS, 3, "ведь")
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+@pytest.mark.parametrize("column", ["Core Idea", "Approved", "Sources"])
+def test_blank_meaning_cell_fails(tmp_path, column, blank):
+    meanings, uses = good_tables()
+    meanings[1][column] = blank
+    assert_fails(tmp_path, meanings, uses, MEANINGS, 3, "ведь")
+
+
+@pytest.mark.parametrize(
+    "column", ["Use", "English", "Example", "Example English", "Example Source"]
+)
+def test_blank_use_cell_fails(tmp_path, column):
+    meanings, uses = good_tables()
+    uses[0][column] = ""
+    assert_fails(tmp_path, meanings, uses, USES, 2, "за")
+
+
+@pytest.mark.parametrize("column", ["Core Idea", "Watch Out"])
+def test_cyrillic_in_meaning_english_fails(tmp_path, column):
+    meanings, uses = good_tables()
+    meanings[1][column] = "Like же"
+    assert_fails(tmp_path, meanings, uses, MEANINGS, 3, "ведь")
+
+
+@pytest.mark.parametrize("column", ["Use", "English", "Example English"])
+def test_cyrillic_in_use_english_fails(tmp_path, column):
+    meanings, uses = good_tables()
+    uses[0][column] = "Like же"
+    assert_fails(tmp_path, meanings, uses, USES, 2, "за")
+
+
+@pytest.mark.parametrize("case", ["Genitive", "Accusative, Instrumental", "Sideways"])
+def test_case_the_word_does_not_govern_fails(tmp_path, case):
+    meanings, uses = good_tables()
+    uses[0]["Case"] = case
+    assert_fails(tmp_path, meanings, uses, USES, 2, "за")
+
+
+def test_word_without_government_accepts_no_case(tmp_path):
+    meanings, uses = good_tables()
+    uses[2]["Case"] = "Accusative"
+    assert_fails(tmp_path, meanings, uses, USES, 4, "ведь")
+
+
+def test_pair_government(tmp_path):
+    rows = [use("Prepositions", "в / во", 1, "Place", "Я в до'ме.", "Prepositional")]
+    load_one(tmp_path, "Prepositions", "в / во", rows)
+    rows[0]["Case"] = "Genitive"
+    assert_fails(
+        tmp_path,
+        [meaning("Prepositions", "в / во")],
+        rows,
+        USES,
+        2,
+        "в / во",
+    )
+
+
+def test_preposition_with_several_uses_needs_every_case(tmp_path):
+    meanings, uses = good_tables()
+    uses[1]["Case"] = ""
+    assert_fails(tmp_path, meanings, uses, USES, 3, "за")
+
+
+def test_second_example_on_a_several_use_word_fails(tmp_path):
+    meanings, uses = good_tables()
+    uses.append(
+        use("Prepositions", "за", 3, "Behind", "Он за столо'м.", "Instrumental")
+    )
+    assert_fails(tmp_path, meanings, uses, USES, 6, "за")
+
+
+def test_third_example_on_a_one_use_word_fails(tmp_path):
+    meanings, uses = good_tables()
+    uses.append(use("Particles", "ведь", 3, "Reminder", "Ведь он тут."))
+    assert_fails(tmp_path, meanings, uses, USES, 6, "ведь")
+
+
+@pytest.mark.parametrize("order", ["first", "1.5", ""])
+def test_non_integer_order_fails(tmp_path, order):
+    meanings, uses = good_tables()
+    uses[0]["Order"] = order
+    assert_fails(tmp_path, meanings, uses, USES, 2, "за")
+
+
+def test_repeated_order_fails(tmp_path):
+    meanings, uses = good_tables()
+    uses[1]["Order"] = "1"
+    assert_fails(tmp_path, meanings, uses, USES, 3, "за")

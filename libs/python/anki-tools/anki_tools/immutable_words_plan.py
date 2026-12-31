@@ -27,7 +27,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from anki_tools import card_audio, case_field, case_pill, distinction
+from anki_tools import card_audio, case_field, case_pill, distinction, word_meanings
 from anki_tools.anki_identity import guid_for_row
 from anki_tools.audio_naming import (
     SLOTS,
@@ -75,6 +75,7 @@ FIELD_NAMES = (
     "Case",
     "Russian Distinction",
     "English Distinction",
+    *word_meanings.FIELD_NAMES,
 )
 
 # The singular part-of-speech value written into the `Part of Speech` field,
@@ -261,6 +262,7 @@ class WordRow:
         self,
         government: Mapping[str, case_field.CaseGovernment] | None = None,
         stress: Mapping[tuple[str, str], str] | None = None,
+        meanings: Mapping[tuple[str, str], word_meanings.Meaning] | None = None,
     ) -> list[str]:
         """The field values, in FIELD_NAMES order.
 
@@ -308,6 +310,7 @@ class WordRow:
             case_field.case_value(government, self.guid),
             distinction.qualifier_of(self.russian),
             distinction.english_distinction(self.russian),
+            *word_meanings.meaning_for(self.pos, self.russian, meanings).fields(),
         ]
 
 

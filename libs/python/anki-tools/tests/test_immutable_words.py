@@ -70,6 +70,7 @@ from anki_tools import (
     mutable_words,
     mutable_words_plan,
     prompt_hint,
+    word_meanings,
     word_qualifier,
     word_stack,
 )
@@ -540,6 +541,10 @@ def test_clone_note_type_field_list_matches_field_names_in_order(cloned):
         "Case",
         "Russian Distinction",
         "English Distinction",
+        "Core Idea",
+        "Uses",
+        "Use Examples",
+        "Watch Out",
     ]
 
     # One audio field, and no template may ever render an av tag -- that
@@ -1044,6 +1049,25 @@ def test_attach_media_missing_source_file_is_never_raised_as_an_error(
 # ---------------------------------------------------------------------------
 # export_package
 # ---------------------------------------------------------------------------
+
+
+def test_build_deck_tree_fills_meaning_fields_only_for_words_in_the_tables(
+    cloned, build_col, monkeypatch
+):
+    meaning = word_meanings.Meaning("core", "<div>u</div>", "<div>e</div>", "watch")
+    table = {("Particles", "да"): meaning}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+    note_type, _ = cloned
+
+    build_deck_tree(build_col, _fixture_rows(), note_type)
+
+    by_guid = {}
+    for note_id in build_col.find_notes(""):
+        note = build_col.get_note(note_id)
+        by_guid[note.guid] = [note[name] for name in word_meanings.FIELD_NAMES]
+    for row in _fixture_rows():
+        in_table = (row.pos, row.russian) in table
+        assert by_guid[row.guid] == (meaning.fields() if in_table else [""] * 4)
 
 
 def _build_small_tree(cloned_bundle, build_col):
@@ -2377,7 +2401,10 @@ def test_clone_note_type_two_fresh_builds_pin_identical_id_and_fields(
         assert note_type_a["flds"] == note_type_b["flds"]
 
         for note_type in (note_type_a, note_type_b):
-            assert len(note_type["flds"]) == 11
+            assert len(note_type["flds"]) == 15
+            meaning_flds = note_type["flds"][11:]
+            assert [f["name"] for f in meaning_flds] == list(word_meanings.FIELD_NAMES)
+            assert [f["id"] for f in meaning_flds] == [None] * 4
             stressed_fld = note_type["flds"][1]
             assert stressed_fld["name"] == "Russian Stressed"
             assert stressed_fld["id"] is None
