@@ -84,6 +84,18 @@ and each type's inflection fields) render as one centred group: CSS grid with
 `display: contents`, labels right-aligned and values left-aligned on a shared gutter. Each row is
 wrapped in `{{#Field}}...{{/Field}}`, so an empty field renders no row and no gap.
 
+**Pronoun form hints.** `distinction.PRONOUN_RUSSIAN_DISTINCTIONS` maps a pronoun's spellings to
+their hints. The field stores them as `им: singular; ним: singular`; the card script shows the entry
+for the spelling on screen, or nothing. A hint for only the headword itself (его, её, их) is stored
+bare. A hint exists only where another card shows the same spelling, and it names what differs:
+singular, plural, possessive, pronoun, emphatic or superlative. The form cards of оно repeat those of
+он and are suspended in the live collection (`distinction.SUSPENDED_FORM_PRONOUNS`), so they get no
+hint.
+
+**Pronoun form English.** `mutable_words_plan.FORM_ENGLISH` holds the English for the forms of я, мы,
+он, она and они. It is stored in front of each `Form N Tag`, and the form cards show it instead of
+`Translation`.
+
 **Pronoun Type row.** Anki templates cannot compare two fields, so the pronoun rule is applied in
 data: `PronounRow.fields()` empties `Pronoun Type` when its content words equal the cue's (for ты and
 вы: when they are contained in the cue), and the existing conditional drops the row. Eleven notes
