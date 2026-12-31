@@ -8,7 +8,7 @@ import anki_tools
 from anki_tools import immutable_words_plan as iwp
 from anki_tools import mutable_words_plan as mwp
 from anki_tools import source_drift as sd
-from anki_tools import variant_pairs
+from anki_tools import variant_pairs, word_meanings
 from anki_tools.audio_naming import strip_stress
 
 IMMUTABLE_TYPE = "Russian - Immutable Words (Ellis Version)"
@@ -314,3 +314,50 @@ def test_pronoun_notes_carry_the_new_form_and_nominative_columns(tmp_path):
     assert len(rows) == FIXTURE_ROWS
     assert all(len(row.case_forms) == 25 for row in rows)
     assert all(len(row.fields()) == 56 for row in rows)
+
+
+MEANING = word_meanings.Meaning("core", "<div>uses</div>", "<div>ex</div>", "watch")
+
+
+def _expected_with_meanings(tmp_path, monkeypatch):
+    table = {("Prepositions", "в"): MEANING, ("Prepositions", "в / во"): MEANING}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+    text, source_dir = write_source(tmp_path)
+    by_key = {(e.note_type, e.headword): e for e in sd.expected_notes(text, source_dir)}
+    return [
+        by_key[(IMMUTABLE_TYPE, "в")],
+        by_key[(variant_pairs.NOTE_TYPE_NAME, "в / во")],
+        by_key[(IMMUTABLE_TYPE, "на")],
+    ]
+
+
+def test_expected_notes_include_the_meaning_fields(tmp_path, monkeypatch):
+    word, pair, plain = _expected_with_meanings(tmp_path, monkeypatch)
+
+    for built in (word, pair):
+        assert [built.fields[n] for n in word_meanings.FIELD_NAMES] == MEANING.fields()
+    assert [plain.fields[n] for n in word_meanings.FIELD_NAMES] == ["", "", "", ""]
+
+
+def test_a_collection_note_lacking_the_meaning_fields_is_not_drift(
+    tmp_path, monkeypatch
+):
+    expected = _expected_with_meanings(tmp_path, monkeypatch)
+    old = collection_notes(expected)
+    for note_ in old:
+        for name in word_meanings.FIELD_NAMES:
+            del note_.fields[name]
+
+    report = sd.compare(expected, old)
+
+    assert (report.drift, report.orphans, report.missing) == ([], [], [])
+
+
+def test_a_blank_meaning_field_in_the_collection_is_drift(tmp_path, monkeypatch):
+    word = _expected_with_meanings(tmp_path, monkeypatch)[0]
+    actual = collection_notes([word])
+    actual[0].fields["Core Idea"] = ""
+
+    report = sd.compare([word], actual)
+
+    assert [(r.field, r.headword) for r in report.drift] == [("Core Idea", "в")]

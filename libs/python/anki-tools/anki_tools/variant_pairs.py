@@ -18,6 +18,7 @@ from anki_tools import (
     case_pill,
     distinction,
     immutable_words_plan,
+    word_meanings,
 )
 from anki_tools.anki_identity import notetype_id_for_name
 from anki_tools.audio_naming import (
@@ -49,6 +50,7 @@ FIELD_NAMES = (
     distinction.RUSSIAN_FIELD,
     distinction.ENGLISH_FIELD,
     case_field.CASE_FIELD,
+    *word_meanings.FIELD_NAMES,
 )
 
 TEMPLATE_NAMES = ("Russian", "Variant", "English")
@@ -82,7 +84,9 @@ class VariantPair:
         return immutable_words_plan.POS_FIELD_VALUE[self.deck_leaf]
 
     def fields(
-        self, government: Mapping[str, case_field.CaseGovernment] | None = None
+        self,
+        government: Mapping[str, case_field.CaseGovernment] | None = None,
+        meanings: Mapping[tuple[str, str], word_meanings.Meaning] | None = None,
     ) -> list[str]:
         if government is None:
             government = case_field.default_government()
@@ -106,6 +110,9 @@ class VariantPair:
             self.russian_distinction,
             self.english_distinction,
             case_field.case_value(government, self.guid),
+            *word_meanings.meaning_for(
+                self.deck_leaf, self.headword, meanings
+            ).fields(),
         ]
 
 
