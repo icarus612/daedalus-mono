@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30 — anki-tools: pronoun hints per form; form cards say me, us, him, her, them
+
+- `Russian Distinction` on a pronoun used to show one label on every form. Each form now shows its own hint, and only where another card is spelled the same: "singular" / "plural" on им and ним, "possessive" on the owner его, её and их, "pronoun" on что, чем, то, том, это, всё, всего and ничего, and "emphatic" / "superlative" on самого, самой, самому and самом. Every other pronoun form has no hint.
+- For он, say, the field stores `им: singular; ним: singular` and a script on the card picks the entry for the spelling shown, so no field was added.
+- Form cards of я, мы, он, она and они show "me", "us", "him / it", "her / it" and "them" instead of the headword's English. `Translation` is unchanged.
+- Live: the 14 оно form cards are already suspended, because they repeat the он forms. The new note and template text is applied to the live collection only after this change's PR is merged.
+
 ## 2026-12-29 — anki-tools: 249 common spoken words added
 
 - The source lists had never been checked for gaps against spoken Russian; a scan against a spoken-frequency list found common words such as сзади missing.
