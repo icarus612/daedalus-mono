@@ -753,15 +753,20 @@ MEANING_PAGE_JS = """
     const r = e.getBoundingClientRect();
     return {name: e.id || e.classList[0], top: r.top, bottom: r.bottom};
   });
-  const centred = Array.from(document.querySelectorAll(
-    '#russian, #core-idea, #translation, .use-row, .use-ru, .use-en'
-  )).filter(shown).map(e => [e.id || e.classList[0], textSpan(e)])
+  const spans = (selector) => Array.from(document.querySelectorAll(selector))
+    .filter(shown).map(e => [e.id || e.classList[0], textSpan(e)])
     .filter(([name, span]) => span);
+  const centred = spans('#russian, #core-idea, #translation');
+  const leftAligned = spans('.use-row, .use-ru, .use-en');
+  const contentLeft = document.body.getBoundingClientRect().left
+    + parseFloat(getComputedStyle(document.body).paddingLeft);
   const buttons = Array.from(document.querySelectorAll('#back button')).filter(shown);
   const hint = Array.from(document.querySelectorAll('#prompt-hint')).filter(shown);
   return {
     marks,
     centred,
+    leftAligned,
+    contentLeft,
     buttonTop: buttons.length ? buttons[0].getBoundingClientRect().top : null,
     hint: hint.map(e => e.textContent).join(' '),
     overflow: document.documentElement.scrollWidth - width,
@@ -922,6 +927,8 @@ def test_meaning_sides_show_the_order_and_fit_a_phone(
     assert m["overflow"] <= 0 and m["offenders"] == [], m
     for name, span in m["centred"]:
         assert abs(_centre(span) - MOBILE / 2) <= PILL_TOLERANCE, (name, span)
+    for name, span in m["leftAligned"]:
+        assert abs(span["left"] - m["contentLeft"]) <= PILL_TOLERANCE, (name, span)
     if word == "several" and label.startswith("english"):
         assert VED_CUE in m["hint"]
     if word != "pair" and label == "english-back":
