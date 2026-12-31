@@ -1,4 +1,4 @@
--10# Immutable Words cards that teach the meaning — part one: layout and flexible words
+# Immutable Words cards that teach the meaning — part one: layout and flexible words
 
 ## Phase syllabus
 - [ ] Phase 1: Source data and fields
