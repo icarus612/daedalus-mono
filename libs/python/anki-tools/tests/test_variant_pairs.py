@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -107,8 +108,6 @@ def test_english_card_lists_each_word_on_its_own_line():
 
 
 def test_templates_reference_only_real_fields():
-    import re
-
     names = set(variant_pairs.FIELD_NAMES) | {"FrontSide", "Deck"}
     for front, back in variant_pairs.TEMPLATES.values():
         for ref in re.findall(r"\{\{[#/^]?(?:text:|hint:)?([^}]+)\}\}", front + back):
@@ -124,9 +123,18 @@ def test_templates_carry_the_meaning_blocks():
             assert "{{^Uses}}" in front
         else:
             assert meaning_block.add_russian_back(back) == back
-            assert 'id="core-idea"' in back and "{{^Uses}}" in back
+            assert "{{^Uses}}" in back
             assert "<!--meaning-->" not in front
         assert 'id="use-examples"' in back and 'id="watch-out"' in back
+        assert 'id="core-idea"' not in back, name
+        assert back.count('class="info-core"') == 1, name
+        assert re.search(
+            r'<div id="additional-info"[^>]*>\s*<!--meaning-->\s*'
+            + re.escape(
+                '{{#Core Idea}}<div class="info-core">{{Core Idea}}</div>{{/Core Idea}}'
+            ),
+            back,
+        ), name
 
 
 def test_pair_css_ends_with_the_meaning_css():
