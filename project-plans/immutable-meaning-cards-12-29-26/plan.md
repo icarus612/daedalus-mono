@@ -42,6 +42,7 @@
 - The other 218 words. They are saved as `project-plans/proposals/immutable-meaning-cards-part-2-12-30-26.md` and land in their own PR. One plan is archived inside one PR, so one plan cannot cleanly cover two.
 - Indeclinable Nouns, Derived Adverbs and all Mutable Words. Indeclinable Nouns share the Immutable Words note type, so their cards must render as they do today.
 - 16 source words the user deleted from Anki: `ввиду`, `вдобавок`, `вовсю`, `вплотную`, `вследствие`, `налицо`, `напоследок`, `насквозь`, `наутро`, `недаром`, `подолгу`, `понемногу`, `посредством`, `сбоку`, `следовательно`, `сплошь`. They get no text, and their source rows stay as they are.
+- Dark mode for the user's coding cards (their programming decks: Python, Golang, JavaScript, SQL and others), asked on 12-31-26. Those decks are not in this repo's Russian decks. The orchestrator handles that work separately.
 - Recordings of example sentences, and any change to a Translation or a cue.
 
 **Scope count.** The sources build 377 notes outside Indeclinable Nouns. Without the 16 deleted words that is 361: Prepositions 57, Conjunctions 38, Particles & Interjections 62, Base Adverbs 204. Checked with `parse_word_list` and `load_pairs` on 12-30-26; it equals the live counts in `.artifacts/asks/meaning-cards-answers.md`.
@@ -53,15 +54,18 @@
 | Side | With text |
 |---|---|
 | English front | Deck header, core idea, Translation with its cue, then the uses list (use, English, case pill). The uses list exists only for words with several uses. |
-| English back | The front without its uses list, then the play button, the Russian word, each use with its example and English, Watch out, the note |
+| English back | Deck header, Translation with its cue and pills, play button, Russian word, ⓘ block (core idea, then the old note), each use with its example and the example's English, Watch out |
 | Russian front | As today |
-| Russian back | Front, core idea, Translation with its cue, each use with its example and English, Watch out, the note |
-| Variant Pairs | The same, with the existing pair lines and "Alternative Russian" line kept |
+| Russian back | Front, Translation with its cue and pills, ⓘ block (core idea, then the old note), each use with its example and the example's English, Watch out |
+| Variant Pairs | The same, with the existing pair lines and "Alternative Russian" line kept above the ⓘ block |
 
+- **Core idea.** On both backs it is the first line of the ⓘ block (`#additional-info`), and the old note follows it. A word with no old note still gets the ⓘ block. On the English front it stays above the Translation, and that copy is hidden after the flip. It keeps its own field.
+- **Look.** Follow the sketches `.artifacts/asks/cards-za.png` and `cards-ved.png`, except for the core idea's place on the backs: uses are left-aligned with thin dividers between them; the use name is small and grey with its case pill beside it; the use's English is bold and shows on the English front only; Watch out is a tinted box with a purple left bar and its label in the same line as the text.
+- **Dark mode.** Every element that has a colour in light mode keeps that colour in dark mode, only lighter, on both note types. This covers old elements too, such as the deck path.
 - One-use words show one or two examples with no use label.
 - **Case pills.** With a uses list, the pill sits on each use and the row of pills under the translation is hidden, so a case is not shown twice. Without a uses list the row stays.
 - **Old `Examples`.** Hidden once a note has text, because the old sentence is now inside the uses. The stored field is unchanged.
-- **Old notes** (`Additional Info`). Still shown exactly as today, stress marks included.
+- **Old notes** (`Additional Info`). Same text as today, stress marks included, below the core idea.
 
 ### Markup contract (lanes 1 and 2 both build to this)
 
@@ -82,7 +86,7 @@
 
 - For a one-use word `Uses` is empty, and `Use Examples` holds one `use-block` per example (one or two), without a `use-row`.
 - The case class is `case-` + `case_pill.case_slug(name)`.
-- The templates wrap the four fields in `<div id="core-idea">`, `<div id="uses">`, `<div id="use-examples">` and `<div id="watch-out">`. The label "Watch out" comes from the template, not from the field.
+- The templates wrap the four fields in `<div id="core-idea">`, `<div id="uses">`, `<div id="use-examples">` and `<div id="watch-out">`. `#core-idea` is the English front's element. On the backs the same field is the first line inside `#additional-info`, in an element of its own, so no id appears twice on a side. The label "Watch out" comes from the template, not from the field.
 
 ### Batches
 
@@ -162,41 +166,44 @@
 
 ### 2.1 — Template and style blocks for the new layout
 - **File scope:** new `anki_tools/meaning_block.py`; new `tests/test_meaning_block.py`.
-- **Specs:** S2, S3, S4, S5, S6
+- **Specs:** S2, S3, S4, S5, S6, S13
 - **Pattern:** `anki_tools/examples_field.py` and `anki_tools/case_pill.py`: pure text functions that insert a block at an anchor, idempotent, with a CSS constant.
 - **Contract:** the markup contract in Goal & scope. The functions add the blocks to one template side, and one constant holds the CSS. They use only the field names from 1.2 and the ids already in the templates (`translation`, `prompt-hint`, `back`, `additional-info`, `examples`). They must work on Immutable Words sides and on `variant_pairs.TEMPLATES`.
+- **Changed on 12-31-26** after the user's layout review. 2.1 was already merged, so 3.1 makes the changes to its two files.
 - **Acceptance:**
   - Everything new sits inside `{{#Core Idea}}`. A side rendered with the four fields empty has the same visible elements, text and order as before.
   - The sides match the table in Goal & scope. The Russian front gets nothing new.
   - No front refers to `Use Examples` or `Watch Out`.
-  - The front's uses list is not visible after the flip, so the uses appear once.
+  - The front's uses list and core idea are not visible after the flip, so each appears once.
+  - On both backs the core idea is the first line in `#additional-info`, before the old note, and the ⓘ sign shows once. It works with an empty old note.
+  - The uses, dividers and Watch out box follow the "Look" rule in Goal & scope. The use's English is not visible on the backs.
   - With `Uses` filled, the pill row under the translation is absent and each use shows its own pill. `.case-pill` is hidden by default in `case_pill.py`, so the new CSS must show it inside a use.
   - With `Core Idea` filled, the old `Examples` block is absent.
   - An empty `Watch Out` leaves no label and no gap.
-  - Russian text in `Use Examples` shows no U+0301. The `Additional Info` line shows the same text as today, U+0301 included, with or without a core idea.
+  - Russian text in `Use Examples` shows no U+0301. The `Additional Info` line shows the old note's text as today, U+0301 included, with or without a core idea above it.
   - A side without the expected anchor raises an error; it is never skipped silently.
   - Applying the functions twice gives the same result as once. Applying them to a side that holds an older version of the blocks or CSS replaces that version. A matching remove function restores the original side exactly.
-  - Light and dark styles both exist. Case colours reuse the `case-*` classes. New text has at least 4.5:1 contrast.
+  - Dark mode follows the "Dark mode" rule in Goal & scope. A test lists every coloured element of both note types and fails if one is white, grey or unchanged in dark mode. Case colours reuse the `case-*` classes. Text has at least 4.5:1 contrast in light mode for new elements, and in dark mode for all of them.
 - **Test oracle:** `new contract tests`, rendered through a scratch Anki collection as `tests/test_immutable_words.py` does.
 
 ## Phase 3: Integration
 
 ### 3.1 — Wire the layout into both note types
-- **File scope:** `anki_tools/immutable_words.py` (`clone_note_type`: sides and CSS); `anki_tools/variant_pairs.py` (`TEMPLATES`, `PAIR_CSS`); `anki_tools/card_dedup.py`; new `tests/card_bench.py` (the `Bench` class moved out of `test_card_dedup.py`); new `tests/check_meaning_draft.py`; `tests/test_immutable_words.py`; `tests/test_variant_pairs.py`; `tests/test_card_dedup.py`; `tests/test_card_layout.py`; `tests/test_case_ban.py`; `tests/test_examples_field.py`; `tests/test_case_coverage.py`.
-- **Specs:** S2, S3, S4, S5, S6, S11
+- **File scope:** `anki_tools/immutable_words.py` (`clone_note_type`: sides and CSS); `anki_tools/variant_pairs.py` (`TEMPLATES`, `PAIR_CSS`); `anki_tools/meaning_block.py`; `tests/test_meaning_block.py`; `anki_tools/card_dedup.py`; new `tests/card_bench.py` (the `Bench` class moved out of `test_card_dedup.py`); new `tests/check_meaning_draft.py`; `tests/test_immutable_words.py`; `tests/test_variant_pairs.py`; `tests/test_card_dedup.py`; `tests/test_card_layout.py`; `tests/test_case_ban.py`; `tests/test_examples_field.py`; `tests/test_case_coverage.py`.
+- **Specs:** S2, S3, S4, S5, S6, S11, S13
 - **Pattern:** the chain of `add_*` calls in `clone_note_type`, and the WebKit checks in `tests/test_card_layout.py`.
 - **Acceptance:**
-  - Both note types render as the Goal & scope table says, for a word with several uses, a one-use word, a word with no text, and a pair.
+  - Both note types render as the Goal & scope table says, for a word with several uses, a one-use word, a word with no text, and a pair. 2.1's acceptance, as changed on 12-31-26, holds for the wired note types.
   - The duplicate check covers the new blocks:
-    - On an answer side it treats the front's `#uses` list as not shown, because the card hides that list after the flip. The question side still checks it.
+    - On an answer side it treats the front's `#uses` list, the front's `#core-idea` and every use's English as not shown, because the card hides them there. The question side still checks them.
     - It compares a use's name, English and case as three separate parts, not as one joined string.
     - It allows two repeats only: the same case on several uses of one word, and a use's English that equals a sense of the Translation, such as "after all" on `ведь`.
     - Every other repeat is still reported. Seeded controls: a use name that equals the cue, and a use name that equals another use's name. The approved `ведь` sample passes.
   - The duplicate check also renders all 21 Variant Pairs notes, three cards each. Today it renders only the Immutable and six Mutable note types. A seeded repeat on `в / во` is reported. Repeats that exist today on pair cards are listed with a reason, and no old text is changed.
   - The case-name ban allows a case only in a use's pill, never in the new free text, and it scans Variant Pairs too.
   - `tests/check_meaning_draft.py <draft folder> <collection copy>` runs the 1.1 checks, the duplicate check and the case ban on a draft, using the translation, cue and note from the copy. It exits non-zero and names each hit. A clean draft and a seeded bad draft prove it.
-  - At 390 px, nothing is wider than the screen and nothing overlaps. Existing centre and left alignments hold.
-  - An Indeclinable Noun renders the same as at `e099266`.
+  - At 390 px, nothing is wider than the screen and nothing overlaps. Existing centre and left alignments hold for old elements.
+  - An Indeclinable Noun renders the same as at `e099266` in light mode. In dark mode only its colours differ, because it shares the note type's styles.
 - **Test oracle:** `new contract tests`, plus `existing suite` for the listed files.
 
 ### 3.2 — Tool that updates notes in place by GUID
@@ -216,7 +223,7 @@
 
 ### 3.3 — Rendered preview of real cards for approval
 - **File scope:** none in the repo. The render script and pictures go to `.artifacts/notes/l3/preview/`.
-- **Specs:** S3, S5, S6, S8
+- **Specs:** S3, S5, S6, S8, S13
 - **Pattern:** `tests/test_card_layout.py` (Playwright WebKit, 390 px).
 - **Acceptance:**
   - Both sides of every card, in light and dark, using the note type styles from a copy of the collection, for:
@@ -227,7 +234,8 @@
     - `перед тем, как`: at 14 characters, tied for the longest text a card shows as one word line, because a pair shows its words separately; preview only, its text belongs to part two;
     - `просто (particle)`: its old note has a stress mark (`про́сто`), which must still show, while the headword and new examples show none;
     - `в / во`: a pair with three cards;
-    - one Indeclinable Noun: no change.
+    - one Indeclinable Noun: no change, apart from lighter colours in dark mode.
+  - The pages show the 12-31-26 changes: the core idea in the ⓘ block on both backs, the sketched uses and Watch out box, and colours kept in dark mode on every card.
   - Its text is draft. Translations, cues and notes come from the collection copy. For `за` the translation in Anki is shown, not the mockup's gloss line; "within a time" appears only as a use.
   - The user sees one page and answers through the wizard. Requested changes go back to 2.1 or 3.1 and the preview is made again. 4.1 does not start before a yes.
 - **Test oracle:** `existing suite` (3.1's layout tests); the user's approval is the result.
@@ -355,6 +363,8 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 ## Risks, open questions, decision points
 
 **Decided by the user on 12-30-26** (yes to the orchestrator's proposal): the layout, 361 words, new fields with one full upload, old notes and examples kept and fitted in, flexible words first.
+
+**Decided by the user on 12-31-26** (layout review): the core idea sits in the info section on the backs and stays on the English front; dark mode keeps the colours, lighter.
 
 **Settled by the user's standing rules, not asked again:** translations and cues unchanged; text approved before it is written.
 
