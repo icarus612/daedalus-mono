@@ -1297,14 +1297,14 @@ a { color: #605C8B; }
 #path { color: #605C8B; }
 .title { font-weight: bold; color: #605C8B; }
 #deck { border-bottom: 1px solid #555; }
-#part-of-speech { color: #7f7f7f; }
-#additional-info .title, #additional-info .body { color: #656565; }
-#examples .title, #examples .body { color: #656565; }
 .audio-play { background-color: #605C8B; color: white; }
+#part-of-speech { color: #7f7f7f; }
 .audio-play-sm { width: 1.6rem; height: 1.6rem; }
+#additional-info .title, #additional-info .body { color: #656565; }
 .qualifier { color: #7f7f7f; }
-#prompt-hint, #russian-distinction { color: #7f7f7f; }
+#examples .title, #examples .body { color: #656565; }
 .pair-label, .pair-heading { color: grey; }
+#prompt-hint, #russian-distinction { color: #7f7f7f; }
 .card.nightMode { color: #fcfcfc; background-color: #2c2c2c; }
 """
 
