@@ -762,7 +762,27 @@ MEANING_PAGE_JS = """
     + parseFloat(getComputedStyle(document.body).paddingLeft);
   const buttons = Array.from(document.querySelectorAll('#back button')).filter(shown);
   const hint = Array.from(document.querySelectorAll('#prompt-hint')).filter(shown);
+  const box = (node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rects = Array.from(range.getClientRects()).filter(r => r.width > 0);
+    return rects.length ? {
+      top: Math.min(...rects.map(r => r.top)),
+      bottom: Math.max(...rects.map(r => r.bottom)),
+    } : null;
+  };
+  const core = document.querySelector('#additional-info .info-core');
+  const note = core && Array.from(core.parentElement.childNodes)
+    .slice(Array.from(core.parentElement.childNodes).indexOf(core) + 1)
+    .find(n => n.nodeType !== Node.COMMENT_NODE && n.textContent.trim());
   return {
+    infoCore: core && shown(core) ? core.innerText.trim() : null,
+    infoCoreBox: core ? box(core) : null,
+    noteBox: note ? box(note) : null,
+    noteText: note ? note.textContent.trim() : null,
+    coreCopies: document.body.innerText.split(
+      document.querySelector('.info-core, #core-idea')?.textContent.trim() || '\\0'
+    ).length - 1,
     marks,
     centred,
     leftAligned,
@@ -858,32 +878,20 @@ def meaning_sides(tmp_path_factory):
         bench.close()
 
 
-_TAIL = ["use-examples", "watch-out", "additional-info"]
+_TAIL = ["additional-info", "use-examples", "watch-out"]
 _PILLS_ROW = ["case-pills"]
 IMMUTABLE_ORDER = {
     ("several", "english-front"): ["core-idea", "translation", "uses"],
-    ("several", "english-back"): ["core-idea", "translation", "russian", *_TAIL],
-    ("several", "russian-back"): ["russian", "core-idea", "translation", *_TAIL],
+    ("several", "english-back"): ["translation", "russian", *_TAIL],
+    ("several", "russian-back"): ["russian", "translation", *_TAIL],
     ("one", "english-front"): ["core-idea", "translation", *_PILLS_ROW],
-    ("one", "english-back"): [
-        "core-idea",
-        "translation",
-        *_PILLS_ROW,
-        "russian",
-        *_TAIL,
-    ],
-    ("one", "russian-back"): [
-        "russian",
-        "core-idea",
-        "translation",
-        *_PILLS_ROW,
-        *_TAIL,
-    ],
+    ("one", "english-back"): ["translation", *_PILLS_ROW, "russian", *_TAIL],
+    ("one", "russian-back"): ["russian", "translation", *_PILLS_ROW, *_TAIL],
     ("bare", "english-front"): ["translation"],
     ("bare", "english-back"): ["translation", "russian", "additional-info"],
     ("bare", "russian-back"): ["russian", "translation", "additional-info"],
 }
-_PAIR_BACK = ["core-idea", "translation", "pair-lines", *_TAIL]
+_PAIR_BACK = ["translation", "pair-lines", *_TAIL]
 PAIR_ORDER = {
     ("pair", "english-front"): ["core-idea", "translation", "uses"],
     ("pair", "english-back"): _PAIR_BACK,
@@ -929,6 +937,14 @@ def test_meaning_sides_show_the_order_and_fit_a_phone(
         assert abs(_centre(span) - MOBILE / 2) <= PILL_TOLERANCE, (name, span)
     for name, span in m["leftAligned"]:
         assert abs(span["left"] - m["contentLeft"]) <= PILL_TOLERANCE, (name, span)
+    if word != "bare":
+        assert m["coreCopies"] == 1, m
+    if label.endswith("back") and word != "bare":
+        assert m["infoCore"], m
+        assert m["noteText"] == NOTE["Additional Info"], m
+        assert m["noteBox"]["top"] >= m["infoCoreBox"]["bottom"] - LINE_BOX_OVERLAP, m
+    else:
+        assert m["infoCore"] is None, m
     if word == "several" and label.startswith("english"):
         assert VED_CUE in m["hint"]
     if word != "pair" and label == "english-back":

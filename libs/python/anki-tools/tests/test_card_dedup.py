@@ -299,6 +299,102 @@ def test_the_uses_list_counts_on_the_question_side_only():
     assert _rules(body + '<div id="back"></div>') == []
 
 
+@pytest.mark.parametrize("holder", ["uses", "use-examples"])
+def test_a_use_english_is_read_on_a_question_side(holder):
+    html = (
+        '<div id="prompt-hint">(asking)</div>'
+        f'<div id="{holder}">{use_row("Backing up", "asking")}</div>'
+    )
+    assert dedup.RULE_EQUAL in _rules(html)
+
+
+@pytest.mark.parametrize("holder", ["uses", "use-examples"])
+def test_a_use_english_is_not_read_on_an_answer_side(holder):
+    body = (
+        '<div id="prompt-hint">(asking)</div>'
+        f'<div id="{holder}">{use_row("Backing up", "asking")}</div>'
+    )
+    assert _rules(_BACK.format(body)) == []
+    assert _rules(body + '<div id="back"></div>') == []
+
+
+def test_only_the_english_of_a_use_is_dropped_on_an_answer_side():
+    body = (
+        '<div id="prompt-hint">(asking)</div>'
+        f'<div id="use-examples">{use_row("asking", "so")}</div>'
+    )
+    assert dedup.RULE_EQUAL in _rules(_BACK.format(body))
+
+
+_MARKER = "seeded marker phrase"
+_FRONT_CORE = f'<div id="core-idea">{_MARKER}</div>'
+_BACK = '<div id="back">{}</div>'
+_INFO_CORE = f'<div class="info-core">{_MARKER}</div>'
+
+
+def _info(body):
+    return f'<div id="additional-info">{body}</div>'
+
+
+def test_the_core_idea_element_is_read_on_a_question_side():
+    html = _FRONT_CORE + f'<div id="translation">{_MARKER}</div>'
+    assert _rules(html) == [dedup.RULE_EQUAL]
+
+
+def test_the_core_idea_element_is_not_read_on_an_answer_side():
+    html = _FRONT_CORE + _BACK.format(f'<div id="translation">{_MARKER}</div>')
+    assert _rules(html) == []
+
+
+def test_the_hidden_front_copy_does_not_count_beside_the_info_core():
+    assert _rules(_FRONT_CORE + _BACK.format(_info(_INFO_CORE))) == []
+
+
+@pytest.mark.parametrize("front", ["", _FRONT_CORE], ids=["russian", "english"])
+@pytest.mark.parametrize(
+    "back",
+    [
+        _info(_INFO_CORE + _MARKER),
+        f'<div id="translation">{_MARKER}</div>' + _info(_INFO_CORE),
+    ],
+    ids=["note", "translation"],
+)
+def test_a_repeat_of_the_info_core_is_reported_once(front, back):
+    rules = _rules(front + _BACK.format(back))
+    assert rules.count(dedup.RULE_EQUAL) == 1
+    assert rules == _rules(_BACK.format(back))
+
+
+@pytest.mark.parametrize("field", ["Additional Info", "Translation"])
+def test_a_repeated_core_idea_is_reported_once_on_each_rendered_side(field, tmp_path):
+    overrides = {
+        **_ved_overrides(),
+        **meaning_values(_MARKER, VED_USES),
+        field: _MARKER,
+    }
+    bench = Bench(str(tmp_path))
+    try:
+        bench.add_immutable(_ved_row(), overrides)
+        sides = bench.sides()
+    finally:
+        bench.close()
+    answers = [html for _, _, where, html in sides if where.endswith("/a")]
+    assert len(answers) == 2
+    assert all('class="info-core"' in html for html in answers)
+    assert any('id="core-idea"' in html for html in answers)
+    for html in answers:
+        hits = [
+            violation
+            for violation in dedup.violations(html, STRUCTURAL)
+            if _MARKER in map(dedup.normalize, violation.texts)
+        ]
+        assert [v.rule for v in hits].count(dedup.RULE_EQUAL) == 1
+        without = re.sub(r'<div id="core-idea">.*?</div>', "", html, flags=re.S)
+        assert dedup.violations(html, STRUCTURAL) == dedup.violations(
+            without, STRUCTURAL
+        )
+
+
 def test_two_uses_may_govern_the_same_case():
     html = use_row("Toward", "to", "Accusative") + use_row(
         "In return", "for", "Accusative"

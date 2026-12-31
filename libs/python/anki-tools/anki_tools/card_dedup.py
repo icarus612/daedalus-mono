@@ -8,7 +8,8 @@ split into labelled segments and three rules run over them:
   single segment, or (cues only) in the union of the side's other segments.
 - case-name: a case name appears more than once across the pills and the text.
 
-On an answer side (`id="back"`) the uses list is hidden, so it is not read.
+On an answer side (`id="back"`) the uses list, every use's English and the
+front's core idea are hidden, so they are not read.
 
 The helper carries no exemptions of its own; callers pass an `Exemptions`.
 Pure text -- no Anki imports.
@@ -52,6 +53,7 @@ _USE_KINDS = (USE_NAME, USE_ENGLISH, USE_CASE)
 _USE_PILL = re.compile(r'<span class="case-pill case-[^"]*">.*?</span>', re.S)
 _ANSWER_SIDE = re.compile(r"""<[^>]*\sid=["']back["']""")
 _CUE_IDS = ("prompt-hint", "russian-distinction")
+_QUESTION_ONLY_IDS = ("uses", "core-idea")
 _HEADWORD_IDS = ("russian", "perfective-word", "imperfective-word")
 _IGNORED_IDS = ("path", "deck")
 _IGNORED_TAGS = ("script", "style", "audio", "button", "template")
@@ -174,7 +176,10 @@ class _Collector(HTMLParser):
             or "hidden" in classes
             or "hidden" in attrs
             or element_id in _IGNORED_IDS
-            or (element_id == "uses" and self.answer_side)
+            or (
+                self.answer_side
+                and (element_id in _QUESTION_ONLY_IDS or USE_ENGLISH in classes)
+            )
         ):
             return OTHER, True
         if "case-pills" in classes:

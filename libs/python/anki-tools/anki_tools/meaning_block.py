@@ -43,6 +43,7 @@ def _element(field: str, markup: str) -> str:
 
 
 _CORE_IDEA = _mark(_when("Core Idea", '<div id="core-idea">{{Core Idea}}</div>'))
+_INFO_CORE = _mark(_when("Core Idea", '<div class="info-core">{{Core Idea}}</div>'))
 _USES = _element("Uses", '<div id="uses">{{Uses}}</div>')
 _USE_EXAMPLES = _element(
     "Use Examples",
@@ -89,8 +90,10 @@ def _add_details(html: str) -> str:
         html,
         count=1,
     )
-    info = html.index(f'<div id="{_INFO_ID}"')
-    return _insert(html, info, _USE_EXAMPLES + _WATCH_OUT)
+    info = html.index(">", html.index(f'<div id="{_INFO_ID}"')) + 1
+    html = _insert(html, info, _INFO_CORE)
+    examples = html.index(f'<div id="{EXAMPLES_ID}"')
+    return _insert(html, examples, _USE_EXAMPLES + _WATCH_OUT)
 
 
 def add_english_front(template_html: str) -> str:
@@ -118,8 +121,7 @@ def add_russian_back(template_html: str) -> str:
     """The answer side of a Russian-first card."""
     html = remove_meaning_blocks(template_html)
     _require(html, _BACK_ID, TRANSLATION_ANCHOR, PROMPT_HINT_ID, _INFO_ID, EXAMPLES_ID)
-    html = _hide_pills_with_uses(_add_details(html))
-    return _insert(html, _cue_row_start(html), _CORE_IDEA)
+    return _hide_pills_with_uses(_add_details(html))
 
 
 def remove_meaning_blocks(template_html: str) -> str:
@@ -211,24 +213,42 @@ MEANING_CSS = """/* meaning */
   margin-right: .3em;
 }
 
-:root:has(#core-idea) .cue-row:has(#prompt-hint) {
+:root:has(#core-idea, .info-core) .cue-row:has(#prompt-hint) {
   margin-bottom: .5rem;
 }
 
-:root:has(#back) #uses {
+:root:has(#back) #uses, :root:has(#back) #core-idea {
   display: none;
 }
 
-:root:has(#core-idea) #examples:empty {
+:root:has(#core-idea, .info-core) #examples:empty {
   display: none;
+}
+
+.nightMode a, .nightMode #path, .nightMode .title {
+  color: #b7b3e0;
+}
+
+.nightMode #deck {
+  border-bottom-color: #8a8a8a;
 }
 
 .nightMode #uses .use-row, .nightMode .use-block {
-  border-top-color: #4a4a4a;
+  border-top-color: #6e6e6e;
 }
 
+.nightMode #part-of-speech, .nightMode #prompt-hint,
+.nightMode #russian-distinction, .nightMode .qualifier,
+.nightMode #additional-info .title, .nightMode #additional-info .body,
+.nightMode #examples .title, .nightMode #examples .body,
+.nightMode .pair-label, .nightMode .pair-heading,
 .nightMode .use-name, .nightMode .use-en {
   color: #b0b0b0;
+}
+
+.nightMode .audio-play {
+  background-color: #8682b8;
+  color: white;
 }
 
 .nightMode #watch-out {

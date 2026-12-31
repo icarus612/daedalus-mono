@@ -1,5 +1,6 @@
 """Contract tests for anki_tools.meaning_block, written from the contracts alone."""
 
+import colorsys
 import re
 
 import pytest
@@ -223,16 +224,16 @@ def _values(kind, word):
 
 
 class Cards:
-    def __init__(self, path):
+    def __init__(self, path, base=BASE_CSS):
         self.col = Collection(str(path))
         self.types = {}
         for kind, sides in SOURCES.items():
-            self.types[kind, False] = self._register(kind, "plain", sides, BASE_CSS)
+            self.types[kind, False] = self._register(kind, "plain", sides, base)
             self.types[kind, True] = self._register(
                 kind,
                 "meaning",
                 _with_meaning(sides),
-                meaning_block.add_meaning_css(BASE_CSS),
+                meaning_block.add_meaning_css(base),
             )
 
     def _register(self, kind, label, sides, css):
@@ -351,6 +352,8 @@ SIDE_CASES = [
 SIDE_IDS = [f"{k}-{n}-{'qa'[s]}" for k, n, s in SIDE_CASES]
 IDEA_CASES = [(k, n, s) for k, n, s in SIDE_CASES if n == "English" or s == 1]
 IDEA_IDS = [f"{k}-{n}-{'qa'[s]}" for k, n, s in IDEA_CASES]
+TOP_IDEA_CASES = [(kind, "English", 0) for kind in SOURCES]
+TOP_IDEA_IDS = [f"{k}-{n}-q" for k, n, _s in TOP_IDEA_CASES]
 CARD_CASES = [(kind, name) for kind, sides in SOURCES.items() for name in sides]
 CARD_IDS = [f"{k}-{n}" for k, n in CARD_CASES]
 
@@ -390,34 +393,187 @@ def test_english_front_order(cards, page, kind, word):
     assert _visible(page) == ["core-idea", "translation", middle]
 
 
+BOXES_JS = """
+(selector) => Array.from(document.querySelectorAll(selector))
+  .map(e => e.getBoundingClientRect())
+  .filter(r => r.height > 0)
+  .map(r => [r.top, r.bottom])
+"""
+
+
 @pytest.mark.parametrize("word", WORDS)
-@pytest.mark.parametrize(
-    "kind,name", [("immutable", "Russian"), ("pair", "Russian"), ("pair", "Variant")]
-)
-def test_russian_back_order(cards, page, kind, name, word):
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_back_order(cards, page, kind, name, word):
     sides, css = cards.render(kind, _values(kind, word))
     _load(page, sides[name][1], css)
-    expected = ["core-idea", "translation"]
+    expected = ["translation"]
     if word == "one":
         expected.append("case-pills")
     if kind == "pair":
         expected.append("pair-lines")
-    expected += ["use-examples", "watch-out", "additional-info"]
+    expected += ["additional-info", "use-examples", "watch-out"]
     assert _visible(page) == expected
+    boxes = [
+        page.evaluate(BOXES_JS, selector)[0]
+        for selector in ("#additional-info", "#use-examples", "#watch-out")
+    ]
+    assert boxes[0][1] <= boxes[1][0] + 0.5, boxes
+    assert boxes[1][1] <= boxes[2][0] + 0.5, boxes
+    base = page.evaluate(
+        BOXES_JS, "#translation, .cue-row, .audio-play, .case-pills, .pair-lines"
+    )
+    assert base
+    assert all(bottom <= boxes[0][0] + 0.5 for _top, bottom in base), (base, boxes)
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_back_templates_put_the_info_block_before_use_examples(kind, name):
+    add = (
+        meaning_block.add_english_back
+        if name == "English"
+        else meaning_block.add_russian_back
+    )
+    out = add(SOURCES[kind][name][1])
+    positions = [
+        out.index(f'id="{element}"')
+        for element in ("additional-info", "use-examples", "watch-out", "examples")
+    ]
+    assert positions == sorted(positions)
+    assert 'id="core-idea"' not in out
+    chunk = '{{#Core Idea}}<div class="info-core">{{Core Idea}}</div>{{/Core Idea}}'
+    assert out.count(chunk) == 1
+    assert (
+        out.index('id="additional-info"')
+        < out.index(chunk)
+        < out.index("{{Additional Info}}")
+    )
+    assert chunk not in meaning_block.remove_meaning_blocks(out)
+
+
+NOTE = COMMON["Additional Info"]
+INFO_STATES = {
+    "both": (True, True),
+    "core-only": (True, False),
+    "note-only": (False, True),
+    "neither": (False, False),
+}
+
+INFO_JS = """
+() => {
+  const block = document.getElementById('additional-info');
+  const shown = !!block && block.getBoundingClientRect().height > 0;
+  const body = block && block.querySelector('.body');
+  const core = block && block.querySelector('.info-core');
+  const title = block && block.querySelector('.title');
+  const out = {
+    shown,
+    title: title ? title.innerText.trim() : '',
+    cores: document.querySelectorAll('.info-core').length,
+    core: core ? core.textContent.trim() : null,
+    first: false, note: '', below: null,
+  };
+  if (!body) return out;
+  const copy = body.cloneNode(true);
+  copy.querySelectorAll('.info-core').forEach(e => e.remove());
+  out.note = copy.textContent.trim();
+  if (!core) return out;
+  const before = document.createRange();
+  before.setStart(body, 0);
+  before.setEndBefore(core);
+  out.first = core.parentElement === body && !before.toString().trim();
+  if (out.note) {
+    const after = document.createRange();
+    after.setStartAfter(core);
+    after.setEnd(body, body.childNodes.length);
+    const rects = Array.from(after.getClientRects()).filter(r => r.width > 0);
+    out.below = Math.min(...rects.map(r => r.top))
+      - core.getBoundingClientRect().bottom;
+  }
+  return out;
+}
+"""
+
+
+def _info_values(kind, state, word="several"):
+    with_core, with_note = INFO_STATES[state]
+    values = _values(kind, word)
+    if not with_core:
+        values["Core Idea"] = ""
+    if not with_note:
+        values["Additional Info"] = ""
+    return values
+
+
+@pytest.mark.parametrize("state", INFO_STATES)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_info_block_holds_the_core_idea_then_the_note(cards, page, kind, name, state):
+    with_core, with_note = INFO_STATES[state]
+    sides, css = cards.render(kind, _info_values(kind, state))
+    _load(page, sides[name][1], css)
+    found = page.evaluate(INFO_JS)
+    assert found["shown"] == (with_core or with_note), found
+    assert found["title"] == ("\u24d8" if with_core or with_note else ""), found
+    assert ("\u24d8" in _text(page)) == (with_core or with_note), found
+    assert found["cores"] == int(with_core), found
+    assert found["note"] == (NOTE if with_note else ""), found
+    if with_core:
+        assert found["core"] == SEVERAL["Core Idea"], found
+        assert found["first"], found
+    if with_core and with_note:
+        assert found["below"] >= -0.5, found
+    if with_note:
+        assert ACUTE in found["note"]
 
 
 @pytest.mark.parametrize("word", WORDS)
-@pytest.mark.parametrize("kind", SOURCES)
-def test_english_back_order(cards, page, kind, word):
-    sides, css = cards.render(kind, _values(kind, word))
-    _load(page, sides["English"][1], css)
-    expected = ["core-idea", "translation"]
-    if word == "one":
-        expected.append("case-pills")
-    if kind == "pair":
-        expected.append("pair-lines")
-    expected += ["use-examples", "watch-out", "additional-info"]
-    assert _visible(page) == expected
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_core_idea_is_not_shown_at_the_top_after_the_flip(
+    cards, page, kind, name, word
+):
+    values = _values(kind, word)
+    sides, css = cards.render(kind, values)
+    _load(page, sides[name][1], css)
+    assert _visible(page, "#core-idea") == []
+    assert _text(page).count(values["Core Idea"].lower()) == 1
+    if name != "English":
+        assert page.locator("#core-idea").count() == 0
+        _load(page, sides[name][0], css)
+        assert page.locator("#core-idea, .info-core").count() == 0
+    else:
+        _load(page, sides[name][0], css)
+        assert _visible(page, "#core-idea") == ["core-idea"]
+        assert page.locator(".info-core").count() == 0
+
+
+@pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_info_core_takes_the_info_text_style(cards, page, kind, name, night):
+    sides, css = cards.render(kind, _values(kind, "several"))
+    _load(page, sides[name][1], css, night)
+    core = _styles(page, "#additional-info .info-core")[0]
+    body = _styles(page, "#additional-info .body")[0]
+    for key in ("size", "weight", "colour", "align"):
+        assert core[key] == body[key], (key, core, body)
+    assert core["weight"] < 600, core
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_a_back_with_only_the_info_core_keeps_the_core_idea_rules(
+    cards, page, kind, name
+):
+    values = {
+        **_values(kind, "several"),
+        **NO_MEANING,
+        "Core Idea": SEVERAL["Core Idea"],
+    }
+    sides, css = cards.render(kind, values)
+    _load(page, sides[name][1], css)
+    assert page.locator(".info-core").count() == 1
+    assert page.locator("#use-examples, #watch-out").count() == 0
+    assert _visible(page, "#examples") == []
+    nearest = page.evaluate(GAP_JS)
+    assert nearest, "no cue row or nothing below it"
+    assert nearest[0] >= 7.5, nearest
 
 
 @pytest.mark.parametrize("kind", SOURCES)
@@ -557,6 +713,7 @@ def test_nothing_new_without_a_core_idea(cards, page, kind, name):
         _load(page, sides[name][side], css)
         for element_id in ("core-idea", *GATED.values()):
             assert page.locator(f"#{element_id}").count() == 0, element_id
+        assert page.locator(".info-core").count() == 0
         assert "watch out" not in _text(page)
 
 
@@ -1012,7 +1169,7 @@ def _is_grey(style):
 
 
 @pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
-@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+@pytest.mark.parametrize("kind,name,side", TOP_IDEA_CASES, ids=TOP_IDEA_IDS)
 def test_core_idea_is_bold_centred_plain_and_large(
     cards, page, kind, name, side, night
 ):
@@ -1131,3 +1288,300 @@ def test_new_text_has_enough_contrast(cards, page, kind, name, night):
         for element_id, text, colour, opacity, layers in found:
             ratio = _contrast(colour, _over(layers, background), opacity)
             assert ratio >= 4.5, (element_id, text, colour, ratio)
+
+
+LIVE_RULES = """
+a { color: #605C8B; }
+.card { font-family: arial; font-size: 20px; text-align: left; color: black;
+  background-color: white; padding: 1.5rem; }
+#path { color: #605C8B; }
+.title { font-weight: bold; color: #605C8B; }
+#deck { border-bottom: 1px solid #555; }
+#part-of-speech { color: #7f7f7f; }
+#additional-info .title, #additional-info .body { color: #656565; }
+#examples .title, #examples .body { color: #656565; }
+.audio-play { background-color: #605C8B; color: white; }
+.audio-play-sm { width: 1.6rem; height: 1.6rem; }
+.qualifier { color: #7f7f7f; }
+#prompt-hint, #russian-distinction { color: #7f7f7f; }
+.pair-label, .pair-heading { color: grey; }
+.card.nightMode { color: #fcfcfc; background-color: #2c2c2c; }
+"""
+
+LIVE_CSS = "\n\n".join(
+    [
+        LIVE_RULES,
+        card_audio.AUDIO_BUTTON_CSS,
+        examples_field.EXAMPLES_CSS,
+        prompt_hint.PROMPT_HINT_CSS,
+        case_pill.CASE_PILL_CSS,
+        meaning_block.remove_meaning_css(variant_pairs.PAIR_CSS),
+    ]
+)
+
+CASES = (
+    "Nominative",
+    "Genitive",
+    "Dative",
+    "Accusative",
+    "Instrumental",
+    "Prepositional",
+)
+
+EXTRA_HTML = (
+    '<div id="part-of-speech">Preposition</div>'
+    '<div class="title">Heading</div>'
+    '<a href="#">plain link</a>'
+    '<span class="qualifier">(motion)</span>'
+    '<span class="pair-label">colloquial</span>'
+    '<div class="pair-heading">Alternative Russian</div>'
+    '<button class="audio-play">&#9654;</button>'
+    '<button class="audio-play audio-play-sm">&#9654;</button>'
+)
+
+
+def _night_values(kind, variant):
+    values = {
+        **_values(kind, "several"),
+        "Case": ", ".join(CASES),
+        "Translation": "<br>".join(
+            f'<span class="case-text case-{case_pill.case_slug(case)}">{case}</span>'
+            for case in CASES
+        ),
+        "Russian Distinction": "motion",
+        "Additional Info": 'Note with <a href="#">a link</a>',
+        "Examples": 'Example with <a href="#">a link</a>',
+    }
+    if variant == "plain":
+        values.update(NO_MEANING)
+    return values
+
+
+TEXT_TARGETS = {
+    "deck path": "#path",
+    "link": "a:not(.audio-play):not(.audio-play-sm)",
+    "title": "div.title",
+    "info title": "#additional-info .title",
+    "examples title": "#examples .title",
+    "info text": "#additional-info .body",
+    "info core": ".info-core",
+    "examples": "#examples .body",
+    "cue": "#prompt-hint",
+    "russian distinction": "#russian-distinction",
+    "qualifier": ".qualifier",
+    "pair label": ".pair-label",
+    "pair heading": ".pair-heading",
+    "part of speech": "#part-of-speech",
+    "case text": ".case-text",
+    "case pill": ".case-pill",
+    "core idea": "#core-idea",
+    "use name": ".use-name",
+    "watch label": "#watch-out .watch-label",
+    "watch out": "#watch-out",
+}
+EDGE_TARGETS = {
+    "deck divider": ("#deck", "Bottom"),
+    "use row line": (".use-row", "Top"),
+    "use block line": (".use-block", "Top"),
+    "watch bar": ("#watch-out", "Left"),
+}
+HAIRLINES = ("use row line", "use block line")
+BUTTON_TARGETS = {
+    "play button": ".audio-play:not(.audio-play-sm)",
+    "small play button": ".audio-play-sm",
+}
+
+MEASURE_JS = """
+([texts, edges, buttons]) => {
+  const layers = e => {
+    const out = [];
+    for (; e; e = e.parentElement) out.unshift(getComputedStyle(e).backgroundColor);
+    return out;
+  };
+  const opacity = e => {
+    let out = 1;
+    for (; e; e = e.parentElement) out *= Number(getComputedStyle(e).opacity);
+    return out;
+  };
+  const shown = e => e.getClientRects().length > 0 &&
+    getComputedStyle(e).visibility !== 'hidden';
+  const found = [];
+  const add = (name, kind, e, colour, back) => found.push({
+    name, kind, colour, opacity: opacity(e), layers: layers(back),
+  });
+  for (const [name, selector] of Object.entries(texts)) {
+    for (const root of document.querySelectorAll(selector)) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const e = n.parentElement;
+        if (!n.textContent.trim() || e.closest('script') || !shown(e)) continue;
+        add(name, 'text', e, getComputedStyle(e).color, e);
+      }
+    }
+  }
+  for (const [name, [selector, side]] of Object.entries(edges)) {
+    for (const e of document.querySelectorAll(selector)) {
+      const s = getComputedStyle(e);
+      if (!shown(e) || !parseFloat(s[`border${side}Width`])) continue;
+      add(name, 'edge', e, s[`border${side}Color`], e.parentElement);
+    }
+  }
+  for (const [name, selector] of Object.entries(buttons)) {
+    for (const e of document.querySelectorAll(selector)) {
+      if (!shown(e)) continue;
+      add(name, 'fill', e, getComputedStyle(e).backgroundColor, e.parentElement);
+      const shape = e.querySelector('svg path, svg polygon, svg use, svg');
+      const fill = shape && getComputedStyle(shape).fill;
+      const icon = fill && fill !== 'none' ? fill : getComputedStyle(e).color;
+      add(name, 'icon', e, icon, e);
+    }
+  }
+  return found;
+}
+"""
+
+
+@pytest.fixture(scope="module")
+def live_cards(tmp_path_factory):
+    scratch = Cards(tmp_path_factory.mktemp("live") / "scratch.anki2", LIVE_CSS)
+    yield scratch
+    scratch.col.close()
+
+
+def _measure(page, html, css, night):
+    _load(page, html + EXTRA_HTML, css, night)
+    return page.evaluate(MEASURE_JS, [TEXT_TARGETS, EDGE_TARGETS, BUTTON_TARGETS])
+
+
+def _rgb(colour, background, opacity=1.0):
+    parts = [float(v) for v in re.findall(r"[\d.]+", colour)]
+    assert len(parts) in (3, 4), colour
+    alpha = (parts[3] if len(parts) == 4 else 1.0) * opacity
+    return [alpha * f + (1 - alpha) * b for f, b in zip(parts[:3], background)]
+
+
+def _chroma(rgb):
+    return max(rgb) - min(rgb)
+
+
+def _hue(rgb):
+    return colorsys.rgb_to_hls(*(value / 255 for value in rgb))[0] * 360
+
+
+def _night_problems(light, night):
+    assert [(m["name"], m["kind"]) for m in light] == [
+        (m["name"], m["kind"]) for m in night
+    ]
+    problems = []
+    for day, dark in zip(light, night):
+        name, kind = dark["name"], dark["kind"]
+        day_bg = _over(day["layers"], (255, 255, 255))
+        dark_bg = _over(dark["layers"], (44, 44, 44))
+        before = _rgb(day["colour"], day_bg, day["opacity"])
+        after = _rgb(dark["colour"], dark_bg, dark["opacity"])
+        if kind in ("text", "icon"):
+            minimum = 4.5 if kind == "text" else 3.0
+            ratio = _contrast(dark["colour"], dark_bg, dark["opacity"])
+            if ratio < minimum:
+                problems.append((name, kind, "contrast", dark["colour"], ratio))
+        if kind == "icon":
+            continue
+        shades = (name, kind, day["colour"], dark["colour"])
+        if name in HAIRLINES:
+            ratio = _contrast(dark["colour"], dark_bg, dark["opacity"])
+            if _luminance(after) <= _luminance(dark_bg) or ratio < 1.2:
+                problems.append((*shades, "not visible"))
+            if ratio >= 4.5:
+                problems.append((*shades, "not dim"))
+            if _chroma(after) > 40:
+                problems.append((*shades, "grey became coloured"))
+            continue
+        if _luminance(after) <= _luminance(before):
+            problems.append((*shades, "not lighter"))
+        if _chroma(before) > 30:
+            turn = abs(_hue(after) - _hue(before))
+            if _chroma(after) < 20 or min(turn, 360 - turn) > 30:
+                problems.append((*shades, "lost its hue"))
+        elif _chroma(after) > 40:
+            problems.append((*shades, "grey became coloured"))
+    return problems
+
+
+def _night_sides(live_cards, kind, name, variant):
+    sides, css = live_cards.render(kind, _night_values(kind, variant))
+    return sides[name], css
+
+
+@pytest.mark.parametrize("variant", ["meaning", "plain"])
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_every_coloured_element_is_lighter_and_readable_at_night(
+    live_cards, page, kind, name, variant
+):
+    sides, css = _night_sides(live_cards, kind, name, variant)
+    for side in (0, 1):
+        light = _measure(page, sides[side], css, False)
+        night = _measure(page, sides[side], css, True)
+        assert light
+        assert page.evaluate("getComputedStyle(document.body).backgroundColor") == (
+            "rgb(44, 44, 44)"
+        )
+        assert sorted(set(_night_problems(light, night))) == [], side
+
+
+def test_night_check_sees_every_listed_element(live_cards, page):
+    seen = set()
+    for kind, name in CARD_CASES:
+        for variant in ("meaning", "plain"):
+            sides, css = _night_sides(live_cards, kind, name, variant)
+            for html in sides:
+                seen.update(m["name"] for m in _measure(page, html, css, True))
+    wanted = {*TEXT_TARGETS, *EDGE_TARGETS, *BUTTON_TARGETS}
+    assert wanted - seen == set()
+
+
+SEEDS = {
+    "faint text": (".use-name { color: #555555 !important; }", "use name", "contrast"),
+    "faint icon": (
+        ".audio-play { color: #777777 !important; "
+        "background-color: #777777 !important; }",
+        "play button",
+        "contrast",
+    ),
+    "faint divider": (
+        ".use-block { border-top-color: #333333 !important; }",
+        "use block line",
+        "not visible",
+    ),
+    "darker deck line": (
+        "#deck { border-bottom-color: #444444 !important; }",
+        "deck divider",
+        "not lighter",
+    ),
+    "purple turned grey": (
+        ".title { color: #dddddd !important; }",
+        "title",
+        "lost its hue",
+    ),
+}
+
+
+@pytest.mark.parametrize("seed", SEEDS)
+def test_night_check_reports_a_seeded_failure(live_cards, page, seed):
+    rule, element, reason = SEEDS[seed]
+    sides, css = _night_sides(live_cards, "immutable", "English", "meaning")
+    light = _measure(page, sides[1], css, False)
+    night = _measure(page, sides[1], f"{css}\n\n.nightMode {rule}", True)
+    problems = _night_problems(light, night)
+    assert any(p[0] == element and reason in p for p in problems), problems
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_light_colours_do_not_change(live_cards, page, kind, name):
+    values = _night_values(kind, "plain")
+    for side in (0, 1):
+        measured = []
+        for meaning in (False, True):
+            sides, css = live_cards.render(kind, values, meaning)
+            measured.append(_measure(page, sides[name][side], css, False))
+        assert measured[0]
+        assert measured[1] == measured[0], side
