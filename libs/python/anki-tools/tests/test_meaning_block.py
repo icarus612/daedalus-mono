@@ -1,4 +1,4 @@
-"""Contract tests for anki_tools.meaning_block, written from contract l2 alone."""
+"""Contract tests for anki_tools.meaning_block, written from the contracts alone."""
 
 import re
 
@@ -126,7 +126,7 @@ def _with_meaning(sides):
 
 BASE_CSS = "\n\n".join(
     [
-        ".card { font-family: arial; font-size: 22px; text-align: center; "
+        ".card { font-family: arial; font-size: 20px; text-align: center; "
         "color: black; background-color: white; }\n"
         ".card.nightMode { color: #fcfcfc; background-color: #2c2c2c; }",
         card_audio.AUDIO_BUTTON_CSS,
@@ -174,6 +174,7 @@ STRESSED_EN = f"Thanks for the word за{ACUTE}."
 
 COMMON = {
     "Translation": "for<br>behind",
+    "English Distinction": "asking about the reason",
     "Pronunciation": "za",
     "Part of Speech": "Preposition",
     "Audio": "[sound:a.mp3]",
@@ -348,6 +349,8 @@ SIDE_CASES = [
     for side in (0, 1)
 ]
 SIDE_IDS = [f"{k}-{n}-{'qa'[s]}" for k, n, s in SIDE_CASES]
+IDEA_CASES = [(k, n, s) for k, n, s in SIDE_CASES if n == "English" or s == 1]
+IDEA_IDS = [f"{k}-{n}-{'qa'[s]}" for k, n, s in IDEA_CASES]
 CARD_CASES = [(kind, name) for kind, sides in SOURCES.items() for name in sides]
 CARD_IDS = [f"{k}-{n}" for k, n in CARD_CASES]
 
@@ -690,18 +693,23 @@ def test_meaning_css_add_and_remove(css):
     assert meaning_block.add_meaning_css(older) == once
 
 
-CENTRE_JS = """
-() => Array.from(document.querySelectorAll(
-  '#core-idea, #uses .use-row, #use-examples .use-row, .use-ru, .use-en'
-))
-  .filter(e => e.getBoundingClientRect().height > 0)
+LINES_JS = """
+(selector) => Array.from(document.querySelectorAll(selector))
+  .filter(e => e.getClientRects().length)
   .map(e => {
     const range = document.createRange();
     range.selectNodeContents(e);
     const rects = Array.from(range.getClientRects()).filter(r => r.width > 0);
-    const left = Math.min(...rects.map(r => r.left));
-    const right = Math.max(...rects.map(r => r.right));
-    return [e.id || e.className, (left + right) / 2];
+    const root = e.closest('#uses, #use-examples, #watch-out');
+    const box = root.getBoundingClientRect();
+    const body = document.body.getBoundingClientRect();
+    return {
+      what: e.getAttribute('class') || e.id,
+      align: getComputedStyle(e).textAlign,
+      indent: Math.min(...rects.map(r => r.left)) - box.left,
+      gapLeft: box.left - body.left,
+      gapRight: body.right - box.right,
+    };
   })
 """
 
@@ -717,17 +725,338 @@ OVERFLOW_JS = """
 
 @pytest.mark.parametrize("word", WORDS)
 @pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
-def test_new_blocks_are_centred_and_fit_a_phone(cards, page, kind, name, word):
+def test_nothing_new_is_wider_than_a_phone(cards, page, kind, name, word):
     sides, css = cards.render(kind, _values(kind, word))
     for side in (0, 1):
         _load(page, sides[name][side], css)
         assert page.evaluate(OVERFLOW_JS) == []
         assert page.evaluate("document.documentElement.scrollWidth") <= MOBILE
-        centres = page.evaluate(CENTRE_JS)
-        if side == 1 or name == "English":
-            assert centres
-        for label, centre in centres:
-            assert abs(centre - MOBILE / 2) <= 8, (label, centre)
+
+
+def _use_sides(name):
+    return (0, 1) if name == "English" else (1,)
+
+
+def _root(side, name):
+    return "#uses" if name == "English" and side == 0 else "#use-examples"
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_use_blocks_are_left_aligned_and_full_width(cards, page, kind, name, word):
+    sides, css = cards.render(kind, _values(kind, word))
+    for side in _use_sides(name):
+        if word == "one" and side == 0 and name == "English":
+            continue
+        _load(page, sides[name][side], css)
+        root = _root(side, name)
+        selector = (
+            f"{root} .use-name, {root} .use-english, {root} .use-ru, {root} .use-en"
+        )
+        if side == 1:
+            selector += ", #watch-out .watch-label"
+        lines = page.evaluate(LINES_JS, selector)
+        assert lines
+        for line in lines:
+            assert line["align"] in ("left", "start"), line
+            limit = 20 if line["what"] == "watch-label" else 8
+            assert -0.5 <= line["indent"] <= limit, line
+            assert abs(line["gapLeft"]) <= 1, line
+            assert abs(line["gapRight"]) <= 1, line
+
+
+BORDERS_JS = """
+(selector) => Array.from(document.querySelectorAll(selector))
+  .filter(e => e.getClientRects().length)
+  .map(e => {
+    const s = getComputedStyle(e);
+    return [s.borderTopWidth, s.borderTopStyle, s.borderTopColor];
+  })
+"""
+
+INNER_DIVIDERS_JS = """
+(root) => Array.from(document.querySelectorAll(root + ' *'))
+  .filter(e => e.getClientRects().length && !e.closest('.case-pill'))
+  .filter(e => !e.matches('.use-block'))
+  .filter(e => {
+    const s = getComputedStyle(e);
+    return e.tagName === 'HR' ||
+      parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderBottomWidth) > 0;
+  })
+  .map(e => e.tagName + '.' + e.className)
+"""
+
+
+@pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_a_thin_line_sits_above_each_use(cards, page, kind, name, word, night):
+    sides, css = cards.render(kind, _values(kind, word))
+    count = len(USES) if word == "several" else 1
+    for side in _use_sides(name):
+        if word == "one" and side == 0 and name == "English":
+            continue
+        _load(page, sides[name][side], css, night)
+        root = _root(side, name)
+        item = ".use-row" if root == "#uses" else ".use-block"
+        borders = page.evaluate(BORDERS_JS, f"{root} {item}")
+        assert len(borders) == count
+        for width, style, colour in borders:
+            assert (width, style) == ("1px", "solid")
+            assert colour not in ("transparent", "rgba(0, 0, 0, 0)")
+        if root == "#use-examples":
+            assert page.evaluate(INNER_DIVIDERS_JS, root) == []
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_use_english_is_not_displayed_on_a_back(cards, page, kind, name):
+    sides, css = cards.render(kind, _values(kind, "several"))
+    question, answer = sides[name]
+    _load(page, answer, css)
+    hidden = page.locator("#use-examples .use-english")
+    assert hidden.count() == len(USES)
+    assert [hidden.nth(i).is_visible() for i in range(len(USES))] == [False] * len(USES)
+    for selector in ("#use-examples .use-name", "#use-examples .use-ru"):
+        assert len(_visible(page, selector)) == len(USES), selector
+    if name == "English":
+        _load(page, question, css)
+        assert len(_visible(page, "#uses .use-english")) == len(USES)
+
+
+PHONE_CARD_CSS = ".card { margin: 0; padding: 1.5rem; text-align: left; }"
+ROW_WIDTH = 342
+NAMES_OF_25 = (
+    "Movement among many women",
+    "Moving downward somewhere",
+    "Movement toward something",
+    "Amount of something known",
+)
+WIDER_NAME = "Movement somewhere among many women who wait at home"
+PILL_USES = tuple(
+    (name, "toward", case)
+    for name in (*NAMES_OF_25, WIDER_NAME)
+    for case in ("Instrumental", "Prepositional")
+)
+
+PILL_LINE_JS = """
+(root) => Array.from(document.querySelectorAll(root + ' .use-row')).map(row => {
+  const name = row.querySelector('.use-name');
+  const range = document.createRange();
+  range.selectNodeContents(name);
+  const rects = Array.from(range.getClientRects()).filter(r => r.width > 0);
+  const pill = row.querySelector('.case-pill').getBoundingClientRect();
+  const box = row.getBoundingClientRect();
+  return {
+    name: name.textContent,
+    case: row.querySelector('.case-pill').textContent,
+    lines: new Set(rects.map(r => Math.round(r.top))).size,
+    top: Math.min(...rects.map(r => r.top)),
+    bottom: Math.max(...rects.map(r => r.bottom)),
+    middle: (pill.top + pill.bottom) / 2,
+    gap: pill.left - Math.max(...rects.map(r => r.right)),
+    before: Math.min(...rects.map(r => r.left)) - box.left,
+    past: pill.right - box.right,
+    width: box.width,
+  };
+})
+"""
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_pill_shares_the_line_of_a_25_character_name(cards, page, kind, name):
+    assert {len(use_name) for use_name in NAMES_OF_25} == {25}
+    values = {
+        **_values(kind, "several"),
+        "Uses": "".join(_use_row(*use) for use in PILL_USES),
+        "Use Examples": "".join(
+            _use_block(_use_row(*use), STRESSED_RU, STRESSED_EN) for use in PILL_USES
+        ),
+    }
+    sides, css = cards.render(kind, values)
+    for side in _use_sides(name):
+        _load(page, sides[name][side], f"{css}\n\n{PHONE_CARD_CSS}")
+        rows = page.evaluate(PILL_LINE_JS, _root(side, name))
+        assert len(rows) == len(PILL_USES)
+        wrong = [
+            row
+            for row in rows
+            if abs(row["width"] - ROW_WIDTH) > 1
+            or not row["top"] <= row["middle"] <= row["bottom"]
+            or row["gap"] < -0.5
+            or row["before"] < -0.5
+            or row["past"] > 0.5
+            or (
+                row["lines"] < 2
+                if row["name"] == WIDER_NAME
+                else row["lines"] != 1 or row["gap"] > 16
+            )
+        ]
+        assert wrong == []
+        assert page.evaluate(OVERFLOW_JS) == []
+
+
+WATCH_JS = """
+() => {
+  const box = document.getElementById('watch-out');
+  const label = box.querySelector('.watch-label');
+  const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+  let body = null;
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.textContent.trim() && !label.contains(n)) { body = n; break; }
+  }
+  const range = document.createRange();
+  range.selectNodeContents(body);
+  const first = Array.from(range.getClientRects()).find(r => r.width > 1);
+  const mark = label.getBoundingClientRect();
+  const s = getComputedStyle(box), l = getComputedStyle(label);
+  const t = getComputedStyle(body.parentElement);
+  return {
+    display: l.display, weight: Number(l.fontWeight), label: l.color,
+    bar: [s.borderLeftWidth, s.borderLeftStyle, s.borderLeftColor],
+    tint: s.backgroundColor, text: t.color, size: parseFloat(t.fontSize),
+    normal: getComputedStyle(document.body).color,
+    overlap: Math.min(mark.bottom, first.bottom) - Math.max(mark.top, first.top),
+    gap: first.left - mark.right,
+  };
+}
+"""
+
+PURPLE = "rgb(96, 92, 139)"
+
+
+@pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_watch_out_is_a_tinted_box_with_an_inline_label(cards, page, kind, name, night):
+    sides, css = cards.render(kind, _values(kind, "one"))
+    _load(page, sides[name][1], css, night)
+    found = page.evaluate(WATCH_JS)
+    assert found["display"] == "inline", found
+    assert found["overlap"] > 8 and found["gap"] >= -0.5, found
+    assert found["weight"] >= 600, found
+    assert found["bar"][:2] == ["4px", "solid"], found
+    assert found["text"] == found["normal"], found
+    assert abs(found["size"] - 16) <= 1, found
+    assert found["tint"] != "rgba(0, 0, 0, 0)", found
+    if not night:
+        assert found["label"] == PURPLE, found
+        assert found["bar"][2] == PURPLE, found
+        assert found["tint"] == "rgb(243, 242, 248)", found
+    else:
+        assert found["tint"] != "rgb(243, 242, 248)", found
+
+
+GAP_JS = """
+() => {
+  const row = Array.from(document.querySelectorAll('.cue-row'))
+    .find(e => e.querySelector('#prompt-hint') && e.getClientRects().length);
+  if (!row) return null;
+  const bottom = row.getBoundingClientRect().bottom;
+  const tops = [];
+  for (const e of document.body.querySelectorAll('*')) {
+    if (['SCRIPT', 'STYLE', 'BR'].includes(e.tagName) || row.contains(e)) continue;
+    if (!(row.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+    const box = e.getBoundingClientRect();
+    if (!box.width || !box.height) continue;
+    const s = getComputedStyle(e);
+    if (s.visibility === 'hidden') continue;
+    if (['IMG', 'svg', 'BUTTON', 'A', 'HR'].includes(e.tagName) ||
+        parseFloat(s.borderTopWidth) > 0 || s.backgroundColor !== 'rgba(0, 0, 0, 0)') {
+      tops.push([box.top - bottom, e.tagName + '#' + e.id + '.' + e.className]);
+    }
+    for (const n of e.childNodes) {
+      if (n.nodeType !== Node.TEXT_NODE || !n.textContent.trim()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) {
+        if (r.width > 0) tops.push([r.top - bottom, n.textContent.trim()]);
+      }
+    }
+  }
+  return tops.sort((a, b) => a[0] - b[0])[0];
+}
+"""
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+def test_clear_space_below_the_cue_row(cards, page, kind, name, side, word):
+    sides, css = cards.render(kind, _values(kind, word))
+    _load(page, sides[name][side], css)
+    nearest = page.evaluate(GAP_JS)
+    assert nearest, "no cue row or nothing below it"
+    assert nearest[0] >= 7.5, nearest
+
+
+STYLE_JS = """
+(selector) => Array.from(document.querySelectorAll(selector))
+  .filter(e => e.getClientRects().length)
+  .map(e => {
+    const s = getComputedStyle(e);
+    return {
+      size: parseFloat(s.fontSize), weight: Number(s.fontWeight), colour: s.color,
+      align: s.textAlign, normal: getComputedStyle(document.body).color,
+    };
+  })
+"""
+
+
+def _styles(page, selector):
+    found = page.evaluate(STYLE_JS, selector)
+    assert found, selector
+    return found
+
+
+def _is_grey(style):
+    channels = [float(v) for v in re.findall(r"[\d.]+", style["colour"])][:3]
+    return max(channels) - min(channels) <= 30 and style["colour"] != style["normal"]
+
+
+@pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
+@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+def test_core_idea_is_bold_centred_plain_and_large(
+    cards, page, kind, name, side, night
+):
+    sides, css = cards.render(kind, _values(kind, "several"))
+    _load(page, sides[name][side], css, night)
+    idea = _styles(page, "#core-idea")[0]
+    translation = _styles(page, "#translation")[0]
+    assert idea["weight"] >= 600, idea
+    assert idea["colour"] == idea["normal"], idea
+    assert abs(idea["size"] - 21.6) <= 0.5, idea
+    assert idea["size"] > translation["size"], (idea, translation)
+    centre = page.evaluate(
+        "() => { const r = document.createRange();"
+        " r.selectNodeContents(document.getElementById('core-idea'));"
+        " const b = r.getBoundingClientRect(); return (b.left + b.right) / 2; }"
+    )
+    assert abs(centre - MOBILE / 2) <= 8
+
+
+@pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_use_text_sizes_weights_and_greys(cards, page, kind, name, night):
+    sides, css = cards.render(kind, _values(kind, "several"))
+    for side in _use_sides(name):
+        _load(page, sides[name][side], css, night)
+        root = _root(side, name)
+        for style in _styles(page, f"{root} .use-name"):
+            assert abs(style["size"] - 16) <= 0.5, style
+            assert style["weight"] < 600, style
+            assert _is_grey(style), style
+        for style in _styles(page, f"{root} .use-row .case-pill"):
+            assert abs(style["size"] - 12) <= 1.5, style
+        if root == "#uses":
+            for style in _styles(page, f"{root} .use-english"):
+                assert abs(style["size"] - 20) <= 1, style
+                assert style["weight"] >= 600, style
+                assert style["colour"] == style["normal"], style
+        else:
+            for style in _styles(page, f"{root} .use-ru"):
+                assert abs(style["size"] - 19.2) <= 1, style
+                assert style["colour"] == style["normal"], style
+            for style in _styles(page, f"{root} .use-en"):
+                assert abs(style["size"] - 16) <= 0.5, style
+                assert _is_grey(style), style
 
 
 COLOURS_JS = """
@@ -744,7 +1073,12 @@ COLOURS_JS = """
       for (let e = el; e; e = e.parentElement) {
         opacity *= Number(getComputedStyle(e).opacity);
       }
-      found.push([id, n.textContent.trim(), getComputedStyle(el).color, opacity]);
+      const layers = [];
+      for (let e = el; e; e = e.parentElement) {
+        layers.unshift(getComputedStyle(e).backgroundColor);
+      }
+      const colour = getComputedStyle(el).color;
+      found.push([id, n.textContent.trim(), colour, opacity, layers]);
     }
   }
   return found;
@@ -758,6 +1092,16 @@ def _luminance(rgb):
         c = value / 255
         channels.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
     return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]
+
+
+def _over(layers, background):
+    for layer in layers:
+        parts = [float(v) for v in re.findall(r"[\d.]+", layer)]
+        alpha = parts[3] if len(parts) == 4 else 1.0
+        background = [
+            alpha * f + (1 - alpha) * b for f, b in zip(parts[:3], background)
+        ]
+    return background
 
 
 def _contrast(colour, background, opacity=1.0):
@@ -784,6 +1128,6 @@ def test_new_text_has_enough_contrast(cards, page, kind, name, night):
         found = page.evaluate(COLOURS_JS)
         if side == 1 or name == "English":
             assert found
-        for element_id, text, colour, opacity in found:
-            ratio = _contrast(colour, background, opacity)
+        for element_id, text, colour, opacity, layers in found:
+            ratio = _contrast(colour, _over(layers, background), opacity)
             assert ratio >= 4.5, (element_id, text, colour, ratio)

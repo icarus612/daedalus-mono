@@ -129,51 +129,90 @@ def remove_meaning_blocks(template_html: str) -> str:
 MEANING_CSS = """/* meaning */
 #core-idea, #uses, #use-examples, #watch-out {
   box-sizing: border-box;
-  max-width: 100%;
-  text-align: center;
+  width: 100%;
   overflow-wrap: break-word;
 }
 
 #core-idea {
-  font-size: 1.2rem;
-  color: #605C8B;
-  padding: .3rem 0;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: bold;
+  line-height: 1.3;
+  margin: .5rem 0 .6rem;
 }
 
 #uses, #use-examples, #watch-out {
-  font-size: 1.1rem;
-  padding: 5px 0;
+  text-align: left;
+}
+
+#use-examples {
+  margin-top: .5rem;
+}
+
+#uses .use-row, .use-block {
+  border-top: 1px solid #ddd;
+  padding: .5rem 0;
 }
 
 .use-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  justify-content: center;
-  gap: .4rem;
-  margin: .3rem 0;
+  column-gap: .25rem;
 }
 
 .use-row .case-pill {
   display: inline-block;
+  margin: 0;
+  font-size: .75rem;
 }
 
 .use-name {
-  color: #605C8B;
+  color: #656565;
+  font-size: 1rem;
+}
+
+.use-row:has(.case-pill) .use-name {
+  max-width: calc(100% - 6.5rem);
+}
+
+.use-english {
+  order: 1;
+  flex-basis: 100%;
+  font-size: 1.25rem;
   font-weight: bold;
 }
 
-.use-english, .use-en, .watch-label {
-  color: #656565;
+#use-examples .use-english {
+  display: none;
 }
 
-.use-block {
-  margin: .7rem 0;
+.use-ru {
+  font-size: 1.2rem;
+  margin-top: .25rem;
+}
+
+.use-en {
+  color: #656565;
+  font-size: 1rem;
+}
+
+#watch-out {
+  margin-top: .5rem;
+  padding: .6rem .7rem;
+  background: #f3f2f8;
+  border-left: 4px solid #605C8B;
+  font-size: 1rem;
 }
 
 .watch-label {
-  display: block;
+  color: #605C8B;
   font-weight: bold;
+  margin-right: .3em;
+}
+
+:root:has(#core-idea) .cue-row:has(#prompt-hint) {
+  margin-bottom: .5rem;
 }
 
 :root:has(#back) #uses {
@@ -184,12 +223,21 @@ MEANING_CSS = """/* meaning */
   display: none;
 }
 
-.nightMode #core-idea, .nightMode .use-name {
-  color: #b7b3e0;
+.nightMode #uses .use-row, .nightMode .use-block {
+  border-top-color: #4a4a4a;
 }
 
-.nightMode .use-english, .nightMode .use-en, .nightMode .watch-label {
+.nightMode .use-name, .nightMode .use-en {
   color: #b0b0b0;
+}
+
+.nightMode #watch-out {
+  background: #35333f;
+  border-left-color: #b7b3e0;
+}
+
+.nightMode .watch-label {
+  color: #b7b3e0;
 }
 /* /meaning */"""
 
