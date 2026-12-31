@@ -87,7 +87,10 @@ def _immutable_sides():
 
 
 IMMUTABLE = _immutable_sides()
-PAIR = {name: variant_pairs.TEMPLATES[name] for name in variant_pairs.TEMPLATE_NAMES}
+PAIR = {
+    name: tuple(map(meaning_block.remove_meaning_blocks, variant_pairs.TEMPLATES[name]))
+    for name in variant_pairs.TEMPLATE_NAMES
+}
 SOURCES = {"immutable": IMMUTABLE, "pair": PAIR}
 
 IMMUTABLE_FIELDS = (
@@ -130,7 +133,7 @@ BASE_CSS = "\n\n".join(
         examples_field.EXAMPLES_CSS,
         prompt_hint.PROMPT_HINT_CSS,
         case_pill.CASE_PILL_CSS,
-        variant_pairs.PAIR_CSS,
+        meaning_block.remove_meaning_css(variant_pairs.PAIR_CSS),
     ]
 )
 
