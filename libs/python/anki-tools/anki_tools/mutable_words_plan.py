@@ -564,6 +564,23 @@ def render_tag(qualifier: str, role: str) -> str:
     return f'<span class="aspect form-{role}">({qualifier})</span>'
 
 
+# English for the non-headword forms of the personal pronouns, shown instead of
+# `Translation` on their cards.
+FORM_ENGLISH: dict[str, str] = {
+    "я": "me",
+    "мы": "us",
+    "он": "him / it",
+    "она": "her / it",
+    "они": "them",
+}
+
+
+def render_form_english(headword: str) -> str:
+    """The form cards' own English, empty when `Translation` fits them."""
+    english = FORM_ENGLISH.get(headword)
+    return f"<span data-form-en>{english}</span>" if english else ""
+
+
 _QUALIFIER_ROLES: dict[str, str] = {
     **{
         slot.qualifier: slot.role
@@ -732,6 +749,7 @@ class PronounRow:
         cue = distinction.english_distinction(self.russian)
         base_tag, base_cases = _tag_and_cases(self.base_rows())
         forms = self.forms()
+        form_english = render_form_english(self.russian)
         form_fields: list[str] = []
         for k in range(PRONOUN_FORM_SLOTS):
             if k < len(forms):
@@ -740,7 +758,7 @@ class PronounRow:
                 form_fields += [
                     form.text,
                     audio_field_value(audio_names(form.audio_word)),
-                    tag,
+                    " ".join(part for part in (form_english, tag) if part),
                     cases,
                 ]
             else:
@@ -1138,6 +1156,38 @@ _CASE_ROWS_SCRIPT = """(function () {
 })();"""
 
 
+_FORM_HINT_SCRIPT = """<script>(function () {
+  var hint = document.getElementById("russian-distinction");
+  var parts = hint.textContent.trim().match(/^\\((.*:.*)\\)$/);
+  if (!parts) return;
+  var word = document.getElementById("russian").textContent
+    .normalize("NFD").replace(/\\u0301/g, "").normalize("NFC").trim();
+  var shown = "";
+  parts[1].split(";").forEach(function (entry) {
+    var pair = entry.split(":");
+    if (pair[0].trim() === word) shown = "(" + pair[1].trim() + ")";
+  });
+  hint.textContent = shown;
+})();</script>"""
+
+_FORM_ENGLISH_SCRIPT = """<script>(function () {
+  var gloss = document.getElementById("translation");
+  if (gloss.querySelector("[data-form-en]"))
+    gloss.querySelector("[data-base-en]").remove();
+})();</script>"""
+
+
+def _pronoun_cue(side_html: str) -> str:
+    """The Russian cue, narrowed to the spelling the card shows."""
+    return _after_cue_row(_add_russian_cue(side_html), "russian", _FORM_HINT_SCRIPT)
+
+
+def _after_cue_row(side_html: str, anchor_id: str, script: str) -> str:
+    row_start = side_html.index(f'<span id="{anchor_id}">')
+    row_end = side_html.index("</div>", row_start) + len("</div>")
+    return side_html[:row_end] + script + side_html[row_end:]
+
+
 def _case_rows_script() -> str:
     return _CASE_ROWS_SCRIPT.replace("@@ROLES@@", json.dumps(_QUALIFIER_ROLES))
 
@@ -1202,7 +1252,10 @@ def _pronoun_form_template(slot: int, *, russian_side: bool) -> tuple[str, str]:
         f"Audio {form}", "audio", PRONOUN_FORM_STATE_KEY
     )
     russian_div = f'<div id="russian">{{{{{form}}}}}</div>'
-    translation_div = _translation_div("Pronouns", "Russian", f"{{{{{form} Tag}}}}")
+    translation_div = (
+        '<div id="translation"><span data-base-en>{{Translation}}</span>'
+        f" {{{{{form} Tag}}}}</div>"
+    )
     pills_html = _pill_rows_div(f"{form} Cases")
     lines_html = _form_lines(
         [0, *(j for j in range(1, PRONOUN_FORM_SLOTS + 1) if j != slot)]
@@ -1220,14 +1273,17 @@ def _pronoun_form_template(slot: int, *, russian_side: bool) -> tuple[str, str]:
 
     if russian_side:
         front = _wrap("front", _DECK_HEADER_HTML, audio_html, russian_div)
-        qfmt = _add_russian_cue(front + _DECK_HEADER_SCRIPT)
+        qfmt = _pronoun_cue(front + _DECK_HEADER_SCRIPT)
         back = _wrap("back", translation_div, lines_html, info_div)
         back = _with_hint_and_pills(back, pills_html)
+        back = _after_cue_row(back, "translation", _FORM_ENGLISH_SCRIPT)
     else:
         front = _wrap("front", _DECK_HEADER_HTML, translation_div)
-        qfmt = _with_hint_and_pills(front, pills_html) + _DECK_HEADER_SCRIPT
+        front = _with_hint_and_pills(front, pills_html)
+        front = _after_cue_row(front, "translation", _FORM_ENGLISH_SCRIPT)
+        qfmt = front + _DECK_HEADER_SCRIPT
         back = _wrap("back", audio_html, russian_div, lines_html, info_div)
-        back = _add_russian_cue(back)
+        back = _pronoun_cue(back)
     return f"{{{{#{form}}}}}{qfmt}{{{{/{form}}}}}", "\n".join(
         ["{{FrontSide}}", back, script]
     )
@@ -1750,10 +1806,11 @@ def _marked_template(sheet: str, card_index: int) -> tuple[str, str]:
     russian_div = f'<div id="russian">{shown(primary_field)}</div>'
     translation_div = _translation_div(sheet, primary_field, translation_tag)
     has_case = "Case" in FIELD_NAMES[sheet]
+    add_russian_cue = _pronoun_cue if sheet == "Pronouns" else _add_russian_cue
 
     if audio_side:
         front = _wrap("front", _DECK_HEADER_HTML, audio_html, russian_div)
-        qfmt = _add_russian_cue(front + _DECK_HEADER_SCRIPT)
+        qfmt = add_russian_cue(front + _DECK_HEADER_SCRIPT)
         back = _wrap("back", translation_div, aspect_div, details_html, standalone_html)
         back = prompt_hint.add_prompt_hint(back, distinction.ENGLISH_FIELD)
         if has_case:
@@ -1771,7 +1828,7 @@ def _marked_template(sheet: str, card_index: int) -> tuple[str, str]:
         back = _wrap(
             "back", audio_html, russian_div, aspect_div, details_html, standalone_html
         )
-        back = _add_russian_cue(back)
+        back = add_russian_cue(back)
 
     if sheet == "Verbs":
         qfmt = f"{{{{#{primary_field}}}}}{qfmt}{{{{/{primary_field}}}}}"

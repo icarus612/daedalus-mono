@@ -890,9 +890,10 @@ def test_qualified_headwords_keep_their_guids_and_drop_the_inline_qualifier(
                 found[(sheet, stored)] = row.guid
                 assert strip_stress(fields[field_names[0]]) == strip_qualifier(stored)
                 assert "(" not in fields[field_names[0]]
-                assert fields[distinction.RUSSIAN_FIELD] == distinction.qualifier_of(
-                    stored
+                shown_hint = distinction.hint_for(
+                    fields[distinction.RUSSIAN_FIELD], strip_qualifier(stored)
                 )
+                assert shown_hint == distinction.qualifier_of(stored)
     assert found == _QUALIFIED_HEADWORD_GUIDS
 
 
@@ -1969,9 +1970,34 @@ def test_tag_cases_property_over_every_real_row(pronouns):
             (row.russian, "Base"), fields["Base Tag"], fields["Base Cases"]
         )
         for k in range(1, len(row.forms()) + 1):
+            english = mutable_words_plan.render_form_english(row.russian)
+            tag = fields[f"Form {k} Tag"]
+            assert tag.startswith(english), (row.russian, k)
             _assert_tag_rule(
-                (row.russian, k), fields[f"Form {k} Tag"], fields[f"Form {k} Cases"]
+                (row.russian, k),
+                tag.removeprefix(english).strip(),
+                fields[f"Form {k} Cases"],
             )
+
+
+def test_form_english_goes_on_every_form_of_the_personal_pronouns_only(pronouns):
+    shown = {}
+    for row in pronouns:
+        fields = _note_fields(row)
+        for k in range(1, len(row.forms()) + 1):
+            match = re.search(
+                r"<span data-form-en>(.*?)</span>", fields[f"Form {k} Tag"]
+            )
+            if match:
+                shown.setdefault(row.russian, []).append(match.group(1))
+        assert "data-form-en" not in fields["Base Tag"]
+    assert shown == {
+        "я": ["me"] * 3,
+        "мы": ["us"] * 3,
+        "он": ["him / it"] * 7,
+        "она": ["her / it"] * 4,
+        "они": ["them"] * 6,
+    }
 
 
 def test_every_non_empty_form_has_cases(pronouns):
@@ -2008,8 +2034,8 @@ def test_tem_has_two_tagged_rows_and_empty_tag(pronouns):
 
 
 def test_unqualified_single_row_has_empty_tag(pronouns):
-    fields = _note_fields(_pronoun(pronouns, "я"))
-    k = _field_index(fields, "меня")
+    fields = _note_fields(_pronoun(pronouns, "ты"))
+    k = _field_index(fields, "тебя")
     assert fields[f"Form {k} Tag"] == ""
     rows = _parse_rows(fields[f"Form {k} Cases"])
     assert len(rows) == 1

@@ -1264,27 +1264,48 @@ ENGLISH_DISTINCTIONS: dict[str, str] = {
 }
 
 
-# Pronouns whose spelling, or one of whose forms, another card also shows.
-# Kept out of the `Russian` text because `guid_for_row` hashes that text.
-PRONOUN_RUSSIAN_DISTINCTIONS: dict[str, str] = {
-    "весь": "pronoun",
-    "ничто": "pronoun",
-    "тот": "pronoun",
-    "этот": "pronoun",
-    "его": "possessive",
-    "её": "possessive",
-    "их": "possessive",
-    "он": "masculine",
-    "оно": "neutral",
-    "сам": "emphatic",
-    "самый": "superlative",
+# Pronoun hints for spellings another card also shows, keyed by headword, then by
+# the shown spelling. Kept out of the `Russian` text because `guid_for_row`
+# hashes that text.
+PRONOUN_RUSSIAN_DISTINCTIONS: dict[str, dict[str, str]] = {
+    "его": {"его": "possessive"},
+    "её": {"её": "possessive"},
+    "их": {"их": "possessive"},
+    "он": {"им": "singular", "ним": "singular"},
+    "они": {"им": "plural", "ним": "plural"},
+    "что (pronoun)": {"что": "pronoun", "чем": "pronoun"},
+    "ничто": {"ничего": "pronoun"},
+    "тот": {"то": "pronoun", "том": "pronoun"},
+    "этот": {"это": "pronoun"},
+    "весь": {"всё": "pronoun", "всего": "pronoun"},
+    "сам": dict.fromkeys(("самого", "самой", "самому", "самом"), "emphatic"),
+    "самый": dict.fromkeys(("самого", "самой", "самому", "самом"), "superlative"),
 }
+
+# Forms spelled and used exactly like those of `он`; their live cards are
+# suspended, so no hint is written to separate them.
+SUSPENDED_FORM_PRONOUNS = frozenset({"оно"})
 
 
 def russian_distinction(russian: str) -> str:
-    """The Russian-side label for a pronoun row: its headword qualifier, else
-    its `PRONOUN_RUSSIAN_DISTINCTIONS` entry."""
-    return qualifier_of(russian) or PRONOUN_RUSSIAN_DISTINCTIONS.get(russian, "")
+    """The `Russian Distinction` value for a pronoun row.
+
+    `"им: singular; ним: singular"` names the spellings each hint is for; the
+    pronoun cards show only the hint of the spelling on screen. A hint for the
+    headword of a pronoun without forms is stored bare.
+    """
+    hints = PRONOUN_RUSSIAN_DISTINCTIONS.get(russian, {})
+    if list(hints) == [russian]:
+        return hints[russian]
+    return "; ".join(f"{spelling}: {hint}" for spelling, hint in hints.items())
+
+
+def hint_for(field_value: str, spelling: str) -> str:
+    """The hint a card showing `spelling` displays for `field_value`."""
+    if ":" not in field_value:
+        return field_value
+    entries = (entry.split(":", 1) for entry in field_value.split(";"))
+    return {word.strip(): hint.strip() for word, hint in entries}.get(spelling, "")
 
 
 def english_distinction(russian: str) -> str:

@@ -198,42 +198,6 @@ ALLOWED = {
     ): _RUSSIAN_LABEL,
     (
         "Mutable Pronouns",
-        "он",
-        dedup.RULE_CONTAINED,
-        ("masculine", "masculine"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "он",
-        dedup.RULE_EQUAL,
-        ("masculine", "masculine"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "оно",
-        dedup.RULE_CONTAINED,
-        ("neutral", "neutral"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "оно",
-        dedup.RULE_EQUAL,
-        ("neutral", "neutral"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "сам",
-        dedup.RULE_CONTAINED,
-        ("emphatic", "emphatic"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "сам",
-        dedup.RULE_EQUAL,
-        ("emphatic", "emphatic"),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
         "самый",
         dedup.RULE_CONTAINED,
         (
@@ -243,12 +207,6 @@ ALLOWED = {
                 "самыи большои the biggest"
             ),
         ),
-    ): _RUSSIAN_LABEL,
-    (
-        "Mutable Pronouns",
-        "самый",
-        dedup.RULE_CONTAINED,
-        ("superlative", "intensifier superlative particle"),
     ): _RUSSIAN_LABEL,
 }
 
@@ -364,8 +322,27 @@ class Bench:
                     ("q", output.question_text),
                     ("a", output.answer_text),
                 ):
+                    html = _as_the_card_script_shows(html)
                     out.append((name, headword, f"card{card.ord + 1}/{side}", html))
         return out
+
+
+def _as_the_card_script_shows(html):
+    """The form hint and form English the card scripts pick, applied to raw HTML."""
+    word = re.search(r'<span id="russian">(.*?)</span>', html, re.S)
+    if word:
+        spelling = strip_stress(word.group(1)).strip()
+
+        def narrow(match):
+            hint = distinction.hint_for(match.group(2), spelling)
+            return match.group(1) + (f"({hint})" if hint else "")
+
+        html = re.sub(
+            r'(<span id="russian-distinction">)\(([^()<]*:[^()<]*)\)', narrow, html
+        )
+    if "<span data-form-en>" in html:
+        html = re.sub(r"<span data-base-en>.*?</span>", "", html, flags=re.S)
+    return html
 
 
 def current_immutable_rows():
