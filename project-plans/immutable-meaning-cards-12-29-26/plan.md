@@ -1,0 +1,403 @@
+-10# Immutable Words cards that teach the meaning — part one: layout and flexible words
+
+## Phase syllabus
+- [ ] Phase 1: Source data and fields
+  - [ ] 1.1: Meaning tables, loader and checks              (lane 1)
+  - [ ] 1.2: Four new fields on both note types             (lane 1, after: 1.1)
+- [ ] Phase 2: Card layout
+  - [ ] 2.1: Template and style blocks for the new layout   (lane 2)
+- [ ] Phase 3: Integration
+  - [ ] 3.1: Wire the layout into both note types           (lane 3, after: 1.2, 2.1)
+  - [ ] 3.2: Tool that updates notes in place by GUID       (lane 3, after: 3.1)
+  - [ ] 3.3: Rendered preview of real cards for approval    (lane 3, after: 3.1)
+- [ ] Phase 4: Pilot text
+  - [ ] 4.1: Draft the 10-word pilot table                  (lane 4, after: 3.3)
+  - [ ] 4.2: Write the approved pilot                       (lane 4, after: 4.1)
+- [ ] Phase 5: Flexible words
+  - [ ] 5.1: Draft batch 1, prepositions                    (lane 4, after: 4.2)
+  - [ ] 5.2: Write approved batch 1                         (lane 4, after: 5.1)
+  - [ ] 5.3: Draft batch 2, conjunctions and particles      (lane 4, after: 5.2)
+  - [ ] 5.4: Write approved batch 2                         (lane 4, after: 5.3)
+  - [ ] 5.5: Draft batch 3, particles                       (lane 4, after: 5.4)
+  - [ ] 5.6: Write approved batch 3                         (lane 4, after: 5.5)
+  - [ ] 5.7: Draft batch 4, adverbs                         (lane 4, after: 5.6)
+  - [ ] 5.8: Write approved batch 4                         (lane 4, after: 5.7)
+  - [ ] 5.9: Draft batch 5, adverbs                         (lane 4, after: 5.8)
+  - [ ] 5.10: Write approved batch 5                        (lane 4, after: 5.9)
+- [ ] Phase 6: Whole-set checks
+  - [ ] 6.1: Prove nothing old changed and the set is complete (lane 4, after: 3.2, 5.10)
+
+## Goal & scope
+
+**Goal.** Cards in the Immutable Words decks teach what a word means, not only a one-word translation. The chosen design combines mockup A (core idea) with mockup C (list of uses).
+
+**In, part one**
+- The new layout, on both note types that hold these words:
+  - `Russian - Immutable Words (Ellis Version)`: 2 cards a note.
+  - `Russian - Variant Pairs (Ellis Version)`: 3 cards a note, 21 notes, including в / во, с / со and о / об.
+- Text for 143 words: 142 flexible ones and `несмотря на`, a one-use word that tests that shape in the pilot.
+- A tool that updates the live notes in place. This plan builds and tests it. Its live run is in Post-landing checks.
+
+**Out**
+- The other 218 words. They are saved as `project-plans/proposals/immutable-meaning-cards-part-2-12-30-26.md` and land in their own PR. One plan is archived inside one PR, so one plan cannot cleanly cover two.
+- Indeclinable Nouns, Derived Adverbs and all Mutable Words. Indeclinable Nouns share the Immutable Words note type, so their cards must render as they do today.
+- 16 source words the user deleted from Anki: `ввиду`, `вдобавок`, `вовсю`, `вплотную`, `вследствие`, `налицо`, `напоследок`, `насквозь`, `наутро`, `недаром`, `подолгу`, `понемногу`, `посредством`, `сбоку`, `следовательно`, `сплошь`. They get no text, and their source rows stay as they are.
+- Recordings of example sentences, and any change to a Translation or a cue.
+
+**Scope count.** The sources build 377 notes outside Indeclinable Nouns. Without the 16 deleted words that is 361: Prepositions 57, Conjunctions 38, Particles & Interjections 62, Base Adverbs 204. Checked with `parse_word_list` and `load_pairs` on 12-30-26; it equals the live counts in `.artifacts/asks/meaning-cards-answers.md`.
+
+### What each side shows
+
+"With text" means the note's `Core Idea` is filled. A note without text renders as today.
+
+| Side | With text |
+|---|---|
+| English front | Deck header, core idea, Translation with its cue, then the uses list (use, English, case pill). The uses list exists only for words with several uses. |
+| English back | The front without its uses list, then the play button, the Russian word, each use with its example and English, Watch out, the note |
+| Russian front | As today |
+| Russian back | Front, core idea, Translation with its cue, each use with its example and English, Watch out, the note |
+| Variant Pairs | The same, with the existing pair lines and "Alternative Russian" line kept |
+
+- One-use words show one or two examples with no use label.
+- **Case pills.** With a uses list, the pill sits on each use and the row of pills under the translation is hidden, so a case is not shown twice. Without a uses list the row stays.
+- **Old `Examples`.** Hidden once a note has text, because the old sentence is now inside the uses. The stored field is unchanged.
+- **Old notes** (`Additional Info`). Still shown exactly as today, stress marks included.
+
+### Markup contract (lanes 1 and 2 both build to this)
+
+1.1 produces exactly this HTML. 2.1 places and styles it. Lane 2's tests use these literals, not lane 1's code.
+
+- `Core Idea` and `Watch Out` hold plain escaped text, no tags.
+- `Uses` holds one row per use, in `Order`, joined with nothing between them. The last span is left out when the use has no case:
+
+```html
+<div class="use-row"><span class="use-name">In return for</span><span class="use-english">for</span><span class="case-pill case-accusative">Accusative</span></div>
+```
+
+- `Use Examples` holds one block per use, in `Order`, joined with nothing between them. The first child is the same `use-row`:
+
+```html
+<div class="use-block"><div class="use-row">…</div><div class="use-ru">Спаси́бо за по́мощь.</div><div class="use-en">Thanks for the help.</div></div>
+```
+
+- For a one-use word `Uses` is empty, and `Use Examples` holds one `use-block` per example (one or two), without a `use-row`.
+- The case class is `case-` + `case_pill.case_slug(name)`.
+- The templates wrap the four fields in `<div id="core-idea">`, `<div id="uses">`, `<div id="use-examples">` and `<div id="watch-out">`. The label "Watch out" comes from the template, not from the field.
+
+### Batches
+
+| Batch | Words | Contents |
+|---|---|---|
+| Pilot | 10 | **Prepositions**: `в / во` · `за` · `до` · `несмотря на`; **Conjunctions**: `и`; **Particles**: `ведь` · `же / ж` · `просто (particle)`; **Base Adverbs**: `ещё` · `уже` |
+| 1 | 29 | **Prepositions**: `на` · `по` · `у` · `при` · `через` · `после` · `между` · `против` · `вокруг` · `из-за` · `около` · `сквозь` · `среди` · `мимо` · `позади` · `поверх` · `для` · `про` · `напротив` · `впереди` · `с / со` · `к / ко` · `о / об` · `без / безо` · `из / изо` · `от / ото` · `под / подо` · `над / надо` · `перед / передо` |
+| 2 | 27 | **Conjunctions**: `что (conjunction)` · `а` · `но` · `как (conjunction)` · `если` · `когда (conjunction)` · `однако` · `зато` · `тоже` · `также` · `пока (conjunction)` · `чем (conjunction)` · `хоть (conjunction)` · `то (conjunction)` · `пусть / пускай` · `чтобы / чтоб` · `или / иль`; **Particles**: `не` · `вот` · `только` · `даже` · `ни` · `ну` · `разве` · `именно` · `всё-таки` · `вон` |
+| 3 | 24 | **Particles**: `уж` · `да` · `нет` · `лишь` · `всё (particle)` · `таки` · `пожалуй` · `будто` · `пожалуйста` · `ладно` · `ничего (particle)` · `это (particle)` · `так (particle)` · `аж` · `вообще-то` · `хоть (particle)` · `угодно` · `небось` · `пусть / пускай` · `мол / дескать` · `бы / б` · `ли / ль` · `неужели / неужто` · `давай / давайте` |
+| 4 | 27 | **Base Adverbs**: `тут` · `там` · `назад` · `тогда` · `сейчас` · `теперь` · `потом` · `пока (adverb)` · `опять` · `сразу` · `наконец` · `совсем` · `вовсе` · `зачем` · `как (adverb)` · `так (adverb)` · `наоборот` · `вообще` · `вроде` · `иначе` · `можно` · `надо (adverb)` · `однажды` · `правда (adverb)` · `вполне` · `впрочем` · `где-то` |
+| 5 | 26 | **Base Adverbs**: `даром` · `жаль` · `заодно` · `запросто` · `как-нибудь` · `как-то` · `когда-нибудь` · `когда-то` · `кое-как` · `кругом` · `кстати` · `несколько` · `никак` · `прежде (adverb)` · `рядом` · `сверху` · `столько` · `толком` · `чуть` · `значит` · `давно` · `всё равно` · `скажем` · `по-любому` · `некогда` · `наверное / наверно` |
+
+## Stack & MAJOR versions
+
+| Item | Version | Source |
+|---|---|---|
+| Python | >=3.11 | `libs/python/anki-tools/pyproject.toml` |
+| anki | 26.8.1 | root `uv.lock` |
+| playwright | 1.61.0 (dev) | `libs/python/anki-tools/pyproject.toml` |
+| pytest | dev group, unpinned | `libs/python/anki-tools/pyproject.toml` |
+| ruff | 0.16.2 | `.github/workflows/lint-python.yml` |
+
+## Conventions to enforce
+
+- **Base.** The parent branch is at `e099266` (PR #30), equal to `origin/main` on 12-30-26. No lane edits `distinction.py` or `mutable_words_plan.py`.
+- **Live wording leads.** Eight in-scope words have a different translation or cue in Anki than in the repo (read-only `anki-source-drift`, 12-30-26): `за`, `просто (particle)`, `будто`, `аж`, `давай / давайте`, `потом`, `вроде`, and `то есть` (part two). Tables, core ideas and the preview use the Anki wording, read from a copy of the collection. The repo wording is not changed here; the drift is saved in `project-plans/proposals/unfinished-items.md`.
+- **Frozen text.** `Translation`, `English Distinction`, `Russian Distinction`, `Additional Info` and `Examples` stay byte-identical for every note. A conflict goes to the user as a question.
+- **English fields hold no Cyrillic**: `Core Idea`, `Watch Out`, use name, use English, example English.
+- **Headwords and new example sentences show no stress marks.** The stored example has its marks; the card strips them on display. Old notes (`Additional Info`) keep their visible marks, because the user approved those lines that way. Pattern: `stressed_field.PLAIN_WORDS_SCRIPT`.
+- **Identity.** GUIDs, note type ids (`NEW_NOTE_TYPE_ID`, `variant_pairs.NOTE_TYPE_ID`), card order and audio filenames do not change.
+- **Approval first.** No drafted text enters `anki_tools/data/` before the user approves its table. Drafts stay in `.artifacts/notes/l4/`.
+- **Old layout choices stay**: deck header, purple play button, case colours, alignment, spacing.
+- **Comments.** Almost none; no essays in docstrings or tests.
+- **Lint.** `ruff check` and `ruff format --check` with 0.16.2 over `apps/flask apps/microservices libs/python`. Never black.
+- **Tests.** From `libs/python/anki-tools`: `uv run --group dev python -m pytest <the files named in the subphase>`. The full suite is CI's.
+- **Live Anki.** No subphase opens it for writing. Tests use scratch collections. The preview reads a copy.
+- **Docs.** Only the documenter writes docs, under `docs/`, including `docs/changelog` and `docs/libs/python/anki-tools/card-cues.md`. Lanes write none.
+- **Git.** No attribution trailers of any kind: no `Co-Authored-By`, no `Claude-Session`, no session URL. No git state commands in a shared tree. Name each staged path.
+- **Art.** None. Preview screenshots stay in the run dir and are never committed.
+
+## Phase 1: Source data and fields
+
+### 1.1 — Meaning tables, loader and checks
+- **File scope:** new `anki_tools/word_meanings.py`; new `anki_tools/data/russian-vocabulary/word-meanings.tsv` and `word-uses.tsv` (header rows only); new `tests/test_word_meanings.py`; new `tests/data/meaning-out-of-scope.txt` (the 16 words, one a line).
+- **Specs:** S1, S2, S4, S5, S6, S7
+- **Pattern:** `anki_tools/variant_pairs.py` `load_pairs` (frozen dataclass, `csv.DictReader`, no `anki` import).
+- **Table shapes:**
+  - `word-meanings.tsv`: `Section`, `Russian`, `Core Idea`, `Watch Out`, `Approved` (date), `Sources` (URLs, ` | ` between them).
+  - `word-uses.tsv`: `Section`, `Russian`, `Order`, `Use`, `English`, `Case`, `Example` (stress-marked), `Example English`, `Example Source`.
+  - `Section` + `Russian` is the key. It equals `WordRow.pos` + `WordRow.russian` with its qualifier, such as `просто (particle)`. For a pair it is `deck_leaf` + `headword`, such as `в / во`.
+  - One row is one use with its one example. A one-use word may have a second row with the same `Use`, which is its second example.
+- **Acceptance:** the loader returns four strings per word, exactly as the markup contract says, and four empty strings for a word with no entry. All text is HTML-escaped. A draft mode reads tables from a given folder and accepts a blank `Approved`; every other check still runs.
+- **Acceptance:** loading fails with a message naming the row for each of these:
+  - an unknown or out-of-scope key, an Indeclinable Nouns key, or a duplicate key. `пусть / пускай` is two valid keys, under Conjunctions and Particles;
+  - uses without a meaning row, or a meaning row without uses;
+  - a blank core idea, approval date, source, use name, use English, example, example English or example source;
+  - Cyrillic in an English cell;
+  - a case that `case-government.tsv` does not list for that word's GUID;
+  - a preposition with several uses and a use without a case;
+  - an example that lacks the word. Compare without marks and case. Either word of a pair counts; for `ни... ни...` style words every part must appear;
+  - a Russian word with two or more vowels, no `ё` and no stress mark in an example;
+  - a second example on any use of a word with several uses, or more than two examples on a one-use word.
+- **Test oracle:** `new contract tests`. Each failure above has a seeded bad row, plus one good row as the control.
+
+### 1.2 — Four new fields on both note types
+- **File scope:** `anki_tools/immutable_words_plan.py` (`FIELD_NAMES`, `WordRow.fields`); `anki_tools/variant_pairs.py` (`FIELD_NAMES`, `VariantPair.fields`); `anki_tools/immutable_words.py` (appended field list in `clone_note_type`); `tests/test_immutable_words_plan.py`; `tests/test_immutable_words.py`; `tests/test_variant_pairs.py`; `tests/test_source_drift.py`.
+- **Specs:** S1, S2, S10, S11
+- **Pattern:** how `distinction.FIELDS` is appended in `clone_note_type`, with `id` set to `None` so fields match by name.
+- **Acceptance:**
+  - `Core Idea`, `Uses`, `Use Examples`, `Watch Out` are the last four fields, in that order, on both note types. Every older field keeps its position and value.
+  - A word in the meaning tables carries its four values; every other note carries four empty ones.
+  - GUIDs and both note type ids are unchanged.
+  - `source_drift.expected_notes` includes the new fields. A collection that lacks them reports no drift for them.
+- **Test oracle:** `new contract tests`; update pinned field counts in the listed files.
+
+## Phase 2: Card layout
+
+### 2.1 — Template and style blocks for the new layout
+- **File scope:** new `anki_tools/meaning_block.py`; new `tests/test_meaning_block.py`.
+- **Specs:** S2, S3, S4, S5, S6
+- **Pattern:** `anki_tools/examples_field.py` and `anki_tools/case_pill.py`: pure text functions that insert a block at an anchor, idempotent, with a CSS constant.
+- **Contract:** the markup contract in Goal & scope. The functions add the blocks to one template side, and one constant holds the CSS. They use only the field names from 1.2 and the ids already in the templates (`translation`, `prompt-hint`, `back`, `additional-info`, `examples`). They must work on Immutable Words sides and on `variant_pairs.TEMPLATES`.
+- **Acceptance:**
+  - Everything new sits inside `{{#Core Idea}}`. A side rendered with the four fields empty has the same visible elements, text and order as before.
+  - The sides match the table in Goal & scope. The Russian front gets nothing new.
+  - No front refers to `Use Examples` or `Watch Out`.
+  - The front's uses list is not visible after the flip, so the uses appear once.
+  - With `Uses` filled, the pill row under the translation is absent and each use shows its own pill. `.case-pill` is hidden by default in `case_pill.py`, so the new CSS must show it inside a use.
+  - With `Core Idea` filled, the old `Examples` block is absent.
+  - An empty `Watch Out` leaves no label and no gap.
+  - Russian text in `Use Examples` shows no U+0301. The `Additional Info` line shows the same text as today, U+0301 included, with or without a core idea.
+  - A side without the expected anchor raises an error; it is never skipped silently.
+  - Applying the functions twice gives the same result as once. Applying them to a side that holds an older version of the blocks or CSS replaces that version. A matching remove function restores the original side exactly.
+  - Light and dark styles both exist. Case colours reuse the `case-*` classes. New text has at least 4.5:1 contrast.
+- **Test oracle:** `new contract tests`, rendered through a scratch Anki collection as `tests/test_immutable_words.py` does.
+
+## Phase 3: Integration
+
+### 3.1 — Wire the layout into both note types
+- **File scope:** `anki_tools/immutable_words.py` (`clone_note_type`: sides and CSS); `anki_tools/variant_pairs.py` (`TEMPLATES`, `PAIR_CSS`); `anki_tools/card_dedup.py`; new `tests/card_bench.py` (the `Bench` class moved out of `test_card_dedup.py`); new `tests/check_meaning_draft.py`; `tests/test_immutable_words.py`; `tests/test_variant_pairs.py`; `tests/test_card_dedup.py`; `tests/test_card_layout.py`; `tests/test_case_ban.py`; `tests/test_examples_field.py`; `tests/test_case_coverage.py`.
+- **Specs:** S2, S3, S4, S5, S6, S11
+- **Pattern:** the chain of `add_*` calls in `clone_note_type`, and the WebKit checks in `tests/test_card_layout.py`.
+- **Acceptance:**
+  - Both note types render as the Goal & scope table says, for a word with several uses, a one-use word, a word with no text, and a pair.
+  - The duplicate check covers the new blocks:
+    - On an answer side it treats the front's `#uses` list as not shown, because the card hides that list after the flip. The question side still checks it.
+    - It compares a use's name, English and case as three separate parts, not as one joined string.
+    - It allows two repeats only: the same case on several uses of one word, and a use's English that equals a sense of the Translation, such as "after all" on `ведь`.
+    - Every other repeat is still reported. Seeded controls: a use name that equals the cue, and a use name that equals another use's name. The approved `ведь` sample passes.
+  - The duplicate check also renders all 21 Variant Pairs notes, three cards each. Today it renders only the Immutable and six Mutable note types. A seeded repeat on `в / во` is reported. Repeats that exist today on pair cards are listed with a reason, and no old text is changed.
+  - The case-name ban allows a case only in a use's pill, never in the new free text, and it scans Variant Pairs too.
+  - `tests/check_meaning_draft.py <draft folder> <collection copy>` runs the 1.1 checks, the duplicate check and the case ban on a draft, using the translation, cue and note from the copy. It exits non-zero and names each hit. A clean draft and a seeded bad draft prove it.
+  - At 390 px, nothing is wider than the screen and nothing overlaps. Existing centre and left alignments hold.
+  - An Indeclinable Noun renders the same as at `e099266`.
+- **Test oracle:** `new contract tests`, plus `existing suite` for the listed files.
+
+### 3.2 — Tool that updates notes in place by GUID
+- **File scope:** new `anki_tools/meaning_cards.py`; new `tests/test_meaning_cards.py`; `package.json` (`bin`); `tests/test_entry_point_bins.py`.
+- **Specs:** S10, S11, S12
+- **Pattern:** `anki_tools/grammar_deck.py` (`ensure_notetype`, `apply_rows`, `--collection`, `--dry-run`, backup before writing).
+- **Why not `anki_sync_and_restore.py --stage rebuild`:** it imports whole packages, which would add back the 16 deleted words, and it also sets some due dates (`set_due_date` in `rebuild`).
+- **Acceptance:**
+  - Adds the four fields at the end and applies the 2.1 blocks and CSS to both existing note types, found by id. A second run with the same sources changes nothing.
+  - Writes only the four new fields, only on notes found by GUID. It never adds, deletes or retypes a note. A source word missing from the collection is listed and skipped.
+  - A filled new field that differs from the source is listed and left alone, because the user may have edited it in Anki.
+  - **Corrections.** `--replace <word>` (repeatable, `Section:word` when a word has two notes) overwrites the four new fields of that word only. The list with old and new text is shown to the user before it is used. A corrected layout needs no flag: a run replaces an older version of the blocks and CSS.
+  - Adding fields forces a full upload. Without `--allow-full-upload` the tool stops before writing and says so. Without missing fields the flag is not needed.
+  - `--dry-run` writes nothing and prints counts per deck, the missing words, and whether a full upload would be needed.
+  - Before it finishes, the tool compares before and after: every older field, every note GUID, and for every card its id, note, deck, order, type, queue, due, interval, ease, reviews, lapses, flags and scheduler data, plus every review log row. On any difference it exits non-zero and names it. The backup is taken first.
+- **Test oracle:** `new contract tests` on a scratch collection with new, learning, review and suspended cards, review history, a deleted word and one hand-edited value. A seeded due-date change must make the comparison fail.
+
+### 3.3 — Rendered preview of real cards for approval
+- **File scope:** none in the repo. The render script and pictures go to `.artifacts/notes/l3/preview/`.
+- **Specs:** S3, S5, S6, S8
+- **Pattern:** `tests/test_card_layout.py` (Playwright WebKit, 390 px).
+- **Acceptance:**
+  - Both sides of every card, in light and dark, using the note type styles from a copy of the collection, for:
+    - `ведь`: several uses;
+    - `за`: a preposition with two cases;
+    - `несмотря на`: one use;
+    - `наверное / наверно`: the longest headword in scope (18 characters);
+    - `перед тем, как`: at 14 characters, tied for the longest text a card shows as one word line, because a pair shows its words separately; preview only, its text belongs to part two;
+    - `просто (particle)`: its old note has a stress mark (`про́сто`), which must still show, while the headword and new examples show none;
+    - `в / во`: a pair with three cards;
+    - one Indeclinable Noun: no change.
+  - Its text is draft. Translations, cues and notes come from the collection copy. For `за` the translation in Anki is shown, not the mockup's gloss line; "within a time" appears only as a use.
+  - The user sees one page and answers through the wizard. Requested changes go back to 2.1 or 3.1 and the preview is made again. 4.1 does not start before a yes.
+- **Test oracle:** `existing suite` (3.1's layout tests); the user's approval is the result.
+
+## Phase 4: Pilot text
+
+### 4.1 — Draft the 10-word pilot table
+- **File scope:** none in the repo. The draft goes to `.artifacts/notes/l4/batch-0/`, as the two 1.1 tables.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** the `ведь` and `за` samples in `.artifacts/asks/design-a-plus-c.md`.
+- **How each word is checked:**
+  1. Read the English Wiktionary entry (senses, cases) and one Russian dictionary entry: gramota.ru, or ru.wiktionary.org if gramota.ru refuses. Record both URLs.
+  2. Write the core idea so that it covers all listed uses and says more than the gloss. Leave out rare, dated and dialect senses.
+  3. Reuse the word's stored example first. Otherwise take a sentence from Wiktionary, a dictionary entry or the Russian National Corpus and record its URL. Tatoeba is not used: its sentences are user-contributed. A shortened or adapted sentence is marked "adapted" in `Example Source`. If no sentence is found, the row is marked for the user and never filled from memory.
+  4. Check every stress mark against a dictionary entry.
+  5. A second agent that has not seen the reasoning checks sense, case, grammar, stress and translation against the recorded sources. Disagreements are fixed or shown to the user.
+- **Acceptance:**
+  - All 10 pilot words are drafted. `tests/check_meaning_draft.py` passes on the draft before the user sees the table. A clash with a frozen cue or note is solved by rewording the new text. If that is not possible, the table shows the clash.
+  - Translation, cue and note in the table come from a copy of the collection, never from the repo.
+  - The user's table shows, per word, before (translation, cue, note, example) and after (core idea, uses, case, example, English, Watch out) with source links.
+  - Every stored example is inside a new example, with one example per use. If a stored example is wrong, fits no use, or competes with another for the same use, the word's row in the table says so and the user decides.
+  - Core ideas of look-alike words, by the groups in `similarity-groups.tsv`, do not contradict the cues in Anki.
+  - Watch out is used only for a real trap, and does not repeat the note.
+  - The builder returns after drafting. The user's approval or changes come back through the orchestrator.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 4.2 — Write the approved pilot
+- **File scope:** `anki_tools/data/russian-vocabulary/word-meanings.tsv`, `anki_tools/data/russian-vocabulary/word-uses.tsv`, `tests/test_word_meanings.py`, `tests/test_card_dedup.py`.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 1.1's table shapes.
+- **Acceptance:**
+  - The written rows equal the approved table, with the user's own wording where given, and carry the approval date.
+  - A test proves that every stored example of a word with text is contained in one of its new examples, marks ignored. An example the user agreed to drop is listed by name in the test.
+  - The duplicate, case-ban and layout tests pass with the real text.
+  - Approved text is never reworded by the builder. The draft check uses the wording in Anki and these tests use the repo wording, so approved text can pass the first and fail the second on the eight words named in Conventions. The builder then stops and returns the word, the text and the failure, and the user decides.
+- **Test oracle:** `new contract tests` for example reuse, plus `existing suite`: `test_word_meanings`, `test_card_dedup`, `test_case_ban`, `test_card_layout`, `test_immutable_words`, `test_variant_pairs`.
+
+## Phase 5: Flexible words
+
+Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is approved, so corrections carry forward.
+
+### 5.1 — Draft batch 1, prepositions
+- **File scope:** none in the repo; `.artifacts/notes/l4/batch-1/`.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** 4.1.
+- **Acceptance:** as 4.1, for all 29 words of batch 1. Every case the word governs appears in at least one use.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 5.2 — Write approved batch 1
+- **File scope:** as 4.2.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 4.2.
+- **Acceptance:** as 4.2, for batch 1.
+- **Test oracle:** `existing suite`, the files named in 4.2.
+
+### 5.3 — Draft batch 2, conjunctions and particles
+- **File scope:** none in the repo; `.artifacts/notes/l4/batch-2/`.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** 4.1.
+- **Acceptance:** as 4.1, for batch 2. A word that also exists as another part of speech, such as `как`, covers only the uses of this card's part of speech.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 5.4 — Write approved batch 2
+- **File scope:** as 4.2.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 4.2.
+- **Acceptance:** as 4.2, for batch 2.
+- **Test oracle:** `existing suite`, the files named in 4.2.
+
+### 5.5 — Draft batch 3, particles
+- **File scope:** none in the repo; `.artifacts/notes/l4/batch-3/`.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** 4.1.
+- **Acceptance:** as 4.1, for batch 3, with the part-of-speech rule of 5.3.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 5.6 — Write approved batch 3
+- **File scope:** as 4.2.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 4.2.
+- **Acceptance:** as 4.2, for batch 3.
+- **Test oracle:** `existing suite`, the files named in 4.2.
+
+### 5.7 — Draft batch 4, adverbs
+- **File scope:** none in the repo; `.artifacts/notes/l4/batch-4/`.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** 4.1.
+- **Acceptance:** as 4.1, for batch 4, with the part-of-speech rule of 5.3.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 5.8 — Write approved batch 4
+- **File scope:** as 4.2.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 4.2.
+- **Acceptance:** as 4.2, for batch 4.
+- **Test oracle:** `existing suite`, the files named in 4.2.
+
+### 5.9 — Draft batch 5, adverbs
+- **File scope:** none in the repo; `.artifacts/notes/l4/batch-5/`.
+- **Specs:** S1, S5, S6, S7, S9
+- **Pattern:** 4.1.
+- **Acceptance:** as 4.1, for batch 5, with the part-of-speech rule of 5.3.
+- **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
+
+### 5.10 — Write approved batch 5
+- **File scope:** as 4.2.
+- **Specs:** S1, S5, S7, S9, S10
+- **Pattern:** 4.2.
+- **Acceptance:** as 4.2, for batch 5.
+- **Test oracle:** `existing suite`, the files named in 4.2.
+
+## Phase 6: Whole-set checks
+
+### 6.1 — Prove nothing old changed and the set is complete
+- **File scope:** `tests/test_word_meanings.py`, new `tests/data/meaning-part-one.txt` (the 143 keys of the batch table).
+- **Specs:** S1, S2, S4, S10, S11, S12
+- **Pattern:** the seeded-edit control in `tests/test_qualifier_classification.py`.
+- **Acceptance:**
+  - Every key in `meaning-part-one.txt` has approved text, and no other word does.
+  - Building all notes from the sources at `e099266` and from this branch gives the same GUIDs and the same value in every older field. This is a one-time comparison recorded in the exit report, not a permanent test. A seeded one-letter change must be reported.
+  - No rendered English front of the 143 words contains Cyrillic in visible text apart from the deck header, before the flip.
+  - The 3.2 tool, run on a scratch collection holding every source note except the 16, updates 143 notes, adds none, and keeps all schedules.
+- **Test oracle:** `new contract tests` for completeness and the fronts; `equivalence check` for the old fields.
+
+## Risks, open questions, decision points
+
+**Decided by the user on 12-30-26** (yes to the orchestrator's proposal): the layout, 361 words, new fields with one full upload, old notes and examples kept and fitted in, flexible words first.
+
+**Settled by the user's standing rules, not asked again:** translations and cues unchanged; text approved before it is written.
+
+**Decided by the orchestrator on 12-30-26 from the user's standing rules** (not user answers):
+- Headwords and new examples show no stress marks. Old notes keep theirs, as the user approved.
+- One example per use, as S5 says.
+- The wording in Anki leads over the repo.
+
+**Defaults the user has not stated** (questions Q4 and Q6; neither blocks the build):
+- A pilot of 10, then 24 to 29 words a table.
+- Which words count as flexible. The batch table is this plan's proposal. The user can move a word at any table.
+
+**Risks**
+- **Full upload.** It replaces the copy on AnkiWeb, so reviews that exist only on the phone would be lost. Post-landing checks therefore require the phone to be synced first and a separate yes.
+- **Live templates may differ from the repo.** The 2.1 functions stop on a missing anchor, and the dry run on a copy finds this before anything live.
+- **Dictionary access.** gramota.ru answered HTTP 429 on 12-29-26. ru.wiktionary.org is the named fallback.
+- **Long cards.** Words such as `в / во` have many uses. The draft keeps the common ones, and the user can cut more in the table.
+- **Lane 4 waits for the user** after 3.3 and after every draft. The run is parked at those points; the worktree must stay.
+- **Lane 4 is serial on purpose.** All batches write the same two tables, and each uses the corrections from the one before.
+
+## Skill mapping
+
+| Work | Who |
+|---|---|
+| 1.1 to 6.1 | `builder`, one per lane, with `coder` and `contract-tester` |
+| Preview and table approvals | the orchestrator, through the question wizard |
+| Gates | `review-plan`, `review-code`, `review-pr` |
+| Docs and changelog | `documenter` with `document-local` |
+| PR | `push-pr`; after the merge, `cleanup-merged` |
+
+## Post-landing checks
+
+Run after the PR is on `main`, from `main`, in this order. Any failure stops the sequence before the upload and becomes a new ask; the backup is restored if live data was changed.
+
+- Ask the user to sync the phone. Confirm that it has finished.
+- Pull from AnkiWeb, then close Anki. Check that no Anki process is running.
+- Back up the collection.
+- Copy the collection and run `anki-meaning-cards --dry-run`, then a real run, on the copy. Expect 143 notes updated, 0 added, and no difference in older fields, cards or review log.
+- Run `anki-source-drift` on the copy. Expect the same drift as before the run and nothing new. On 12-30-26 that was 24 missing notes: the 16 deleted words, the Indeclinable Noun `купе` and 7 Derived Adverbs. It also showed the eight wording differences named in Conventions.
+- Render the preview words from the copy and compare them with the approved preview.
+- Warn the user that Anki must now replace the whole copy on AnkiWeb, and ask for a separate yes. The earlier approval does not count for this step.
+- Run the tool on the live collection with `--allow-full-upload`.
+- Upload the full collection through the API with the saved login, not through the Anki dialog.
+- Verify that nothing is pending (`anki_sync.collection_pending` is 0), and that the review log, card count and due dates match the values taken before the run.
+- Tell the user the phone will ask once for a one-way sync and must take the download.
+- Start part two from its saved proposal. It adds no fields, so it needs no full upload.
