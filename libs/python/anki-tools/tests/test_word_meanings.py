@@ -1,3 +1,4 @@
+import csv
 import dataclasses
 import re
 import subprocess
@@ -7,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from anki_tools import word_meanings
+from anki_tools.audio_naming import strip_stress
 from anki_tools.word_meanings import Meaning, MeaningError
 
 MEANINGS = "word-meanings.tsv"
@@ -620,3 +622,100 @@ def test_repeated_order_fails(tmp_path):
     meanings, uses = good_tables()
     uses[1]["Order"] = "1"
     assert_fails(tmp_path, meanings, uses, USES, 3, "за")
+
+
+# (Section, Russian, Example) the user agreed to drop.
+DROPPED_EXAMPLES: frozenset[tuple[str, str, str]] = frozenset()
+WORDS_NEEDING_USES = (
+    ("Prepositions", "в / во"),
+    ("Prepositions", "за"),
+    ("Prepositions", "до"),
+    ("Prepositions", "несмотря на"),
+    ("Conjunctions", "и"),
+    ("Particles", "ведь"),
+    ("Particles", "просто (particle)"),
+    ("Base Adverbs", "ещё"),
+)
+
+
+def missing_examples(stored, uses, dropped=DROPPED_EXAMPLES):
+    new = {}
+    for row in uses:
+        key = (row["Section"], row["Russian"])
+        new.setdefault(key, []).append(strip_stress(row["Example"]))
+    missing = []
+    for section, russian, examples in stored:
+        if (section, russian) not in new:
+            continue
+        for example in filter(None, map(str.strip, examples.split("<br>"))):
+            if (section, russian, example) in dropped:
+                continue
+            if not any(strip_stress(example) in cell for cell in new[section, russian]):
+                missing.append((section, russian, example))
+    return missing
+
+
+def stored_examples():
+    from anki_tools import immutable_words_plan, variant_pairs
+
+    source = PACKAGE_ROOT / "tests" / "data" / "source-word-list.md"
+    rows = immutable_words_plan.parse_word_list(source.read_text(encoding="utf-8"))
+    stored = [(row.pos, row.russian, row.examples) for row in rows]
+    stored += [
+        (pair.deck_leaf, pair.headword, pair.examples)
+        for pair in variant_pairs.load_pairs()
+    ]
+    return stored
+
+
+def shipped_uses():
+    path = word_meanings.DATA_DIR / USES
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def test_shipped_uses_keep_every_stored_example():
+    stored = stored_examples()
+    assert any(examples for _, _, examples in stored)
+    assert missing_examples(stored, shipped_uses()) == []
+
+
+def test_missing_stored_example_is_reported():
+    uses = [use("Particles", "ведь", 1, "Use", "Ведь я знал.")]
+    stored = [("Particles", "ведь", "Ведь я знал<br>Он ведь тут")]
+    assert missing_examples(stored, uses) == [("Particles", "ведь", "Он ведь тут")]
+
+
+def test_example_of_the_same_word_in_another_section_does_not_count():
+    uses = [
+        use("Particles", "ведь", 1, "Use", "Ведь я знал."),
+        use("Conjunctions", "ведь", 1, "Use", "Он ведь тут."),
+    ]
+    stored = [("Particles", "ведь", "Он ведь тут")]
+    assert missing_examples(stored, uses) == [("Particles", "ведь", "Он ведь тут")]
+
+
+def test_contained_stored_example_passes_with_other_stress_marks():
+    uses = [
+        use("Particles", "ведь", 1, "Use", "Ведь я знал."),
+        use("Particles", "ведь", 2, "Use", "Да, он ведь уста'л."),
+    ]
+    stored = [("Particles", "ведь", st("он ве'дь устал<br>Ведь я' знал"))]
+    assert missing_examples(stored, uses) == []
+
+
+def test_dropped_and_unlisted_words_are_not_reported():
+    uses = [use("Particles", "ведь", 1, "Use", "Ведь я знал.")]
+    stored = [
+        ("Particles", "ведь", "Он ведь тут"),
+        ("Particles", "даже", "Даже он"),
+        ("Particles", "ведь", ""),
+    ]
+    dropped = {("Particles", "ведь", "Он ведь тут")}
+    assert missing_examples(stored, uses, dropped) == []
+
+
+@pytest.mark.parametrize("section, russian", WORDS_NEEDING_USES)
+def test_shipped_uses_cover_the_word(section, russian):
+    keys = {(row["Section"], row["Russian"]) for row in shipped_uses()}
+    assert (section, russian) in keys

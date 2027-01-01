@@ -1,1 +1,29 @@
 Section	Russian	Order	Use	English	Case	Example	Example English	Example Source
+Prepositions	в / во	1	Being inside	in, at	Prepositional	Он в теа́тре.	He's at the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	2	Going in	into, to	Accusative	Он идёт в теа́тр.	He's going to the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	3	Day or clock time	on, at	Accusative	Он пришёл ро́вно в два часа́.	He came at exactly two o'clock.	https://ru.wiktionary.org/wiki/ровно
+Prepositions	в / во	4	A longer period	in, during	Prepositional	В де́тстве я люби́л сочиня́ть ра́зные исто́рии.	In childhood I loved making up all sorts of stories.	https://ru.wiktionary.org/wiki/в
+Prepositions	за	1	Where something is	behind, beyond	Instrumental	За реко́й со́лнышко сади́тся.	The sun is setting beyond the river.	https://en.wiktionary.org/wiki/за
+Prepositions	за	2	Where something goes	behind (moving there)	Accusative	Она́ то́тчас нырну́ла за де́рево.	At once she ducked behind a tree.	https://ru.wiktionary.org/wiki/за (adapted: shortened quote)
+Prepositions	за	3	In return	for	Accusative	Спаси́бо за по́мощь!	Thanks for the help!	https://en.wiktionary.org/wiki/помощь
+Prepositions	за	4	Taking a side	for, in favor of	Accusative	Он проголосова́л за строи́тельство но́вой шко́лы.	He voted for building a new school.	https://en.wiktionary.org/wiki/за
+Prepositions	за	5	Time it takes	in, within	Accusative	Я разогре́л еду́, и она́ ста́ла горя́чей всего́ за мину́ту.	I heated up the food, and it got hot in just a minute.	https://ru.wiktionary.org/wiki/МВ-печь (adapted: shortened quote)
+Prepositions	за	6	Going to get it	for (to fetch)	Instrumental	Пойти́ в магази́н за спи́чками.	To go to the store for matches.	https://ru.wiktionary.org/wiki/за
+Prepositions	до	1	As far as a point	up to, as far as	Genitive	Они́ дошли́ до круто́го обры́ва.	They walked as far as a steep drop.	https://ru.wiktionary.org/wiki/обрыв (adapted: shortened quote)
+Prepositions	до	2	Lasting to a time	until	Genitive	Я иска́л его́ до ве́чера.	I looked for him until evening.	https://ru.wiktionary.org/wiki/с_помощью (adapted: shortened, one word dropped)
+Prepositions	до	3	Earlier than an event	before	Genitive	До отъе́зда домо́й он зае́хал попроща́ться с друзья́ми.	Before leaving for home, he dropped by to say goodbye to friends.	https://ru.wiktionary.org/wiki/до
+Prepositions	несмотря на	1	Despite	despite	Accusative	Несмотря́ на серьёзную боле́знь, наконе́ц врачи́ вы́лечили меня́.	Despite my serious illness, the doctors finally cured me.	https://en.wiktionary.org/wiki/несмотря_на
+Conjunctions	и	1	Joining	and		Вот я́блоко и гру́ша.	Here's an apple and a pear.	https://en.wiktionary.org/wiki/и
+Conjunctions	и	2	Each of two	both ... and		Теа́тр обожа́ли и де́ти, и взро́слые.	Both children and adults adored the theater.	https://ru.wiktionary.org/wiki/храм (adapted: shortened quote)
+Conjunctions	и	3	One more case	too, also		Я и э́то зна́ю.	I know that too.	https://en.wiktionary.org/wiki/и
+Conjunctions	и	4	Going further than expected	even		Он и спаси́бо не сказа́л.	He didn't even say thank you.	https://ru.wiktionary.org/wiki/и
+Particles	ведь	1	Giving a reason	after all, you see		Пора́ домо́й, ведь уже́ по́здно.	Time to go home; after all, it's late.	https://gramota.ru/meta/ved
+Particles	ведь	2	Pressing your point	you know		Ведь я тебя́ предупрежда́л.	I did warn you, you know.	https://gramota.ru/poisk?query=ведь&mode=slovari
+Particles	ведь	3	Expecting a yes	right?		Вам ведь не тру́дно?	It's no trouble for you, right?	https://gramota.ru/meta/ved
+Particles	просто (particle)	1	Nothing bigger than that	just, merely		Он не се́рдится, он про́сто уста́л.	He isn't angry, he's just tired.	https://gramota.ru/poisk?query=просто&mode=slovari
+Particles	просто (particle)	2	Strong feeling	simply, really		Э́то про́сто возмути́тельно.	This is simply outrageous.	https://gramota.ru/poisk?query=просто&mode=slovari
+Base Adverbs	ещё	1	Going on	still		Он ещё спит.	He's still asleep.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	2	Not happened so far	(not) yet		Оте́ц ещё не верну́лся.	Father isn't back yet.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	3	Adding to it	more, another, else, again		Хоти́те ещё ча́ю?	Would you like some more tea?	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	4	Comparing	even (more)		Сле́дующий ора́тор говори́л ещё ти́ше.	The next speaker spoke even more quietly.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	5	Earlier than you'd think	as early as, back		Пе́тя прочита́л э́ту кни́гу ещё в де́тстве.	Petya read this book back when he was a child.	https://gramota.ru/poisk?query=ещё&mode=slovari
