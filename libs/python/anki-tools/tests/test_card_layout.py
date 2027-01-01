@@ -847,8 +847,7 @@ def meaning_sides(tmp_path_factory):
         several = bench.add_immutable(
             rows[("Particles", "ведь")],
             {
-                **NOTE,
-                **OLD_EXAMPLES,
+                **NOTE | OLD_EXAMPLES,
                 **meaning_values(VED_CORE_IDEA, VED_USES, "Not a question."),
                 "English Distinction": VED_CUE,
                 "Case": "Genitive",
@@ -857,8 +856,7 @@ def meaning_sides(tmp_path_factory):
         one = bench.add_immutable(
             rows[("Prepositions", "за")],
             {
-                **NOTE,
-                **OLD_EXAMPLES,
+                **NOTE | OLD_EXAMPLES,
                 **meaning_values("Beyond something", ONE_USE, "Not before."),
                 "English Distinction": ONE_CUE,
                 "Case": "Accusative",
@@ -879,8 +877,7 @@ def meaning_sides(tmp_path_factory):
         paired = bench.add_pair(
             pair,
             {
-                **NOTE,
-                **OLD_EXAMPLES,
+                **NOTE | OLD_EXAMPLES,
                 **meaning_values("Inside a place or a moment", VED_USES, "Spelling."),
             },
         )
@@ -1080,9 +1077,7 @@ def test_meaning_layout_leaves_a_note_without_a_core_idea_alone(
 ):
     rows = current_immutable_rows()
     values = {
-        **NOTE,
-        **OLD_EXAMPLES,
-        **BLANK_MEANING,
+        **NOTE | OLD_EXAMPLES | BLANK_MEANING,
         "English Distinction": ONE_CUE,
     }
     bench = Bench(str(tmp_path))
