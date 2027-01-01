@@ -1,7 +1,9 @@
 """Contract tests for anki_tools.meaning_block, written from the contracts alone."""
 
 import colorsys
+import copy
 import functools
+import itertools
 import re
 
 import pytest
@@ -12,6 +14,7 @@ from anki_tools import (
     card_audio,
     case_pill,
     examples_field,
+    immutable_words,
     meaning_block,
     prompt_hint,
     variant_pairs,
@@ -207,17 +210,13 @@ FIELDS = {
 }
 
 
-def _with_meaning(sides):
-    out = {}
-    for name, (qfmt, afmt) in sides.items():
-        if name == "English":
-            out[name] = (
-                meaning_block.add_english_front(qfmt),
-                meaning_block.add_english_back(afmt, qfmt),
-            )
-        else:
-            out[name] = (qfmt, meaning_block.add_russian_back(afmt))
-    return out
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+FRONT_SLOT = "@@FRONT-SLOT@@"
+PROBE = "\n<!-- PROBEHEAD `{{FrontSide}}` PROBETAIL -->"
+
+
+def _without_comments(html):
+    return COMMENT.sub("", html)
 
 
 BASE_CSS = "\n\n".join(
@@ -318,20 +317,35 @@ def _values(kind, word):
     return values
 
 
+def _echo_slots(note_type):
+    for template in note_type["tmpls"]:
+        template["qfmt"] = template["qfmt"].replace("{{FrontSide}}", "")
+        template["afmt"] = template["afmt"].replace("{{FrontSide}}", FRONT_SLOT)
+
+
 class Cards:
     def __init__(self, path, base=BASE_CSS):
         self.col = Collection(str(path))
         self.types = {}
         for kind, sides in SOURCES.items():
             self.types[kind, False] = self._register(kind, "plain", sides, base)
-            self.types[kind, True] = self._register(
-                kind,
-                "meaning",
-                SHIPPED_PAIR if kind == "pair" else _with_meaning(sides),
-                meaning_block.add_meaning_css(base),
+            self.types[kind, True] = self._meaning_type(kind, "meaning", sides, base)
+            probed = {name: (q, a + PROBE) for name, (q, a) in sides.items()}
+            if kind == "pair":
+                probed = {name: (q, a + PROBE) for name, (q, a) in SHIPPED_PAIR.items()}
+            self.types[kind, "echo"] = self._meaning_type(
+                kind, "echo", probed, base, _echo_slots
             )
 
-    def _register(self, kind, label, sides, css):
+    def _meaning_type(self, kind, label, sides, base, edit=None):
+        if kind == "pair":
+            if label == "meaning":
+                sides = SHIPPED_PAIR
+            css = meaning_block.add_meaning_css(base)
+            return self._register(kind, label, sides, css, edit=edit)
+        return self._register(kind, label, sides, base, layout=True, edit=edit)
+
+    def _register(self, kind, label, sides, css, layout=False, edit=None):
         models = self.col.models
         note_type = models.new(f"{kind} {label}")
         for name in FIELDS[kind]:
@@ -341,6 +355,10 @@ class Cards:
             template["qfmt"], template["afmt"] = qfmt, afmt
             note_type["tmpls"].append(template)
         note_type["css"] = css
+        if layout:
+            immutable_words.add_meaning_layout(self.col, note_type)
+        if edit:
+            edit(note_type)
         note_type_id = self.col._backend.add_or_update_notetype(
             json=to_json_bytes(note_type),
             preserve_usn_and_mtime=True,
@@ -1090,6 +1108,14 @@ ADD_CASES = [
 ]
 ADD_IDS = [f"{f}-{k}-{n}" for f, k, n, _s in ADD_CASES]
 
+TEMPLATE_MARKER = re.compile(r"<template\b[^>]*>\s*</template>")
+
+
+def _previous_layout(html):
+    markers = itertools.cycle(["<!--meaning-->", "<!--/meaning-->"])
+    return TEMPLATE_MARKER.sub(lambda _match: next(markers), html)
+
+
 OLD_CHUNK = "<!--meaning-->old\nstuff {{Core Idea}}<!--/meaning-->"
 
 
@@ -1099,7 +1125,11 @@ def test_add_is_marked_idempotent_and_reversible(function, kind, name, side):
     original = SOURCES[kind][name][side]
     once = add(original)
     assert once != original
-    assert once.count("<!--meaning-->") == once.count("<!--/meaning-->") > 0
+    if function == "add_english_front":
+        assert "<!--" not in once and "-->" not in once
+        assert len(TEMPLATE_MARKER.findall(once)) > 0
+    else:
+        assert once.count("<!--meaning-->") == once.count("<!--/meaning-->") > 0
     assert add(once) == once
     assert meaning_block.remove_meaning_blocks(once) == original
     assert meaning_block.remove_meaning_blocks(original) == original
@@ -1112,6 +1142,8 @@ def test_add_replaces_any_older_chunk(function, kind, name, side):
     fresh = add(original)
     assert add(OLD_CHUNK + original) == fresh
     assert add(original + OLD_CHUNK) == fresh
+    if function == "add_english_front":
+        return
     altered = re.sub(
         r"<!--meaning-->.*?<!--/meaning-->",
         lambda match: match.group(0) + OLD_CHUNK,
@@ -1969,3 +2001,132 @@ def test_light_colours_do_not_change(live_cards, page, kind, name):
             measured.append(_measure(page, sides[name][side], css, False))
         assert measured[0]
         assert measured[1] == measured[0], side
+
+
+@pytest.mark.parametrize("kind", SOURCES)
+def test_no_front_holds_an_html_comment(cards, kind):
+    for variant in (True, "echo"):
+        for template in cards.types[kind, variant]["tmpls"]:
+            assert "<!--" not in template["qfmt"], template["name"]
+            assert "-->" not in template["qfmt"], template["name"]
+
+
+@pytest.mark.parametrize("name", variant_pairs.TEMPLATE_NAMES)
+def test_shipped_pair_front_holds_no_html_comment(name):
+    front = variant_pairs.TEMPLATES[name][0]
+    assert "<!--" not in front
+    assert "-->" not in front
+
+
+@pytest.mark.parametrize("kind", SOURCES)
+def test_english_front_drops_a_comment_that_was_already_there(kind):
+    front = SOURCES[kind]["English"][0]
+    assert meaning_block.add_english_front(
+        front + "<!-- stray {{FrontSide}} -->"
+    ) == meaning_block.add_english_front(front)
+
+
+@pytest.mark.parametrize("kind", ["immutable", "live-pair"])
+def test_russian_front_only_loses_its_comments(cards, kind):
+    original = SOURCES[kind]["Russian"][0]
+    assert any("{{FrontSide}}" in c for c in COMMENT.findall(original))
+    for template in cards.types[kind, True]["tmpls"]:
+        if template["name"] != "English":
+            source = SOURCES[kind][template["name"]][0]
+            assert template["qfmt"] == _without_comments(source), template["name"]
+
+
+def _sides_of(note_type):
+    return {t["name"]: (t["qfmt"], t["afmt"]) for t in note_type["tmpls"]}
+
+
+@pytest.mark.parametrize("kind", SOURCES)
+def test_layout_upgrades_the_comment_marked_layout(cards, kind):
+    current = cards.types[kind, True]
+    previous = copy.deepcopy(current)
+    for template in previous["tmpls"]:
+        original_front = SOURCES[kind][template["name"]][0]
+        if template["name"] == "English":
+            template["qfmt"] = _previous_layout(template["qfmt"])
+            assert "<!--meaning-->" in template["qfmt"]
+        else:
+            template["qfmt"] = original_front
+        template["afmt"] = _previous_layout(template["afmt"])
+    immutable_words.add_meaning_layout(cards.col, previous)
+    assert _sides_of(previous) == _sides_of(current)
+    assert previous["css"] == current["css"]
+    immutable_words.add_meaning_layout(cards.col, previous)
+    assert _sides_of(previous) == _sides_of(current)
+    assert previous["css"] == current["css"]
+
+
+@pytest.mark.parametrize("function,kind,name,side", ADD_CASES, ids=ADD_IDS)
+def test_add_gives_the_same_result_on_the_comment_marked_layout(
+    function, kind, name, side
+):
+    add = functools.partial(_add, function, kind)
+    original = SOURCES[kind][name][side]
+    fresh = add(original)
+    previous = _previous_layout(fresh)
+    assert "<!--meaning-->" in previous
+    assert add(previous) == fresh
+    assert meaning_block.remove_meaning_blocks(previous) == original
+
+
+def _comment_fragments():
+    templates = [*SOURCES.values(), SHIPPED_PAIR]
+    lines = (
+        " ".join(line.split()).lower()
+        for sides in templates
+        for pair in sides.values()
+        for html in pair
+        for comment in COMMENT.findall(html)
+        for line in comment[4:-3].splitlines()
+    )
+    return {line for line in lines if len(line) >= 25 and "{{" not in line}
+
+
+def _leaks(page):
+    text = " ".join(_text(page).split())
+    wanted = {"probehead", "probetail", "<!--", "-->", *_comment_fragments()}
+    return sorted(fragment for fragment in wanted if fragment in text)
+
+
+def _echoed(cards, kind, name, word):
+    sides, css = cards.render(kind, _values(kind, word), "echo")
+    question, answer = sides[name]
+    assert "{{FrontSide}}" not in question + answer
+    assert answer.count(FRONT_SLOT) >= 2
+    return question, answer, css
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_front_echoed_inside_back_comments_shows_nothing_extra(
+    cards, page, kind, name, word
+):
+    assert _comment_fragments()
+    question, answer, css = _echoed(cards, kind, name, word)
+    page.goto("about:blank")
+    _load(page, question, css)
+    _load(page, answer.replace(FRONT_SLOT, question), css)
+    assert _leaks(page) == []
+    assert _order(page) == _back_order(kind, name, word)
+    shown = int(word == "one")
+    for selector in ("#translation", "#prompt-hint", ".case-pills"):
+        assert len(_visible(page, selector)) == shown, selector
+    assert len(_visible(page, "#uses")) == 1 - shown
+    assert _visible(page, "#core-idea") == []
+    assert len(_visible(page, ".audio-play")) == _expected_buttons(kind, name, 1)
+
+
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_echo_check_detects_the_comment_marked_front(cards, page, kind, name):
+    question, answer, css = _echoed(cards, kind, name, "one")
+    if name == "English":
+        previous = _previous_layout(question)
+    else:
+        previous = "<!-- old -->" + question
+    assert "<!--" in previous
+    _load(page, answer.replace(FRONT_SLOT, previous), css)
+    assert "probetail" in _leaks(page)

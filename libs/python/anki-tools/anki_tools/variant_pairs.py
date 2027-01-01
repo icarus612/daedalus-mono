@@ -225,7 +225,7 @@ def _alternative(line: str) -> str:
 
 
 def _russian_front(word_field: str, audio_field: str) -> str:
-    return (
+    return meaning_block.clean_front(
         '<div id="front">\n'
         + _HEADER
         + "\n"

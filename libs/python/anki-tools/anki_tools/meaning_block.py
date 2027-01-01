@@ -10,9 +10,18 @@ from anki_tools.examples_field import EXAMPLES_ID
 from anki_tools.prompt_hint import CUE_ROW_OPEN, PROMPT_HINT_ID, TRANSLATION_ANCHOR
 from anki_tools.stressed_field import PLAIN_WORDS_SCRIPT
 
-_OPEN = "<!--meaning-->"
-_CLOSE = "<!--/meaning-->"
-_CHUNK = re.compile(f"{_OPEN}.*?{_CLOSE}", re.S)
+_BACK_MARKERS = ("<!--meaning-->", "<!--/meaning-->")
+# A front holds no HTML comment: a `{{FrontSide}}` inside a back's comment would
+# end that comment at the first `-->`.
+_FRONT_MARKERS = (
+    "<template data-meaning></template>",
+    "<template data-meaning-end></template>",
+)
+_CHUNK = re.compile(
+    "|".join(f"{start}.*?{end}" for start, end in (_BACK_MARKERS, _FRONT_MARKERS)),
+    re.S,
+)
+_COMMENT = re.compile(r"<!--.*?-->", re.S)
 
 _PILL_BLOCK = re.compile(
     rf'\{{\{{#Case\}}\}}<div class="{PILL_WRAPPER_CLASS}".*?</div>\{{\{{/Case\}}\}}',
@@ -34,31 +43,35 @@ def _when(field: str, markup: str) -> str:
     return f"{{{{#{field}}}}}{markup}{{{{/{field}}}}}"
 
 
-def _mark(markup: str) -> str:
-    return f"{_OPEN}{markup}{_CLOSE}"
+def _mark(markup: str, markers: tuple[str, str] = _BACK_MARKERS) -> str:
+    start, end = markers
+    return f"{start}{markup}{end}"
 
 
 def _element(field: str, markup: str) -> str:
-    return _mark(_when("Core Idea", _when(field, markup)))
+    return _when("Core Idea", _when(field, markup))
 
 
-_CORE_IDEA = _mark(
-    _when(
-        "Core Idea",
-        '<div id="core-idea"><span class="info-sign">&#9432;</span>'
-        '<div class="info-text">{{Core Idea}}</div></div>',
-    )
+_CORE_IDEA = _when(
+    "Core Idea",
+    '<div id="core-idea"><span class="info-sign">&#9432;</span>'
+    '<div class="info-text">{{Core Idea}}</div></div>',
 )
 _INFO_CORE = _mark(_when("Core Idea", '<div class="info-core">{{Core Idea}}</div>'))
 _USES_LIST = '<div id="uses">{{Uses}}</div>'
 _USES = _element("Uses", _USES_LIST)
-_USE_EXAMPLES = _element(
-    "Use Examples",
-    '<div id="use-examples">{{Use Examples}}</div>' + _PLAIN_EXAMPLES_SCRIPT,
+_USE_EXAMPLES = _mark(
+    _element(
+        "Use Examples",
+        '<div id="use-examples">{{Use Examples}}</div>' + _PLAIN_EXAMPLES_SCRIPT,
+    )
 )
-_WATCH_OUT = _element(
-    "Watch Out",
-    '<div id="watch-out"><span class="watch-label">Watch out</span>{{Watch Out}}</div>',
+_WATCH_OUT = _mark(
+    _element(
+        "Watch Out",
+        '<div id="watch-out"><span class="watch-label">Watch out</span>'
+        "{{Watch Out}}</div>",
+    )
 )
 
 
@@ -115,9 +128,10 @@ def _add_details(html: str) -> str:
 
 def add_english_front(template_html: str) -> str:
     """The English question side: gloss or uses, then the core idea."""
-    html = remove_meaning_blocks(template_html)
+    html = clean_front(template_html)
     _require(html, TRANSLATION_ANCHOR, PROMPT_HINT_ID)
-    return _insert(html, _after_gloss(html), _USES + _CORE_IDEA)
+    chunks = _mark(_USES, _FRONT_MARKERS) + _mark(_CORE_IDEA, _FRONT_MARKERS)
+    return _insert(html, _after_gloss(html), chunks)
 
 
 def add_english_back(template_html: str, front_html: str) -> str:
@@ -140,11 +154,16 @@ def add_russian_back(template_html: str) -> str:
     html = remove_meaning_blocks(template_html)
     _require(html, _BACK_ID, TRANSLATION_ANCHOR, PROMPT_HINT_ID, _INFO_ID, EXAMPLES_ID)
     html = _add_details(html)
-    return _insert(html, _after_gloss(html), _USES)
+    return _insert(html, _after_gloss(html), _mark(_USES))
 
 
 def remove_meaning_blocks(template_html: str) -> str:
     return _CHUNK.sub("", template_html)
+
+
+def clean_front(template_html: str) -> str:
+    """A question side without meaning chunks or HTML comments."""
+    return _COMMENT.sub("", remove_meaning_blocks(template_html))
 
 
 MEANING_CSS = """/* meaning */

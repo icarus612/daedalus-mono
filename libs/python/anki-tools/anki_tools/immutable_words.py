@@ -87,6 +87,7 @@ def add_meaning_layout(col: Collection, note_type: NotetypeDict) -> None:
                 template["afmt"], template["qfmt"]
             )
         else:
+            template["qfmt"] = meaning_block.clean_front(template["qfmt"])
             template["afmt"] = meaning_block.add_russian_back(template["afmt"])
 
     note_type["css"] = meaning_block.add_meaning_css(note_type["css"])
