@@ -42,9 +42,16 @@ def _element(field: str, markup: str) -> str:
     return _mark(_when("Core Idea", _when(field, markup)))
 
 
-_CORE_IDEA = _mark(_when("Core Idea", '<div id="core-idea">{{Core Idea}}</div>'))
+_CORE_IDEA = _mark(
+    _when(
+        "Core Idea",
+        '<div id="core-idea"><span class="info-sign">&#9432;</span>'
+        '<div class="info-text">{{Core Idea}}</div></div>',
+    )
+)
 _INFO_CORE = _mark(_when("Core Idea", '<div class="info-core">{{Core Idea}}</div>'))
-_USES = _element("Uses", '<div id="uses">{{Uses}}</div>')
+_USES_LIST = '<div id="uses">{{Uses}}</div>'
+_USES = _element("Uses", _USES_LIST)
 _USE_EXAMPLES = _element(
     "Use Examples",
     '<div id="use-examples">{{Use Examples}}</div>' + _PLAIN_EXAMPLES_SCRIPT,
@@ -70,12 +77,22 @@ def _cue_row_start(html: str) -> int:
     return html.rindex(CUE_ROW_OPEN, 0, anchor)
 
 
-def _hide_pills_with_uses(html: str) -> str:
+def _cue_row_end(html: str) -> int:
+    hint = html.index(f'id="{PROMPT_HINT_ID}"')
+    return html.index("</div>", hint) + len("</div>")
+
+
+def _after_gloss(html: str) -> int:
     pills = _PILL_BLOCK.search(html)
-    if pills is None:
-        return html
-    html = _insert(html, pills.end(), _mark("{{/Uses}}"))
-    return _insert(html, pills.start(), _mark("{{^Uses}}"))
+    return pills.end() if pills else _cue_row_end(html)
+
+
+def _meaning_copy(front_html: str) -> str:
+    """The front's gloss row and pills, with the uses list, for an answer side."""
+    cue_row = front_html[_cue_row_start(front_html) : _cue_row_end(front_html)]
+    pills = _PILL_BLOCK.search(front_html)
+    pill_row = pills.group(0) if pills else ""
+    return _mark(_when("Core Idea", cue_row + pill_row + _when("Uses", _USES_LIST)))
 
 
 def _add_details(html: str) -> str:
@@ -97,31 +114,33 @@ def _add_details(html: str) -> str:
 
 
 def add_english_front(template_html: str) -> str:
-    """The English question side: core idea above the gloss, uses below it."""
+    """The English question side: gloss or uses, then the core idea."""
     html = remove_meaning_blocks(template_html)
     _require(html, TRANSLATION_ANCHOR, PROMPT_HINT_ID)
-    pills = _PILL_BLOCK.search(html)
-    if pills:
-        after_gloss = pills.end()
-    else:
-        hint = html.index(f'id="{PROMPT_HINT_ID}"')
-        after_gloss = html.index("</div>", hint) + len("</div>")
-    html = _hide_pills_with_uses(_insert(html, after_gloss, _USES))
-    return _insert(html, _cue_row_start(html), _CORE_IDEA)
+    return _insert(html, _after_gloss(html), _USES + _CORE_IDEA)
 
 
-def add_english_back(template_html: str) -> str:
-    """The answer side of the English-first card."""
+def add_english_back(template_html: str, front_html: str) -> str:
+    """The answer side of the English-first card.
+
+    The meaning block is repeated from `front_html` below the Russian word; the
+    CSS hides the copy that `{{FrontSide}}` brings in above it.
+    """
     html = remove_meaning_blocks(template_html)
     _require(html, _BACK_ID, _INFO_ID, EXAMPLES_ID)
-    return _add_details(html)
+    front = remove_meaning_blocks(front_html)
+    _require(front, TRANSLATION_ANCHOR, PROMPT_HINT_ID)
+    html = _add_details(html)
+    info = html.index(f'<div id="{_INFO_ID}"')
+    return _insert(html, info, _meaning_copy(front))
 
 
 def add_russian_back(template_html: str) -> str:
     """The answer side of a Russian-first card."""
     html = remove_meaning_blocks(template_html)
     _require(html, _BACK_ID, TRANSLATION_ANCHOR, PROMPT_HINT_ID, _INFO_ID, EXAMPLES_ID)
-    return _hide_pills_with_uses(_add_details(html))
+    html = _add_details(html)
+    return _insert(html, _after_gloss(html), _USES)
 
 
 def remove_meaning_blocks(template_html: str) -> str:
@@ -132,27 +151,39 @@ MEANING_CSS = """/* meaning */
 #core-idea, #uses, #use-examples, #watch-out {
   box-sizing: border-box;
   width: 100%;
+  text-align: left;
   overflow-wrap: break-word;
 }
 
 #core-idea {
-  text-align: center;
-  font-size: 1.35rem;
-  font-weight: bold;
-  line-height: 1.3;
-  margin: .5rem 0 .6rem;
+  display: flex;
+  align-items: flex-start;
+  padding: 5px 0;
+  margin-top: .5rem;
+  font-size: 1.2rem;
+  color: #656565;
+  hyphens: auto;
 }
 
-#uses, #use-examples, #watch-out {
-  text-align: left;
+#core-idea .info-sign {
+  margin-right: 5px;
+  font-weight: bold;
+}
+
+#core-idea .info-text {
+  min-width: 0;
+  padding-top: 2px;
 }
 
 #use-examples {
   margin-top: .5rem;
 }
 
-#uses .use-row, .use-block {
+#uses .use-row + .use-row, .use-block {
   border-top: 1px solid #ddd;
+}
+
+#uses .use-row, .use-block {
   padding: .5rem 0;
 }
 
@@ -217,7 +248,16 @@ MEANING_CSS = """/* meaning */
   margin-bottom: .5rem;
 }
 
-:root:has(#back) #uses, :root:has(#back) #core-idea {
+:is(#front, #back):has(#uses) :is(.cue-row:has(#translation), .case-pills) {
+  display: none;
+}
+
+:root:has(#front #core-idea) #back .cue-row:has(#translation) {
+  margin-top: .25rem;
+}
+
+:root:has(#back) #front:has(#core-idea)
+  :is(.cue-row:has(#translation), .case-pills, #uses, #core-idea) {
   display: none;
 }
 
@@ -237,7 +277,7 @@ MEANING_CSS = """/* meaning */
   border-top-color: #6e6e6e;
 }
 
-.nightMode #part-of-speech, .nightMode #prompt-hint,
+.nightMode #core-idea, .nightMode #part-of-speech, .nightMode #prompt-hint,
 .nightMode #russian-distinction, .nightMode .qualifier,
 .nightMode #additional-info .title, .nightMode #additional-info .body,
 .nightMode #examples .title, .nightMode #examples .body,

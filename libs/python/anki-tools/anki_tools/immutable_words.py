@@ -83,7 +83,9 @@ def add_meaning_layout(col: Collection, note_type: NotetypeDict) -> None:
     for template in note_type["tmpls"]:
         if english_front in template["qfmt"]:
             template["qfmt"] = meaning_block.add_english_front(template["qfmt"])
-            template["afmt"] = meaning_block.add_english_back(template["afmt"])
+            template["afmt"] = meaning_block.add_english_back(
+                template["afmt"], template["qfmt"]
+            )
         else:
             template["afmt"] = meaning_block.add_russian_back(template["afmt"])
 

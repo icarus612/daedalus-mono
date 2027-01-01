@@ -118,13 +118,14 @@ def test_templates_carry_the_meaning_blocks():
     for name, (front, back) in variant_pairs.TEMPLATES.items():
         if name == "English":
             assert meaning_block.add_english_front(front) == front
-            assert meaning_block.add_english_back(back) == back
-            assert 'id="core-idea"' in front and 'id="uses"' in front
-            assert "{{^Uses}}" in front
+            assert meaning_block.add_english_back(back, front) == back
+            assert 'id="core-idea"' in front
+            assert '<div id="uses">{{Uses}}</div>' in front
         else:
             assert meaning_block.add_russian_back(back) == back
-            assert "{{^Uses}}" in back
             assert "<!--meaning-->" not in front
+        assert back.count('<div id="uses">{{Uses}}</div>') == 1, name
+        assert back.index('id="uses"') < back.index('id="additional-info"'), name
         assert 'id="use-examples"' in back and 'id="watch-out"' in back
         assert 'id="core-idea"' not in back, name
         assert back.count('class="info-core"') == 1, name
@@ -199,9 +200,18 @@ def test_prepositions_carry_their_case():
 
 def test_case_pills_sit_where_the_immutable_cards_put_them():
     for name, (front, back) in variant_pairs.TEMPLATES.items():
-        on_front = name == "English"
-        assert ("case-pills" in front) == on_front, name
-        assert ("case-pills" in back) == (not on_front), name
+        assert ("case-pills" in front) == (name == "English"), name
+        assert back.count('class="case-pills"') == 1, name
+
+
+def test_meaning_block_sits_between_the_words_and_the_info_section():
+    english = variant_pairs.TEMPLATES["English"][1]
+    assert english.rindex('class="pair-line ') < english.index('id="uses"')
+    assert "{{Translation}}" in english
+    for name in ("Russian", "Variant"):
+        back = variant_pairs.TEMPLATES[name][1]
+        assert back.index('id="uses"') < back.index("Alternative Russian:"), name
+        assert back.index("Alternative Russian:") < back.index('id="additional-info"')
 
 
 MEANING = word_meanings.Meaning("core", "<div>uses</div>", "<div>ex</div>", "watch")

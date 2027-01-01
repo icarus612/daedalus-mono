@@ -191,7 +191,11 @@ def test_the_distinction_table_is_untouched_by_the_seeded_runs():
 
 def test_a_seeded_repeat_on_a_pair_note_is_reported(tmp_path):
     pair = next(p for p in variant_pairs.load_pairs() if p.headword == "в / во")
-    seeded = {"Translation": "seeded marker", "Additional Info": "seeded marker"}
+    seeded = {
+        "Translation": "seeded marker",
+        "Additional Info": "seeded marker",
+        **dict.fromkeys(word_meanings.FIELD_NAMES, ""),
+    }
     bench = Bench(str(tmp_path))
     try:
         bench.add_pair(pair, seeded)
@@ -209,11 +213,11 @@ def test_a_seeded_repeat_on_a_pair_note_is_reported(tmp_path):
     )
 
 
-def _ved_overrides(uses=VED_USES):
+def _ved_overrides(uses=VED_USES, note=""):
     return {
         "Translation": VED_TRANSLATION,
         "English Distinction": VED_CUE,
-        "Additional Info": "",
+        "Additional Info": note,
         "Examples": "",
         **meaning_values(VED_CORE_IDEA, uses),
     }
@@ -227,10 +231,10 @@ def _ved_row():
     )
 
 
-def _ved_violations(directory, uses):
+def _ved_violations(directory, uses, note=""):
     bench = Bench(str(directory))
     try:
-        bench.add_immutable(_ved_row(), _ved_overrides(uses))
+        bench.add_immutable(_ved_row(), _ved_overrides(uses, note))
         html = [side for *_, side in bench.sides()]
         found = _violations_of(bench, "ведь")
     finally:
@@ -249,8 +253,8 @@ def test_the_ved_sample_passes(tmp_path):
     assert _ved_violations(tmp_path, VED_USES) == []
 
 
-def test_a_use_name_equal_to_the_cue_is_reported(tmp_path):
-    found = _ved_violations(tmp_path, _renamed(0, VED_CUE))
+def test_a_use_name_equal_to_the_old_note_is_reported(tmp_path):
+    found = _ved_violations(tmp_path, VED_USES, note=VED_USES[0][0])
     assert dedup.RULE_EQUAL in {violation.rule for violation in found}
 
 
@@ -290,44 +294,150 @@ def test_use_markup_gets_its_own_kinds_and_is_never_joined():
     )
 
 
-def test_the_uses_list_counts_on_the_question_side_only():
-    body = (
-        '<div id="translation">yes</div><div id="prompt-hint">(asking)</div>'
-        f'<div id="uses">{use_row("asking", "so")}</div>'
-    )
-    assert dedup.RULE_EQUAL in _rules(body)
-    assert _rules(body + '<div id="back"></div>') == []
+def _front(body):
+    return f'<div id="front">{body}</div>'
 
 
-@pytest.mark.parametrize("holder", ["uses", "use-examples"])
-def test_a_use_english_is_read_on_a_question_side(holder):
-    html = (
-        '<div id="prompt-hint">(asking)</div>'
-        f'<div id="{holder}">{use_row("Backing up", "asking")}</div>'
+def _back(body):
+    return f'<div id="back">{body}</div>'
+
+
+def _uses(*rows):
+    return f'<div id="uses">{"".join(rows)}</div>'
+
+
+def _examples(*rows):
+    blocks = "".join(f'<div class="use-block">{row}</div>' for row in rows)
+    return f'<div id="use-examples">{blocks}</div>'
+
+
+_CORE = '<div id="core-idea">a thing already known</div>'
+_ROW = use_row("asking", "so", "Accusative")
+_FRONT_COPIES = {
+    "translation": '<div id="translation">yes</div>',
+    "prompt-hint": '<div id="prompt-hint">(asking)</div>',
+    "pills": (
+        '<div class="case-pills" data-case="Accusative">'
+        '<span class="case-pill">Accusative</span></div>'
+    ),
+    "uses": _uses(_ROW),
+}
+_REPEATED_BY = {
+    "translation": "yes",
+    "prompt-hint": "asking",
+    "pills": "takes accusative",
+    "uses": "asking",
+}
+
+
+def _note(text):
+    return f'<div id="additional-info">{text}</div>'
+
+
+@pytest.mark.parametrize("element", sorted(_FRONT_COPIES))
+def test_the_front_copy_beside_a_core_idea_is_not_read_on_an_answer_side(element):
+    copy = _FRONT_COPIES[element]
+    back = _back(_note(_REPEATED_BY[element]))
+    assert _rules(_front(copy + _CORE) + back) == []
+    assert _rules(_front(copy) + back) != []
+
+
+def test_the_front_copies_are_read_on_a_question_side():
+    html = _FRONT_COPIES["translation"] + _CORE + _note("yes")
+    assert dedup.RULE_EQUAL in _rules(_front(html))
+
+
+def test_the_uses_list_of_the_back_is_read():
+    html = _front(_CORE + _uses(_ROW)) + _back(
+        _uses(_ROW) + '<div id="additional-info">asking</div>'
     )
     assert dedup.RULE_EQUAL in _rules(html)
 
 
-@pytest.mark.parametrize("holder", ["uses", "use-examples"])
-def test_a_use_english_is_not_read_on_an_answer_side(holder):
-    body = (
-        '<div id="prompt-hint">(asking)</div>'
-        f'<div id="{holder}">{use_row("Backing up", "asking")}</div>'
-    )
-    assert _rules(_BACK.format(body)) == []
-    assert _rules(body + '<div id="back"></div>') == []
+@pytest.mark.parametrize("holder", [_front, _back], ids=["front", "back"])
+@pytest.mark.parametrize(
+    "hidden",
+    [
+        '<div id="translation">so</div>',
+        '<div id="prompt-hint">(asking)</div>',
+        _FRONT_COPIES["pills"] * 2,
+    ],
+    ids=["translation", "prompt-hint", "pills"],
+)
+def test_a_container_with_a_uses_list_hides_its_old_rows(holder, hidden):
+    row = use_row("asking", "so")
+    assert _rules(holder(hidden + _uses(row))) == []
+    assert _rules(holder(hidden + row)) != []
 
 
-def test_only_the_english_of_a_use_is_dropped_on_an_answer_side():
-    body = (
-        '<div id="prompt-hint">(asking)</div>'
-        f'<div id="use-examples">{use_row("asking", "so")}</div>'
+def test_a_uses_list_hides_nothing_in_the_other_container():
+    html = _front(_uses(use_row("asking", "so"))) + _back(
+        '<div id="translation">so</div>'
     )
-    assert dedup.RULE_EQUAL in _rules(_BACK.format(body))
+    assert dedup.RULE_EQUAL in _rules(html)
+
+
+@pytest.mark.parametrize("holder", [_front, _back], ids=["front", "back"])
+def test_the_russian_cue_row_is_read_beside_a_uses_list(holder):
+    html = '<span id="russian-distinction">(asking)</span>' + _uses(
+        use_row("asking", "so")
+    )
+    assert dedup.RULE_EQUAL in _rules(holder(html))
+
+
+@pytest.mark.parametrize("holder", [_front, _back], ids=["front", "back"])
+def test_a_use_english_in_the_examples_is_not_read(holder):
+    html = '<div id="prompt-hint">(asking)</div>' + _examples(
+        use_row("Backing up", "asking")
+    )
+    assert _rules(holder(html)) == []
+
+
+@pytest.mark.parametrize("holder", [_front, _back], ids=["front", "back"])
+def test_a_use_english_in_the_uses_list_is_read(holder):
+    html = _uses(use_row("Backing up", "asking"), use_row("Agreeing", "asking"))
+    assert dedup.RULE_EQUAL in _rules(holder(html))
+
+
+def test_the_name_of_a_use_in_the_examples_is_read():
+    html = '<div id="prompt-hint">(asking)</div>' + _examples(use_row("asking", "so"))
+    assert dedup.RULE_EQUAL in _rules(_back(html))
+
+
+_TOWARD = use_row("Toward", "to", "Accusative")
+_RETURN = use_row("In return", "for", "Accusative")
+
+
+@pytest.mark.parametrize(
+    "rows", [(_TOWARD, _RETURN), (use_row("Toward", "to"), use_row("Behind", "at"))]
+)
+def test_a_use_may_show_in_the_list_and_in_its_own_example_block(rows):
+    assert _rules(_back(_uses(*rows) + _examples(*rows))) == []
+
+
+def test_a_second_example_row_of_one_use_is_reported():
+    html = _uses(_TOWARD, _RETURN) + _examples(_TOWARD, _TOWARD)
+    assert dedup.RULE_EQUAL in _rules(_back(html))
+
+
+def test_an_example_row_with_another_case_is_reported():
+    html = _uses(_TOWARD) + _examples(use_row("Toward", "to", "Instrumental"))
+    assert dedup.RULE_EQUAL in _rules(_back(html))
+
+
+def test_example_rows_repeat_without_a_shown_uses_list():
+    assert dedup.RULE_EQUAL in _rules(_back(_examples(_TOWARD, _TOWARD)))
+
+
+def test_a_use_name_repeated_in_prose_is_reported_beside_its_example_block():
+    html = (
+        _uses(_TOWARD) + '<div id="additional-info">Toward</div>' + _examples(_TOWARD)
+    )
+    assert _rules(_back(html)).count(dedup.RULE_EQUAL) == 1
 
 
 _MARKER = "seeded marker phrase"
-_FRONT_CORE = f'<div id="core-idea">{_MARKER}</div>'
+_FRONT_CORE = _front(f'<div id="core-idea">{_MARKER}</div>')
 _BACK = '<div id="back">{}</div>'
 _INFO_CORE = f'<div class="info-core">{_MARKER}</div>'
 
@@ -337,7 +447,9 @@ def _info(body):
 
 
 def test_the_core_idea_element_is_read_on_a_question_side():
-    html = _FRONT_CORE + f'<div id="translation">{_MARKER}</div>'
+    html = _front(
+        f'<div id="core-idea">{_MARKER}</div><div id="translation">{_MARKER}</div>'
+    )
     assert _rules(html) == [dedup.RULE_EQUAL]
 
 
@@ -365,11 +477,17 @@ def test_a_repeat_of_the_info_core_is_reported_once(front, back):
     assert rules == _rules(_BACK.format(back))
 
 
-@pytest.mark.parametrize("field", ["Additional Info", "Translation"])
-def test_a_repeated_core_idea_is_reported_once_on_each_rendered_side(field, tmp_path):
+@pytest.mark.parametrize(
+    "field,uses",
+    [("Additional Info", VED_USES), ("Translation", VED_USES[:1])],
+    ids=["note", "one-use-translation"],
+)
+def test_a_repeated_core_idea_is_reported_once_on_each_rendered_side(
+    field, uses, tmp_path
+):
     overrides = {
         **_ved_overrides(),
-        **meaning_values(_MARKER, VED_USES),
+        **meaning_values(_MARKER, uses),
         field: _MARKER,
     }
     bench = Bench(str(tmp_path))
@@ -389,10 +507,38 @@ def test_a_repeated_core_idea_is_reported_once_on_each_rendered_side(field, tmp_
             if _MARKER in map(dedup.normalize, violation.texts)
         ]
         assert [v.rule for v in hits].count(dedup.RULE_EQUAL) == 1
-        without = re.sub(r'<div id="core-idea">.*?</div>', "", html, flags=re.S)
-        assert dedup.violations(html, STRUCTURAL) == dedup.violations(
-            without, STRUCTURAL
-        )
+
+
+_PAIR_USES = (
+    ("Zorvak", "blimple", "", "Первый пример.", "Quendle."),
+    ("Mastrid", "frondle", "", "Второй пример.", "Yarbik."),
+)
+
+
+@pytest.mark.parametrize("count", [1, 2], ids=["one-use", "two-uses"])
+def test_all_pair_notes_with_a_meaning_hold_everything_once(count, tmp_path):
+    pairs = variant_pairs.load_pairs()
+    values = meaning_values("Plimsoll gadroon", _PAIR_USES[:count], "Snarvel")
+    bench = Bench(str(tmp_path))
+    try:
+        for pair in pairs:
+            bench.add_pair(pair, {**values, "Additional Info": "", "Examples": ""})
+        sides = bench.sides()
+    finally:
+        bench.close()
+    assert len(pairs) == 21 and len(sides) == 21 * 3 * 2
+    assert all(
+        'class="info-core"' in html
+        for _, _, where, html in sides
+        if where.endswith("/a")
+    )
+    unexplained = [
+        (headword, where, violation)
+        for name, headword, where, html in sides
+        for violation in dedup.violations(html, STRUCTURAL)
+        if violation_key(name, headword, violation) not in {*ALLOWED, *OPEN}
+    ]
+    assert unexplained == []
 
 
 def test_two_uses_may_govern_the_same_case():
@@ -414,19 +560,31 @@ def test_use_case_hits_of_one_name_count_once_beside_prose():
 
 
 @pytest.mark.parametrize("sense_first", [True, False], ids=["before", "after"])
-def test_a_use_may_translate_as_a_sense_in_either_order(sense_first):
+def test_a_use_translating_as_a_sense_is_reported_in_either_order(sense_first):
     parts = ['<div id="translation">yes / right</div>', use_row("Checking", "right")]
     html = "".join(parts if sense_first else parts[::-1])
-    assert dedup.RULE_EQUAL not in _rules(html)
+    assert dedup.RULE_EQUAL in _rules(html)
+    assert (dedup.SENSE, dedup.USE_ENGLISH) not in STRUCTURAL.equal_skip_kind_pairs
+    skipping = dataclasses.replace(
+        STRUCTURAL,
+        equal_skip_kind_pairs=STRUCTURAL.equal_skip_kind_pairs
+        | {(dedup.SENSE, dedup.USE_ENGLISH)},
+    )
+    assert dedup.RULE_EQUAL not in _rules(html, skipping)
 
 
 def test_a_use_is_compared_with_every_earlier_segment_not_only_the_first():
+    skipping = dataclasses.replace(
+        STRUCTURAL,
+        equal_skip_kind_pairs=STRUCTURAL.equal_skip_kind_pairs
+        | {(dedup.SENSE, dedup.USE_ENGLISH)},
+    )
     html = (
         '<div id="translation">yes / right</div>'
         + use_row("Checking", "right")
         + use_row("Agreeing", "right")
     )
-    assert dedup.RULE_EQUAL in _rules(html)
+    assert dedup.RULE_EQUAL in _rules(html, skipping)
 
 
 def test_strip_use_pills_removes_only_the_pill_spans():
@@ -516,7 +674,7 @@ def test_case_cards_render_two_sides_for_every_filled_cell(tmp_path):
 DRAFT_PAIR = ("Prepositions", "в / во")
 
 
-def _scratch_collection(directory):
+def _scratch_collection(directory, note=""):
     """The two note types as the live collection holds them, one word each."""
     pair = next(
         p for p in variant_pairs.load_pairs() if (p.deck_leaf, p.headword) == DRAFT_PAIR
@@ -526,7 +684,7 @@ def _scratch_collection(directory):
         bench.immutable = without_meaning_layout(bench.col, bench.immutable)
         bench.pair = without_meaning_layout(bench.col, bench.pair)
         bench.add_immutable(
-            _ved_row(), {"English Distinction": VED_CUE, "Additional Info": ""}
+            _ved_row(), {"English Distinction": VED_CUE, "Additional Info": note}
         )
         bench.add_pair(pair)
     finally:
@@ -534,8 +692,8 @@ def _scratch_collection(directory):
     return bench.path
 
 
-def _draft(directory, ved_names=None, core_idea=VED_CORE_IDEA, extra=()):
-    names = ved_names or [name for name, *_ in VED_USES]
+def _draft(directory, core_idea=VED_CORE_IDEA, extra=(), pair_use="Place"):
+    names = [name for name, *_ in VED_USES]
     meanings = [
         meaning("Particles", "ведь", **{"Core Idea": core_idea, "Approved": ""}),
         meaning(*DRAFT_PAIR, **{"Core Idea": "Being within a place or a moment"}),
@@ -554,7 +712,13 @@ def _draft(directory, ved_names=None, core_idea=VED_CORE_IDEA, extra=()):
             zip(names, VED_USES, examples, strict=True), start=1
         )
     ]
-    uses.append(use(*DRAFT_PAIR, 1, "Place", "Я в до'ме.", "Prepositional"))
+    uses += [
+        use(*DRAFT_PAIR, order, name, example, "Prepositional", English=english)
+        for order, name, example, english in (
+            (1, pair_use, "Я в до'ме.", "inside"),
+            (2, "Moment", "Я в ма'е.", "during"),
+        )
+    ]
     for section, russian, example in extra:
         meanings.append(meaning(section, russian))
         uses.append(use(section, russian, 1, "Behind", example, "Instrumental"))
@@ -563,12 +727,12 @@ def _draft(directory, ved_names=None, core_idea=VED_CORE_IDEA, extra=()):
     return write_tables(folder, meanings, uses)
 
 
-def _run_check(tmp_path, capsys, **draft):
+def _run_check(tmp_path, capsys, note="", **draft):
     import check_meaning_draft
 
     scratch = tmp_path / "scratch"
     scratch.mkdir()
-    collection = _scratch_collection(scratch)
+    collection = _scratch_collection(scratch, note)
     with open(collection, "rb") as handle:
         before = hashlib.sha256(handle.read()).hexdigest()
     folder = _draft(tmp_path, **draft)
@@ -585,11 +749,20 @@ def test_check_draft_passes_a_clean_draft(tmp_path, capsys):
 
 
 def test_check_draft_names_a_repeat(tmp_path, capsys):
-    names = [VED_CUE, VED_USES[1][0], VED_USES[2][0]]
-    status, output = _run_check(tmp_path, capsys, ved_names=names)
-    assert status != 0
+    name = VED_USES[0][0]
+    status, output = _run_check(tmp_path, capsys, note=name)
+    assert status == 1
     assert "ведь" in output
-    assert VED_CUE in output.lower()
+    assert name.lower() in output.lower()
+
+
+def test_check_draft_names_a_repeat_on_a_pair_note(tmp_path, capsys):
+    status, output = _run_check(
+        tmp_path, capsys, pair_use="Being within a place or a moment"
+    )
+    assert status == 1
+    assert "в / во" in output
+    assert "being within a place or a moment" in output.lower()
 
 
 def test_check_draft_names_a_case_name_in_free_text(tmp_path, capsys):

@@ -45,7 +45,6 @@ STRUCTURAL = dedup.Exemptions(
             (dedup.SENSE, dedup.SENSE),
             (dedup.PAREN, dedup.PAREN),
             (dedup.USE_CASE, dedup.USE_CASE),
-            (dedup.SENSE, dedup.USE_ENGLISH),
         }
     ),
     stopwords=frozenset(
@@ -68,9 +67,6 @@ STRUCTURAL_REASONS = {
         "two senses may share a head word or qualifier: 'take (exam) / pass (exam)'"
     ),
     "two uses may govern the same case": "the pill marks which use takes it",
-    "a use may translate as one of the senses": (
-        "the sense list and the use list answer different questions"
-    ),
     "stop words are ignored when comparing content words": (
         "grammar words carry no information"
     ),
@@ -309,15 +305,16 @@ _DETAILS = (
     "</script>"
 )
 _CARD1_QFMT = (
+    '<div id="front">\n'
     '<div id="deck-header"></div>\n<div id="part-of-speech">{{Part of Speech}}</div>\n'
-    '<div id="audio">{{Audio}}</div>\n<div id="russian">{{Russian}}</div>'
+    '<div id="audio">{{Audio}}</div>\n<div id="russian">{{Russian}}</div>\n</div>'
 )
 _CARD1_AFMT = (
     '{{FrontSide}}\n<hr id=answer>\n<div id="back">\n'
     '<div id="translation">{{Translation}}</div>\n'
     "{{Pronunciation}}\n" + _DETAILS + "\n</div>"
 )
-_CARD2_QFMT = '<div id="translation">{{Translation}}</div>'
+_CARD2_QFMT = '<div id="front">\n<div id="translation">{{Translation}}</div>\n</div>'
 _CARD2_AFMT = (
     '{{FrontSide}}\n<hr id=answer>\n<div id="back">\n'
     '<div id="part-of-speech">{{Part of Speech}}</div>\n'

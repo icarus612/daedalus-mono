@@ -756,11 +756,11 @@ MEANING_PAGE_JS = """
   const spans = (selector) => Array.from(document.querySelectorAll(selector))
     .filter(shown).map(e => [e.id || e.classList[0], textSpan(e)])
     .filter(([name, span]) => span);
-  const centred = spans('#russian, #core-idea, #translation');
-  const leftAligned = spans('.use-row, .use-ru, .use-en');
+  const centred = spans('#russian, #translation');
+  const leftAligned = spans('#core-idea, .use-row, .use-ru, .use-en');
   const contentLeft = document.body.getBoundingClientRect().left
     + parseFloat(getComputedStyle(document.body).paddingLeft);
-  const buttons = Array.from(document.querySelectorAll('#back button')).filter(shown);
+  const buttons = Array.from(document.querySelectorAll('button')).filter(shown);
   const hint = Array.from(document.querySelectorAll('#prompt-hint')).filter(shown);
   const box = (node) => {
     const range = document.createRange();
@@ -781,13 +781,15 @@ MEANING_PAGE_JS = """
     noteBox: note ? box(note) : null,
     noteText: note ? note.textContent.trim() : null,
     coreCopies: document.body.innerText.split(
-      document.querySelector('.info-core, #core-idea')?.textContent.trim() || '\\0'
+      document.querySelector('.info-core, #core-idea .info-text')?.textContent.trim()
+        || '\\0'
     ).length - 1,
     marks,
     centred,
     leftAligned,
     contentLeft,
     buttonTop: buttons.length ? buttons[0].getBoundingClientRect().top : null,
+    buttonCount: buttons.length,
     hint: hint.map(e => e.textContent).join(' '),
     overflow: document.documentElement.scrollWidth - width,
     offenders: Array.from(document.body.querySelectorAll('*'))
@@ -813,6 +815,8 @@ SNAPSHOT_JS = """
 
 ONE_USE = (("Behind a thing", "behind", "Accusative", "Сад за до́мом.", "A garden."),)
 NOTE = {"Additional Info": "A short note", "Examples": ""}
+OLD_EXAMPLES = {"Examples": "An old example"}
+ONE_CUE = "in the sense of a place"
 BLANK_MEANING = dict.fromkeys(word_meanings.FIELD_NAMES, "")
 LINE_BOX_OVERLAP = 2.0
 
@@ -844,16 +848,29 @@ def meaning_sides(tmp_path_factory):
             rows[("Particles", "ведь")],
             {
                 **NOTE,
+                **OLD_EXAMPLES,
                 **meaning_values(VED_CORE_IDEA, VED_USES, "Not a question."),
                 "English Distinction": VED_CUE,
+                "Case": "Genitive",
             },
         )
         one = bench.add_immutable(
             rows[("Prepositions", "за")],
             {
                 **NOTE,
+                **OLD_EXAMPLES,
                 **meaning_values("Beyond something", ONE_USE, "Not before."),
+                "English Distinction": ONE_CUE,
                 "Case": "Accusative",
+            },
+        )
+        quiet = bench.add_immutable(
+            rows[("Prepositions", "на")],
+            {
+                **NOTE,
+                **meaning_values("On a surface", ONE_USE),
+                "Additional Info": "",
+                "Case": "",
             },
         )
         bare = bench.add_immutable(
@@ -863,16 +880,24 @@ def meaning_sides(tmp_path_factory):
             pair,
             {
                 **NOTE,
+                **OLD_EXAMPLES,
                 **meaning_values("Inside a place or a moment", VED_USES, "Spelling."),
             },
         )
         css = {
             "several": bench.immutable["css"],
             "one": bench.immutable["css"],
+            "quiet": bench.immutable["css"],
             "bare": bench.immutable["css"],
             "pair": bench.pair["css"],
         }
-        notes = {"several": several, "one": one, "bare": bare, "pair": paired}
+        notes = {
+            "several": several,
+            "one": one,
+            "quiet": quiet,
+            "bare": bare,
+            "pair": paired,
+        }
         yield {word: (_sides(note), css[word]) for word, note in notes.items()}
     finally:
         bench.close()
@@ -881,22 +906,25 @@ def meaning_sides(tmp_path_factory):
 _TAIL = ["additional-info", "use-examples", "watch-out"]
 _PILLS_ROW = ["case-pills"]
 IMMUTABLE_ORDER = {
-    ("several", "english-front"): ["core-idea", "translation", "uses"],
-    ("several", "english-back"): ["translation", "russian", *_TAIL],
-    ("several", "russian-back"): ["russian", "translation", *_TAIL],
-    ("one", "english-front"): ["core-idea", "translation", *_PILLS_ROW],
-    ("one", "english-back"): ["translation", *_PILLS_ROW, "russian", *_TAIL],
+    ("several", "english-front"): ["uses", "core-idea"],
+    ("several", "english-back"): ["russian", "uses", *_TAIL],
+    ("several", "russian-back"): ["russian", "uses", *_TAIL],
+    ("one", "english-front"): ["translation", *_PILLS_ROW, "core-idea"],
+    ("one", "english-back"): ["russian", "translation", *_PILLS_ROW, *_TAIL],
     ("one", "russian-back"): ["russian", "translation", *_PILLS_ROW, *_TAIL],
+    ("quiet", "english-front"): ["translation", "core-idea"],
+    ("quiet", "english-back"): ["russian", "translation", *_TAIL[:2]],
+    ("quiet", "russian-back"): ["russian", "translation", *_TAIL[:2]],
     ("bare", "english-front"): ["translation"],
     ("bare", "english-back"): ["translation", "russian", "additional-info"],
     ("bare", "russian-back"): ["russian", "translation", "additional-info"],
 }
-_PAIR_BACK = ["translation", "pair-lines", *_TAIL]
+_PAIR_RUSSIAN_BACK = ["russian", "uses", "pair-lines", *_TAIL]
 PAIR_ORDER = {
-    ("pair", "english-front"): ["core-idea", "translation", "uses"],
-    ("pair", "english-back"): _PAIR_BACK,
-    ("pair", "russian-back"): _PAIR_BACK,
-    ("pair", "variant-back"): _PAIR_BACK,
+    ("pair", "english-front"): ["uses", "core-idea"],
+    ("pair", "english-back"): ["pair-lines", "uses", *_TAIL],
+    ("pair", "russian-back"): _PAIR_RUSSIAN_BACK,
+    ("pair", "variant-back"): _PAIR_RUSSIAN_BACK,
 }
 ORDER = {**IMMUTABLE_ORDER, **PAIR_ORDER}
 
@@ -923,7 +951,7 @@ def test_meaning_sides_show_the_order_and_fit_a_phone(
     m = fresh_page.evaluate(MEANING_PAGE_JS)
 
     marks = m["marks"]
-    if word == "pair":
+    if (word, label) == ("pair", "english-back"):
         marks = [mark for mark in marks if mark["name"] != "russian"]
     names = [mark["name"] for mark in marks]
     expected = ORDER[(word, label)]
@@ -941,37 +969,150 @@ def test_meaning_sides_show_the_order_and_fit_a_phone(
         assert m["coreCopies"] == 1, m
     if label.endswith("back") and word != "bare":
         assert m["infoCore"], m
-        assert m["noteText"] == NOTE["Additional Info"], m
-        assert m["noteBox"]["top"] >= m["infoCoreBox"]["bottom"] - LINE_BOX_OVERLAP, m
+        if word != "quiet":
+            assert m["noteText"] == NOTE["Additional Info"], m
+            gap = m["noteBox"]["top"] - m["infoCoreBox"]["bottom"]
+            assert gap >= -LINE_BOX_OVERLAP, m
     else:
         assert m["infoCore"] is None, m
     if word == "several" and label.startswith("english"):
-        assert VED_CUE in m["hint"]
-    if word != "pair" and label == "english-back":
+        assert VED_CUE not in m["hint"], m
+    if word == "one" and label.startswith("english"):
+        assert m["hint"].count(ONE_CUE) == 1, m
+    if word not in ("pair", "bare") and label.endswith("back"):
+        assert m["buttonCount"] == 1, m
         russian = next(mark for mark in marks if mark["name"] == "russian")
-        assert m["buttonTop"] is not None, "no play button"
         assert m["buttonTop"] < russian["bottom"]
 
 
-def test_an_indeclinable_noun_looks_the_same_without_the_layout(fresh_page, tmp_path):
-    row = next(r for r in current_immutable_rows() if r.pos == "Indeclinable Nouns")
+STYLE_JS = """
+(selector) => {
+  const el = Array.from(document.querySelectorAll(selector))
+    .find(e => e.getBoundingClientRect().height > 0);
+  if (!el) return null;
+  const s = getComputedStyle(el);
+  return {
+    size: parseFloat(s.fontSize), weight: Number(s.fontWeight), color: s.color,
+    align: s.textAlign, display: s.display, background: s.backgroundColor,
+    barWidth: s.borderLeftWidth, barColor: s.borderLeftColor,
+    top: parseFloat(s.borderTopWidth), topColor: s.borderTopColor,
+  };
+}
+"""
+
+GREY = "rgb(101, 101, 101)"
+REM = 16.0
+
+
+def _style(page, selector):
+    style = page.evaluate(STYLE_JS, selector)
+    assert style, selector
+    return style
+
+
+def test_meaning_core_idea_line_looks_like_the_info_section(fresh_page, meaning_sides):
+    _document(fresh_page, *_side(meaning_sides, "several", "english-front"))
+    style = _style(fresh_page, "#core-idea .info-text")
+    assert style["size"] == pytest.approx(1.2 * REM), style
+    assert style["color"] == GREY, style
+    assert style["align"] in ("left", "start"), style
+    assert style["weight"] <= 400, style
+
+
+@pytest.mark.parametrize("label", ["english-front", "english-back", "russian-back"])
+def test_meaning_uses_list_look(fresh_page, meaning_sides, label):
+    _document(fresh_page, *_side(meaning_sides, "several", label))
+    name = _style(fresh_page, "#uses .use-name")
+    english = _style(fresh_page, "#uses .use-english")
+    assert name["size"] == pytest.approx(REM) and name["weight"] <= 400, name
+    assert english["size"] == pytest.approx(1.25 * REM, abs=1.0), english
+    assert english["weight"] >= 600, english
+    tops = fresh_page.evaluate(
+        "() => Array.from(document.querySelectorAll('#uses .use-row'))"
+        ".filter(e => e.getBoundingClientRect().height > 0)"
+        ".map(e => parseFloat(getComputedStyle(e).borderTopWidth))"
+    )
+    assert tops == [0.0, 1.0, 1.0], tops
+
+
+def test_meaning_use_examples_and_watch_out_look(fresh_page, meaning_sides):
+    _document(fresh_page, *_side(meaning_sides, "several", "english-back"))
+    assert _style(fresh_page, "#use-examples .use-ru")["size"] == pytest.approx(
+        1.2 * REM
+    )
+    assert _style(fresh_page, "#use-examples .use-en")["size"] == pytest.approx(REM)
+    hidden = fresh_page.evaluate(
+        "() => Array.from(document.querySelectorAll('#use-examples .use-english'))"
+        ".map(e => getComputedStyle(e).display)"
+    )
+    assert hidden == ["none"] * len(VED_USES)
+    watch = _style(fresh_page, "#watch-out")
+    assert watch["background"] == "rgb(243, 242, 248)", watch
+    assert (watch["barWidth"], watch["barColor"]) == ("4px", "rgb(96, 92, 139)")
+
+
+def _luminance(css_color):
+    channels = [int(c) / 255 for c in re.findall(r"\d+", css_color)[:3]]
+    linear = [
+        c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels
+    ]
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+
+
+@pytest.mark.parametrize("word", ["several", "pair"])
+def test_meaning_core_idea_line_is_lighter_and_readable_at_night(
+    fresh_page, meaning_sides, word
+):
+    html, css = _side(meaning_sides, word, "english-front")
+    _document(fresh_page, html, css)
+    day = _style(fresh_page, "#core-idea .info-text")["color"]
+    fresh_page.evaluate("document.body.classList.add('nightMode')")
+    night = _style(fresh_page, "#core-idea .info-text")["color"]
+
+    assert _luminance(night) > _luminance(day)
+    contrast = (_luminance(night) + 0.05) / (_luminance("rgb(44, 44, 44)") + 0.05)
+    assert contrast >= 4.5, night
+
+
+@pytest.mark.parametrize("kind", ["indeclinable", "particle", "pair"])
+def test_meaning_layout_leaves_a_note_without_a_core_idea_alone(
+    fresh_page, tmp_path, kind
+):
+    rows = current_immutable_rows()
+    values = {
+        **NOTE,
+        **OLD_EXAMPLES,
+        **BLANK_MEANING,
+        "English Distinction": ONE_CUE,
+    }
     bench = Bench(str(tmp_path))
     try:
-        note = bench.add_immutable(row, {**NOTE, **BLANK_MEANING})
+        if kind == "pair":
+            pair = next(p for p in variant_pairs.load_pairs() if p.headword == "в / во")
+            note = bench.add_pair(pair, values)
+        elif kind == "particle":
+            row = next(r for r in rows if r.russian == "даже")
+            note = bench.add_immutable(row, {**values, "Case": "Genitive"})
+        else:
+            row = next(r for r in rows if r.pos == "Indeclinable Nouns")
+            note = bench.add_immutable(row, values)
+        attribute = "pair" if kind == "pair" else "immutable"
         snapshots = []
         for plain in (False, True):
+            note_type = getattr(bench, attribute)
             if plain:
-                bench.immutable = without_meaning_layout(bench.col, bench.immutable)
+                note_type = without_meaning_layout(bench.col, note_type)
                 note = bench.col.get_note(note.id)
             seen = []
-            for pair in _sides(note).values():
-                for html in pair:
-                    _document(fresh_page, html, bench.immutable["css"])
+            for sides in _sides(note).values():
+                for html in sides:
+                    _document(fresh_page, html, note_type["css"])
                     seen.append(fresh_page.evaluate(SNAPSHOT_JS))
             snapshots.append(seen)
     finally:
         bench.close()
-    assert len(snapshots[0]) == 4 and snapshots[0][0]["elements"]
+    assert len(snapshots[0]) == (6 if kind == "pair" else 4)
+    assert snapshots[0][0]["elements"]
     assert snapshots[0] == snapshots[1]
 
 

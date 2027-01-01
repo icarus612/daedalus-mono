@@ -272,6 +272,10 @@ def _russian_answer(other_line: str) -> str:
     )
 
 
+_ENGLISH_QUESTION = meaning_block.add_english_front(
+    case_pill.add_pill_block(_ENGLISH_FRONT)
+)
+
 TEMPLATES = {
     "Russian": (
         _russian_front("Russian", "Audio"),
@@ -282,8 +286,8 @@ TEMPLATES = {
         _russian_answer(_DEFAULT_LINE),
     ),
     "English": (
-        meaning_block.add_english_front(case_pill.add_pill_block(_ENGLISH_FRONT)),
-        meaning_block.add_english_back(_ENGLISH_BACK),
+        _ENGLISH_QUESTION,
+        meaning_block.add_english_back(_ENGLISH_BACK, _ENGLISH_QUESTION),
     ),
 }
 

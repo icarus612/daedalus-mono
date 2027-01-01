@@ -613,7 +613,9 @@ def _assert_meaning_layout(before, after):
     for old, new in zip(before["tmpls"], after["tmpls"], strict=True):
         if 'id="translation"' in old["qfmt"]:
             assert new["qfmt"] == meaning_block.add_english_front(old["qfmt"])
-            assert new["afmt"] == meaning_block.add_english_back(old["afmt"])
+            assert new["afmt"] == meaning_block.add_english_back(
+                old["afmt"], new["qfmt"]
+            )
         else:
             assert new["qfmt"] == old["qfmt"]
             assert new["afmt"] == meaning_block.add_russian_back(old["afmt"])
@@ -3156,7 +3158,7 @@ def test_every_distinction_notetype_cues_the_side_that_needs_it(
     if family == IMMUTABLE_FAMILY:
         assert _case_row_markers(question + answer) == [], card_index
         assert question.count(_PILL_MARK) == card_index, card_index
-        assert answer.count(_PILL_MARK) == 1, card_index
+        assert answer.count(_PILL_MARK) == 1 + card_index, card_index
 
 
 @pytest.mark.parametrize(
@@ -3177,7 +3179,7 @@ def test_immutable_prompt_shows_the_english_cue_and_the_pills_not_a_case_cue(clo
     prompt_sides = [
         side for side in _template_sides(note_type) if 'id="translation"' in side
     ]
-    assert len(prompt_sides) == 2
+    assert len(prompt_sides) == 3
     for side in prompt_sides:
         english = side.index(prompt_hint.hint_div(distinction.ENGLISH_FIELD))
         assert english < side.index(case_pill.pill_block())
@@ -3212,25 +3214,37 @@ def test_immutable_card_spec_places_pills_on_the_right_sides(cloned):
     assert "{{Translation}}" in card2["qfmt"]
     assert english in card2["qfmt"]
     assert card2["qfmt"].count(_PILL_MARK) == 1
-    assert _PILL_MARK not in card2["afmt"]
-    assert "{{Translation}}" not in card2["afmt"]
+    back2 = card2["afmt"]
+    assert back2.count(_PILL_MARK) == 1
+    assert back2.count("{{Translation}}") == 1
+    ordered = [
+        back2.index('id="russian"'),
+        back2.index("{{Translation}}"),
+        back2.index(english),
+        back2.index(_PILL_MARK),
+        back2.index('id="additional-info"'),
+    ]
+    assert ordered == sorted(ordered)
 
 
+_CASES_TWO = "Accusative, Prepositional"
 _RENDER_PILL_COUNTS = [
-    ("Accusative, Prepositional", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 1}),
-    ("", {(0, "q"): 0, (0, "a"): 0, (1, "q"): 0, (1, "a"): 0}),
+    (_CASES_TWO, "", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 1}),
+    (_CASES_TWO, "core", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 2}),
+    ("", "core", {(0, "q"): 0, (0, "a"): 0, (1, "q"): 0, (1, "a"): 0}),
 ]
 
 
-@pytest.mark.parametrize("case_value,expected", _RENDER_PILL_COUNTS)
+@pytest.mark.parametrize("case_value,core_idea,expected", _RENDER_PILL_COUNTS)
 def test_rendered_cards_carry_the_pills_where_the_spec_says(
-    cloned, build_col, case_value, expected
+    cloned, build_col, case_value, core_idea, expected
 ):
     note_type, _ = cloned
     note = build_col.new_note(note_type)
     note["Russian"] = "в"
     note["Translation"] = "in"
     note["Case"] = case_value
+    note["Core Idea"] = core_idea
     build_col.add_note(note, build_col.decks.id("Pill render check", create=True))
 
     seen = {}
@@ -3353,13 +3367,13 @@ def test_real_source_clone_carries_every_distinction_cue(tmp_path):
         if 'id="russian"' in side:
             headword_sides += 1
             assert russian_hint in side
-    assert prompt_sides == 2
+    assert prompt_sides == 3
     assert headword_sides == 2
 
     card1, card2 = note_type["tmpls"]
     assert _PILL_MARK not in card1["qfmt"]
     assert card1["afmt"].count(_PILL_MARK) == 1
     assert card2["qfmt"].count(_PILL_MARK) == 1
-    assert _PILL_MARK not in card2["afmt"]
+    assert card2["afmt"].count(_PILL_MARK) == 1
     for side in _template_sides(note_type):
         assert _case_row_markers(side) == []

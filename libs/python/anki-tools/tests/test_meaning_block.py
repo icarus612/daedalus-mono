@@ -1,6 +1,7 @@
 """Contract tests for anki_tools.meaning_block, written from the contracts alone."""
 
 import colorsys
+import functools
 import re
 
 import pytest
@@ -15,6 +16,7 @@ from anki_tools import (
     prompt_hint,
     variant_pairs,
 )
+from anki_tools.audio_naming import audio_field_value
 
 pytest.importorskip("playwright.sync_api")
 from playwright.sync_api import sync_playwright  # noqa: E402
@@ -87,12 +89,104 @@ def _immutable_sides():
     }
 
 
+_LINE = """<div id="pair-SLOT" class="pair-line tappable" onclick="playFN(event)">\
+<span id="pair-SLOT-slot">\
+<span id="pair-SLOT-slot-data" class="hidden">{{FIELD}}</span>\
+</span>
+<script>
+(function () {
+  window.playFN = function (event) {
+    if (event) { event.stopPropagation(); event.preventDefault(); }
+    var player = document.getElementById("pair-SLOT-slot-player");
+    if (!player) return;
+    player.currentTime = 0;
+    player.play();
+  };
+  var source = document.querySelector("#pair-SLOT-slot-data audio");
+  if (!source) return;
+  var file = source.getAttribute("src");
+  setTimeout(function () {
+    var slot = document.getElementById("pair-SLOT-slot");
+    if (!slot || document.getElementById("pair-SLOT-slot-player")) return;
+    var player = document.createElement("audio");
+    player.id = "pair-SLOT-slot-player";
+    player.src = file + "?v=" + Date.now();
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "audio-play audio-play-sm";
+    button.textContent = "\\u25b6";
+    slot.appendChild(player);
+    slot.appendChild(button);
+    document.getElementById("pair-SLOT").classList.add("audio-line");
+  }, 0);
+})();
+</script>
+ <span class="pair-word">{{WORD}}</span> \
+<span class="pair-label">(LABEL)</span></div>"""
+
+_PLAY_DEFAULT = """<script>
+setTimeout(function () {
+  var player = document.getElementById("pair-default-slot-player");
+  if (player) player.play();
+}, 50);
+</script>"""
+
+
+def _line(slot, field, word, label):
+    swaps = {
+        "SLOT": slot,
+        "FN": f"Pair{slot.title()}",
+        "FIELD": field,
+        "WORD": word,
+        "LABEL": label,
+    }
+    return re.sub("|".join(swaps), lambda match: swaps[match[0]], _LINE)
+
+
+def _live_pair_sides():
+    top = '<div id="path"></div>\n<div id="deck">{{Deck}}</div>\n'
+    default = _line("default", "Audio", "Russian", "default")
+    variant = _line("variant", "Variant Audio", "Variant", "{{Register}}")
+
+    def front(field, word):
+        audio = card_audio.audio_block(field, "audio", "__variantPairsAudioChoice")
+        row = _RUSSIAN_ROW.replace("{{Russian}}", f"{{{{{word}}}}}")
+        return f'<div id="front">\n{top}{audio}{row}\n</div>\n{_DECK_SCRIPT}'
+
+    def back(line):
+        return examples_field.add_examples_block(
+            _hinted(
+                f'{{{{FrontSide}}}}\n\n<div id="back">\n{_TRANSLATION}\n'
+                '<div class="pair-lines"><div class="pair-heading">Alternative Russian:'
+                f"</div>{line}</div>\n{_DETAILS}\n</div>"
+            )
+        )
+
+    english_front = _hinted(
+        f'<div id="front">\n{top}{_TRANSLATION}\n</div>\n{_DECK_SCRIPT}'
+    )
+    english_back = examples_field.add_examples_block(
+        '{{FrontSide}}\n\n<div id="back">\n'
+        f'<div class="pair-lines">{default}{variant}</div>\n'
+        f"{_PLAY_DEFAULT}\n{_DETAILS}\n</div>"
+    )
+    by_name = {
+        "Russian": (front("Audio", "Russian"), back(variant)),
+        "Variant": (front("Variant Audio", "Variant"), back(default)),
+        "English": (english_front, english_back),
+    }
+    return {name: by_name[name] for name in variant_pairs.TEMPLATE_NAMES}
+
+
 IMMUTABLE = _immutable_sides()
-PAIR = {
-    name: tuple(map(meaning_block.remove_meaning_blocks, variant_pairs.TEMPLATES[name]))
-    for name in variant_pairs.TEMPLATE_NAMES
+SHIPPED_PAIR = {
+    name: tuple(variant_pairs.TEMPLATES[name]) for name in variant_pairs.TEMPLATE_NAMES
 }
-SOURCES = {"immutable": IMMUTABLE, "pair": PAIR}
+PAIR = {
+    name: tuple(map(meaning_block.remove_meaning_blocks, sides))
+    for name, sides in SHIPPED_PAIR.items()
+}
+SOURCES = {"immutable": IMMUTABLE, "pair": PAIR, "live-pair": _live_pair_sides()}
 
 IMMUTABLE_FIELDS = (
     "Russian",
@@ -109,6 +203,7 @@ IMMUTABLE_FIELDS = (
 FIELDS = {
     "immutable": IMMUTABLE_FIELDS + MEANING_FIELDS,
     "pair": tuple(variant_pairs.FIELD_NAMES) + MEANING_FIELDS,
+    "live-pair": tuple(variant_pairs.FIELD_NAMES) + MEANING_FIELDS,
 }
 
 
@@ -118,7 +213,7 @@ def _with_meaning(sides):
         if name == "English":
             out[name] = (
                 meaning_block.add_english_front(qfmt),
-                meaning_block.add_english_back(afmt),
+                meaning_block.add_english_back(afmt, qfmt),
             )
         else:
             out[name] = (qfmt, meaning_block.add_russian_back(afmt))
@@ -178,7 +273,7 @@ COMMON = {
     "English Distinction": "asking about the reason",
     "Pronunciation": "za",
     "Part of Speech": "Preposition",
-    "Audio": "[sound:a.mp3]",
+    "Audio": audio_field_value(["a.mp3"]),
     "Additional Info": f"Note about за{ACUTE} here",
     "Examples": OLD_EXAMPLE,
 }
@@ -217,7 +312,7 @@ def _values(kind, word):
                 "Variant": "заради",
                 "Variant Stressed": "заради",
                 "Register": "colloquial",
-                "Variant Audio": "[sound:b.mp3]",
+                "Variant Audio": audio_field_value(["b.mp3"]),
             }
         )
     return values
@@ -232,7 +327,7 @@ class Cards:
             self.types[kind, True] = self._register(
                 kind,
                 "meaning",
-                _with_meaning(sides),
+                SHIPPED_PAIR if kind == "pair" else _with_meaning(sides),
                 meaning_block.add_meaning_css(base),
             )
 
@@ -301,14 +396,24 @@ def page(browser):
     assert errors == []
 
 
+PLAY_STUB = """<script>
+window.__plays = [];
+HTMLMediaElement.prototype.play = function () {
+  window.__plays.push(this);
+  return Promise.resolve();
+};
+</script>"""
+
+
 def _load(page, html, css, night=False):
     body_class = "card nightMode" if night else "card"
     page.set_content(
         "<!doctype html><html><head>"
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<style>{css}</style></head><body class="{body_class}">{html}</body></html>'
+        f"{PLAY_STUB}<style>{css}</style></head>"
+        f'<body class="{body_class}">{html}</body></html>'
     )
-    page.wait_for_timeout(100)
+    page.wait_for_timeout(150)
 
 
 SNAPSHOT_JS = """
@@ -325,18 +430,66 @@ SNAPSHOT_JS = """
 
 VISIBLE_JS = """
 (selector) => Array.from(document.querySelectorAll(selector))
-  .filter(e => e.getBoundingClientRect().height > 0)
+  .filter(e => e.getBoundingClientRect().height > 0 &&
+    getComputedStyle(e).visibility !== 'hidden')
   .map(e => e.id || e.getAttribute('class').split(' ')[0])
 """
 
-LANDMARKS = (
-    "#core-idea, #translation, .case-pills, #uses, .pair-lines, "
-    "#use-examples, #watch-out, #additional-info, #examples"
-)
 
-
-def _visible(page, selector=LANDMARKS):
+def _visible(page, selector):
     return page.evaluate(VISIBLE_JS, selector)
+
+
+PARTS = {
+    "deck": "#deck",
+    "audio": ".audio-play:not(.audio-play-sm)",
+    "russian": "#russian",
+    "forms": ".pair-lines",
+    "core-idea": "#core-idea",
+    "translation": "#translation",
+    "pills": ".case-pills",
+    "uses": "#uses",
+    "info": "#additional-info",
+    "use-examples": "#use-examples",
+    "watch-out": "#watch-out",
+    "examples": "#examples",
+}
+
+PARTS_JS = """
+(parts) => Object.entries(parts)
+  .flatMap(([name, selector]) => Array.from(document.querySelectorAll(selector))
+    .filter(e => getComputedStyle(e).visibility !== 'hidden')
+    .map(e => [name, e.getBoundingClientRect()])
+    .filter(([n, r]) => r.height > 0)
+    .map(([n, r]) => [n, r.top, r.bottom]))
+  .sort((a, b) => a[1] - b[1])
+"""
+
+
+def _parts(page):
+    return page.evaluate(PARTS_JS, PARTS)
+
+
+def _order(page):
+    found = _parts(page)
+    for above, below in zip(found, found[1:]):
+        assert above[2] <= below[1] + 0.5, (above, below)
+    return [name for name, _top, _bottom in found]
+
+
+def _meaning_parts(word):
+    return ["uses"] if word == "several" else ["translation", "pills"]
+
+
+def _back_order(kind, name, word):
+    meaning = _meaning_parts(word)
+    tail = ["info", "use-examples", "watch-out"]
+    if name == "English":
+        top = ["deck", "forms"] if kind != "immutable" else ["deck", "audio", "russian"]
+        return top + meaning + tail
+    top = ["deck"] if kind != "immutable" else []
+    alternative = ["forms"] if kind != "immutable" else []
+    return top + ["audio", "russian"] + meaning + alternative + tail
 
 
 def _text(page):
@@ -389,16 +542,7 @@ def test_snapshot_comparison_detects_filled_fields(cards, page, kind):
 def test_english_front_order(cards, page, kind, word):
     sides, css = cards.render(kind, _values(kind, word))
     _load(page, sides["English"][0], css)
-    middle = "uses" if word == "several" else "case-pills"
-    assert _visible(page) == ["core-idea", "translation", middle]
-
-
-BOXES_JS = """
-(selector) => Array.from(document.querySelectorAll(selector))
-  .map(e => e.getBoundingClientRect())
-  .filter(r => r.height > 0)
-  .map(r => [r.top, r.bottom])
-"""
+    assert _order(page) == ["deck", *_meaning_parts(word), "core-idea"]
 
 
 @pytest.mark.parametrize("word", WORDS)
@@ -406,34 +550,225 @@ BOXES_JS = """
 def test_back_order(cards, page, kind, name, word):
     sides, css = cards.render(kind, _values(kind, word))
     _load(page, sides[name][1], css)
-    expected = ["translation"]
+    assert _order(page) == _back_order(kind, name, word)
+
+
+@pytest.mark.parametrize("kind,name,side", SIDE_CASES, ids=SIDE_IDS)
+def test_order_without_a_core_idea_is_the_old_one(cards, page, kind, name, side):
+    values = {**_values(kind, "several"), **NO_MEANING}
+    orders = []
+    for meaning in (False, True):
+        sides, css = cards.render(kind, values, meaning)
+        _load(page, sides[name][side], css)
+        orders.append(_order(page))
+    assert orders[1] == orders[0]
+    if name == "English" or side == 1:
+        assert orders[1].count("translation") == 1
+        assert orders[1].count("pills") == 1
+    else:
+        assert "russian" in orders[1]
+    assert not {"core-idea", "uses", "use-examples", "watch-out"} & set(orders[1])
+
+
+MEANING_STATES = {"several": False, "one": True, "none": True}
+
+
+@pytest.mark.parametrize("state", MEANING_STATES)
+@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+def test_translation_cue_and_pills_are_hidden_only_when_uses_show(
+    cards, page, kind, name, side, state
+):
+    if state == "none":
+        values = {**_values(kind, "several"), **NO_MEANING}
+    else:
+        values = _values(kind, state)
+    sides, css = cards.render(kind, values)
+    _load(page, sides[name][side], css)
+    shown = int(MEANING_STATES[state])
+    for selector in ("#translation", "#prompt-hint", ".case-pills"):
+        assert len(_visible(page, selector)) == shown, selector
+    assert len(_visible(page, "#uses")) == 1 - shown
+    cue = values["English Distinction"].lower()
+    assert _text(page).count(cue) == shown
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_nothing_is_visible_twice_after_the_flip(cards, page, kind, name, word):
+    values = _values(kind, word)
+    sides, css = cards.render(kind, values)
+    _load(page, sides[name][1], css)
+    order = _order(page)
+    assert len(order) == len(set(order)), order
+    text = _text(page)
+    assert text.count(values["Core Idea"].lower()) == 1
     if word == "one":
-        expected.append("case-pills")
-    if kind == "pair":
-        expected.append("pair-lines")
-    expected += ["additional-info", "use-examples", "watch-out"]
-    assert _visible(page) == expected
-    boxes = [
-        page.evaluate(BOXES_JS, selector)[0]
-        for selector in ("#additional-info", "#use-examples", "#watch-out")
-    ]
-    assert boxes[0][1] <= boxes[1][0] + 0.5, boxes
-    assert boxes[1][1] <= boxes[2][0] + 0.5, boxes
-    base = page.evaluate(
-        BOXES_JS, "#translation, .cue-row, .audio-play, .case-pills, .pair-lines"
-    )
-    assert base
-    assert all(bottom <= boxes[0][0] + 0.5 for _top, bottom in base), (base, boxes)
+        assert _visible(page, ".case-pill") == ["case-pill"]
+        assert _visible(page, ".use-row") == []
+        return
+    assert len(_visible(page, "#uses .use-row")) == len(USES)
+    assert len(_visible(page, "#use-examples .use-row")) == len(USES)
+    assert len(_visible(page, ".use-english")) == len(USES)
+    for use_name, _english, _case in USES:
+        assert text.count(use_name.lower()) == 2, use_name
+
+
+PLAYS_JS = """
+() => {
+  const calls = window.__plays.filter(a => a.isConnected);
+  const autoplay = Array.from(document.querySelectorAll('audio'))
+    .filter(a => a.autoplay);
+  const file = a => (a.getAttribute('src') || '').split('?')[0];
+  return {
+    heard: Array.from(new Set([...calls, ...autoplay])).map(file).sort(),
+    repeated: calls.filter((a, i) => !a.autoplay && calls.indexOf(a) !== i).map(file),
+  };
+}
+"""
+
+
+def _expected_buttons(kind, name, side):
+    if kind == "immutable":
+        return 0 if (name, side) == ("English", 0) else 1
+    if side == 0:
+        return 0 if name == "English" else 1
+    return 2
+
+
+def _expected_plays(name):
+    if name == "English":
+        return [[], ["a.mp3"]]
+    return [["b.mp3" if name == "Variant" else "a.mp3"], []]
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("meaning", [False, True], ids=["plain", "meaning"])
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_audio_shows_once_and_plays_once(cards, page, kind, name, meaning, word):
+    sides, css = cards.render(kind, _values(kind, word), meaning)
+    page.goto("about:blank")
+    heard = []
+    for side in (0, 1):
+        _load(page, sides[name][side], css)
+        found = page.evaluate(PLAYS_JS)
+        assert found["repeated"] == [], side
+        heard.append(found["heard"])
+        shown = _visible(page, ".audio-play")
+        assert len(shown) == _expected_buttons(kind, name, side), side
+    assert heard == _expected_plays(name)
+
+
+def _tap_targets(kind, name):
+    main = {"Russian": "a.mp3", "Variant": "b.mp3"}
+    if kind == "immutable":
+        return {".audio-play": "a.mp3"}
+    default = {"#pair-default .pair-word": "a.mp3"}
+    variant = {"#pair-variant .pair-word": "b.mp3"}
+    if name == "English":
+        return {**default, **variant}
+    other = variant if name == "Russian" else default
+    return {".audio-play:not(.audio-play-sm)": main[name], **other}
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
+def test_tapping_a_visible_player_on_a_back_plays_its_file(
+    cards, page, kind, name, word
+):
+    sides, css = cards.render(kind, _values(kind, word))
+    page.goto("about:blank")
+    for side in (0, 1):
+        _load(page, sides[name][side], css)
+    for selector, file in _tap_targets(kind, name).items():
+        page.evaluate("window.__plays = []")
+        page.click(selector)
+        played = page.evaluate(
+            "window.__plays.map(a => a.getAttribute('src').split('?')[0])"
+        )
+        assert played == [file], selector
+
+
+PAIR_CARDS = [(k, n) for k, n in CARD_CASES if k != "immutable"]
+PAIR_IDS = [f"{k}-{n}" for k, n in PAIR_CARDS]
+
+LINES_ORDER_JS = """
+() => Array.from(document.querySelectorAll('.pair-line'))
+  .filter(e => e.getBoundingClientRect().height > 0)
+  .map(e => ({
+    id: e.id,
+    top: e.getBoundingClientRect().top,
+    bottom: e.getBoundingClientRect().bottom,
+    word: e.querySelector('.pair-word').innerText.trim(),
+    label: e.querySelector('.pair-label').innerText.trim(),
+    buttons: e.querySelectorAll('.audio-play-sm').length,
+  }))
+"""
+
+
+@pytest.mark.parametrize("word", WORDS)
+@pytest.mark.parametrize("kind,name", PAIR_CARDS, ids=PAIR_IDS)
+def test_pair_back_shows_each_form_in_its_place(cards, page, kind, name, word):
+    values = _values(kind, word)
+    sides, css = cards.render(kind, values)
+    _load(page, sides[name][1], css)
+    lines = page.evaluate(LINES_ORDER_JS)
+    forms = {
+        "pair-default": (values["Russian"], "(default)"),
+        "pair-variant": (values["Variant"], f"({values['Register']})"),
+    }
+    wanted = {
+        "English": ["pair-default", "pair-variant"],
+        "Russian": ["pair-variant"],
+        "Variant": ["pair-default"],
+    }[name]
+    assert [line["id"] for line in lines] == wanted
+    for line in lines:
+        assert (line["word"], line["label"]) == forms[line["id"]], line
+        assert line["buttons"] == 1, line
+    meaning = "#uses" if word == "several" else "#translation"
+    block = page.locator(f"{meaning} >> visible=true").bounding_box()
+    if name == "English":
+        assert lines[0]["bottom"] <= lines[1]["top"] + 0.5
+        assert lines[1]["bottom"] <= block["y"] + 0.5
+        assert "alternative russian" not in _text(page)
+    else:
+        assert block["y"] + block["height"] <= lines[0]["top"] + 0.5
+        assert _text(page).count("alternative russian") == 1
+
+
+COPY_GAP_JS = """
+(word) => {
+  const shown = e => e.getBoundingClientRect().height > 0 &&
+    getComputedStyle(e).visibility !== 'hidden';
+  const row = Array.from(document.querySelectorAll('#translation'))
+    .filter(shown).map(e => e.closest('.cue-row'))[0];
+  const above = Array.from(document.querySelectorAll(word)).filter(shown)[0];
+  return row.getBoundingClientRect().top - above.getBoundingClientRect().bottom;
+}
+"""
+
+
+@pytest.mark.parametrize("case", ["Dative", ""], ids=["pills", "nopills"])
+@pytest.mark.parametrize("kind", SOURCES)
+def test_copied_cue_row_does_not_overlap_the_russian_word(cards, page, kind, case):
+    sides, css = cards.render(kind, {**_values(kind, "one"), "Case": case})
+    _load(page, sides["English"][1], css)
+    word = "#russian" if kind == "immutable" else ".pair-lines"
+    assert page.evaluate(COPY_GAP_JS, word) >= -2
+
+
+def _add(function, kind, html, front=None):
+    if function == "add_english_back":
+        return meaning_block.add_english_back(
+            html, front or SOURCES[kind]["English"][0]
+        )
+    return getattr(meaning_block, function)(html)
 
 
 @pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
 def test_back_templates_put_the_info_block_before_use_examples(kind, name):
-    add = (
-        meaning_block.add_english_back
-        if name == "English"
-        else meaning_block.add_russian_back
-    )
-    out = add(SOURCES[kind][name][1])
+    function = "add_english_back" if name == "English" else "add_russian_back"
+    out = _add(function, kind, SOURCES[kind][name][1])
     positions = [
         out.index(f'id="{element}"')
         for element in ("additional-info", "use-examples", "watch-out", "examples")
@@ -579,25 +914,31 @@ def test_a_back_with_only_the_info_core_keeps_the_core_idea_rules(
 @pytest.mark.parametrize("kind", SOURCES)
 def test_template_order_of_english_front(kind):
     out = meaning_block.add_english_front(SOURCES[kind]["English"][0])
-    positions = [
-        out.index(marker)
-        for marker in (
-            'id="core-idea"',
-            'id="translation"',
-            'class="case-pills"',
-            'id="uses"',
-        )
-    ]
-    assert positions == sorted(positions)
+    idea = out.index('id="core-idea"')
+    for marker in ('id="translation"', 'class="case-pills"', 'id="uses"'):
+        assert out.index(marker) < idea, marker
 
 
 @pytest.mark.parametrize("kind", SOURCES)
-def test_english_back_adds_no_core_idea_or_uses_element(kind):
-    out = meaning_block.add_english_back(SOURCES[kind]["English"][1])
-    assert 'id="use-examples"' in out
-    assert 'id="watch-out"' in out
+def test_english_back_prints_its_own_meaning_block(kind):
+    front, back = SOURCES[kind]["English"]
+    out = meaning_block.add_english_back(back, front)
+    word = 'id="russian"' if kind == "immutable" else 'class="pair-lines"'
+    info = out.index('id="additional-info"')
+    for marker in ('id="translation"', 'class="case-pills"', 'id="uses"'):
+        assert out.count(marker) == 1, marker
+        assert out.index(word) < out.index(marker) < info, marker
+    assert "{{FrontSide}}" in out
     assert 'id="core-idea"' not in out
-    assert 'id="uses"' not in out
+
+
+@pytest.mark.parametrize("kind", SOURCES)
+def test_english_back_takes_the_front_with_or_without_meaning_blocks(kind):
+    front, back = SOURCES[kind]["English"]
+    marked = meaning_block.add_english_front(front)
+    assert meaning_block.add_english_back(
+        back, marked
+    ) == meaning_block.add_english_back(back, front)
 
 
 @pytest.mark.parametrize("kind", SOURCES)
@@ -613,9 +954,7 @@ def test_fronts_never_refer_to_answer_fields(cards, kind):
         assert "use-ru" not in question, name
 
 
-@pytest.mark.parametrize(
-    "kind,name", [("immutable", "Russian"), ("pair", "Russian"), ("pair", "Variant")]
-)
+@pytest.mark.parametrize("kind,name", [(k, n) for k, n in CARD_CASES if n != "English"])
 def test_russian_front_is_unchanged_with_fields_filled(cards, page, kind, name):
     snapshots = []
     for meaning in (False, True):
@@ -625,18 +964,9 @@ def test_russian_front_is_unchanged_with_fields_filled(cards, page, kind, name):
     assert snapshots[1] == snapshots[0]
 
 
-@pytest.mark.parametrize("kind", SOURCES)
-def test_uses_appear_once_after_the_flip(cards, page, kind):
-    sides, css = cards.render(kind, _values(kind, "several"))
-    question, answer = sides["English"]
-    _load(page, question, css)
-    assert _visible(page, "#uses") == ["uses"]
-    _load(page, answer, css)
-    assert page.locator("#uses").count() == 1
-    assert _visible(page, "#uses") == []
-    text = _text(page)
-    for use_name, _english, _case in USES:
-        assert text.count(use_name.lower()) == 1, use_name
+def _use_views(name):
+    front = [(0, "#uses")] if name == "English" else []
+    return front + [(1, "#uses"), (1, "#use-examples")]
 
 
 PILL_COLOURS = {
@@ -649,12 +979,8 @@ PILL_COLOURS = {
 @pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
 def test_uses_replace_the_pill_row_and_show_their_pills(cards, page, kind, name, night):
     sides, css = cards.render(kind, _values(kind, "several"))
-    question, answer = sides[name]
-    loaded = [(answer, "#use-examples")]
-    if name == "English":
-        loaded.append((question, "#uses"))
-    for html, root in loaded:
-        _load(page, html, css, night)
+    for side, root in _use_views(name):
+        _load(page, sides[name][side], css, night)
         assert _visible(page, ".case-pills") == []
         assert len(_visible(page, f"{root} .use-row")) == len(USES)
         assert len(_visible(page, f"{root} .use-row .case-pill")) == 2
@@ -673,6 +999,8 @@ def test_one_use_word_keeps_its_pill_row(cards, page, kind, name):
         _load(page, html, css)
         assert _visible(page, ".case-pills") == ["case-pills"]
         assert _visible(page, ".case-pills .case-pill") == ["case-pill"]
+        assert _visible(page, "#translation") == ["translation"]
+        assert _visible(page, "#prompt-hint") == ["prompt-hint"]
         assert _visible(page, ".use-row") == []
         assert page.locator("#uses").count() == 0
 
@@ -767,7 +1095,7 @@ OLD_CHUNK = "<!--meaning-->old\nstuff {{Core Idea}}<!--/meaning-->"
 
 @pytest.mark.parametrize("function,kind,name,side", ADD_CASES, ids=ADD_IDS)
 def test_add_is_marked_idempotent_and_reversible(function, kind, name, side):
-    add = getattr(meaning_block, function)
+    add = functools.partial(_add, function, kind)
     original = SOURCES[kind][name][side]
     once = add(original)
     assert once != original
@@ -779,7 +1107,7 @@ def test_add_is_marked_idempotent_and_reversible(function, kind, name, side):
 
 @pytest.mark.parametrize("function,kind,name,side", ADD_CASES, ids=ADD_IDS)
 def test_add_replaces_any_older_chunk(function, kind, name, side):
-    add = getattr(meaning_block, function)
+    add = functools.partial(_add, function, kind)
     original = SOURCES[kind][name][side]
     fresh = add(original)
     assert add(OLD_CHUNK + original) == fresh
@@ -809,27 +1137,52 @@ def test_missing_anchor_raises_and_names_it(function, kind, missing):
     assert f'id="{missing}"' in original
     broken = original.replace(f'id="{missing}"', 'id="gone"')
     with pytest.raises(ValueError, match=re.escape(missing)):
-        getattr(meaning_block, function)(broken)
+        _add(function, kind, broken)
 
 
 @pytest.mark.parametrize("function", ADDERS)
-def test_side_without_a_pill_block_wraps_nothing(function):
+def test_side_without_a_pill_block_is_reversible(function):
     (name, side), _ids = ADDERS[function]
     original = IMMUTABLE[name][side].replace(case_pill.pill_block(), "")
-    out = getattr(meaning_block, function)(original)
-    assert "{{^Uses}}" not in out
+    front = IMMUTABLE["English"][0].replace(case_pill.pill_block(), "")
+    out = _add(function, "immutable", original, front)
     assert meaning_block.remove_meaning_blocks(out) == original
 
 
-@pytest.mark.parametrize("function", ["add_english_front", "add_russian_back"])
-def test_pill_block_is_wrapped_unless_uses(function):
-    (name, side), _ids = ADDERS[function]
-    out = getattr(meaning_block, function)(IMMUTABLE[name][side])
-    pills = out.index(case_pill.pill_block())
-    before = out[:pills]
-    after = out[pills + len(case_pill.pill_block()) :]
-    assert before.endswith("<!--meaning-->{{^Uses}}<!--/meaning-->")
-    assert after.startswith("<!--meaning-->{{/Uses}}<!--/meaning-->")
+@pytest.mark.parametrize("function,kind,name,side", ADD_CASES, ids=ADD_IDS)
+def test_no_side_or_copy_wraps_the_pill_row_in_the_template(function, kind, name, side):
+    out = _add(function, kind, SOURCES[kind][name][side])
+    assert "{{^Uses}}" not in out
+
+
+@pytest.mark.parametrize("name", variant_pairs.TEMPLATE_NAMES)
+def test_shipped_pair_templates_do_not_wrap_the_pill_row(name):
+    for template in SHIPPED_PAIR[name]:
+        assert "{{^Uses}}" not in template
+
+
+@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+def test_uses_without_a_core_idea_keep_the_pills(cards, page, kind, name, side):
+    values = {**_values(kind, "several"), "Core Idea": ""}
+    assert values["Uses"]
+    snapshots = []
+    for meaning in (False, True):
+        sides, css = cards.render(kind, values, meaning)
+        _load(page, sides[name][side], css)
+        snapshots.append(page.evaluate(SNAPSHOT_JS))
+    assert snapshots[1] == snapshots[0]
+    assert _visible(page, ".case-pills") == ["case-pills"]
+    assert len(_visible(page, ".case-pills .case-pill")) == 2
+    assert _visible(page, "#translation") == ["translation"]
+    assert page.locator("#uses").count() == 0
+
+
+@pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
+def test_pill_row_stays_in_the_page_where_uses_hide_it(cards, page, kind, name, side):
+    sides, css = cards.render(kind, _values(kind, "several"))
+    _load(page, sides[name][side], css)
+    assert page.locator(".case-pills").count() > 0
+    assert _visible(page, ".case-pills") == []
 
 
 def test_meaning_css_is_one_marked_chunk():
@@ -890,23 +1243,14 @@ def test_nothing_new_is_wider_than_a_phone(cards, page, kind, name, word):
         assert page.evaluate("document.documentElement.scrollWidth") <= MOBILE
 
 
-def _use_sides(name):
-    return (0, 1) if name == "English" else (1,)
-
-
-def _root(side, name):
-    return "#uses" if name == "English" and side == 0 else "#use-examples"
-
-
 @pytest.mark.parametrize("word", WORDS)
 @pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
 def test_use_blocks_are_left_aligned_and_full_width(cards, page, kind, name, word):
     sides, css = cards.render(kind, _values(kind, word))
-    for side in _use_sides(name):
-        if word == "one" and side == 0 and name == "English":
+    for side, root in _use_views(name):
+        if word == "one" and root == "#uses":
             continue
         _load(page, sides[name][side], css)
-        root = _root(side, name)
         selector = (
             f"{root} .use-name, {root} .use-english, {root} .use-ru, {root} .use-en"
         )
@@ -950,14 +1294,16 @@ INNER_DIVIDERS_JS = """
 def test_a_thin_line_sits_above_each_use(cards, page, kind, name, word, night):
     sides, css = cards.render(kind, _values(kind, word))
     count = len(USES) if word == "several" else 1
-    for side in _use_sides(name):
-        if word == "one" and side == 0 and name == "English":
+    for side, root in _use_views(name):
+        if word == "one" and root == "#uses":
             continue
         _load(page, sides[name][side], css, night)
-        root = _root(side, name)
         item = ".use-row" if root == "#uses" else ".use-block"
         borders = page.evaluate(BORDERS_JS, f"{root} {item}")
         assert len(borders) == count
+        if root == "#uses":
+            first = borders.pop(0)
+            assert first[0] == "0px" or first[1] == "none", first
         for width, style, colour in borders:
             assert (width, style) == ("1px", "solid")
             assert colour not in ("transparent", "rgba(0, 0, 0, 0)")
@@ -970,6 +1316,7 @@ def test_use_english_is_not_displayed_on_a_back(cards, page, kind, name):
     sides, css = cards.render(kind, _values(kind, "several"))
     question, answer = sides[name]
     _load(page, answer, css)
+    assert len(_visible(page, "#uses .use-english")) == len(USES)
     hidden = page.locator("#use-examples .use-english")
     assert hidden.count() == len(USES)
     assert [hidden.nth(i).is_visible() for i in range(len(USES))] == [False] * len(USES)
@@ -996,7 +1343,8 @@ PILL_USES = tuple(
 )
 
 PILL_LINE_JS = """
-(root) => Array.from(document.querySelectorAll(root + ' .use-row')).map(row => {
+(root) => Array.from(document.querySelectorAll(root + ' .use-row'))
+  .filter(row => row.getClientRects().length).map(row => {
   const name = row.querySelector('.use-name');
   const range = document.createRange();
   range.selectNodeContents(name);
@@ -1030,9 +1378,9 @@ def test_pill_shares_the_line_of_a_25_character_name(cards, page, kind, name):
         ),
     }
     sides, css = cards.render(kind, values)
-    for side in _use_sides(name):
+    for side, root in _use_views(name):
         _load(page, sides[name][side], f"{css}\n\n{PHONE_CARD_CSS}")
-        rows = page.evaluate(PILL_LINE_JS, _root(side, name))
+        rows = page.evaluate(PILL_LINE_JS, root)
         assert len(rows) == len(PILL_USES)
         wrong = [
             row
@@ -1134,10 +1482,9 @@ GAP_JS = """
 """
 
 
-@pytest.mark.parametrize("word", WORDS)
 @pytest.mark.parametrize("kind,name,side", IDEA_CASES, ids=IDEA_IDS)
-def test_clear_space_below_the_cue_row(cards, page, kind, name, side, word):
-    sides, css = cards.render(kind, _values(kind, word))
+def test_clear_space_below_the_cue_row(cards, page, kind, name, side):
+    sides, css = cards.render(kind, _values(kind, "one"))
     _load(page, sides[name][side], css)
     nearest = page.evaluate(GAP_JS)
     assert nearest, "no cue row or nothing below it"
@@ -1168,34 +1515,61 @@ def _is_grey(style):
     return max(channels) - min(channels) <= 30 and style["colour"] != style["normal"]
 
 
+IDEA_LINE_JS = """
+() => {
+  const line = document.getElementById('core-idea');
+  const sign = line.querySelector(':scope > span.info-sign');
+  const text = line.querySelector(':scope > div.info-text');
+  const rects = e => {
+    const range = document.createRange();
+    range.selectNodeContents(e);
+    return Array.from(range.getClientRects()).filter(r => r.width > 0);
+  };
+  const mark = rects(sign)[0], first = rects(text)[0];
+  const body = getComputedStyle(document.body);
+  return {
+    sign: sign.textContent.trim(),
+    text: text.textContent.trim(),
+    indent: mark.left - document.body.getBoundingClientRect().left
+      - parseFloat(body.paddingLeft),
+    gap: first.left - mark.right,
+    overlap: Math.min(mark.bottom, first.bottom) - Math.max(mark.top, first.top),
+  };
+}
+"""
+
+
+@pytest.mark.parametrize("word", WORDS)
 @pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
 @pytest.mark.parametrize("kind,name,side", TOP_IDEA_CASES, ids=TOP_IDEA_IDS)
-def test_core_idea_is_bold_centred_plain_and_large(
-    cards, page, kind, name, side, night
+def test_core_idea_is_a_small_grey_info_line(
+    cards, page, kind, name, side, night, word
 ):
-    sides, css = cards.render(kind, _values(kind, "several"))
+    values = _values(kind, word)
+    sides, css = cards.render(kind, values)
     _load(page, sides[name][side], css, night)
-    idea = _styles(page, "#core-idea")[0]
-    translation = _styles(page, "#translation")[0]
-    assert idea["weight"] >= 600, idea
-    assert idea["colour"] == idea["normal"], idea
-    assert abs(idea["size"] - 21.6) <= 0.5, idea
-    assert idea["size"] > translation["size"], (idea, translation)
-    centre = page.evaluate(
-        "() => { const r = document.createRange();"
-        " r.selectNodeContents(document.getElementById('core-idea'));"
-        " const b = r.getBoundingClientRect(); return (b.left + b.right) / 2; }"
-    )
-    assert abs(centre - MOBILE / 2) <= 8
+    line = page.evaluate(IDEA_LINE_JS)
+    assert line["sign"] == "\u24d8", line
+    assert line["text"] == values["Core Idea"], line
+    assert abs(line["indent"]) <= 2, line
+    assert 0 <= line["gap"] <= 20 and line["overlap"] > 8, line
+    for selector in ("#core-idea .info-sign", "#core-idea .info-text"):
+        style = _styles(page, selector)[0]
+        assert abs(style["size"] - 19.2) <= 0.5, style
+        assert _is_grey(style), style
+        if not night:
+            assert style["colour"] == "rgb(101, 101, 101)", style
+    text = _styles(page, "#core-idea .info-text")[0]
+    assert text["weight"] < 600, text
+    assert text["align"] in ("left", "start"), text
 
 
 @pytest.mark.parametrize("night", [False, True], ids=["light", "night"])
 @pytest.mark.parametrize("kind,name", CARD_CASES, ids=CARD_IDS)
 def test_use_text_sizes_weights_and_greys(cards, page, kind, name, night):
     sides, css = cards.render(kind, _values(kind, "several"))
-    for side in _use_sides(name):
+    for side, root in _use_views(name):
         _load(page, sides[name][side], css, night)
-        root = _root(side, name)
         for style in _styles(page, f"{root} .use-name"):
             assert abs(style["size"] - 16) <= 0.5, style
             assert style["weight"] < 600, style
@@ -1219,9 +1593,11 @@ def test_use_text_sizes_weights_and_greys(cards, page, kind, name, night):
 COLOURS_JS = """
 () => {
   const found = [];
-  for (const id of ['core-idea', 'uses', 'use-examples', 'watch-out']) {
-    const root = document.getElementById(id);
-    if (!root || !root.getBoundingClientRect().height) continue;
+  const roots = document.querySelectorAll(
+    '#core-idea, #uses, #use-examples, #watch-out');
+  for (const root of roots) {
+    const id = root.id;
+    if (!root.getBoundingClientRect().height) continue;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const el = n.parentElement;
@@ -1374,8 +1750,10 @@ TEXT_TARGETS = {
     "part of speech": "#part-of-speech",
     "case text": ".case-text",
     "case pill": ".case-pill",
-    "core idea": "#core-idea",
+    "core idea sign": "#core-idea .info-sign",
+    "core idea text": "#core-idea .info-text",
     "use name": ".use-name",
+    "use english": ".use-english",
     "watch label": "#watch-out .watch-label",
     "watch out": "#watch-out",
 }
@@ -1562,6 +1940,11 @@ SEEDS = {
         "title",
         "lost its hue",
     ),
+    "faint core idea line": (
+        "#core-idea .info-text { color: #555555 !important; }",
+        "core idea text",
+        "contrast",
+    ),
 }
 
 
@@ -1569,8 +1952,9 @@ SEEDS = {
 def test_night_check_reports_a_seeded_failure(live_cards, page, seed):
     rule, element, reason = SEEDS[seed]
     sides, css = _night_sides(live_cards, "immutable", "English", "meaning")
-    light = _measure(page, sides[1], css, False)
-    night = _measure(page, sides[1], f"{css}\n\n.nightMode {rule}", True)
+    side = 0 if element.startswith("core idea") else 1
+    light = _measure(page, sides[side], css, False)
+    night = _measure(page, sides[side], f"{css}\n\n.nightMode {rule}", True)
     problems = _night_problems(light, night)
     assert any(p[0] == element and reason in p for p in problems), problems
 
