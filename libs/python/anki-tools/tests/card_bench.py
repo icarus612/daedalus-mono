@@ -94,12 +94,6 @@ ALLOWED = {
         [
             _contained(
                 "Immutable Words",
-                "лишь",
-                "bookish",
-                "similar to только but more bookish and less flexible",
-            ),
-            _contained(
-                "Immutable Words",
                 "здравствуйте",
                 "formal",
                 "formal plural greeting lit imperative be healthy",

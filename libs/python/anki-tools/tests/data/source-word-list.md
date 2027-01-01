@@ -121,11 +121,11 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 12 | вон | over there | — | — |
 | 13 | уж | really / indeed | — | — |
 | 14 | да | yes | — | — |
-| 15 | нет | no | Answers "no" | — |
-| 16 | лишь | merely / only | Similar to то́лько, but more bookish and less flexible | — |
-| 17 | всё (particle) | still / constantly (keeps on) | Continuative — "keeps on, still"<br>всё can also mean everything as a form of ве́сь. | — |
+| 15 | нет | no | — | — |
+| 16 | лишь | merely / only | — | — |
+| 17 | всё (particle) | still / constantly (keeps on) | всё can also mean everything as a form of ве́сь. | — |
 | 18 | таки | after all / nevertheless | often hyphenated: всё-таки | — |
-| 19 | пожалуй | perhaps / I suppose | Hedges — "I suppose, perhaps" | — |
+| 19 | пожалуй | perhaps / I suppose | — | — |
 | 20 | будто | as if / as though | — | — |
 | 21 | во (particle) | wow / look at that | Very colloquial exclamation<br>во can also mean in / at / into as a preposition (a form of в). | — |
 | 22 | ну и | what a... | e.g., ну и день = what a day | — |
@@ -136,17 +136,17 @@ Short words that add grammatical function, emotion, or tone to speech.
 | 27 | простите | excuse me / forgive me | Imperative pl./formal of прости́ть; also used to get attention | — |
 | 28 | привет | hello / hi | Informal only; do not use with strangers or superiors | — |
 | 29 | конечно | of course / certainly | Written with ч but pronounced [ш]: коне́шно | — |
-| 30 | ладно | OK / all right | Signals agreement or resignation ("fine, whatever") | — |
-| 31 | ничего (particle) | it's OK / not bad / no problem | Also a stand-alone reassuring reply<br>ничего́ can also mean nothing as a form of ничто́. | — |
+| 30 | ладно | OK / all right | — | — |
+| 31 | ничего (particle) | it's OK / not bad / no problem | ничего́ can also mean nothing as a form of ничто́. | — |
 | 32 | поздравляю | congratulations! | 1st-person present of поздравля́ть; often + с (с днём рожде́ния!) | — |
 | 33 | помогите | help! | Imperative pl./formal of помо́чь; shouted in an emergency | — |
-| 34 | это (particle) | this (is) / that (is) / it (is) | Subject-less linking word: Э́то кни́га = This is a book. Invariable, unlike the pronoun э́тот (э́та, э́то, э́ти) which agrees with its noun<br>э́то can also mean this (one) as a form of э́тот. | Э́то моя́ сестра́ |
-| 35 | так (particle) | well then / alright | Colloquial — close to зна́чит or хорошо́; set off by a comma<br>та́к can also mean so / like this as an adverb. | Так, начнём |
+| 34 | это (particle) | this (is) / that (is) / it (is) | Never changes its form here, unlike the pronoun э́тот (э́та, э́то, э́ти)<br>э́то can also mean this (one) as a form of э́тот. | Э́то моя́ сестра́ |
+| 35 | так (particle) | well then / alright | та́к can also mean so / like this as an adverb. | Так, начнём |
 | 36 | аж | even / as much as | Colloquial | Жда́ли аж три часа́ |
 | 37 | вообще-то | actually / as a matter of fact | Colloquial | Вообще́-то, я за́нят |
 | 38 | всего (particle) | only / just / in total | With numbers<br>всего́ can also mean all / everything as a form of ве́сь. | Всего́ пять мину́т |
-| 39 | хоть (particle) | at least / even | Lowers the bar to the least one would accept<br>хо́ть can also mean although / even if as a conjunction. | Позвони́ хоть раз |
-| 40 | угодно | -ever / any … at all | After кто/что/где/когда́: что уго́дно = anything at all | Бери́ что уго́дно |
+| 39 | хоть (particle) | at least / even | хо́ть can also mean although / even if as a conjunction. | Позвони́ хоть раз |
+| 40 | угодно | -ever / any … at all | — | Бери́ что уго́дно |
 | 41 | якобы | supposedly / allegedly | Signals doubt about someone's claim | Он я́кобы бо́лен |
 | 42 | может быть | maybe |  | — |
 | 43 | пока (particle) | bye | пока́ can also mean while / until as a conjunction, or for now / so far as an adverb. | — |

@@ -50,6 +50,7 @@ DELETED_NOTE_RUNS = {
     "QfFm4-sN./": ["скажи-ка"],
     "GzoPl`NFmi": ["мол"],
     "wSCO$p>D+4": ["не", "нет"],
+    "t;<l]F;$;j": ["только"],
 }
 EXPECTED_LOST_RUNS = {
     guid: sorted({run.replace("\u0301", "") for run in runs})
