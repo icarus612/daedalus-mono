@@ -53,17 +53,22 @@
 
 | Side | With text |
 |---|---|
-| English front | Deck header, core idea, Translation with its cue, then the uses list (use, English, case pill). The uses list exists only for words with several uses. |
-| English back | Deck header, Translation with its cue and pills, play button, Russian word, ⓘ block (core idea, then the old note), each use with its example and the example's English, Watch out |
+| English front | Deck header, meaning block, core idea as a small ⓘ line |
+| English back | Deck header, play button, Russian word, meaning block, ⓘ section (core idea, then the old note), each use with its example and the example's English, Watch out |
 | Russian front | As today |
-| Russian back | Front, Translation with its cue and pills, ⓘ block (core idea, then the old note), each use with its example and the example's English, Watch out |
-| Variant Pairs | The same, with the existing pair lines and "Alternative Russian" line kept above the ⓘ block |
+| Russian back | The same as the English back |
+| Variant Pairs, English front | As the English front |
+| Variant Pairs, English back | As the English back, with both Russian forms and their audio on top |
+| Variant Pairs, Russian fronts | As today |
+| Variant Pairs, Russian backs | As the Russian back, with the "Alternative Russian" line between the meaning block and the ⓘ section |
 
-- **Core idea.** On both backs it is the first line of the ⓘ block (`#additional-info`), and the old note follows it. A word with no old note still gets the ⓘ block. On the English front it stays above the Translation, and that copy is hidden after the flip. It keeps its own field.
-- **Look.** Follow the sketches `.artifacts/asks/cards-za.png` and `cards-ved.png`, except for the core idea's place on the backs: uses are left-aligned with thin dividers between them; the use name is small and grey with its case pill beside it; the use's English is bold and shows on the English front only; Watch out is a tinted box with a purple left bar and its label in the same line as the text.
+- **Meaning block.** One spot, two forms. A word with several uses shows its uses list there (use, case pill, English); its Translation, cue and separate case pills are hidden. A one-use word shows its Translation, cue and pills there, as today. Only the display changes: the fields and their data stay as they are.
+- **Core idea.** A small grey ⓘ line, not a big bold one. On the English front it comes after the meaning block. On both backs it is the first line of the ⓘ section (`#additional-info`), and the old note follows it. A word with no old note still gets the section. It keeps its own field.
+- **After the flip** the English front's meaning block and core idea are hidden, and the back shows its own below the Russian word, so each appears once in the right place.
+- **Look.** Follow the approved pictures `.artifacts/asks/layout-approved-*.png`, with the user's one change: the English back has the play button and Russian word on top, as the Russian back does. Uses are left-aligned with thin dividers between them. The use name is small and grey with its case pill beside it. The use's English is bold; it shows in the uses list and not again beside the examples. Watch out is a tinted box with a purple left bar and its label in the same line as the text.
 - **Dark mode.** Every element that has a colour in light mode keeps that colour in dark mode, only lighter, on both note types. This covers old elements too, such as the deck path.
 - One-use words show one or two examples with no use label.
-- **Case pills.** With a uses list, the pill sits on each use and the row of pills under the translation is hidden, so a case is not shown twice. Without a uses list the row stays.
+- **Case pills.** With a uses list, each use has its own pill and the separate row of pills is hidden. Without one the row stays.
 - **Old `Examples`.** Hidden once a note has text, because the old sentence is now inside the uses. The stored field is unchanged.
 - **Old notes** (`Additional Info`). Same text as today, stress marks included, below the core idea.
 
@@ -86,7 +91,7 @@
 
 - For a one-use word `Uses` is empty, and `Use Examples` holds one `use-block` per example (one or two), without a `use-row`.
 - The case class is `case-` + `case_pill.case_slug(name)`.
-- The templates wrap the four fields in `<div id="core-idea">`, `<div id="uses">`, `<div id="use-examples">` and `<div id="watch-out">`. `#core-idea` is the English front's element. On the backs the same field is the first line inside `#additional-info`, in an element of its own, so no id appears twice on a side. The label "Watch out" comes from the template, not from the field.
+- The templates wrap the four fields in `<div id="core-idea">`, `<div id="uses">`, `<div id="use-examples">` and `<div id="watch-out">`. `#core-idea` is the English front's element. On the backs the same field is the first line inside `#additional-info`, in an element of its own. `#uses` is also shown on both backs. `{{FrontSide}}` brings the front's copies to the English back; they are hidden there, and scripts must act on the visible copy. The label "Watch out" comes from the template, not from the field.
 
 ### Batches
 
@@ -118,7 +123,7 @@
 - **Headwords and new example sentences show no stress marks.** The stored example has its marks; the card strips them on display. Old notes (`Additional Info`) keep their visible marks, because the user approved those lines that way. Pattern: `stressed_field.PLAIN_WORDS_SCRIPT`.
 - **Identity.** GUIDs, note type ids (`NEW_NOTE_TYPE_ID`, `variant_pairs.NOTE_TYPE_ID`), card order and audio filenames do not change.
 - **Approval first.** No drafted text enters `anki_tools/data/` before the user approves its table. Drafts stay in `.artifacts/notes/l4/`.
-- **Old layout choices stay**: deck header, purple play button, case colours, alignment, spacing.
+- **Old layout choices stay**: deck header, purple play button, case colours, alignment, spacing. The one exception is the order on the English back of a note with text, changed by the user on 12-31-26.
 - **Comments.** Almost none; no essays in docstrings or tests.
 - **Lint.** `ruff check` and `ruff format --check` with 0.16.2 over `apps/flask apps/microservices libs/python`. Never black.
 - **Tests.** From `libs/python/anki-tools`: `uv run --group dev python -m pytest <the files named in the subphase>`. The full suite is CI's.
@@ -169,15 +174,16 @@
 - **Specs:** S2, S3, S4, S5, S6, S13
 - **Pattern:** `anki_tools/examples_field.py` and `anki_tools/case_pill.py`: pure text functions that insert a block at an anchor, idempotent, with a CSS constant.
 - **Contract:** the markup contract in Goal & scope. The functions add the blocks to one template side, and one constant holds the CSS. They use only the field names from 1.2 and the ids already in the templates (`translation`, `prompt-hint`, `back`, `additional-info`, `examples`). They must work on Immutable Words sides and on `variant_pairs.TEMPLATES`.
-- **Changed on 12-31-26** after the user's layout review. 2.1 was already merged, so 3.1 makes the changes to its two files.
+- **Changed on 12-31-26** after the user's layout reviews and the approved layout. 2.1 was already merged, so 3.1 makes the changes to its two files.
 - **Acceptance:**
   - Everything new sits inside `{{#Core Idea}}`. A side rendered with the four fields empty has the same visible elements, text and order as before.
   - The sides match the table in Goal & scope. The Russian front gets nothing new.
   - No front refers to `Use Examples` or `Watch Out`.
-  - The front's uses list and core idea are not visible after the flip, so each appears once.
+  - On the English front, the core idea is a small ⓘ line after the meaning block.
+  - On the English back, the play button and Russian word come right after the deck header. The front's meaning block and core idea are not visible there, so each appears once, below the Russian word. The audio is on the side once and plays once.
   - On both backs the core idea is the first line in `#additional-info`, before the old note, and the ⓘ sign shows once. It works with an empty old note.
-  - The uses, dividers and Watch out box follow the "Look" rule in Goal & scope. The use's English is not visible on the backs.
-  - With `Uses` filled, the pill row under the translation is absent and each use shows its own pill. `.case-pill` is hidden by default in `case_pill.py`, so the new CSS must show it inside a use.
+  - The uses, dividers and Watch out box follow the "Look" rule in Goal & scope. The use's English is visible in the uses list on the English front and both backs, and not in the blocks with examples.
+  - With `Uses` filled, the Translation, the cue and the separate pill row are not visible on any side, and each use shows its own pill. With `Uses` empty they show in the same spot, as today. `.case-pill` is hidden by default in `case_pill.py`, so the new CSS must show it inside a use.
   - With `Core Idea` filled, the old `Examples` block is absent.
   - An empty `Watch Out` leaves no label and no gap.
   - Russian text in `Use Examples` shows no U+0301. The `Additional Info` line shows the old note's text as today, U+0301 included, with or without a core idea above it.
@@ -195,10 +201,10 @@
 - **Acceptance:**
   - Both note types render as the Goal & scope table says, for a word with several uses, a one-use word, a word with no text, and a pair. 2.1's acceptance, as changed on 12-31-26, holds for the wired note types.
   - The duplicate check covers the new blocks:
-    - On an answer side it treats the front's `#uses` list, the front's `#core-idea` and every use's English as not shown, because the card hides them there. The question side still checks them.
+    - It checks only what the side shows. Not shown: the front's hidden copies on an answer side, the Translation, cue and pill row of a word with a uses list, and a use's English inside its example block.
     - It compares a use's name, English and case as three separate parts, not as one joined string.
-    - It allows two repeats only: the same case on several uses of one word, and a use's English that equals a sense of the Translation, such as "after all" on `ведь`.
-    - Every other repeat is still reported. Seeded controls: a use name that equals the cue, and a use name that equals another use's name. The approved `ведь` sample passes.
+    - It allows two repeats only: the same case on several uses of one word, and a use's name and case in both the uses list and that use's example block.
+    - Every other repeat is still reported. Seeded controls: a use name that equals the old note, and a use name that equals another use's name. The approved `ведь` sample passes.
   - The duplicate check also renders all 21 Variant Pairs notes, three cards each. Today it renders only the Immutable and six Mutable note types. A seeded repeat on `в / во` is reported. Repeats that exist today on pair cards are listed with a reason, and no old text is changed.
   - The case-name ban allows a case only in a use's pill, never in the new free text, and it scans Variant Pairs too.
   - `tests/check_meaning_draft.py <draft folder> <collection copy>` runs the 1.1 checks, the duplicate check and the case ban on a draft, using the translation, cue and note from the copy. It exits non-zero and names each hit. A clean draft and a seeded bad draft prove it.
@@ -234,9 +240,10 @@
     - `перед тем, как`: at 14 characters, tied for the longest text a card shows as one word line, because a pair shows its words separately; preview only, its text belongs to part two;
     - `просто (particle)`: its old note has a stress mark (`про́сто`), which must still show, while the headword and new examples show none;
     - `в / во`: a pair with three cards;
+    - a pair with one use: Translation, cue and pills stay in the meaning block;
     - one Indeclinable Noun: no change, apart from lighter colours in dark mode.
-  - The pages show the 12-31-26 changes: the core idea in the ⓘ block on both backs, the sketched uses and Watch out box, and colours kept in dark mode on every card.
-  - Its text is draft. Translations, cues and notes come from the collection copy. For `за` the translation in Anki is shown, not the mockup's gloss line; "within a time" appears only as a use.
+  - The pages show the layout approved on 12-31-26, with the Russian word and audio on top of the English back, for every card in the list. The user has approved the look on `ведь`, `за` and `несмотря на`. The page is for the changed English back and the cards not seen yet.
+  - Its text is draft. Translations, cues and notes come from the collection copy. For `за` the card shows its uses list and not its translation. The sample uses leave out "beyond", which the translation in Anki has; 4.1 settles that.
   - The user sees one page and answers through the wizard. Requested changes go back to 2.1 or 3.1 and the preview is made again. 4.1 does not start before a yes.
 - **Test oracle:** `existing suite` (3.1's layout tests); the user's approval is the result.
 
@@ -244,18 +251,23 @@
 
 ### 4.1 — Draft the 10-word pilot table
 - **File scope:** none in the repo. The draft goes to `.artifacts/notes/l4/batch-0/`, as the two 1.1 tables.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** the `ведь` and `за` samples in `.artifacts/asks/design-a-plus-c.md`.
 - **How each word is checked:**
   1. Read the English Wiktionary entry (senses, cases) and one Russian dictionary entry: gramota.ru, or ru.wiktionary.org if gramota.ru refuses. Record both URLs.
-  2. Write the core idea so that it covers all listed uses and says more than the gloss. Leave out rare, dated and dialect senses.
-  3. Reuse the word's stored example first. Otherwise take a sentence from Wiktionary, a dictionary entry or the Russian National Corpus and record its URL. Tatoeba is not used: its sentences are user-contributed. A shortened or adapted sentence is marked "adapted" in `Example Source`. If no sentence is found, the row is marked for the user and never filled from memory.
-  4. Check every stress mark against a dictionary entry.
-  5. A second agent that has not seen the reasoning checks sense, case, grammar, stress and translation against the recorded sources. Disagreements are fixed or shown to the user.
+  2. Write the core idea so that it covers all listed uses and says more than the gloss. Leave out rare, dated and dialect senses, unless the current Translation has them.
+  3. For a word with several uses, match every meaning in its current Translation (the wording in Anki) to a use. The card no longer shows the Translation, so a meaning without a use is lost from the card.
+  4. Read the English front as the user will see it, without the translation and cue. Compare it with the fronts of all its look-alikes in `similarity-groups.tsv`, whether or not they have new text. The use names and core idea must do the cue's work.
+  5. Reuse the word's stored example first. Otherwise take a sentence from Wiktionary, a dictionary entry or the Russian National Corpus and record its URL. Tatoeba is not used: its sentences are user-contributed. A shortened or adapted sentence is marked "adapted" in `Example Source`. If no sentence is found, the row is marked for the user and never filled from memory.
+  6. Check every stress mark against a dictionary entry.
+  7. A second agent that has not seen the reasoning checks sense, case, grammar, stress and translation against the recorded sources. It also repeats steps 3 and 4. Disagreements are fixed or shown to the user.
 - **Acceptance:**
   - All 10 pilot words are drafted. `tests/check_meaning_draft.py` passes on the draft before the user sees the table. A clash with a frozen cue or note is solved by rewording the new text. If that is not possible, the table shows the clash.
   - Translation, cue and note in the table come from a copy of the collection, never from the repo.
   - The user's table shows, per word, before (translation, cue, note, example) and after (core idea, uses, case, example, English, Watch out) with source links.
+  - For each word with several uses, the table lists every meaning of the current Translation with the use that covers it. A meaning that no use covers is marked as a gap. None is dropped silently. `за` is a known case: the sample uses leave out "beyond".
+  - For each word with several uses, the table names its look-alikes and says what on the front tells them apart. A front that could mean two words is marked as ambiguous.
+  - The user decides every marked gap and ambiguous front. A word with an open mark is not written in 4.2.
   - Every stored example is inside a new example, with one example per use. If a stored example is wrong, fits no use, or competes with another for the same use, the word's row in the table says so and the user decides.
   - Core ideas of look-alike words, by the groups in `similarity-groups.tsv`, do not contradict the cues in Anki.
   - Watch out is used only for a real trap, and does not repeat the note.
@@ -267,7 +279,7 @@
 - **Specs:** S1, S5, S7, S9, S10
 - **Pattern:** 1.1's table shapes.
 - **Acceptance:**
-  - The written rows equal the approved table, with the user's own wording where given, and carry the approval date.
+  - The written rows equal the approved table, with the user's own wording where given, and carry the approval date. Every meaning gap and ambiguous front marked in the table has the user's decision.
   - A test proves that every stored example of a word with text is contained in one of its new examples, marks ignored. An example the user agreed to drop is listed by name in the test.
   - The duplicate, case-ban and layout tests pass with the real text.
   - Approved text is never reworded by the builder. The draft check uses the wording in Anki and these tests use the repo wording, so approved text can pass the first and fail the second on the eight words named in Conventions. The builder then stops and returns the word, the text and the failure, and the user decides.
@@ -279,7 +291,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ### 5.1 — Draft batch 1, prepositions
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-1/`.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** 4.1.
 - **Acceptance:** as 4.1, for all 29 words of batch 1. Every case the word governs appears in at least one use.
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
@@ -293,7 +305,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ### 5.3 — Draft batch 2, conjunctions and particles
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-2/`.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** 4.1.
 - **Acceptance:** as 4.1, for batch 2. A word that also exists as another part of speech, such as `как`, covers only the uses of this card's part of speech.
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
@@ -307,7 +319,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ### 5.5 — Draft batch 3, particles
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-3/`.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** 4.1.
 - **Acceptance:** as 4.1, for batch 3, with the part-of-speech rule of 5.3.
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
@@ -321,7 +333,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ### 5.7 — Draft batch 4, adverbs
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-4/`.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** 4.1.
 - **Acceptance:** as 4.1, for batch 4, with the part-of-speech rule of 5.3.
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
@@ -335,7 +347,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ### 5.9 — Draft batch 5, adverbs
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-5/`.
-- **Specs:** S1, S5, S6, S7, S9
+- **Specs:** S1, S5, S6, S7, S9, S14
 - **Pattern:** 4.1.
 - **Acceptance:** as 4.1, for batch 5, with the part-of-speech rule of 5.3.
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
@@ -364,7 +376,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 **Decided by the user on 12-30-26** (yes to the orchestrator's proposal): the layout, 361 words, new fields with one full upload, old notes and examples kept and fitted in, flexible words first.
 
-**Decided by the user on 12-31-26** (layout review): the core idea sits in the info section on the backs and stays on the English front; dark mode keeps the colours, lighter.
+**Decided by the user on 12-31-26** (layout reviews, then "Use this layout"): the uses list takes the place of the translation line; the core idea is a small ⓘ line; both backs have the audio and Russian word on top; dark mode keeps the colours, lighter.
 
 **Settled by the user's standing rules, not asked again:** translations and cues unchanged; text approved before it is written.
 
@@ -381,7 +393,8 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Full upload.** It replaces the copy on AnkiWeb, so reviews that exist only on the phone would be lost. Post-landing checks therefore require the phone to be synced first and a separate yes.
 - **Live templates may differ from the repo.** The 2.1 functions stop on a missing anchor, and the dry run on a copy finds this before anything live.
 - **Dictionary access.** gramota.ru answered HTTP 429 on 12-29-26. ru.wiktionary.org is the named fallback.
-- **Long cards.** Words such as `в / во` have many uses. The draft keeps the common ones, and the user can cut more in the table.
+- **Hidden translation.** Words with several uses no longer show their Translation or cue, so a missing meaning or a front that fits two words would go unseen. 4.1 makes both visible in the table.
+- **Long cards.** Words such as `в / во` have many uses. The draft keeps the common ones and every meaning in the current Translation, and the user can cut more in the table.
 - **Lane 4 waits for the user** after 3.3 and after every draft. The run is parked at those points; the worktree must stay.
 - **Lane 4 is serial on purpose.** All batches write the same two tables, and each uses the corrections from the one before.
 
