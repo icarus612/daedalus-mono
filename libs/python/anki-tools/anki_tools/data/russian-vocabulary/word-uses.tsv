@@ -1,38 +1,113 @@
 Section	Russian	Order	Use	English	Case	Example	Example English	Example Source
-Prepositions	в / во	1	Being inside	in, at	Prepositional	Он в теа́тре.	He's at the theater.	https://en.wiktionary.org/wiki/в
-Prepositions	в / во	2	Going in	into, to	Accusative	Он идёт в теа́тр.	He's going to the theater.	https://en.wiktionary.org/wiki/в
-Prepositions	в / во	3	Day or clock time	on, at	Accusative	Он пришёл ро́вно в два часа́.	He came at exactly two o'clock.	https://ru.wiktionary.org/wiki/ровно
-Prepositions	в / во	4	A longer period	in, during	Prepositional	В де́тстве я люби́л сочиня́ть ра́зные исто́рии.	In childhood I loved making up all sorts of stories.	https://ru.wiktionary.org/wiki/в
-Prepositions	за	1	Where something is	behind, beyond	Instrumental	За реко́й со́лнышко сади́тся.	The sun is setting beyond the river.	https://en.wiktionary.org/wiki/за
+Prepositions	в / во	1	Being inside	in / at	Prepositional	Он в теа́тре.	He's at the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	2	Going in	into / to	Accusative	Он идёт в теа́тр.	He's going to the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	3	Day or clock time	on / at	Accusative	Он пришёл ро́вно в два часа́.	He came at exactly two o'clock.	https://ru.wiktionary.org/wiki/ровно
+Prepositions	в / во	4	A longer period	in / during	Prepositional	В де́тстве я люби́л сочиня́ть ра́зные исто́рии.	In childhood I loved making up all sorts of stories.	https://ru.wiktionary.org/wiki/в
+Prepositions	за	1	Where something is	behind / beyond	Instrumental	За реко́й со́лнышко сади́тся.	The sun is setting beyond the river.	https://en.wiktionary.org/wiki/за
 Prepositions	за	2	Where something goes	behind (moving there)	Accusative	Она́ то́тчас нырну́ла за де́рево.	At once she ducked behind a tree.	https://ru.wiktionary.org/wiki/за (adapted: shortened quote)
 Prepositions	за	3	In return	for	Accusative	Спаси́бо за по́мощь!	Thanks for the help!	https://en.wiktionary.org/wiki/помощь
-Prepositions	за	4	Taking a side	for, in favor of	Accusative	Он проголосова́л за строи́тельство но́вой шко́лы.	He voted for building a new school.	https://en.wiktionary.org/wiki/за
-Prepositions	за	5	Time it takes	in, within	Accusative	Я разогре́л еду́, и она́ ста́ла горя́чей всего́ за мину́ту.	I heated up the food, and it got hot in just a minute.	https://ru.wiktionary.org/wiki/МВ-печь (adapted: shortened quote)
+Prepositions	за	4	Taking a side	for / in favor of	Accusative	Он проголосова́л за строи́тельство но́вой шко́лы.	He voted for building a new school.	https://en.wiktionary.org/wiki/за
+Prepositions	за	5	Time it takes	in / within	Accusative	Я разогре́л еду́, и она́ ста́ла горя́чей всего́ за мину́ту.	I heated up the food, and it got hot in just a minute.	https://ru.wiktionary.org/wiki/МВ-печь (adapted: shortened quote)
 Prepositions	за	6	Going to get it	for (to fetch)	Instrumental	Пойти́ в магази́н за спи́чками.	To go to the store for matches.	https://ru.wiktionary.org/wiki/за
-Prepositions	до	1	As far as a point	up to, as far as	Genitive	Они́ дошли́ до круто́го обры́ва.	They walked as far as a steep drop.	https://ru.wiktionary.org/wiki/обрыв (adapted: shortened quote)
+Prepositions	до	1	As far as a point	up to / as far as	Genitive	Они́ дошли́ до круто́го обры́ва.	They walked as far as a steep drop.	https://ru.wiktionary.org/wiki/обрыв (adapted: shortened quote)
 Prepositions	до	2	Lasting to a time	until	Genitive	Я иска́л его́ до ве́чера.	I looked for him until evening.	https://ru.wiktionary.org/wiki/с_помощью (adapted: shortened, one word dropped)
 Prepositions	до	3	Earlier than an event	before	Genitive	До отъе́зда домо́й он зае́хал попроща́ться с друзья́ми.	Before leaving for home, he dropped by to say goodbye to friends.	https://ru.wiktionary.org/wiki/до
 Prepositions	несмотря на	1	Despite	despite	Accusative	Несмотря́ на серьёзную боле́знь, наконе́ц врачи́ вы́лечили меня́.	Despite my serious illness, the doctors finally cured me.	https://en.wiktionary.org/wiki/несмотря_на
 Conjunctions	и	1	Joining	and		Вот я́блоко и гру́ша.	Here's an apple and a pear.	https://en.wiktionary.org/wiki/и
 Conjunctions	и	2	Each of two	both ... and		Теа́тр обожа́ли и де́ти, и взро́слые.	Both children and adults adored the theater.	https://ru.wiktionary.org/wiki/храм (adapted: shortened quote)
-Conjunctions	и	3	One more case	too, also		Я и э́то зна́ю.	I know that too.	https://en.wiktionary.org/wiki/и
+Conjunctions	и	3	One more case	too / also		Я и э́то зна́ю.	I know that too.	https://en.wiktionary.org/wiki/и
 Conjunctions	и	4	Going further than expected	even		Он и спаси́бо не сказа́л.	He didn't even say thank you.	https://ru.wiktionary.org/wiki/и
-Particles	ведь	1	Giving a reason	after all, you see		Пора́ домо́й, ведь уже́ по́здно.	Time to go home; after all, it's late.	https://gramota.ru/meta/ved
+Particles	ведь	1	Giving a reason	after all / you see		Пора́ домо́й, ведь уже́ по́здно.	Time to go home; after all, it's late.	https://gramota.ru/meta/ved
 Particles	ведь	2	Pressing your point	you know		Ведь я тебя́ предупрежда́л.	I did warn you, you know.	https://gramota.ru/poisk?query=ведь&mode=slovari
 Particles	ведь	3	Expecting a yes	right?		Вам ведь не тру́дно?	It's no trouble for you, right?	https://gramota.ru/meta/ved
-Particles	же / ж	1	Setting one against another	but, whereas		Он америка́нец, она́ же ру́сская.	He's American; she, on the other hand, is Russian.	https://en.wiktionary.org/wiki/же
+Particles	же / ж	1	Setting one against another	but / whereas		Он америка́нец, она́ же ру́сская.	He's American; she, on the other hand, is Russian.	https://en.wiktionary.org/wiki/же
 Particles	же / ж	2	Insisting on a point	after all		Что ты стои́шь? Тебя́ же ждут!	Why are you standing there? They're waiting for you, after all!	https://gramota.ru/meta/zhe
 Particles	же / ж	3	Pushing for a response	then		Отвеча́йте же!	Answer me, then!	https://en.wiktionary.org/wiki/же
 Particles	же / ж	4	No different	the same		Я купи́л таку́ю же кни́гу.	I bought the same kind of book.	https://en.wiktionary.org/wiki/же
-Particles	же / ж	5	Stressing how soon	right away, the very (next)		На сле́дующий же день рабо́та была́ гото́ва.	The very next day the work was finished.	https://en.wiktionary.org/wiki/же
-Particles	просто (particle)	1	Nothing bigger than that	just, merely		Он не се́рдится, он про́сто уста́л.	He isn't angry, he's just tired.	https://gramota.ru/poisk?query=просто&mode=slovari
-Particles	просто (particle)	2	Strong feeling	simply, really		Э́то про́сто возмути́тельно.	This is simply outrageous.	https://gramota.ru/poisk?query=просто&mode=slovari
+Particles	же / ж	5	Stressing how soon	right away / the very (next)		На сле́дующий же день рабо́та была́ гото́ва.	The very next day the work was finished.	https://en.wiktionary.org/wiki/же
+Particles	просто (particle)	1	Nothing bigger than that	just / merely		Он не се́рдится, он про́сто уста́л.	He isn't angry, he's just tired.	https://gramota.ru/poisk?query=просто&mode=slovari
+Particles	просто (particle)	2	Strong feeling	simply / really		Э́то про́сто возмути́тельно.	This is simply outrageous.	https://gramota.ru/poisk?query=просто&mode=slovari
 Base Adverbs	ещё	1	Going on	still		Он ещё спит.	He's still asleep.	https://gramota.ru/poisk?query=ещё&mode=slovari
 Base Adverbs	ещё	2	Not happened so far	(not) yet		Оте́ц ещё не верну́лся.	Father isn't back yet.	https://gramota.ru/poisk?query=ещё&mode=slovari
-Base Adverbs	ещё	3	Adding to it	more, another, else, again		Хоти́те ещё ча́ю?	Would you like some more tea?	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	3	Adding to it	more / another / else / again		Хоти́те ещё ча́ю?	Would you like some more tea?	https://gramota.ru/poisk?query=ещё&mode=slovari
 Base Adverbs	ещё	4	Comparing	even (more)		Сле́дующий ора́тор говори́л ещё ти́ше.	The next speaker spoke even more quietly.	https://gramota.ru/poisk?query=ещё&mode=slovari
-Base Adverbs	ещё	5	Further back than you'd think	back, as far back as		Пе́тя прочита́л э́ту кни́гу ещё в де́тстве.	Petya read this book back when he was a child.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	5	Further back than you'd think	back / as far back as		Пе́тя прочита́л э́ту кни́гу ещё в де́тстве.	Petya read this book back when he was a child.	https://gramota.ru/poisk?query=ещё&mode=slovari
 Base Adverbs	уже	1	It has happened	already		Он уже́ ушёл.	He has already left.	https://en.wiktionary.org/wiki/уже
 Base Adverbs	уже	2	Things have changed	(not) anymore		Я уже́ не дире́ктор.	I'm not the director anymore.	https://ru.wiktionary.org/wiki/уже
-Base Adverbs	уже	3	It has added up	now, already		Мы не встреча́лись уже́ не́сколько лет.	We haven't met for several years now.	https://gramota.ru/poisk?query=уже&mode=slovari
+Base Adverbs	уже	3	It has added up	now / already		Мы не встреча́лись уже́ не́сколько лет.	We haven't met for several years now.	https://gramota.ru/poisk?query=уже&mode=slovari
 Base Adverbs	уже	4	Sooner than expected	as early as		Они́ сказа́ли, что должны́ бу́дут сде́лать э́то уже́ за́втра.	They said they would have to do it as early as tomorrow.	https://en.wiktionary.org/wiki/уже
+Prepositions	на	1	Being on a surface	on	Prepositional	Сижу́ на сту́ле.	I'm sitting on a chair.	https://en.wiktionary.org/wiki/на
+Prepositions	на	2	Being at a place or event	at	Prepositional	Извини́те, он сейча́с на рабо́те.	Sorry, he's at work now.	https://en.wiktionary.org/wiki/на
+Prepositions	на	3	Moving onto a surface	onto	Accusative	Поста́вь таре́лку на стол.	Put the plate onto the table.	https://en.wiktionary.org/wiki/на (adapted: one of two verbs)
+Prepositions	на	4	Going to a place or event	to	Accusative	Всё, я ухожу́ на рабо́ту.	That's it, I'm off to work.	https://en.wiktionary.org/wiki/на
+Prepositions	на	5	What it is meant for	for	Accusative	Э́то тебе́ на уда́чу!	This is for you, for luck!	https://en.wiktionary.org/wiki/на
+Prepositions	на	6	How long it is meant to last	for (a length of time)	Accusative	Я отвлеку́ вас на па́ру мину́т.	I'll borrow you for a couple of minutes.	https://ru.wiktionary.org/wiki/пара
+Prepositions	на	7	The way you travel	by	Prepositional	Я е́зжу на маши́не.	I go by car.	https://en.wiktionary.org/wiki/ездить
+Prepositions	на	8	The language used	in (a language)	Prepositional	Он говори́л на украи́нском.	He was speaking in Ukrainian.	https://ru.wiktionary.org/wiki/украинский (adapted: shortened)
+Prepositions	по	1	Along a line or surface	along	Dative	Он плыл по реке́.	He was swimming along the river.	https://en.wiktionary.org/wiki/по
+Prepositions	по	2	All over a place	around	Dative	Они́ путеше́ствовали по Евро́пе.	They traveled around Europe.	https://en.wiktionary.org/wiki/по
+Prepositions	по	3	Going by a sign or rule	according to / by	Dative	Я по́нял э́то по его́ го́лосу.	I could tell by his voice.	https://en.wiktionary.org/wiki/по
+Prepositions	по	4	The last day included	until / up to and including	Accusative	Ремо́нт бу́дет проводи́ться с два́дцать пя́того января́ по седьмо́е февраля́.	The repairs will run from January 25th up to and including February 7th.	https://en.wiktionary.org/wiki/с (adapted: two words dropped)
+Prepositions	по	5	The reason it happened	due to	Dative	Он ушёл на пе́нсию по боле́зни.	He retired due to illness.	https://en.wiktionary.org/wiki/по
+Prepositions	по	6	Coming round at set times	on (every)	Dative	Расчёт происходи́л по суббо́там в конто́ре.	Wages were paid on Saturdays at the office.	https://ru.wiktionary.org/wiki/забор (adapted: shortened quote)
+Prepositions	по	7	After something ends	after / upon	Prepositional	По истече́нии вся́кого полуго́да он ревизова́л накопи́вшуюся ме́дную су́мму.	At the end of every six months he checked the copper money that had piled up.	https://ru.wiktionary.org/wiki/по (adapted: shortened quote)
+Prepositions	по	8	Talking by phone	on (the phone)	Dative	Же́нщина говори́ла по телефо́ну.	A woman was talking on the phone.	https://ru.wiktionary.org/wiki/телефон (adapted: shortened quote)
+Prepositions	по	9	Broadcast on air	on (radio or TV)	Dative	Об э́том сообщи́ли по ра́дио.	They reported it on the radio.	https://ru.wiktionary.org/wiki/сообщить
+Prepositions	у	1	Right beside something	by	Genitive	Он привяза́л ло́шадь у забо́ра.	He tied the horse by the fence.	https://ru.wiktionary.org/wiki/забор (adapted: shortened, verb form changed)
+Prepositions	у	2	At someone's home	at	Genitive	Оте́ц у сы́на.	Father is at his son's.	https://en.wiktionary.org/wiki/у
+Prepositions	у	3	Saying who has something	to have	Genitive	У вас есть каранда́ш?	Do you have a pencil?	https://en.wiktionary.org/wiki/у
+Prepositions	у	4	Getting something off someone	from	Genitive	Како́й-то челове́к купи́л у неё «Дон-Кихо́та».	Some man bought "Don Quixote" from her.	https://en.wiktionary.org/wiki/очки (adapted: shortened quote)
+Prepositions	при	1	Someone is there watching	in front of / in the presence of	Prepositional	Вида́лся я с ним то́лько при това́рищах.	I only ever saw him with the others there.	https://ru.wiktionary.org/wiki/при (adapted: shortened quote)
+Prepositions	при	2	Belonging to a larger place	attached to	Prepositional	Он устро́ил при заво́де шко́лу.	He set up a school attached to the factory.	https://ru.wiktionary.org/wiki/при (adapted: shortened quote)
+Prepositions	при	3	While something is going on	during	Prepositional	Э́то обы́чная процеду́ра при допро́се.	This is a normal procedure during questioning.	https://en.wiktionary.org/wiki/при
+Prepositions	при	4	Carried with you	on (a person)	Prepositional	При нём не оказа́лось де́нег.	He turned out to have no money on him.	https://ru.wiktionary.org/wiki/при (adapted: shortened)
+Prepositions	через	1	To the other side	over / across / through	Accusative	Я легко́ перепры́гнул че́рез забо́р.	I easily jumped over the fence.	https://ru.wiktionary.org/wiki/через
+Prepositions	через	2	After a stretch of time	in (time from now)	Accusative	Я бу́ду петь пе́сню че́рез пять мину́т.	I will sing a song in five minutes.	https://en.wiktionary.org/wiki/через
+Prepositions	через	3	Skipping one each time	every other	Accusative	Че́рез день	Every other day	https://en.wiktionary.org/wiki/через
+Prepositions	через	4	By way of something in between	via / by way of	Accusative	Опла́та произво́дится че́рез Сберба́нк.	Payment is made via Sberbank.	https://ru.wiktionary.org/wiki/через (adapted: shortened)
+Prepositions	после	1	After	after	Genitive	Встре́тимся по́сле заня́тий.	Let's meet after class.	https://ru.wiktionary.org/wiki/после
+Prepositions	между	1	In the space between	between	Instrumental	Стол занима́л весь промежу́ток ме́жду двумя́ о́кнами.	The table took up the whole space between the two windows.	https://ru.wiktionary.org/wiki/между (adapted: shortened quote)
+Prepositions	между	2	Sharing something out	among	Instrumental	Ско́лькими спо́собами мо́жно раздели́ть 15 я́блок ме́жду тремя́ детьми́?	In how many ways can 15 apples be divided among three children?	https://ru.wiktionary.org/wiki/между (adapted: shortened)
+Prepositions	между	3	How two things differ	the difference between	Instrumental	В чём ра́зница ме́жду психо́логом и психиа́тром?	What is the difference between a psychologist and a psychiatrist?	https://ru.wiktionary.org/wiki/между (adapted: shortened)
+Prepositions	против	1	In opposition	against	Genitive	Но́вое чу́вство озлобле́ния про́тив врага́ заставля́ло его́ забыва́ть своё го́ре.	A new bitterness against the enemy made him forget his grief.	https://ru.wiktionary.org/wiki/против
+Prepositions	против	2	Facing from across	opposite	Genitive	Он сел про́тив двере́й кабака́.	He sat down opposite the tavern doors.	https://ru.wiktionary.org/wiki/тумбочка (adapted: shortened, name replaced by a pronoun)
+Prepositions	вокруг	1	Around	around	Genitive	Ко́шка ходи́ла вокру́г стола́.	The cat walked around the table.	https://ru.wiktionary.org/wiki/ходить
+Prepositions	из-за	1	Blaming a cause	because of	Genitive	Мы опозда́ли и́з-за дождя́.	We were late because of the rain.	https://ru.wiktionary.org/wiki/из-за
+Prepositions	из-за	2	Out from the far side	from behind	Genitive	И́з-за о́блака опя́ть вы́плыла луна́.	The moon came out from behind the cloud again.	https://ru.wiktionary.org/wiki/из-за
+Prepositions	около	1	Close by	near	Genitive	О́коло стола́ стоя́ли две табуре́тки.	Two stools stood near the table.	https://ru.wiktionary.org/wiki/около
+Prepositions	около	2	A rough number	around / about	Genitive	Длина́ о́коло трёх ме́тров.	The length is about three meters.	https://ru.wiktionary.org/wiki/около
+Prepositions	сквозь	1	Through	through	Accusative	Поро́й сквозь ту́чи вы́глянет луна́.	At times the moon peeks through the clouds.	https://ru.wiktionary.org/wiki/сквозь
+Prepositions	среди	1	Surrounded by a group	among	Genitive	Среди́ птиц ты легко́ отличи́шь го́лос соловья́.	Among birds you will easily pick out the nightingale's voice.	https://ru.wiktionary.org/wiki/среди
+Prepositions	среди	2	Partway through a time or place	in the middle of	Genitive	Он просну́лся среди́ но́чи.	He woke up in the middle of the night.	https://ru.wiktionary.org/wiki/среди
+Prepositions	мимо	1	Past	past / by	Genitive	Снаря́д пролете́л ми́мо це́ли.	The shell flew past the target.	https://ru.wiktionary.org/wiki/мимо (adapted: shortened quote)
+Prepositions	позади	1	Behind	behind	Genitive	Позади́ до́ма тяну́лся ста́рый, обши́рный сад.	An old, spacious garden stretched behind the house.	https://en.wiktionary.org/wiki/сад (adapted: shortened, participle made a past-tense verb)
+Prepositions	поверх	1	Over	over / on top of	Genitive	Она́ наки́нула ко́фточку пове́рх хала́та.	She threw a cardigan on over her robe.	https://ru.wiktionary.org/wiki/накинуть (adapted: shortened quote)
+Prepositions	для	1	For	for / for the sake of	Genitive	Она́ испекла́ для сы́на пироги́.	She baked pies for her son.	https://ru.wiktionary.org/wiki/для
+Prepositions	для	2	For	for / for the sake of	Genitive	Он мно́го сде́лал для побе́ды.	He did a lot for the sake of victory.	https://ru.wiktionary.org/wiki/для
+Prepositions	про	1	About	about	Accusative	Расскажи́ про свою́ рабо́ту.	Tell me about your work.	stored example on the card
+Prepositions	напротив	1	Opposite	opposite / on the contrary	Genitive	Он живёт напро́тив шко́лы.	He lives opposite the school.	stored example on the card
+Prepositions	напротив	2	Opposite	opposite / on the contrary		Он ниско́лько не рассерди́лся, напро́тив, сам посмея́лся шу́тке.	He wasn't angry at all; on the contrary, he laughed at the joke himself.	https://en.wiktionary.org/wiki/напротив
+Prepositions	впереди	1	Ahead of	ahead of / in front of / ahead	Genitive	Он шёл впереди́ всех.	He walked ahead of everyone.	stored example on the card
+Prepositions	впереди	2	Ahead of	ahead of / in front of / ahead		Лу́чшее, коне́чно, впереди́!	The best, of course, is still ahead!	https://en.wiktionary.org/wiki/впереди
+Prepositions	с / со	1	Together with	with	Instrumental	Пойди́те со мной.	Come with me.	https://en.wiktionary.org/wiki/пойти
+Prepositions	с / со	2	Off or back from something	from / off	Genitive	Приходя́ с рабо́ты, он до́лго умыва́лся во дворе́.	Coming home from work, he would spend a long time washing in the yard.	https://ru.wiktionary.org/wiki/во (adapted: first word dropped)
+Prepositions	с / со	3	Starting at a time	since	Genitive	Сего́дня с утра́ идёт дождь.	It has been raining since this morning.	https://ru.wiktionary.org/wiki/идти
+Prepositions	с / со	4	A rough amount	about / roughly	Accusative	Там бы́ло гру́за ве́сом с то́нну.	There was about a ton of cargo there.	https://en.wiktionary.org/wiki/с
+Prepositions	к / ко	1	Toward someone or something	to / toward	Dative	Он подошёл к окну́.	He went up to the window.	https://ru.wiktionary.org/wiki/подойти (adapted: shortened)
+Prepositions	к / ко	2	No later than a time	by (a time)	Dative	К утру́ вы́пал снег.	By morning it had snowed.	https://ru.wiktionary.org/wiki/снег (adapted: shortened quote)
+Prepositions	о / об	1	The topic	about	Prepositional	Я чита́л о нём.	I've read about him.	https://en.wiktionary.org/wiki/о
+Prepositions	о / об	2	Hitting something	against	Accusative	Взрывна́я волна́ уда́рила меня́ о де́рево.	The blast threw me against a tree.	https://ru.wiktionary.org/wiki/волна (adapted: shortened, word order changed)
+Prepositions	без / безо	1	Without	without	Genitive	Не могу́ жить без тебя́.	I can't live without you.	https://en.wiktionary.org/wiki/без
+Prepositions	из / изо	1	From a city or country	from	Genitive	Он ро́дом из Ки́ева.	He is originally from Kyiv.	https://ru.wiktionary.org/wiki/из
+Prepositions	из / изо	2	Taken out of something	out of	Genitive	Я вы́тащил из чемода́на два похо́дных стака́нчика.	I took two travel cups out of the suitcase.	https://en.wiktionary.org/wiki/перед (adapted: shortened quote)
+Prepositions	из / изо	3	What it is made of	of / made of	Genitive	Он останови́лся пе́ред масси́вной две́рью из тёмного резно́го ду́ба.	He stopped before a massive door of dark carved oak.	https://ru.wiktionary.org/wiki/перед
+Prepositions	из / изо	4	Picking one out of many	one of	Genitive	Э́то то́лько одна́ из ра́достей жи́зни.	It is only one of life's joys.	https://ru.wiktionary.org/wiki/курить (adapted: shortened quote)
+Prepositions	от / ото	1	Moving off from something	from / away from	Genitive	Теплохо́д отошёл от прича́ла.	The ship pulled away from the pier.	https://ru.wiktionary.org/wiki/отойти
+Prepositions	от / ото	2	What causes a reaction	with (a cause)	Genitive	Они́ обнима́лись и пла́кали от ра́дости.	They were hugging and crying with joy.	https://ru.wiktionary.org/wiki/плакать
+Prepositions	от / ото	3	Who sent or gave it	from (a sender)	Genitive	Письмо́ от отца́ пришло́ позавчера́.	The letter from my father came the day before yesterday.	https://ru.wiktionary.org/wiki/письмо (adapted: shortened quote)
+Prepositions	под / подо	1	Being lower than something	under / below	Instrumental	Тра́ссы спят под сне́гом.	The race tracks are sleeping under the snow.	https://ru.wiktionary.org/wiki/спать (adapted: shortened quote)
+Prepositions	под / подо	2	Moving to a lower spot	under (where to)	Accusative	Мари́на успе́ла нырну́ть под стол.	Marina managed to dive under the table.	https://ru.wiktionary.org/wiki/нырнуть (adapted: shortened quote)
+Prepositions	над / надо	1	Above	above / over	Instrumental	Самолёт лети́т над По́льшей.	The plane is flying over Poland.	https://ru.wiktionary.org/wiki/лететь
+Prepositions	над / надо	2	Aimed at a target	at	Instrumental	Почему́ ты смеёшься над мной?	Why are you laughing at me?	https://en.wiktionary.org/wiki/смеяться
+Prepositions	перед / передо	1	Facing the front of something	in front of	Instrumental	Де́нни поста́вил стака́н пе́ред Ни́ной.	Denny put a glass down in front of Nina.	https://ru.wiktionary.org/wiki/поставить (adapted: shortened)
+Prepositions	перед / передо	2	Just before an event	before	Instrumental	Дава́й встре́тимся пе́ред рабо́той.	Let's meet just before work.	https://en.wiktionary.org/wiki/перед

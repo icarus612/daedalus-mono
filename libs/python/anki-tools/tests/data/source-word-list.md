@@ -44,7 +44,7 @@ Prepositions never change themselves, though they dictate the case of the noun t
 | 31 | посреди | in the middle of (what/where) | Genitive | — |
 | 32 | поверх | over / on top of (what/where) | Genitive | — |
 | 33 | ввиду | in view of (what) | Genitive | — |
-| 34 | для | for / for the sake of (whom/what) | Genitive — always | — |
+| 34 | для | for / for the sake of (whom/what) | Genitive | — |
 | 35 | про | about (whom/what) | Accusative — Everyday alternative to о | Расскажи́ про свою́ рабо́ту |
 | 36 | помимо | besides / apart from (whom/what) | Genitive — Bookish; like кро́ме in its additive sense | Поми́мо рабо́ты, он у́чится |
 | 37 | спустя | later / after (how long) | Accusative — Often placed after the span: год спустя́ | Спустя́ неде́лю он верну́лся |
