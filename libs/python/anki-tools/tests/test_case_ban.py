@@ -5,8 +5,15 @@ import re
 from pathlib import Path
 
 import pytest
+from card_bench import use_row
 
-from anki_tools import immutable_words_plan, mutable_words_plan
+from anki_tools import (
+    immutable_words_plan,
+    mutable_words_plan,
+    variant_pairs,
+    word_meanings,
+)
+from anki_tools.card_dedup import strip_use_pills
 from anki_tools.case_ban import BAN, FREE_TEXT_FIELDS, ban_hits, visible_text
 
 PACKAGE_ROOT = Path(__file__).resolve().parent.parent
@@ -56,20 +63,91 @@ def free_text_fields():
                         name,
                         value,
                     )
+    for pair in variant_pairs.load_pairs():
+        for name, value in zip(variant_pairs.FIELD_NAMES, pair.fields(), strict=True):
+            if name in FREE_TEXT_FIELDS:
+                yield variant_pairs.NOTE_TYPE_NAME, pair.headword, name, value
+
+
+def meaning_fields():
+    """Yield (note type, headword, field, scanned text) for the meaning fields."""
+    rows = immutable_words_plan.parse_word_list(SOURCE_LIST.read_text("utf-8"))
+    for row in rows:
+        fields = dict(zip(immutable_words_plan.FIELD_NAMES, row.fields()))
+        for name in word_meanings.FIELD_NAMES:
+            yield IMMUTABLE_NOTE_TYPE, row.russian, name, _scanned(name, fields[name])
+    for pair in variant_pairs.load_pairs():
+        fields = dict(zip(variant_pairs.FIELD_NAMES, pair.fields(), strict=True))
+        for name in word_meanings.FIELD_NAMES:
+            yield (
+                variant_pairs.NOTE_TYPE_NAME,
+                pair.headword,
+                name,
+                _scanned(name, fields[name]),
+            )
+
+
+def _scanned(name, value):
+    if name in ("Uses", "Use Examples"):
+        return strip_use_pills(value)
+    return value
 
 
 def real_hits():
     return [
         (note_type, headword, name, value)
-        for note_type, headword, name, value in free_text_fields()
+        for scan in (free_text_fields, meaning_fields)
+        for note_type, headword, name, value in scan()
         if ban_hits(value)
     ]
 
 
-def test_scan_covers_all_seven_note_types():
+def test_scan_covers_all_eight_note_types():
     seen = {note_type for note_type, *_ in free_text_fields()}
-    assert seen == {IMMUTABLE_NOTE_TYPE, *mutable_words_plan.NOTE_TYPE_NAMES.values()}
-    assert len(seen) == 7
+    assert seen == {
+        IMMUTABLE_NOTE_TYPE,
+        variant_pairs.NOTE_TYPE_NAME,
+        *mutable_words_plan.NOTE_TYPE_NAMES.values(),
+    }
+    assert len(seen) == 8
+
+
+def test_meaning_scan_covers_the_four_fields_of_both_note_types():
+    seen = {(note_type, name) for note_type, _, name, _ in meaning_fields()}
+    assert seen == {
+        (note_type, name)
+        for note_type in (IMMUTABLE_NOTE_TYPE, variant_pairs.NOTE_TYPE_NAME)
+        for name in word_meanings.FIELD_NAMES
+    }
+
+
+def _seed_meanings(monkeypatch, core_idea):
+    row = use_row("Toward", "to", "Accusative")
+    meaning = word_meanings.Meaning(
+        core_idea,
+        row,
+        f'<div class="use-block">{row}<div class="use-ru">Сюда.</div></div>',
+        "",
+    )
+    table = {("Particles", "ведь"): meaning, ("Prepositions", "в / во"): meaning}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+    return row
+
+
+def test_a_case_name_in_a_use_pill_passes(monkeypatch):
+    row = _seed_meanings(monkeypatch, "Heading somewhere")
+    assert "Accusative" not in strip_use_pills(row)
+    assert real_hits() == []
+
+
+def test_the_same_name_in_core_idea_is_reported(monkeypatch):
+    _seed_meanings(monkeypatch, "Heading somewhere, accusative")
+    assert sorted((h[0], h[1], h[2]) for h in real_hits()) == sorted(
+        [
+            (IMMUTABLE_NOTE_TYPE, "ведь", "Core Idea"),
+            (variant_pairs.NOTE_TYPE_NAME, "в / во", "Core Idea"),
+        ]
+    )
 
 
 def test_scan_reaches_every_free_text_field_name():
