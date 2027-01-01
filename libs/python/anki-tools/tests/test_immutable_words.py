@@ -2662,7 +2662,7 @@ def test_clone_note_type_deck_header_script_survives_alongside_id_change(cloned)
 def _edit_source_template_marker(collection_path):
     """Simulate a future template fix (lane l5-shaped, or R-4's documented
     "user edits the source note type's styling before a rebuild") landing
-    in the source collection, by prepending a distinctive HTML-comment
+    in the source collection, by prepending a distinctive inert-element
     marker to Card 1's front-side template and persisting it. Returns the
     marker so callers can assert on it verbatim. Mutating `collection_path`
     here is deliberate -- it is always a disposable per-test `tmp_path`
@@ -2671,7 +2671,7 @@ def _edit_source_template_marker(collection_path):
     call reads the source note type fresh and must pick up this edit with
     a newer `mod`.
     """
-    marker = "<!-- l9 e2e template-update marker -->"
+    marker = '<span data-l9-e2e="template-update"></span>'
     col = Collection(collection_path)
     try:
         source_note_type = col.models.get(SOURCE_NOTETYPE_ID)
