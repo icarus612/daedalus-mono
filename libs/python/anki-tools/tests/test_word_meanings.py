@@ -635,6 +635,8 @@ WORDS_NEEDING_USES = (
     ("Particles", "ведь"),
     ("Particles", "просто (particle)"),
     ("Base Adverbs", "ещё"),
+    ("Particles", "же / ж"),
+    ("Base Adverbs", "уже"),
 )
 
 
