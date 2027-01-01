@@ -666,6 +666,33 @@ WORDS_NEEDING_USES = (
     ("Prepositions", "под / подо"),
     ("Prepositions", "над / надо"),
     ("Prepositions", "перед / передо"),
+    ("Conjunctions", "что (conjunction)"),
+    ("Conjunctions", "а"),
+    ("Conjunctions", "но"),
+    ("Conjunctions", "как (conjunction)"),
+    ("Conjunctions", "если"),
+    ("Conjunctions", "когда (conjunction)"),
+    ("Conjunctions", "однако"),
+    ("Conjunctions", "зато"),
+    ("Conjunctions", "тоже"),
+    ("Conjunctions", "также"),
+    ("Conjunctions", "пока (conjunction)"),
+    ("Conjunctions", "чем (conjunction)"),
+    ("Conjunctions", "хоть (conjunction)"),
+    ("Conjunctions", "то (conjunction)"),
+    ("Conjunctions", "пусть / пускай"),
+    ("Conjunctions", "чтобы / чтоб"),
+    ("Conjunctions", "или / иль"),
+    ("Particles", "не"),
+    ("Particles", "вот"),
+    ("Particles", "только"),
+    ("Particles", "даже"),
+    ("Particles", "ни"),
+    ("Particles", "ну"),
+    ("Particles", "разве"),
+    ("Particles", "именно"),
+    ("Particles", "всё-таки"),
+    ("Particles", "вон"),
 )
 
 
@@ -673,7 +700,7 @@ def missing_examples(stored, uses, dropped=DROPPED_EXAMPLES):
     new = {}
     for row in uses:
         key = (row["Section"], row["Russian"])
-        new.setdefault(key, []).append(strip_stress(row["Example"]))
+        new.setdefault(key, []).append(strip_stress(row["Example"]).lower())
     missing = []
     for section, russian, examples in stored:
         if (section, russian) not in new:
@@ -681,7 +708,8 @@ def missing_examples(stored, uses, dropped=DROPPED_EXAMPLES):
         for example in filter(None, map(str.strip, examples.split("<br>"))):
             if (section, russian, example) in dropped:
                 continue
-            if not any(strip_stress(example) in cell for cell in new[section, russian]):
+            wanted = strip_stress(example).lower()
+            if not any(wanted in cell for cell in new[section, russian]):
                 missing.append((section, russian, example))
     return missing
 
@@ -733,6 +761,14 @@ def test_contained_stored_example_passes_with_other_stress_marks():
     ]
     stored = [("Particles", "ведь", st("он ве'дь устал<br>Ведь я' знал"))]
     assert missing_examples(stored, uses) == []
+
+
+def test_stored_example_ignores_case_but_not_letters():
+    uses = [use("Particles", "ведь", 1, "Use", "Бе'лый как снег.")]
+    stored = [("Particles", "ведь", st("бе'лый как снег<br>бе'лый как снеп"))]
+    assert missing_examples(stored, uses) == [
+        ("Particles", "ведь", st("бе'лый как снеп"))
+    ]
 
 
 def test_dropped_and_unlisted_words_are_not_reported():

@@ -1254,8 +1254,8 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
 # explains itself -- info that merely restates the gloss is noise.
 EXPECTED_INFO_COUNTS = {
     "Prepositions": (50, 50),
-    "Conjunctions": (35, 23),
-    "Particles": (55, 32),
+    "Conjunctions": (35, 21),
+    "Particles": (55, 26),
     "Indeclinable Nouns": (32, 32),
     "Base Adverbs": (216, 161),
 }

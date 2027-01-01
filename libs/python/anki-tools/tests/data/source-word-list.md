@@ -68,24 +68,24 @@ Used to connect clauses, sentences, or concepts.
 | Rank | Russian | English | Info | Examples |
 |---|---|---|---|---|
 | 1 | и | and | — | — |
-| 2 | что (conjunction) | that | Subordinating — always a comma before it<br>что́ can also mean what as a pronoun. | — |
+| 2 | что (conjunction) | that | что́ can also mean what as a pronoun. | — |
 | 3 | а | but / and | — | — |
 | 4 | но | but | — | — |
 | 5 | как (conjunction) | like / as | ка́к can also mean how as an adverb. | бе́лый как снег |
-| 6 | если | if | Subordinating — often paired with то: е́сли..., то... | — |
+| 6 | если | if | Often paired with то: е́сли..., то... | — |
 | 7 | когда (conjunction) | when / while / as | когда́ can also mean when as an adverb. | Когда́ я пришёл, он спал |
 | 8 | хотя | although | Subordinating — comma before it | — |
 | 9 | потому что | because | States the cause after the result | — |
 | 10 | так как | since / as | States the cause first; more formal than потому́ что | — |
 | 11 | то есть | that is | — | — |
-| 12 | однако | however | Contrast, like "however" — often sentence-initial | — |
+| 12 | однако | however | — | — |
 | 13 | поэтому | therefore | Introduces the result — "that's why" | — |
 | 14 | словно / будто | as if / like | — | — |
-| 15 | зато | but on the other hand | But on the plus side | — |
+| 15 | зато | but on the other hand | — | — |
 | 16 | тоже / также | also / too | — | — |
 | 17 | либо | either / or | Bookish alternative to и́ли | — |
 | 18 | пока (conjunction) | while / until (for as long as) | пока́ не means "until"<br>пока́ can also mean for now / so far as an adverb, or bye as a particle. | — |
-| 19 | чем (conjunction) | than | Comparative — comma before it<br>че́м can also mean what as a form of что́. | — |
+| 19 | чем (conjunction) | than | Comma before it<br>че́м can also mean what as a form of что́. | — |
 | 20 | ни... ни... | neither... nor... | Needs a negated verb in the same clause | — |
 | 21 | то... то... | now (this)… now (that)… | — | — |
 | 22 | как только | as soon as | "The moment that" — comma before it | — |
@@ -98,7 +98,7 @@ Used to connect clauses, sentences, or concepts.
 | 29 | поскольку | since / because | Comma before it | Я оста́лся, поско́льку уста́л |
 | 30 | итак | so / thus | Sums up or moves on; comma after it | Ита́к, начнём |
 | 31 | хоть (conjunction) | although / even if | Colloquial form of хотя́<br>хо́ть can also mean at least / even as a particle. | Хоть он и уста́л, он рабо́тал |
-| 32 | то (conjunction) | then | Second half of е́сли…, то…<br>то́ can also mean that (one) as a form of то́т. | Е́сли на́до, то приду́ |
+| 32 | то (conjunction) | then | то́ can also mean that (one) as a form of то́т. | Е́сли на́до, то приду́ |
 | 33 | ибо | for / because | Comma before it | Молчи́, и́бо ты не прав |
 | 34 | плюс | plus / and besides | Colloquial | Дёшево, плюс ря́дом с до́мом |
 
@@ -107,17 +107,17 @@ Short words that add grammatical function, emotion, or tone to speech.
 
 | Rank | Russian | English | Info | Examples |
 |---|---|---|---|---|
-| 1 | не | not / don’t | Negates the word directly after it | — |
+| 1 | не | not / don’t | — | — |
 | 2 | вот | here (is) / there (is) | — | — |
 | 3 | только | only | — | — |
-| 4 | даже | even | Marks something unexpected | — |
-| 5 | ни | neither / not a single / not one | Reinforces a negation; needs не or нет in the clause | — |
-| 6 | ну | well / come on (urging) | Conversational opener — urging, hesitating or softening | — |
+| 4 | даже | even | — | — |
+| 5 | ни | neither / not a single / not one | — | — |
+| 6 | ну | well / come on (urging) | — | — |
 | 7 | ведь | you see / after all | — | — |
 | 8 | разве | really? | — | — |
-| 9 | именно | exactly / precisely | Pinpoints exactly which one | — |
+| 9 | именно | exactly / precisely | — | — |
 | 10 | просто (particle) | just / merely | Plays it down — "it's just that..."<br>про́сто can also mean it's simple / simply as an adverb. | — |
-| 11 | всё-таки | still / nevertheless | Concessive | — |
+| 11 | всё-таки | still / nevertheless | — | — |
 | 12 | вон | over there | — | — |
 | 13 | уж | really / indeed | — | — |
 | 14 | да | yes | — | — |
