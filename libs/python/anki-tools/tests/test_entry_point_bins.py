@@ -19,6 +19,7 @@ ENTRY_POINTS = [
     ("anki-word-audio", "word_audio"),
     ("anki-source-drift", "source_drift_cli"),
     ("anki-new-due", "new_due"),
+    ("anki-meaning-cards", "meaning_cards"),
 ]
 
 

@@ -1,0 +1,342 @@
+Section	Russian	Order	Use	English	Case	Example	Example English	Example Source
+Prepositions	в / во	1	Being inside	in / at	Prepositional	Он в теа́тре.	He's at the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	2	Going in	into / to	Accusative	Он идёт в теа́тр.	He's going to the theater.	https://en.wiktionary.org/wiki/в
+Prepositions	в / во	3	Day or clock time	on / at	Accusative	Он пришёл ро́вно в два часа́.	He came at exactly two o'clock.	https://ru.wiktionary.org/wiki/ровно
+Prepositions	в / во	4	A longer period	in / during	Prepositional	В де́тстве я люби́л сочиня́ть ра́зные исто́рии.	In childhood I loved making up all sorts of stories.	https://ru.wiktionary.org/wiki/в
+Prepositions	за	1	Where something is	behind / beyond	Instrumental	За реко́й со́лнышко сади́тся.	The sun is setting beyond the river.	https://en.wiktionary.org/wiki/за
+Prepositions	за	2	Where something goes	behind (moving there)	Accusative	Она́ то́тчас нырну́ла за де́рево.	At once she ducked behind a tree.	https://ru.wiktionary.org/wiki/за (adapted: shortened quote)
+Prepositions	за	3	In return	for	Accusative	Спаси́бо за по́мощь!	Thanks for the help!	https://en.wiktionary.org/wiki/помощь
+Prepositions	за	4	Taking a side	for / in favor of	Accusative	Он проголосова́л за строи́тельство но́вой шко́лы.	He voted for building a new school.	https://en.wiktionary.org/wiki/за
+Prepositions	за	5	Time it takes	in / within	Accusative	Я разогре́л еду́, и она́ ста́ла горя́чей всего́ за мину́ту.	I heated up the food, and it got hot in just a minute.	https://ru.wiktionary.org/wiki/МВ-печь (adapted: shortened quote)
+Prepositions	за	6	Going to get it	for (to fetch)	Instrumental	Пойти́ в магази́н за спи́чками.	To go to the store for matches.	https://ru.wiktionary.org/wiki/за
+Prepositions	до	1	As far as a point	up to / as far as	Genitive	Они́ дошли́ до круто́го обры́ва.	They walked as far as a steep drop.	https://ru.wiktionary.org/wiki/обрыв (adapted: shortened quote)
+Prepositions	до	2	Lasting to a time	until	Genitive	Я иска́л его́ до ве́чера.	I looked for him until evening.	https://ru.wiktionary.org/wiki/с_помощью (adapted: shortened, one word dropped)
+Prepositions	до	3	Earlier than an event	before	Genitive	До отъе́зда домо́й он зае́хал попроща́ться с друзья́ми.	Before leaving for home, he dropped by to say goodbye to friends.	https://ru.wiktionary.org/wiki/до
+Prepositions	несмотря на	1	Despite	despite	Accusative	Несмотря́ на серьёзную боле́знь, наконе́ц врачи́ вы́лечили меня́.	Despite my serious illness, the doctors finally cured me.	https://en.wiktionary.org/wiki/несмотря_на
+Conjunctions	и	1	Joining	and		Вот я́блоко и гру́ша.	Here's an apple and a pear.	https://en.wiktionary.org/wiki/и
+Conjunctions	и	2	Each of two	both ... and		Теа́тр обожа́ли и де́ти, и взро́слые.	Both children and adults adored the theater.	https://ru.wiktionary.org/wiki/храм (adapted: shortened quote)
+Conjunctions	и	3	One more case	too / also		Я и э́то зна́ю.	I know that too.	https://en.wiktionary.org/wiki/и
+Conjunctions	и	4	Going further than expected	even		Он и спаси́бо не сказа́л.	He didn't even say thank you.	https://ru.wiktionary.org/wiki/и
+Particles	ведь	1	Giving a reason	after all / you see		Пора́ домо́й, ведь уже́ по́здно.	Time to go home; after all, it's late.	https://gramota.ru/meta/ved
+Particles	ведь	2	Pressing your point	you know		Ведь я тебя́ предупрежда́л.	I did warn you, you know.	https://gramota.ru/poisk?query=ведь&mode=slovari
+Particles	ведь	3	Expecting a yes	right?		Вам ведь не тру́дно?	It's no trouble for you, right?	https://gramota.ru/meta/ved
+Particles	же / ж	1	Setting one against another	but / whereas		Он америка́нец, она́ же ру́сская.	He's American; she, on the other hand, is Russian.	https://en.wiktionary.org/wiki/же
+Particles	же / ж	2	Insisting on a point	after all		Что ты стои́шь? Тебя́ же ждут!	Why are you standing there? They're waiting for you, after all!	https://gramota.ru/meta/zhe
+Particles	же / ж	3	Pushing for a response	then		Отвеча́йте же!	Answer me, then!	https://en.wiktionary.org/wiki/же
+Particles	же / ж	4	No different	the same		Я купи́л таку́ю же кни́гу.	I bought the same kind of book.	https://en.wiktionary.org/wiki/же
+Particles	же / ж	5	Stressing how soon	right away / the very (next)		На сле́дующий же день рабо́та была́ гото́ва.	The very next day the work was finished.	https://en.wiktionary.org/wiki/же
+Particles	просто (particle)	1	Nothing bigger than that	just / merely		Он не се́рдится, он про́сто уста́л.	He isn't angry, he's just tired.	https://gramota.ru/poisk?query=просто&mode=slovari
+Particles	просто (particle)	2	Strong feeling	simply / really		Э́то про́сто возмути́тельно.	This is simply outrageous.	https://gramota.ru/poisk?query=просто&mode=slovari
+Base Adverbs	ещё	1	Going on	still		Он ещё спит.	He's still asleep.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	2	Not happened so far	(not) yet		Оте́ц ещё не верну́лся.	Father isn't back yet.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	3	Adding to it	more / another / else / again		Хоти́те ещё ча́ю?	Would you like some more tea?	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	4	Comparing	even (more)		Сле́дующий ора́тор говори́л ещё ти́ше.	The next speaker spoke even more quietly.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	ещё	5	Further back than you'd think	back / as far back as		Пе́тя прочита́л э́ту кни́гу ещё в де́тстве.	Petya read this book back when he was a child.	https://gramota.ru/poisk?query=ещё&mode=slovari
+Base Adverbs	уже	1	It has happened	already		Он уже́ ушёл.	He has already left.	https://en.wiktionary.org/wiki/уже
+Base Adverbs	уже	2	Things have changed	(not) anymore		Я уже́ не дире́ктор.	I'm not the director anymore.	https://ru.wiktionary.org/wiki/уже
+Base Adverbs	уже	3	It has added up	now / already		Мы не встреча́лись уже́ не́сколько лет.	We haven't met for several years now.	https://gramota.ru/poisk?query=уже&mode=slovari
+Base Adverbs	уже	4	Sooner than expected	as early as		Они́ сказа́ли, что должны́ бу́дут сде́лать э́то уже́ за́втра.	They said they would have to do it as early as tomorrow.	https://en.wiktionary.org/wiki/уже
+Prepositions	на	1	Being on a surface	on	Prepositional	Сижу́ на сту́ле.	I'm sitting on a chair.	https://en.wiktionary.org/wiki/на
+Prepositions	на	2	Being at a place or event	at	Prepositional	Извини́те, он сейча́с на рабо́те.	Sorry, he's at work now.	https://en.wiktionary.org/wiki/на
+Prepositions	на	3	Moving onto a surface	onto	Accusative	Поста́вь таре́лку на стол.	Put the plate onto the table.	https://en.wiktionary.org/wiki/на (adapted: one of two verbs)
+Prepositions	на	4	Going to a place or event	to	Accusative	Всё, я ухожу́ на рабо́ту.	That's it, I'm off to work.	https://en.wiktionary.org/wiki/на
+Prepositions	на	5	What it is meant for	for	Accusative	Э́то тебе́ на уда́чу!	This is for you, for luck!	https://en.wiktionary.org/wiki/на
+Prepositions	на	6	How long it is meant to last	for (a length of time)	Accusative	Я отвлеку́ вас на па́ру мину́т.	I'll borrow you for a couple of minutes.	https://ru.wiktionary.org/wiki/пара
+Prepositions	на	7	The way you travel	by	Prepositional	Я е́зжу на маши́не.	I go by car.	https://en.wiktionary.org/wiki/ездить
+Prepositions	на	8	The language used	in (a language)	Prepositional	Он говори́л на украи́нском.	He was speaking in Ukrainian.	https://ru.wiktionary.org/wiki/украинский (adapted: shortened)
+Prepositions	по	1	Along a line or surface	along	Dative	Он плыл по реке́.	He was swimming along the river.	https://en.wiktionary.org/wiki/по
+Prepositions	по	2	All over a place	around	Dative	Они́ путеше́ствовали по Евро́пе.	They traveled around Europe.	https://en.wiktionary.org/wiki/по
+Prepositions	по	3	Going by a sign or rule	according to / by	Dative	Я по́нял э́то по его́ го́лосу.	I could tell by his voice.	https://en.wiktionary.org/wiki/по
+Prepositions	по	4	The last day included	until / up to and including	Accusative	Ремо́нт бу́дет проводи́ться с два́дцать пя́того января́ по седьмо́е февраля́.	The repairs will run from January 25th up to and including February 7th.	https://en.wiktionary.org/wiki/с (adapted: two words dropped)
+Prepositions	по	5	The reason it happened	due to	Dative	Он ушёл на пе́нсию по боле́зни.	He retired due to illness.	https://en.wiktionary.org/wiki/по
+Prepositions	по	6	Coming round at set times	on (every)	Dative	Расчёт происходи́л по суббо́там в конто́ре.	Wages were paid on Saturdays at the office.	https://ru.wiktionary.org/wiki/забор (adapted: shortened quote)
+Prepositions	по	7	After something ends	after / upon	Prepositional	По истече́нии вся́кого полуго́да он ревизова́л накопи́вшуюся ме́дную су́мму.	At the end of every six months he checked the copper money that had piled up.	https://ru.wiktionary.org/wiki/по (adapted: shortened quote)
+Prepositions	по	8	Talking by phone	on (the phone)	Dative	Же́нщина говори́ла по телефо́ну.	A woman was talking on the phone.	https://ru.wiktionary.org/wiki/телефон (adapted: shortened quote)
+Prepositions	по	9	Broadcast on air	on (radio or TV)	Dative	Об э́том сообщи́ли по ра́дио.	They reported it on the radio.	https://ru.wiktionary.org/wiki/сообщить
+Prepositions	у	1	Right beside something	by	Genitive	Он привяза́л ло́шадь у забо́ра.	He tied the horse by the fence.	https://ru.wiktionary.org/wiki/забор (adapted: shortened, verb form changed)
+Prepositions	у	2	At someone's home	at	Genitive	Оте́ц у сы́на.	Father is at his son's.	https://en.wiktionary.org/wiki/у
+Prepositions	у	3	Saying who has something	to have	Genitive	У вас есть каранда́ш?	Do you have a pencil?	https://en.wiktionary.org/wiki/у
+Prepositions	у	4	Getting something off someone	from	Genitive	Како́й-то челове́к купи́л у неё «Дон-Кихо́та».	Some man bought "Don Quixote" from her.	https://en.wiktionary.org/wiki/очки (adapted: shortened quote)
+Prepositions	при	1	Someone is there watching	in front of / in the presence of	Prepositional	Вида́лся я с ним то́лько при това́рищах.	I only ever saw him with the others there.	https://ru.wiktionary.org/wiki/при (adapted: shortened quote)
+Prepositions	при	2	Belonging to a larger place	attached to	Prepositional	Он устро́ил при заво́де шко́лу.	He set up a school attached to the factory.	https://ru.wiktionary.org/wiki/при (adapted: shortened quote)
+Prepositions	при	3	While something is going on	during	Prepositional	Э́то обы́чная процеду́ра при допро́се.	This is a normal procedure during questioning.	https://en.wiktionary.org/wiki/при
+Prepositions	при	4	Carried with you	on (a person)	Prepositional	При нём не оказа́лось де́нег.	He turned out to have no money on him.	https://ru.wiktionary.org/wiki/при (adapted: shortened)
+Prepositions	через	1	To the other side	over / across / through	Accusative	Я легко́ перепры́гнул че́рез забо́р.	I easily jumped over the fence.	https://ru.wiktionary.org/wiki/через
+Prepositions	через	2	After a stretch of time	in (time from now)	Accusative	Я бу́ду петь пе́сню че́рез пять мину́т.	I will sing a song in five minutes.	https://en.wiktionary.org/wiki/через
+Prepositions	через	3	Skipping one each time	every other	Accusative	Че́рез день	Every other day	https://en.wiktionary.org/wiki/через
+Prepositions	через	4	By way of something in between	via / by way of	Accusative	Опла́та произво́дится че́рез Сберба́нк.	Payment is made via Sberbank.	https://ru.wiktionary.org/wiki/через (adapted: shortened)
+Prepositions	после	1	After	after	Genitive	Встре́тимся по́сле заня́тий.	Let's meet after class.	https://ru.wiktionary.org/wiki/после
+Prepositions	между	1	In the space between	between	Instrumental	Стол занима́л весь промежу́ток ме́жду двумя́ о́кнами.	The table took up the whole space between the two windows.	https://ru.wiktionary.org/wiki/между (adapted: shortened quote)
+Prepositions	между	2	Sharing something out	among	Instrumental	Ско́лькими спо́собами мо́жно раздели́ть 15 я́блок ме́жду тремя́ детьми́?	In how many ways can 15 apples be divided among three children?	https://ru.wiktionary.org/wiki/между (adapted: shortened)
+Prepositions	между	3	How two things differ	the difference between	Instrumental	В чём ра́зница ме́жду психо́логом и психиа́тром?	What is the difference between a psychologist and a psychiatrist?	https://ru.wiktionary.org/wiki/между (adapted: shortened)
+Prepositions	против	1	In opposition	against	Genitive	Но́вое чу́вство озлобле́ния про́тив врага́ заставля́ло его́ забыва́ть своё го́ре.	A new bitterness against the enemy made him forget his grief.	https://ru.wiktionary.org/wiki/против
+Prepositions	против	2	Facing from across	opposite	Genitive	Он сел про́тив двере́й кабака́.	He sat down opposite the tavern doors.	https://ru.wiktionary.org/wiki/тумбочка (adapted: shortened, name replaced by a pronoun)
+Prepositions	вокруг	1	Around	around	Genitive	Ко́шка ходи́ла вокру́г стола́.	The cat walked around the table.	https://ru.wiktionary.org/wiki/ходить
+Prepositions	из-за	1	Blaming a cause	because of	Genitive	Мы опозда́ли и́з-за дождя́.	We were late because of the rain.	https://ru.wiktionary.org/wiki/из-за
+Prepositions	из-за	2	Out from the far side	from behind	Genitive	И́з-за о́блака опя́ть вы́плыла луна́.	The moon came out from behind the cloud again.	https://ru.wiktionary.org/wiki/из-за
+Prepositions	около	1	Close by	near	Genitive	О́коло стола́ стоя́ли две табуре́тки.	Two stools stood near the table.	https://ru.wiktionary.org/wiki/около
+Prepositions	около	2	A rough number	around / about	Genitive	Длина́ о́коло трёх ме́тров.	The length is about three meters.	https://ru.wiktionary.org/wiki/около
+Prepositions	сквозь	1	Through	through	Accusative	Поро́й сквозь ту́чи вы́глянет луна́.	At times the moon peeks through the clouds.	https://ru.wiktionary.org/wiki/сквозь
+Prepositions	среди	1	Surrounded by a group	among	Genitive	Среди́ птиц ты легко́ отличи́шь го́лос соловья́.	Among birds you will easily pick out the nightingale's voice.	https://ru.wiktionary.org/wiki/среди
+Prepositions	среди	2	Partway through a time or place	in the middle of	Genitive	Он просну́лся среди́ но́чи.	He woke up in the middle of the night.	https://ru.wiktionary.org/wiki/среди
+Prepositions	мимо	1	Past	past / by	Genitive	Снаря́д пролете́л ми́мо це́ли.	The shell flew past the target.	https://ru.wiktionary.org/wiki/мимо (adapted: shortened quote)
+Prepositions	позади	1	Behind	behind	Genitive	Позади́ до́ма тяну́лся ста́рый, обши́рный сад.	An old, spacious garden stretched behind the house.	https://en.wiktionary.org/wiki/сад (adapted: shortened, participle made a past-tense verb)
+Prepositions	поверх	1	Over	over / on top of	Genitive	Она́ наки́нула ко́фточку пове́рх хала́та.	She threw a cardigan on over her robe.	https://ru.wiktionary.org/wiki/накинуть (adapted: shortened quote)
+Prepositions	для	1	For	for / for the sake of	Genitive	Она́ испекла́ для сы́на пироги́.	She baked pies for her son.	https://ru.wiktionary.org/wiki/для
+Prepositions	для	2	For	for / for the sake of	Genitive	Он мно́го сде́лал для побе́ды.	He did a lot for the sake of victory.	https://ru.wiktionary.org/wiki/для
+Prepositions	про	1	About	about	Accusative	Расскажи́ про свою́ рабо́ту.	Tell me about your work.	stored example on the card
+Prepositions	напротив	1	Opposite	opposite / on the contrary	Genitive	Он живёт напро́тив шко́лы.	He lives opposite the school.	stored example on the card
+Prepositions	напротив	2	Opposite	opposite / on the contrary		Он ниско́лько не рассерди́лся, напро́тив, сам посмея́лся шу́тке.	He wasn't angry at all; on the contrary, he laughed at the joke himself.	https://en.wiktionary.org/wiki/напротив
+Prepositions	впереди	1	Ahead of	ahead of / in front of / ahead	Genitive	Он шёл впереди́ всех.	He walked ahead of everyone.	stored example on the card
+Prepositions	впереди	2	Ahead of	ahead of / in front of / ahead		Лу́чшее, коне́чно, впереди́!	The best, of course, is still ahead!	https://en.wiktionary.org/wiki/впереди
+Prepositions	с / со	1	Together with	with	Instrumental	Пойди́те со мной.	Come with me.	https://en.wiktionary.org/wiki/пойти
+Prepositions	с / со	2	Off or back from something	from / off	Genitive	Приходя́ с рабо́ты, он до́лго умыва́лся во дворе́.	Coming home from work, he would spend a long time washing in the yard.	https://ru.wiktionary.org/wiki/во (adapted: first word dropped)
+Prepositions	с / со	3	Starting at a time	since	Genitive	Сего́дня с утра́ идёт дождь.	It has been raining since this morning.	https://ru.wiktionary.org/wiki/идти
+Prepositions	с / со	4	A rough amount	about / roughly	Accusative	Там бы́ло гру́за ве́сом с то́нну.	There was about a ton of cargo there.	https://en.wiktionary.org/wiki/с
+Prepositions	к / ко	1	Toward someone or something	to / toward	Dative	Он подошёл к окну́.	He went up to the window.	https://ru.wiktionary.org/wiki/подойти (adapted: shortened)
+Prepositions	к / ко	2	No later than a time	by (a time)	Dative	К утру́ вы́пал снег.	By morning it had snowed.	https://ru.wiktionary.org/wiki/снег (adapted: shortened quote)
+Prepositions	о / об	1	The topic	about	Prepositional	Я чита́л о нём.	I've read about him.	https://en.wiktionary.org/wiki/о
+Prepositions	о / об	2	Hitting something	against	Accusative	Взрывна́я волна́ уда́рила меня́ о де́рево.	The blast threw me against a tree.	https://ru.wiktionary.org/wiki/волна (adapted: shortened, word order changed)
+Prepositions	без / безо	1	Without	without	Genitive	Не могу́ жить без тебя́.	I can't live without you.	https://en.wiktionary.org/wiki/без
+Prepositions	из / изо	1	From a city or country	from	Genitive	Он ро́дом из Ки́ева.	He is originally from Kyiv.	https://ru.wiktionary.org/wiki/из
+Prepositions	из / изо	2	Taken out of something	out of	Genitive	Я вы́тащил из чемода́на два похо́дных стака́нчика.	I took two travel cups out of the suitcase.	https://en.wiktionary.org/wiki/перед (adapted: shortened quote)
+Prepositions	из / изо	3	What it is made of	of / made of	Genitive	Он останови́лся пе́ред масси́вной две́рью из тёмного резно́го ду́ба.	He stopped before a massive door of dark carved oak.	https://ru.wiktionary.org/wiki/перед
+Prepositions	из / изо	4	Picking one out of many	one of	Genitive	Э́то то́лько одна́ из ра́достей жи́зни.	It is only one of life's joys.	https://ru.wiktionary.org/wiki/курить (adapted: shortened quote)
+Prepositions	от / ото	1	Moving off from something	from / away from	Genitive	Теплохо́д отошёл от прича́ла.	The ship pulled away from the pier.	https://ru.wiktionary.org/wiki/отойти
+Prepositions	от / ото	2	What causes a reaction	with (a cause)	Genitive	Они́ обнима́лись и пла́кали от ра́дости.	They were hugging and crying with joy.	https://ru.wiktionary.org/wiki/плакать
+Prepositions	от / ото	3	Who sent or gave it	from (a sender)	Genitive	Письмо́ от отца́ пришло́ позавчера́.	The letter from my father came the day before yesterday.	https://ru.wiktionary.org/wiki/письмо (adapted: shortened quote)
+Prepositions	под / подо	1	Being lower than something	under / below	Instrumental	Тра́ссы спят под сне́гом.	The race tracks are sleeping under the snow.	https://ru.wiktionary.org/wiki/спать (adapted: shortened quote)
+Prepositions	под / подо	2	Moving to a lower spot	under (where to)	Accusative	Мари́на успе́ла нырну́ть под стол.	Marina managed to dive under the table.	https://ru.wiktionary.org/wiki/нырнуть (adapted: shortened quote)
+Prepositions	над / надо	1	Above	above / over	Instrumental	Самолёт лети́т над По́льшей.	The plane is flying over Poland.	https://ru.wiktionary.org/wiki/лететь
+Prepositions	над / надо	2	Aimed at a target	at	Instrumental	Почему́ ты смеёшься над мной?	Why are you laughing at me?	https://en.wiktionary.org/wiki/смеяться
+Prepositions	перед / передо	1	Facing the front of something	in front of	Instrumental	Де́нни поста́вил стака́н пе́ред Ни́ной.	Denny put a glass down in front of Nina.	https://ru.wiktionary.org/wiki/поставить (adapted: shortened)
+Prepositions	перед / передо	2	Just before an event	before	Instrumental	Дава́й встре́тимся пе́ред рабо́той.	Let's meet just before work.	https://en.wiktionary.org/wiki/перед
+Conjunctions	что (conjunction)	1	Introducing a fact	that		Я ду́маю, что он до́ма.	I think that he's home.	https://en.wiktionary.org/wiki/что
+Conjunctions	что (conjunction)	2	Introducing a fact	that		Хорошо́, что вы мне всё объясни́ли.	It's good that you explained everything to me.	https://en.wiktionary.org/wiki/объяснить (adapted: first sentence only)
+Conjunctions	а	1	Not this, but that	but (instead)		Э́то не я́блоко, а гру́ша.	This is not an apple, but a pear.	https://en.wiktionary.org/wiki/а
+Conjunctions	а	2	Comparing two facts	and / while		Его́ па́па до́ктор, а его́ ма́ма учи́тельница.	His father is a doctor and his mother is a teacher.	https://en.wiktionary.org/wiki/а (adapted: one of the two translations)
+Conjunctions	а	3	Moving to the next question	and (what about)		Что де́лаешь сего́дня? А за́втра?	What are you doing today? And tomorrow?	https://ru.wiktionary.org/wiki/а
+Conjunctions	а	4	Warning what happens otherwise	or else		Спеши́, а то опозда́ешь.	Hurry, or you'll be late.	https://en.wiktionary.org/wiki/а_то
+Conjunctions	но	1	Going against it	but		Рэп мне нра́вится, но не весь.	I like rap, but not all of it.	https://en.wiktionary.org/wiki/весь
+Conjunctions	но	2	Going against it	but		Согла́сен, но не по́лностью.	I agree, but not completely.	https://ru.wiktionary.org/wiki/но
+Conjunctions	как (conjunction)	1	Saying what it looks like	like / as		Бе́лый как снег	White as snow	your card (stored example)
+Conjunctions	как (conjunction)	2	Naming a role	as (a role)		Я говорю́ э́то как челове́к, кото́рый хо́чет помога́ть други́м.	I say this as a man who wants to help others.	https://en.wiktionary.org/wiki/как
+Conjunctions	как (conjunction)	3	After see, hear or remember	(left out in English)		Я ви́дел, как они́ сади́лись в авто́бус.	I saw them getting on the bus.	https://en.wiktionary.org/wiki/автобус
+Conjunctions	как (conjunction)	4	The moment something happens	as soon as		Я прие́ду, как смогу́.	I'll come as soon as I can.	https://en.wiktionary.org/wiki/как
+Conjunctions	как (conjunction)	5	Time passed since then	since (time gone by)		Прошёл год, как мы ви́делись.	It's been a year since we've seen each other.	https://en.wiktionary.org/wiki/как
+Conjunctions	если	1	On a condition	if		Е́сли что́-нибудь найду́, сообщу́.	If I find anything, I'll let you know.	https://en.wiktionary.org/wiki/то (adapted: optional то left out)
+Conjunctions	если	2	On a condition	if		Я бы пошёл в кино́, е́сли бы у меня́ бы́ло вре́мя.	I would have gone to the cinema if I had had time.	https://en.wiktionary.org/wiki/если
+Conjunctions	когда (conjunction)	1	At the time that	when / while / as		Когда́ я пришёл, он спал.	When I arrived, he was asleep.	your card (stored example)
+Conjunctions	когда (conjunction)	2	At the time that	when / while / as		Не люблю́, когда́ ссо́рятся.	I don't like it when people argue.	https://ru.wiktionary.org/wiki/когда
+Conjunctions	однако	1	Against expectations	however / but		Мы не наде́ялись никогда́ бо́лее встре́титься, одна́ко встре́тились.	We never hoped to meet again, but we did.	https://ru.wiktionary.org/wiki/однако
+Conjunctions	однако	2	Against expectations	however / but		Одна́ко вла́сти отка́зываются услы́шать предпринима́телей.	However, the authorities refuse to listen to business owners.	https://ru.wiktionary.org/wiki/услышать
+Conjunctions	зато	1	The good side	but on the other hand		Я не зна́ю англи́йского, зато́ я говорю́ по-калмы́цки.	I don't know English, but I do speak Kalmyk.	https://en.wiktionary.org/wiki/зато
+Conjunctions	тоже	1	Same as someone else	too / as well		Я то́же иду́.	I'm coming too.	your card (stored example)
+Conjunctions	тоже	2	In a "not" sentence	either		Говя́дины то́же не на́до.	No beef either.	https://ru.wiktionary.org/wiki/тоже (adapted: shortened quote)
+Conjunctions	также	1	Adding a fact	also		Я та́кже купи́л хлеб.	I also bought bread.	your card (stored example)
+Conjunctions	также	2	Closing a list	as well as		Бы́ли приглашены́ ро́дственники, а та́кже друзья́.	Relatives were invited, as well as friends.	https://ru.wiktionary.org/wiki/а_также (adapted: shortened)
+Conjunctions	пока (conjunction)	1	For as long as it lasts	while		На́до успе́ть, пока́ светло́.	We have to get it done while it's light.	https://ru.wiktionary.org/wiki/пока
+Conjunctions	пока (conjunction)	2	Up to the moment it happens	until (it happens)		Он не уйдёт, пока́ не зако́нчит рабо́ту.	He won't leave until he finishes the work.	https://ru.wiktionary.org/wiki/пока
+Conjunctions	чем (conjunction)	1	Naming what you compare with	than		Лу́чше по́здно, чем никогда́.	Better late than never.	https://en.wiktionary.org/wiki/чем
+Conjunctions	чем (conjunction)	2	Two things growing together	the … the …		Чем бо́льше ты улыба́ешься, тем лу́чше жизнь.	The more you smile, the better life is.	https://en.wiktionary.org/wiki/тем
+Conjunctions	хоть (conjunction)	1	Despite an obstacle	although / even if		Хоть он и уста́л, он рабо́тал.	Although he was tired, he kept working.	your card (stored example)
+Conjunctions	хоть (conjunction)	2	Despite an obstacle	although / even if		Хоть убе́й, не по́мню.	I can't remember, even if you kill me.	https://en.wiktionary.org/wiki/хоть_убей (adapted: translated word for word)
+Conjunctions	то (conjunction)	1	After an "if"	then (after if)		Е́сли на́до, то приду́.	If I have to, then I'll come.	your card (stored example)
+Conjunctions	то (conjunction)	2	Taking turns	one moment … the next		То холодры́га, то ле́то.	It's freezing one minute then summer the next.	https://en.wiktionary.org/wiki/то
+Conjunctions	то (conjunction)	3	Can't tell which	maybe … maybe …		То ли дождь, то ли снег.	Maybe rain, maybe snow.	https://ru.wiktionary.org/wiki/то_ли
+Conjunctions	пусть / пускай	1	Granting a point	even if / even though		Он хоро́ший рабо́тник, пусть и своенра́вный.	He's a good worker, even if he is headstrong.	https://en.wiktionary.org/wiki/пусть (adapted: translation reworded)
+Conjunctions	чтобы / чтоб	1	Saying why it is done	so that / in order to		Он пошёл к ним, что́бы во всём разобра́ться.	He went to see them in order to sort everything out.	https://ru.wiktionary.org/wiki/чтобы
+Conjunctions	чтобы / чтоб	2	Wanting something to happen	that (something should)		Не хочу́, что́бы тако́е когда́-нибудь повтори́лось.	I don't want anything like that to ever happen again.	https://ru.wiktionary.org/wiki/чтобы
+Conjunctions	или / иль	1	Offering a choice	or		Хо́чешь чай и́ли ко́фе?	Do you want tea or coffee?	https://en.wiktionary.org/wiki/или
+Conjunctions	или / иль	2	One of the two	either … or		И́ли тот, и́ли друго́й.	Either the one or the other.	https://en.wiktionary.org/wiki/или
+Conjunctions	или / иль	3	A warning	or else		Иди́ сюда́, и́ли тебя́ пойма́ю!	Come here, or else I'll go get you!	https://en.wiktionary.org/wiki/или
+Particles	не	1	Saying no to a word	not / don't		Часы́ не хо́дят.	The watch doesn't work.	https://en.wiktionary.org/wiki/ходить
+Particles	не	2	Saying no to a word	not / don't		Не жди, я не позвоню́!	Don't wait, I won't call!	https://en.wiktionary.org/wiki/ждать
+Particles	вот	1	Showing something	here is / there is		Вот мой дом.	Here is my house.	https://en.wiktionary.org/wiki/вот (adapted: one of the two translations)
+Particles	вот	2	Drawing the result	that's why		Я слы́шал об э́том, вот и интересу́юсь.	I heard about that, that's why I'm interested.	https://en.wiktionary.org/wiki/вот
+Particles	вот	3	Saying it is finished	that's (all)		Вот и всё.	That's all.	https://en.wiktionary.org/wiki/вот
+Particles	вот	4	Reacting strongly	what a		Вот челове́к!	What a man!	https://en.wiktionary.org/wiki/вот
+Particles	только	1	Nothing more than this	only		Я ви́дел тако́е то́лько в кино́.	I've only seen that kind of thing in films.	https://ru.wiktionary.org/wiki/только
+Particles	только	2	A moment ago	just (now)		Фильм то́лько что вы́шел на экра́ны.	The film has just come out.	https://ru.wiktionary.org/wiki/выйти
+Particles	только	3	Wishing hard	if only		То́лько б он был жив!	If only he's alive!	https://ru.wiktionary.org/wiki/только
+Particles	даже	1	Stressing the surprise	even		Э́та програ́мма да́же не хо́чет запуска́ться!	This program won't even start!	https://ru.wiktionary.org/wiki/зайти
+Particles	ни	1	Not a single one	not a single		Не говори́ ни сло́ва!	Don't say a word!	https://en.wiktionary.org/wiki/не
+Particles	ни	2	Neither of two	neither … nor		Ни он, ни она́	Neither he nor she	https://en.wiktionary.org/wiki/ни
+Particles	ни	3	To any degree	no matter how		Как ни стра́нно...	As strange as it may seem...	https://en.wiktionary.org/wiki/как (adapted: one of the two translations)
+Particles	ну	1	Opening a remark	well		Ну что ж?	Well, what now?	https://en.wiktionary.org/wiki/ну (adapted: translation reworded)
+Particles	ну	2	Hurrying someone	come on		Ну, поезжа́й скоре́е!	Come on, get going!	https://ru.wiktionary.org/wiki/ну
+Particles	ну	3	Not believing it	really? / no way		Да ну́?!	Really?!	https://en.wiktionary.org/wiki/ну
+Particles	разве	1	Asking in doubt	really?		Он там был. — Ра́зве?	"He was there." "Really?"	https://en.wiktionary.org/wiki/разве
+Particles	разве	2	The one exception	except maybe		Кино́ я не смотрю́, ра́зве что коме́дии.	I don't watch films, except maybe comedies.	https://en.wiktionary.org/wiki/разве (adapted: translation tightened)
+Particles	именно	1	Singling it out	exactly / precisely		Всё произошло́ и́менно так, как я и предполага́л.	Everything happened exactly as I had supposed.	https://en.wiktionary.org/wiki/именно (adapted: translation reworded)
+Particles	именно	2	Agreeing strongly	exactly!		Мы же договори́лись сде́лать э́то. — И́менно, поэ́тому мы э́то и де́лаем.	"We agreed to do this." "Exactly, that's why we're doing it."	https://en.wiktionary.org/wiki/именно
+Particles	именно	3	Spelling it out	namely		В году́ четы́ре сезо́на, а и́менно — весна́, ле́то, о́сень и зима́.	There are four seasons in a year, namely spring, summer, autumn and winter.	https://en.wiktionary.org/wiki/именно
+Particles	всё-таки	1	Despite it all	still / nevertheless		Он был о́чень за́нят, но всё-таки успе́л зако́нчить рабо́ту в срок.	He was very busy, but still managed to finish the work on time.	https://ru.wiktionary.org/wiki/но
+Particles	вон	1	Pointing farther off	over there		Вон там.	Over there.	https://en.wiktionary.org/wiki/вон
+Particles	уж	1	Playing something down after "not"	(not) that / (not) all that		Э́то не так уж сло́жно.	It's not that hard.	https://en.wiktionary.org/wiki/уж
+Particles	уж	2	Saying it's gone too far	really / indeed		Э́то уж сли́шком.	That really is too much.	https://en.wiktionary.org/wiki/уж (adapted: shortened)
+Particles	уж	3	Taking something as settled	since (anyway)		Ну, раз уж ты здесь...	Well, since you're here...	https://en.wiktionary.org/wiki/уж
+Particles	да	1	Saying yes	yes / yeah		Да, я зна́ю.	Yeah, I know.	https://en.wiktionary.org/wiki/да
+Particles	да	2	Checking, tacked on the end	yeah? / right?		Ты спра́вишься, да?	You can handle this, right?	https://en.wiktionary.org/wiki/да
+Particles	да	3	Brushing something aside	oh (stop it)		Да переста́нь, ты меня́ смуща́ешь.	Oh stop it, you're embarrassing me.	https://en.wiktionary.org/wiki/да
+Particles	да	4	A gentle no, eased in	no / not really		Да нет, она́ неплоха́я.	No, no, she's not bad.	https://en.wiktionary.org/wiki/да (adapted: shortened)
+Particles	нет	1	Answering no	no		— Нет, благодарю́.	"No, thank you."	https://en.wiktionary.org/wiki/а_то
+Particles	нет	2	Something is missing	there is no / don't have	Genitive	У нас нет вре́мени.	We have no time.	https://ru.wiktionary.org/wiki/нет
+Particles	нет	3	The opposite of what was just said	not / didn't		Мы пришли́ во́время, а он — нет.	We arrived on time, but he didn't.	https://ru.wiktionary.org/wiki/нет
+Particles	лишь	1	Only this, in careful speech	only / merely		Остаётся лишь наде́яться.	All we can do is hope.	https://ru.wiktionary.org/wiki/надеяться
+Particles	лишь	2	The one thing that has to hold	as long as		Лишь бы не забыва́л своего́ де́ла.	As long as he doesn't neglect his work.	https://ru.wiktionary.org/wiki/бы (adapted: shortened)
+Particles	всё (particle)	1	Doing it over and over, or nonstop	keep (-ing) / constantly		Ребёнок всё спит и спит.	The baby just keeps sleeping.	https://ru.wiktionary.org/wiki/и (adapted: shortened)
+Particles	всё (particle)	2	Not changed one bit	still (the same)		Он всё тот же.	He's still the same guy.	https://en.wiktionary.org/wiki/всё
+Particles	всё (particle)	3	Growing step by step	more and more		Стано́вится всё холодне́е и холодне́е.	It's getting colder and colder.	https://ru.wiktionary.org/wiki/и
+Particles	всё (particle)	4	Still not, and you're tired of waiting	still (not)		А ты всё не прихо́дишь.	And you still haven't shown up.	https://ru.wiktionary.org/wiki/даже (adapted: shortened)
+Particles	таки	1	It turned out so after all	after all / still		Она́ таки́ пое́хала в Росси́ю.	She went to Russia after all.	https://en.wiktionary.org/wiki/таки
+Particles	таки	2	It turned out so after all	after all / still		Он таки́ не прав.	So he is wrong after all.	https://en.wiktionary.org/wiki/таки
+Particles	пожалуй	1	Deciding, without much force	I think I'll / I suppose		Я, пожа́луй, пойду́.	I think I'll head off.	https://ru.wiktionary.org/wiki/пожалуй
+Particles	пожалуй	2	Judging, with a little caution	perhaps / probably		Э́то была́, пожа́луй, са́мая кру́пная сде́лка в исто́рии о́трасли.	That was perhaps the biggest deal in the industry's history.	https://ru.wiktionary.org/wiki/пожалуй
+Particles	будто	1	Comparing with something that isn't so	as if / as though		Подня́лся шум, бу́дто кто́-то бил молотко́м по желе́зному листу́.	There was a racket, as if someone were hammering a sheet of iron.	https://en.wiktionary.org/wiki/будто
+Particles	будто	2	Passing on a claim you doubt	supposedly		Говоря́т, бу́дто он уе́хал за грани́цу.	Supposedly he's gone abroad, or so they say.	https://en.wiktionary.org/wiki/будто
+Particles	пожалуйста	1	Asking politely	please		Да, пожа́луйста.	Yes, please.	https://en.wiktionary.org/wiki/пожалуйста
+Particles	пожалуйста	2	Answering "thank you"	you're welcome		— Спаси́бо. — Пожа́луйста.	"Thank you." "You're welcome."	https://ru.wiktionary.org/wiki/пожалуйста
+Particles	пожалуйста	3	Handing something over	here you go		— Да́йте ло́жку. — Вот, пожа́луйста.	"Give me a spoon." "Here you go."	https://ru.wiktionary.org/wiki/пожалуйста
+Particles	пожалуйста	4	Letting someone go ahead	sure / go ahead		— Мо́жно войти́? — Пожа́луйста.	"May I come in?" "Sure, go ahead."	https://ru.wiktionary.org/wiki/пожалуйста
+Particles	ладно	1	Agreeing to do it	OK / all right		Ла́дно, ла́дно, я э́то сде́лаю.	Okay, okay, I'll do it.	https://en.wiktionary.org/wiki/ладно
+Particles	ладно	2	Telling someone to let it go	never mind		Да ла́дно, не расстра́ивайся!	Oh, never mind, don't be upset!	https://ru.wiktionary.org/wiki/да_ладно
+Particles	ладно	3	Not believing your ears	you're kidding / seriously?		— Да ла́дно!	"You're kidding!"	https://ru.wiktionary.org/wiki/да_ладно
+Particles	ничего (particle)	1	Telling someone not to worry	it's OK / no problem		— Ничего́, И́горь.	"It's OK, Igor."	https://ru.wiktionary.org/wiki/ничего (adapted: shortened)
+Particles	ничего (particle)	2	Rating something as fairly good	not bad		— Как он поёт? — Ничего́.	"How does he sing?" "Not bad."	https://en.wiktionary.org/wiki/ничего
+Particles	это (particle)	1	Naming what you point at	this is / that is / it is		Э́то моя́ сестра́	This is my sister	your card (stored example)
+Particles	это (particle)	2	Putting the spotlight on one word	it's ... who		Э́то я должна́ проси́ть у вас проще́ния.	It's me who should ask you for forgiveness.	https://en.wiktionary.org/wiki/это
+Particles	это (particle)	3	Adding surprise to a question	(left out in English)		Да куда́ э́то вы так спеши́те?	Where are you off to in such a hurry?	https://en.wiktionary.org/wiki/это
+Particles	так (particle)	1	Starting or moving on	right / well then / alright		Так, начнём	Right, let's begin	your card (stored example)
+Particles	так (particle)	2	A loose guess, said after the noun	about / or so		Э́то произошло́ лет так де́сять тому́ наза́д.	It happened about ten years ago.	https://en.wiktionary.org/wiki/так
+Particles	аж	1	A surprisingly large amount	a whole / as much as		Жда́ли аж три часа́	We waited a whole three hours	your card (stored example)
+Particles	аж	2	It got that strong	even		Мне аж стра́шно ста́ло.	I got downright scared.	https://en.wiktionary.org/wiki/аж
+Particles	вообще-то	1	Correcting someone gently	actually / as a matter of fact		Вообще́-то, я за́нят	Actually, I'm busy	your card (stored example)
+Particles	вообще-то	2	Correcting someone gently	actually / as a matter of fact		Вообще́-то мне ну́жно бо́льше.	Actually, I need more.	https://ru.wiktionary.org/wiki/вообще-то (adapted: shortened)
+Particles	хоть (particle)	1	The least you would accept	at least / even		Позвони́ хоть раз	Call at least once	your card (stored example)
+Particles	хоть (particle)	2	Wishing for even this much	if only		Хоть бы кто́-нибудь пел.	If only someone would sing.	https://ru.wiktionary.org/wiki/хотя_бы (adapted: shortened)
+Particles	угодно	1	Any one at all	-ever / any ... at all		Бери́ что уго́дно	Take anything you like	your card (stored example)
+Particles	угодно	2	Any one at all	-ever / any ... at all		Иде́й мо́жет быть ско́лько уго́дно.	There can be as many ideas as you like.	https://ru.wiktionary.org/wiki/угодно (adapted: shortened)
+Particles	небось	1	Guessing with confidence	I bet		У вас там небо́сь снег идёт.	I bet it's snowing where you are.	https://en.wiktionary.org/wiki/небось
+Particles	пусть / пускай	1	Saying someone else should do it	let / have (him) do it		Пусть он пи́шет.	Let him write.	https://en.wiktionary.org/wiki/пусть
+Particles	пусть / пускай	2	Saying you don't mind	let them (I don't care)		Пусть и сосе́ди слы́шат!	Let the neighbors hear it too!	https://ru.wiktionary.org/wiki/пусть (adapted: shortened)
+Particles	мол / дескать	1	Repeating what someone said	supposedly / he says		Он мне говори́т, мол, дава́й де́ньги!	And he goes, "Give me the money!"	https://en.wiktionary.org/wiki/мол
+Particles	мол / дескать	2	Putting a gesture into words	as if to say		Он кивну́л: де́скать, дава́й.	He nodded, as if to say "do it."	https://en.wiktionary.org/wiki/дескать
+Particles	бы / б	1	Imagining what would happen	would		Я бы пошёл в кино́, е́сли бы у меня́ бы́ло вре́мя.	I would have gone to the cinema if I had had time.	https://en.wiktionary.org/wiki/если
+Particles	бы / б	2	Putting a wish softly	would like / would rather		Мне не хоте́лось бы проси́ть вас вы́йти.	I'd rather not ask you to leave.	https://en.wiktionary.org/wiki/просить
+Particles	бы / б	3	Nudging someone to do it	why don't you		Пошёл бы помо́г кому́-нибудь.	Why don't you go and help someone?	https://ru.wiktionary.org/wiki/чем (adapted: shortened)
+Particles	ли / ль	1	Asking yes or no	(makes it a question)		Зна́ете ли вы?	Do you know?	https://en.wiktionary.org/wiki/ли
+Particles	ли / ль	2	A question inside a sentence	whether / if		Я не зна́ю, говори́т ли мой де́душка по-ара́бски.	I don't know if my grandfather speaks Arabic.	https://en.wiktionary.org/wiki/ли
+Particles	неужели / неужто	1	Amazed that it could be true	is it possible? / can it really be?		Неуже́ли лю́ди и диноза́вры жи́ли в одно́ вре́мя?	Did people and dinosaurs really live at the same time?	https://ru.wiktionary.org/wiki/неужели
+Particles	давай / давайте	1	Suggesting you do it together	let's		Дава́й встре́тимся пе́ред рабо́той.	Let's meet before work.	https://en.wiktionary.org/wiki/перед
+Particles	давай / давайте	2	Offering to do it yourself	let me		Дава́й я тебе́ помогу́.	Let me help you.	https://en.wiktionary.org/wiki/давай
+Particles	давай / давайте	3	Cheering someone on	come on / go		Дава́й, Ита́лия, вперёд!	Come on, Italy, go!	https://ru.wiktionary.org/wiki/давай
+Particles	давай / давайте	4	Saying goodbye, casually	bye / see you		Ну, дава́й, пока́!	Right, see you, bye!	https://ru.wiktionary.org/wiki/давай
+Base Adverbs	тут	1	In this spot	here		Хо́чешь оста́ться тут на сего́дня?	Would you like to stay here for today?	https://en.wiktionary.org/wiki/на
+Base Adverbs	тут	2	At that point in a story	just then		Тут они́ уви́дели ре́ку.	Just then they saw the river.	https://ru.wiktionary.org/wiki/тут
+Base Adverbs	там	1	In that place	there		Он там был.	He was there.	https://en.wiktionary.org/wiki/разве
+Base Adverbs	там	2	In that place	there		Там они́ ничего́ не нашли́.	They didn't find anything there.	https://ru.wiktionary.org/wiki/там
+Base Adverbs	назад	1	Back to where it was	back / backwards		Положи́ть взя́тую вещь наза́д.	To put back something you took.	https://ru.wiktionary.org/wiki/назад
+Base Adverbs	назад	2	Counting back in time	ago		Пять мину́т наза́д	Five minutes ago	https://en.wiktionary.org/wiki/назад
+Base Adverbs	тогда	1	At that time, not now	then / back then		Сейча́с здесь стоя́т дома́, а тогда́ шуме́л лес.	There are houses here now, but back then there was a rustling forest.	https://ru.wiktionary.org/wiki/тогда
+Base Adverbs	тогда	2	If that's how it is	then / in that case		Тогда́ я пойду́.	Then I'll go.	https://ru.wiktionary.org/wiki/тогда
+Base Adverbs	сейчас	1	At this very moment	right now		Извини́те, он сейча́с на рабо́те.	Sorry, he's at work right now.	https://en.wiktionary.org/wiki/на
+Base Adverbs	сейчас	2	Without a second's delay	this minute		Прекрати́те сейча́с же!	Stop that this minute!	https://en.wiktionary.org/wiki/же
+Base Adverbs	сейчас	3	About to happen	now / in a moment		Я собира́юсь туда́ идти́ сейча́с.	I'm going there now.	https://en.wiktionary.org/wiki/сейчас
+Base Adverbs	теперь	1	Unlike before	now / nowadays		Тепе́рь мы не и́щем рабо́ту, рабо́та нахо́дит нас.	Nowadays we don't look for work; work finds us.	https://ru.wiktionary.org/wiki/теперь
+Base Adverbs	теперь	2	Moving to the next thing	now (next)		А тепе́рь перейдём к вопро́сам.	And now let's move on to questions.	https://ru.wiktionary.org/wiki/теперь
+Base Adverbs	потом	1	Not now, some time after	later		Я э́то сде́лаю пото́м.	I'll do that later.	https://en.wiktionary.org/wiki/потом
+Base Adverbs	потом	2	Next in a row of events	then / after		Снача́ла мы с твое́й ма́мой гуля́ли, а пото́м на свет появи́лся ты.	First your mom and I were dating, and then you came along.	https://ru.wiktionary.org/wiki/гулять
+Base Adverbs	пока (adverb)	1	Up to this point	so far		Пока́ мне нра́вится э́та рабо́та.	So far I like this job.	https://ru.wiktionary.org/wiki/пока
+Base Adverbs	пока (adverb)	2	Enough until things change	for now		Пока́ хва́тит, а за́втра посмо́трим	That's enough for now, we'll see tomorrow	https://en.wiktionary.org/wiki/пока
+Base Adverbs	опять	1	The same thing happening once more	again		Мне опя́ть повезло́.	I got lucky again.	https://en.wiktionary.org/wiki/повезти
+Base Adverbs	опять	2	The same thing happening once more	again		Ну, опя́ть мы опозда́ли к откры́тию!	Oh, we're late for the opening again!	https://ru.wiktionary.org/wiki/ну
+Base Adverbs	сразу	1	With no wait in between	immediately / right away		Он пришёл и сра́зу приступи́л к де́лу.	He arrived and got straight down to business.	https://ru.wiktionary.org/wiki/сразу
+Base Adverbs	сразу	2	Everything in one go	at once		Я не могу́ вы́слушать всех сра́зу, говори́те по о́череди.	I can't listen to everyone at once; take turns.	https://ru.wiktionary.org/wiki/очередь
+Base Adverbs	наконец	1	After a long wait	finally		Несмотря́ на серьёзную боле́знь, наконе́ц врачи́ вы́лечили меня́.	Despite the serious illness, the doctors finally cured me.	https://en.wiktionary.org/wiki/несмотря_на
+Base Adverbs	наконец	2	Telling someone to get on with it	already / at long last		Да вылеза́й ты наконе́ц.	Come out of there already.	https://en.wiktionary.org/wiki/наконец
+Base Adverbs	совсем	1	All the way	completely / entirely		Э́тот бе́рег мне совсе́м незнако́м.	This shore is completely unfamiliar to me.	https://en.wiktionary.org/wiki/берег
+Base Adverbs	совсем	2	Not even to a small degree	at all		Куда́ ху́же совсе́м не боя́ться э́того.	It's far worse not to be afraid of it at all.	https://ru.wiktionary.org/wiki/конечно (adapted: shortened)
+Base Adverbs	вовсе	1	Flatly denying it	at all		Он во́все не жу́лик!	He's not a crook at all!	https://ru.wiktionary.org/wiki/вовсе
+Base Adverbs	вовсе	2	Going the whole way	altogether		Он стал писа́ть ре́же, а зате́м и во́все пропа́л.	He started writing less often, and then disappeared altogether.	https://ru.wiktionary.org/wiki/вовсе
+Base Adverbs	зачем	1	Asking for the point of it	what for / why		Заче́м ты ей звони́шь?	Why are you calling her?	https://en.wiktionary.org/wiki/зачем
+Base Adverbs	зачем	2	Asking for the point of it	what for / why		Малыша́м тру́дно объясни́ть, заче́м ну́жно чи́стить зу́бы.	It's hard to explain to little kids why they need to brush their teeth.	https://en.wiktionary.org/wiki/зачем
+Base Adverbs	как (adverb)	1	Asking the way to do it	how		Как пройти́ на по́чту?	How do I get to the post office?	https://en.wiktionary.org/wiki/как
+Base Adverbs	как (adverb)	2	Exclaiming at how much	how (great)		Как здо́рово!	How great!	https://en.wiktionary.org/wiki/как
+Base Adverbs	как (adverb)	3	Asking for a name or a word	what		Как вас зову́т?	What's your name?	https://en.wiktionary.org/wiki/как
+Base Adverbs	так (adverb)	1	Done in this manner	like this / like that		Почему́ ты так себя́ ведёшь?	Why are you behaving like that?	https://en.wiktionary.org/wiki/так
+Base Adverbs	так (adverb)	2	To such a degree	so (much)		Я так люблю́ тебя́.	I love you so much.	https://en.wiktionary.org/wiki/так
+Base Adverbs	наоборот	1	Turning an expectation around	on the contrary		Наоборо́т, он то́лько обра́довался.	On the contrary, he was only glad.	https://ru.wiktionary.org/wiki/наоборот
+Base Adverbs	наоборот	2	The wrong way round	backwards		Наде́ть фура́жку наоборо́т, козырько́м наза́д.	To put your cap on backwards, with the peak to the back.	https://ru.wiktionary.org/wiki/наоборот
+Base Adverbs	наоборот	3	The two things swapped	vice versa / the other way round		Быва́ет и наоборо́т.	It can be the other way round too.	https://ru.wiktionary.org/wiki/наоборот
+Base Adverbs	вообще	1	Taken as a whole	in general		Вообще́ э́то ве́рно, но в ча́стности быва́ют исключе́ния.	In general that's true, but there are particular exceptions.	https://ru.wiktionary.org/wiki/вообще
+Base Adverbs	вообще	2	Not in any respect	at all		Он здесь вообще́ ни при чём.	He has nothing at all to do with this.	https://ru.wiktionary.org/wiki/вообще
+Base Adverbs	вроде	1	Not quite sure it is so	seems to / kind of		Вро́де всё рабо́тает!	Everything seems to work!	https://en.wiktionary.org/wiki/вроде
+Base Adverbs	вроде	2	Someone or something of that sort	like / sort of	Genitive	Тако́е сло́во ты услы́шишь ра́зве что от кого́-то вро́де моего́ отца́.	You'd only hear a word like that from someone like my father.	https://en.wiktionary.org/wiki/разве_что
+Base Adverbs	иначе	1	In another way	differently		А вопро́с стои́т совсе́м ина́че.	But the matter stands quite differently.	https://ru.wiktionary.org/wiki/а
+Base Adverbs	иначе	2	What happens if you don't	otherwise / or else		На́до перемени́ть о́браз жи́зни, ина́че ты наживёшь себе́ уда́р.	You need to change how you live, or else you'll give yourself a stroke.	https://ru.wiktionary.org/wiki/иначе (adapted: shortened, words removed)
+Base Adverbs	можно	1	Asking or giving permission	may	Dative	Мне мо́жно войти́?	May I come in?	your card (stored example)
+Base Adverbs	можно	2	Saying it can be done	you can / it is possible		Их мо́жно найти́ в библиоте́ках.	You can find them in libraries.	https://ru.wiktionary.org/wiki/можно (adapted: shortened)
+Base Adverbs	можно	3	As far as it will go	as ... as possible		как мо́жно скоре́е	as soon as possible	https://en.wiktionary.org/wiki/можно
+Base Adverbs	надо (adverb)	1	Having to do something	need to / must	Dative	Мне на́до идти́	I need to go	your card (stored example)
+Base Adverbs	надо (adverb)	2	Wanting a thing	need / want	Dative	Что вам на́до?	What do you want?	https://en.wiktionary.org/wiki/надо
+Base Adverbs	надо (adverb)	3	Telling someone not to	don't / no need to		Не на́до печа́литься.	There's no need to be sad.	https://en.wiktionary.org/wiki/надо
+Base Adverbs	однажды	1	One single time	once		Живёшь то́лько одна́жды	You only live once	https://en.wiktionary.org/wiki/однажды
+Base Adverbs	однажды	2	Starting a story	one day		Одна́жды я стоя́л в гру́ппе зева́к.	One day I was standing in a crowd of onlookers.	https://ru.wiktionary.org/wiki/тренировка (adapted: shortened)
+Base Adverbs	правда (adverb)	1	Insisting it's true	really / indeed / actually		Он пра́вда пришёл	He really did come	your card (stored example)
+Base Adverbs	правда (adverb)	2	Checking what you were just told	really?		Пра́вда?	Really?	https://en.wiktionary.org/wiki/правда
+Base Adverbs	вполне	1	Enough to be fully satisfied	quite / fully / entirely		Э́то вполне́ возмо́жно	That's quite possible	your card (stored example)
+Base Adverbs	вполне	2	Enough to be fully satisfied	quite / fully / entirely		Це́лую неде́лю боле́л, а тепе́рь вполне́ здоро́в.	I was sick for a whole week, but now I'm perfectly well.	https://ru.wiktionary.org/wiki/здоровый
+Base Adverbs	впрочем	1	Second thoughts about what you just said	however / then again		Впро́чем, э́то нева́жно	Then again, it doesn't matter	your card (stored example)
+Base Adverbs	где-то	1	A place you can't name	somewhere		Ключи́ где́-то здесь	The keys are somewhere here	your card (stored example)
+Base Adverbs	где-то	2	Roughly, with a number or time	about / something like		Я его́ не ви́дел где́-то уже́ полго́да.	I haven't seen him for about half a year now.	https://en.wiktionary.org/wiki/где-то
+Base Adverbs	даром	1	Getting it without paying	for free		Мне э́то доста́лось да́ром	I got this for free	your card (stored example)
+Base Adverbs	даром	2	Used up with nothing to show	in vain		Что́бы вино́ да́ром не теря́лось	So that the wine wouldn't go to waste	https://ru.wiktionary.org/wiki/даром (adapted: shortened)
+Base Adverbs	жаль	1	Feeling for someone	sorry for	Accusative	Мне жаль тебя́	I feel sorry for you	your card (stored example)
+Base Adverbs	жаль	2	Calling it a shame	what a pity		как жаль!	what a pity!	https://en.wiktionary.org/wiki/жаль
+Base Adverbs	жаль	3	Not wanting to give it up	begrudge / hate to waste	Genitive	Ему́ жаль куска́ хле́ба.	He begrudges a crust of bread.	https://en.wiktionary.org/wiki/жаль
+Base Adverbs	заодно	1	Adding a second errand to the first	while you're at it / at the same time		Купи́ заодно́ хле́ба	Buy some bread while you're at it	your card (stored example)
+Base Adverbs	заодно	2	Taking the same side	in league / as one		Обвине́ние заодно́ с защи́той	The prosecution is in league with the defence	https://ru.wiktionary.org/wiki/заодно (adapted: shortened)
+Base Adverbs	запросто	1	With no trouble at all	easily		Я за́просто э́то сде́лаю	I can easily do that	your card (stored example)
+Base Adverbs	запросто	2	With no trouble at all	easily		Они́ за́просто мо́гут сказа́ть что́-то вро́де э́того.	They can easily say something like this.	https://en.wiktionary.org/wiki/запросто
+Base Adverbs	как-нибудь	1	In whatever way works	somehow		Я ка́к-нибудь спра́влюсь	I'll manage somehow.	https://en.wiktionary.org/wiki/как-нибудь
+Base Adverbs	как-нибудь	2	At a time left open	sometime / some day		Заходи́ ка́к-нибудь	Drop by sometime	your card (stored example)
+Base Adverbs	как-то	1	In a way that's not explained	somehow		Они́ ка́к-то ухитри́лись доста́ть ору́жие.	They somehow managed to get their weapons.	https://en.wiktionary.org/wiki/как-то
+Base Adverbs	как-то	2	To a degree that's hard to pin down	somewhat / rather		И вы́глядел он ка́к-то стра́нно.	He looked somewhat strange.	https://en.wiktionary.org/wiki/как-то
+Base Adverbs	как-то	3	Starting a story about one time	once / one time		Ка́к-то раз я опозда́л	One time I was late	your card (stored example)
+Base Adverbs	когда-нибудь	1	Even once, in a question about the past	ever		Ты когда́-нибудь был в Пари́же?	Have you ever been to Paris?	your card (stored example)
+Base Adverbs	когда-нибудь	2	At some point still to come	some day		И э́то когда́-нибудь для всех бу́дет я́сно.	And some day this will be clear to everyone.	https://ru.wiktionary.org/wiki/когда-нибудь
+Base Adverbs	когда-то	1	At an unnamed time long past	once / at one time		Когда́-то здесь был сад	There was once a garden here	your card (stored example)
+Base Adverbs	когда-то	2	At an unnamed time long past	once / at one time		Ло́ндон — го́род, где когда́-то жи́ли англича́не.	London is a city where Englishmen once lived.	https://ru.wiktionary.org/wiki/когда-то
+Base Adverbs	кое-как	1	Done with no care	carelessly / any old how		Он сде́лал всё ко́е-ка́к	He did everything any old how	your card (stored example)
+Base Adverbs	кое-как	2	Only just managing it	with difficulty		Сего́дня ко́е-ка́к спра́вилась с чу́вством го́лода	Today I managed, with difficulty, to cope with my hunger	https://ru.wiktionary.org/wiki/кое-как (adapted: shortened)
+Base Adverbs	кругом	1	On every side of you	all around		Круго́м тишина́	All around there is silence	your card (stored example)
+Base Adverbs	кстати	1	Slipping in something that just came to mind	by the way		Кста́ти, ты обе́дал?	By the way, have you had lunch?	your card (stored example)
+Base Adverbs	кстати	2	Turning up at a good moment	handy / just right		о́чень кста́ти	very handy	https://en.wiktionary.org/wiki/кстати
+Base Adverbs	несколько	1	To some degree	somewhat / slightly		Он не́сколько уста́л	He is somewhat tired	your card (stored example)
+Base Adverbs	несколько	2	To some degree	somewhat / slightly		Он был не́сколько удивлён	He was rather surprised.	https://en.wiktionary.org/wiki/несколько
+Base Adverbs	никак	1	Failing however you try	just can't		Я ника́к не могу́ усну́ть	I just can't fall asleep	your card (stored example)
+Base Adverbs	никак	2	Ruling it out entirely	by no means / no way		Э́то ника́к нельзя́ сде́лать.	There is no way this can be done.	https://ru.wiktionary.org/wiki/никак
+Base Adverbs	прежде (adverb)	1	In earlier times	before / formerly		Пре́жде здесь был лес	There used to be a forest here before	your card (stored example)
+Base Adverbs	рядом	1	Right at someone's side	next to / side by side	Instrumental	Он сиди́т ря́дом с ма́мой	He is sitting next to his mom	your card (stored example)
+Base Adverbs	рядом	2	Close by, with no one named	nearby		когда́ ря́дом никого́	when there's no one around	https://ru.wiktionary.org/wiki/положить (adapted: shortened)
+Base Adverbs	сверху	1	Coming or looking from higher up	from above		Све́рху всё ви́дно	You can see everything from above	your card (stored example)
+Base Adverbs	сверху	2	On the upper side of something	on top		Водоём, изоли́рованный све́рху покро́вом льда.	A body of water sealed off on top by a cover of ice.	https://ru.wiktionary.org/wiki/Европа (adapted: shortened)
+Base Adverbs	сверху	3	Coming from the bosses	from higher up		указа́ние све́рху	an instruction from higher up	https://ru.wiktionary.org/wiki/сверху
+Base Adverbs	столько	1	That large an amount	so much / so many	Genitive	У него́ сто́лько де́нег!	He has so much money!	your card (stored example)
+Base Adverbs	столько	2	Weighing one thing against another	not so much ... as		Я не сто́лько уста́л, ско́лько го́лоден	I'm not so much tired as I am hungry.	https://en.wiktionary.org/wiki/столько
+Base Adverbs	толком	1	In a way that makes real sense	properly / clearly		Я то́лком не по́нял	I didn't properly understand	your card (stored example)
+Base Adverbs	толком	2	In a way that makes real sense	properly / clearly		Нача́льство не уме́ет то́лком организова́ть рабо́ту.	The bosses don't know how to organise the work properly.	https://ru.wiktionary.org/wiki/ругаться (adapted: shortened)
+Base Adverbs	чуть	1	By a small amount	a bit / slightly		Камышо́вый кот чуть бо́льше на́шего дома́шнего мышело́ва.	The jungle cat is a bit bigger than our house mouser.	https://ru.wiktionary.org/wiki/кот (adapted: shortened)
+Base Adverbs	чуть	2	So little it nearly isn't there	barely		чуть слы́шный	barely audible	https://en.wiktionary.org/wiki/чуть
+Base Adverbs	чуть	3	Stopping just short of happening	almost / nearly		Я чуть не упа́л	I almost fell	your card (stored example)
+Base Adverbs	значит	1	Drawing the conclusion	so / that means		Зна́чит, на́до не опозда́ть, за́втра же сде́лать зая́вку.	So we mustn't be late, we need to put in the request no later than tomorrow.	https://ru.wiktionary.org/wiki/опоздать
+Base Adverbs	давно	1	Far back in the past	long ago		хотя́ уже́ давно́ просну́лся	although I woke up long ago	https://ru.wiktionary.org/wiki/давно (adapted: shortened)
+Base Adverbs	давно	2	Going on since far back	for a long time		Он давно́ уже́ боле́ет.	He has been ill for a long time now.	https://ru.wiktionary.org/wiki/болеть
+Base Adverbs	всё равно	1	It makes no difference to someone	all the same / I don't care / I don't mind	Dative	Мне всё равно́.	I don't mind.	https://en.wiktionary.org/wiki/всё_равно
+Base Adverbs	всё равно	2	Nothing will change the outcome	anyway / still		Я его́ всё равно́ найду́.	I'll find him anyway.	https://ru.wiktionary.org/wiki/всё_равно (adapted: shortened)
+Base Adverbs	скажем	1	Offering an example	let's say		таки́е, ска́жем, как Норве́гия	such as, let's say, Norway	https://ru.wiktionary.org/wiki/скажем (adapted: shortened)
+Base Adverbs	по-любому	1	Whatever happens	either way / in any case		По-любо́му придётся вызыва́ть их.	We'll have to call them either way.	https://en.wiktionary.org/wiki/по-любому
+Base Adverbs	по-любому	2	Betting that it's so	for sure / bound to		У неё по-любо́му оно́.	She's bound to have it.	https://en.wiktionary.org/wiki/по-любому
+Base Adverbs	некогда	1	Too busy for it	no time		Мне не́когда	I have no time.	https://en.wiktionary.org/wiki/некогда
+Base Adverbs	наверное / наверно	1	A likely guess	probably		Наве́рное, така́я стро́гость была́ необходи́ма	Such strictness was probably necessary	https://ru.wiktionary.org/wiki/наверное (adapted: shortened)

@@ -49,6 +49,7 @@ accommodate that later pass.
 """
 
 import argparse
+import copy
 import hashlib
 import os
 import re
@@ -67,9 +68,13 @@ from anki_tools import (
     case_pill,
     distinction,
     examples_field,
+    immutable_words,
+    meaning_block,
     mutable_words,
     mutable_words_plan,
     prompt_hint,
+    variant_pairs,
+    word_meanings,
     word_qualifier,
     word_stack,
 )
@@ -84,6 +89,7 @@ from anki_tools.immutable_words import (
     NEW_NOTE_TYPE_NAME,
     SOURCE_NOTETYPE_ID,
     _notetype_id_for_name,
+    add_meaning_layout,
     assert_unmodified,
     attach_media,
     build_deck_tree,
@@ -173,9 +179,15 @@ _CARD1_AFMT = """{{FrontSide}}
 
 <hr id=answer>
 
+<div id="back">
 <div id="translation">{{Translation}}</div>
 <div id="audio">{{Audio}}</div>
-{{Pronunciation}}"""
+{{Pronunciation}}
+<div id="additional-info">{{Additional Info}}</div>
+<script>
+addTitle("additional-info", "&#9432;");
+</script>
+</div>"""
 
 _CARD2_QFMT = """<div id="audio">{{Audio}}</div>
 <div id="translation">{{Translation}}</div>"""
@@ -184,12 +196,14 @@ _CARD2_AFMT = """{{FrontSide}}
 
 <hr id=answer>
 
+<div id="back">
 <div id="part-of-speech">{{Part of Speech}}</div>
 <div id="russian">{{Russian}}</div>
 <div id="additional-info">{{Additional Info}}</div>
 <script>
 addTitle("additional-info", "&#9432;");
-</script>"""
+</script>
+</div>"""
 
 
 def _register_unicase_collation(conn):
@@ -540,6 +554,10 @@ def test_clone_note_type_field_list_matches_field_names_in_order(cloned):
         "Case",
         "Russian Distinction",
         "English Distinction",
+        "Core Idea",
+        "Uses",
+        "Use Examples",
+        "Watch Out",
     ]
 
     # One audio field, and no template may ever render an av tag -- that
@@ -572,7 +590,138 @@ def test_clone_note_type_css_extends_source_with_audio_button_css(cloned):
         + word_stack.WORD_STACK_CSS
         + "\n\n"
         + prompt_hint.PROMPT_HINT_CSS
+        + "\n\n"
+        + meaning_block.MEANING_CSS
     )
+
+
+def _old_layout(col, note_type):
+    """The note type as the live collection holds it, before the meaning layout."""
+    old = col.models.get(note_type["id"])
+    for field in list(old["flds"]):
+        if field["name"] in word_meanings.FIELD_NAMES:
+            col.models.remove_field(old, field)
+    for template in old["tmpls"]:
+        for side in ("qfmt", "afmt"):
+            template[side] = meaning_block.remove_meaning_blocks(template[side])
+    old["css"] = meaning_block.remove_meaning_css(old["css"])
+    col.models.update_dict(old)
+    return col.models.get(note_type["id"])
+
+
+def _assert_meaning_layout(before, after):
+    for old, new in zip(before["tmpls"], after["tmpls"], strict=True):
+        if 'id="translation"' in old["qfmt"]:
+            assert new["qfmt"] == meaning_block.add_english_front(old["qfmt"])
+            assert new["afmt"] == meaning_block.add_english_back(
+                old["afmt"], new["qfmt"]
+            )
+        else:
+            assert new["qfmt"] == old["qfmt"]
+            assert new["afmt"] == meaning_block.add_russian_back(old["afmt"])
+        assert new["afmt"] != old["afmt"]
+    assert after["css"] == meaning_block.add_meaning_css(before["css"])
+
+
+def test_add_meaning_layout_appends_fields_and_blocks_without_saving(cloned, build_col):
+    before = _old_layout(build_col, cloned[0])
+    note_type = copy.deepcopy(before)
+
+    add_meaning_layout(build_col, note_type)
+
+    names = [field["name"] for field in note_type["flds"]]
+    old_names = [field["name"] for field in before["flds"]]
+    assert names == old_names + list(word_meanings.FIELD_NAMES)
+    assert [field["ord"] for field in note_type["flds"]] == list(range(len(names)))
+    assert [field["id"] for field in note_type["flds"][-4:]] == [None] * 4
+    _assert_meaning_layout(before, note_type)
+    assert build_col.models.get(before["id"]) == before
+
+
+def test_add_meaning_layout_twice_changes_nothing(cloned, build_col):
+    note_type = _old_layout(build_col, cloned[0])
+    add_meaning_layout(build_col, note_type)
+    once = copy.deepcopy(note_type)
+
+    add_meaning_layout(build_col, note_type)
+
+    assert note_type == once
+
+
+def test_add_meaning_layout_leaves_a_cloned_note_type_as_it_is(cloned, build_col):
+    note_type = copy.deepcopy(cloned[0])
+
+    add_meaning_layout(build_col, note_type)
+
+    assert note_type == cloned[0]
+
+
+def test_add_meaning_layout_appends_only_the_missing_fields(cloned, build_col):
+    note_type = _old_layout(build_col, cloned[0])
+    existing = build_col.models.new_field("Uses")
+    build_col.models.add_field(note_type, existing)
+    count = len(note_type["flds"])
+
+    add_meaning_layout(build_col, note_type)
+
+    assert [field["name"] for field in note_type["flds"][count - 1 :]] == [
+        "Uses",
+        "Core Idea",
+        "Use Examples",
+        "Watch Out",
+    ]
+
+
+def test_add_meaning_layout_works_on_the_live_pair_note_type(build_col):
+    note_type = build_col.models.new(variant_pairs.NOTE_TYPE_NAME)
+    for name in variant_pairs.FIELD_NAMES[:-4]:
+        note_type["flds"].append(build_col.models.new_field(name))
+    for name in variant_pairs.TEMPLATE_NAMES:
+        template = build_col.models.new_template(name)
+        template["qfmt"], template["afmt"] = (
+            meaning_block.remove_meaning_blocks(side)
+            for side in variant_pairs.TEMPLATES[name]
+        )
+        note_type["tmpls"].append(template)
+    note_type["css"] = meaning_block.remove_meaning_css(variant_pairs.PAIR_CSS)
+    before = copy.deepcopy(note_type)
+
+    add_meaning_layout(build_col, note_type)
+
+    assert [f["name"] for f in note_type["flds"]] == list(variant_pairs.FIELD_NAMES)
+    _assert_meaning_layout(before, note_type)
+    for name, template in zip(
+        variant_pairs.TEMPLATE_NAMES, note_type["tmpls"], strict=True
+    ):
+        assert (template["qfmt"], template["afmt"]) == variant_pairs.TEMPLATES[name]
+
+
+def test_add_meaning_layout_raises_without_the_back_wrapper(cloned, build_col):
+    note_type = _old_layout(build_col, cloned[0])
+    for template in note_type["tmpls"]:
+        template["afmt"] = template["afmt"].replace('id="back"', 'id="gone"')
+
+    with pytest.raises(ValueError, match="back"):
+        add_meaning_layout(build_col, note_type)
+
+
+def test_clone_note_type_goes_through_add_meaning_layout(
+    collection_snapshot_copy, build_col, monkeypatch
+):
+    seen = []
+
+    def spy(col, note_type):
+        seen.append(note_type["name"])
+        add_meaning_layout(col, note_type)
+
+    monkeypatch.setattr(immutable_words, "add_meaning_layout", spy)
+    source_col = Collection(collection_snapshot_copy)
+    try:
+        clone_note_type(source_col, build_col, NEW_NOTE_TYPE_NAME)
+    finally:
+        source_col.close()
+
+    assert seen == [NEW_NOTE_TYPE_NAME]
 
 
 _AUDIO_BOOKKEEPING_SUFFIXES = ("-data", "-controls")
@@ -669,7 +818,9 @@ def test_immutable_and_mutable_css_share_identical_base_rules(tmp_path):
     assert os.path.getmtime(real_path) == mtime_before
 
     expected_mutable_css = (
-        immutable_note_type["css"] + "\n\n" + mutable_words_plan.EXTRA_CSS
+        meaning_block.remove_meaning_css(immutable_note_type["css"])
+        + "\n\n"
+        + mutable_words_plan.EXTRA_CSS
     )
     for sheet, note_type in mutable_note_types.items():
         assert _non_case_rules(note_type["css"]) == _non_case_rules(
@@ -1044,6 +1195,25 @@ def test_attach_media_missing_source_file_is_never_raised_as_an_error(
 # ---------------------------------------------------------------------------
 # export_package
 # ---------------------------------------------------------------------------
+
+
+def test_build_deck_tree_fills_meaning_fields_only_for_words_in_the_tables(
+    cloned, build_col, monkeypatch
+):
+    meaning = word_meanings.Meaning("core", "<div>u</div>", "<div>e</div>", "watch")
+    table = {("Particles", "да"): meaning}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+    note_type, _ = cloned
+
+    build_deck_tree(build_col, _fixture_rows(), note_type)
+
+    by_guid = {}
+    for note_id in build_col.find_notes(""):
+        note = build_col.get_note(note_id)
+        by_guid[note.guid] = [note[name] for name in word_meanings.FIELD_NAMES]
+    for row in _fixture_rows():
+        in_table = (row.pos, row.russian) in table
+        assert by_guid[row.guid] == (meaning.fields() if in_table else [""] * 4)
 
 
 def _build_small_tree(cloned_bundle, build_col):
@@ -2377,7 +2547,10 @@ def test_clone_note_type_two_fresh_builds_pin_identical_id_and_fields(
         assert note_type_a["flds"] == note_type_b["flds"]
 
         for note_type in (note_type_a, note_type_b):
-            assert len(note_type["flds"]) == 11
+            assert len(note_type["flds"]) == 15
+            meaning_flds = note_type["flds"][11:]
+            assert [f["name"] for f in meaning_flds] == list(word_meanings.FIELD_NAMES)
+            assert [f["id"] for f in meaning_flds] == [None] * 4
             stressed_fld = note_type["flds"][1]
             assert stressed_fld["name"] == "Russian Stressed"
             assert stressed_fld["id"] is None
@@ -2489,7 +2662,7 @@ def test_clone_note_type_deck_header_script_survives_alongside_id_change(cloned)
 def _edit_source_template_marker(collection_path):
     """Simulate a future template fix (lane l5-shaped, or R-4's documented
     "user edits the source note type's styling before a rebuild") landing
-    in the source collection, by prepending a distinctive HTML-comment
+    in the source collection, by prepending a distinctive inert-element
     marker to Card 1's front-side template and persisting it. Returns the
     marker so callers can assert on it verbatim. Mutating `collection_path`
     here is deliberate -- it is always a disposable per-test `tmp_path`
@@ -2498,7 +2671,7 @@ def _edit_source_template_marker(collection_path):
     call reads the source note type fresh and must pick up this edit with
     a newer `mod`.
     """
-    marker = "<!-- l9 e2e template-update marker -->"
+    marker = '<span data-l9-e2e="template-update"></span>'
     col = Collection(collection_path)
     try:
         source_note_type = col.models.get(SOURCE_NOTETYPE_ID)
@@ -2834,7 +3007,12 @@ def test_examples_field_renders_nothing_when_empty_and_text_when_set(cloned, bui
     build_col.add_note(with_examples, deck_id)
 
     def answers(note):
-        return [card.render_output().answer_text for card in note.cards()]
+        return [
+            card.render_output().answer_text.replace(
+                "<!--meaning--><!--/meaning-->", ""
+            )
+            for card in note.cards()
+        ]
 
     assert any('<div id="examples"></div>' in html for html in answers(plain))
     assert not any("чёрный кофе" in html for html in answers(plain))
@@ -2980,7 +3158,7 @@ def test_every_distinction_notetype_cues_the_side_that_needs_it(
     if family == IMMUTABLE_FAMILY:
         assert _case_row_markers(question + answer) == [], card_index
         assert question.count(_PILL_MARK) == card_index, card_index
-        assert answer.count(_PILL_MARK) == 1, card_index
+        assert answer.count(_PILL_MARK) == 1 + card_index, card_index
 
 
 @pytest.mark.parametrize(
@@ -3001,7 +3179,7 @@ def test_immutable_prompt_shows_the_english_cue_and_the_pills_not_a_case_cue(clo
     prompt_sides = [
         side for side in _template_sides(note_type) if 'id="translation"' in side
     ]
-    assert len(prompt_sides) == 2
+    assert len(prompt_sides) == 3
     for side in prompt_sides:
         english = side.index(prompt_hint.hint_div(distinction.ENGLISH_FIELD))
         assert english < side.index(case_pill.pill_block())
@@ -3036,25 +3214,37 @@ def test_immutable_card_spec_places_pills_on_the_right_sides(cloned):
     assert "{{Translation}}" in card2["qfmt"]
     assert english in card2["qfmt"]
     assert card2["qfmt"].count(_PILL_MARK) == 1
-    assert _PILL_MARK not in card2["afmt"]
-    assert "{{Translation}}" not in card2["afmt"]
+    back2 = card2["afmt"]
+    assert back2.count(_PILL_MARK) == 1
+    assert back2.count("{{Translation}}") == 1
+    ordered = [
+        back2.index('id="russian"'),
+        back2.index("{{Translation}}"),
+        back2.index(english),
+        back2.index(_PILL_MARK),
+        back2.index('id="additional-info"'),
+    ]
+    assert ordered == sorted(ordered)
 
 
+_CASES_TWO = "Accusative, Prepositional"
 _RENDER_PILL_COUNTS = [
-    ("Accusative, Prepositional", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 1}),
-    ("", {(0, "q"): 0, (0, "a"): 0, (1, "q"): 0, (1, "a"): 0}),
+    (_CASES_TWO, "", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 1}),
+    (_CASES_TWO, "core", {(0, "q"): 0, (0, "a"): 1, (1, "q"): 1, (1, "a"): 2}),
+    ("", "core", {(0, "q"): 0, (0, "a"): 0, (1, "q"): 0, (1, "a"): 0}),
 ]
 
 
-@pytest.mark.parametrize("case_value,expected", _RENDER_PILL_COUNTS)
+@pytest.mark.parametrize("case_value,core_idea,expected", _RENDER_PILL_COUNTS)
 def test_rendered_cards_carry_the_pills_where_the_spec_says(
-    cloned, build_col, case_value, expected
+    cloned, build_col, case_value, core_idea, expected
 ):
     note_type, _ = cloned
     note = build_col.new_note(note_type)
     note["Russian"] = "в"
     note["Translation"] = "in"
     note["Case"] = case_value
+    note["Core Idea"] = core_idea
     build_col.add_note(note, build_col.decks.id("Pill render check", create=True))
 
     seen = {}
@@ -3177,13 +3367,13 @@ def test_real_source_clone_carries_every_distinction_cue(tmp_path):
         if 'id="russian"' in side:
             headword_sides += 1
             assert russian_hint in side
-    assert prompt_sides == 2
+    assert prompt_sides == 3
     assert headword_sides == 2
 
     card1, card2 = note_type["tmpls"]
     assert _PILL_MARK not in card1["qfmt"]
     assert card1["afmt"].count(_PILL_MARK) == 1
     assert card2["qfmt"].count(_PILL_MARK) == 1
-    assert _PILL_MARK not in card2["afmt"]
+    assert card2["afmt"].count(_PILL_MARK) == 1
     for side in _template_sides(note_type):
         assert _case_row_markers(side) == []

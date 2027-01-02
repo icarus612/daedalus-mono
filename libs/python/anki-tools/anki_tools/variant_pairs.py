@@ -18,6 +18,8 @@ from anki_tools import (
     case_pill,
     distinction,
     immutable_words_plan,
+    meaning_block,
+    word_meanings,
 )
 from anki_tools.anki_identity import notetype_id_for_name
 from anki_tools.audio_naming import (
@@ -49,6 +51,7 @@ FIELD_NAMES = (
     distinction.RUSSIAN_FIELD,
     distinction.ENGLISH_FIELD,
     case_field.CASE_FIELD,
+    *word_meanings.FIELD_NAMES,
 )
 
 TEMPLATE_NAMES = ("Russian", "Variant", "English")
@@ -82,7 +85,9 @@ class VariantPair:
         return immutable_words_plan.POS_FIELD_VALUE[self.deck_leaf]
 
     def fields(
-        self, government: Mapping[str, case_field.CaseGovernment] | None = None
+        self,
+        government: Mapping[str, case_field.CaseGovernment] | None = None,
+        meanings: Mapping[tuple[str, str], word_meanings.Meaning] | None = None,
     ) -> list[str]:
         if government is None:
             government = case_field.default_government()
@@ -106,6 +111,9 @@ class VariantPair:
             self.russian_distinction,
             self.english_distinction,
             case_field.case_value(government, self.guid),
+            *word_meanings.meaning_for(
+                self.deck_leaf, self.headword, meanings
+            ).fields(),
         ]
 
 
@@ -217,7 +225,7 @@ def _alternative(line: str) -> str:
 
 
 def _russian_front(word_field: str, audio_field: str) -> str:
-    return (
+    return meaning_block.clean_front(
         '<div id="front">\n'
         + _HEADER
         + "\n"
@@ -257,19 +265,33 @@ _ENGLISH_FRONT = (
     '<div id="front">\n' + _HEADER + "\n" + _ENGLISH_ROW + "\n</div>\n" + _HEADER_SCRIPT
 )
 
+
+def _russian_answer(other_line: str) -> str:
+    return meaning_block.add_russian_back(
+        case_pill.add_pill_block(_russian_back(other_line))
+    )
+
+
+_ENGLISH_QUESTION = meaning_block.add_english_front(
+    case_pill.add_pill_block(_ENGLISH_FRONT)
+)
+
 TEMPLATES = {
     "Russian": (
         _russian_front("Russian", "Audio"),
-        case_pill.add_pill_block(_russian_back(_VARIANT_LINE)),
+        _russian_answer(_VARIANT_LINE),
     ),
     "Variant": (
         _russian_front("Variant", "Variant Audio"),
-        case_pill.add_pill_block(_russian_back(_DEFAULT_LINE)),
+        _russian_answer(_DEFAULT_LINE),
     ),
-    "English": (case_pill.add_pill_block(_ENGLISH_FRONT), _ENGLISH_BACK),
+    "English": (
+        _ENGLISH_QUESTION,
+        meaning_block.add_english_back(_ENGLISH_BACK, _ENGLISH_QUESTION),
+    ),
 }
 
-PAIR_CSS = """.pair-lines {
+PAIR_CSS = meaning_block.add_meaning_css(""".pair-lines {
   margin-top: 1rem;
 }
 
@@ -289,4 +311,4 @@ PAIR_CSS = """.pair-lines {
 .pair-heading {
   color: grey;
   margin-bottom: .2rem;
-}"""
+}""")

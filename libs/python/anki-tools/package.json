@@ -25,6 +25,7 @@
     "anki-word-audio": "anki_tools/word_audio.py",
     "anki-source-drift": "anki_tools/source_drift_cli.py",
     "anki-grammar-deck": "anki_tools/grammar_deck.py",
-    "anki-new-due": "anki_tools/new_due.py"
+    "anki-new-due": "anki_tools/new_due.py",
+    "anki-meaning-cards": "anki_tools/meaning_cards.py"
   }
 }

@@ -35,6 +35,7 @@ from pathlib import Path
 
 import pytest
 
+from anki_tools import word_meanings
 from anki_tools.anki_identity import base91 as _base91
 from anki_tools.audio_naming import (
     SLOTS,
@@ -928,7 +929,15 @@ def test_field_names_constant():
         "Case",
         "Russian Distinction",
         "English Distinction",
+        "Core Idea",
+        "Uses",
+        "Use Examples",
+        "Watch Out",
     )
+    assert FIELD_NAMES[-4:] == word_meanings.FIELD_NAMES
+
+
+MEANING = word_meanings.Meaning("core", "<div>uses</div>", "<div>ex</div>", "watch")
 
 
 @pytest.mark.parametrize("pos", list(SUBDECK_LEAVES))
@@ -937,7 +946,8 @@ def test_word_row_fields_shape_and_values(pos):
 
     fields = row.fields({})
 
-    assert len(fields) == len(FIELD_NAMES) == 11
+    assert len(fields) == len(FIELD_NAMES) == 15
+    assert fields[11:] == ["", "", "", ""]
     assert fields[0] == "русский текст"  # Russian
     assert fields[1] == "русский текст"  # Russian Stressed -- no stress row
     assert fields[2] == "english text"  # Translation
@@ -965,6 +975,7 @@ def test_word_row_deck_property_matches_subdeck_name(pos):
 CASE_INDEX = FIELD_NAMES.index("Case")
 TRANSLATION_INDEX = FIELD_NAMES.index("Translation")
 ADDITIONAL_INFO_INDEX = FIELD_NAMES.index("Additional Info")
+ENGLISH_DISTINCTION_INDEX = FIELD_NAMES.index("English Distinction")
 MULTI_ENGLISH = "in / at (where)<br>into (where/what)"
 MULTI_CELL = "in / at (where) => Prepositional || into (where/what) => Accusative"
 
@@ -1093,7 +1104,7 @@ def test_slovno_row_present_standalone_with_literal_simile_translation(real_rows
     ]
     assert len(matches) == 1
     assert matches[0].english == SLOVNO_TRANSLATION
-    assert matches[0].fields()[-1] == SLOVNO_CUE
+    assert matches[0].fields()[ENGLISH_DISTINCTION_INDEX] == SLOVNO_CUE
 
 
 def test_tozhe_row_present_standalone(real_rows):
@@ -1102,7 +1113,7 @@ def test_tozhe_row_present_standalone(real_rows):
     ]
     assert len(matches) == 1
     assert matches[0].english == TOZHE_TRANSLATION
-    assert matches[0].fields()[-1] == TOZHE_CUE
+    assert matches[0].fields()[ENGLISH_DISTINCTION_INDEX] == TOZHE_CUE
     assert matches[0].examples == "Я то́же иду́"
 
 
@@ -1112,7 +1123,7 @@ def test_takzhe_row_present_standalone(real_rows):
     ]
     assert len(matches) == 1
     assert matches[0].english == TAKZHE_TRANSLATION
-    assert matches[0].fields()[-1] == TAKZHE_CUE
+    assert matches[0].fields()[ENGLISH_DISTINCTION_INDEX] == TAKZHE_CUE
     assert matches[0].examples == "Я та́кже купи́л хлеб"
 
 
@@ -1128,7 +1139,7 @@ def test_budto_row_translation_not_bare_as_if(real_rows):
     ]
     assert len(matches) == 1
     assert matches[0].english == BUDTO_TRANSLATION
-    assert matches[0].fields()[-1] == BUDTO_CUE
+    assert matches[0].fields()[ENGLISH_DISTINCTION_INDEX] == BUDTO_CUE
     # Not the source document's old, stale bare gloss.
     assert matches[0].english != "as if"
 
@@ -1232,7 +1243,7 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
             populated += 1
 
     # Exact count: the rest are em-dash rows or restatements the classification dropped.
-    assert populated == 161
+    assert populated == 136
 
 
 # Populated info cells per section. Every section is four-column now:
@@ -1243,10 +1254,10 @@ def test_every_base_adverb_info_cell_reaches_the_additional_info_field(real_rows
 # explains itself -- info that merely restates the gloss is noise.
 EXPECTED_INFO_COUNTS = {
     "Prepositions": (50, 50),
-    "Conjunctions": (35, 23),
-    "Particles": (55, 32),
+    "Conjunctions": (35, 21),
+    "Particles": (55, 21),
     "Indeclinable Nouns": (32, 32),
-    "Base Adverbs": (216, 161),
+    "Base Adverbs": (216, 136),
 }
 
 
@@ -1790,3 +1801,66 @@ def test_audio_filenames_ignore_the_qualifier(real_rows_by_source_text):
     names = parse_audio_filenames(conjunction.fields()[audio_index])
     assert names == [f"как_{slot}.mp3" for slot in SLOTS]
     assert names == parse_audio_filenames(adverb.fields()[audio_index])
+
+
+def _meaning_row():
+    return WordRow(
+        pos="Particles", rank=1, russian="просто (particle)", english="simply"
+    )
+
+
+def test_fields_append_the_meaning_of_the_section_and_qualified_word():
+    row = _meaning_row()
+    meanings = {("Particles", "просто (particle)"): MEANING}
+
+    fields = row.fields({}, meanings=meanings)
+
+    assert fields[-4:] == ["core", "<div>uses</div>", "<div>ex</div>", "watch"]
+    assert fields[:-4] == row.fields({}, meanings={})[:-4]
+    assert len(fields) == len(FIELD_NAMES)
+
+
+def test_fields_accept_meanings_as_the_third_argument():
+    row = _meaning_row()
+    meanings = {("Particles", "просто (particle)"): MEANING}
+
+    assert row.fields({}, None, meanings)[-4:] == MEANING.fields()
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        ("Base Adverbs", "просто (particle)"),
+        ("Particles", "просто"),
+        ("Particle", "просто (particle)"),
+    ],
+)
+def test_fields_ignore_a_meaning_under_another_key(key):
+    fields = _meaning_row().fields({}, meanings={key: MEANING})
+
+    assert fields[-4:] == ["", "", "", ""]
+
+
+def test_fields_default_meanings_are_looked_up_when_none_is_passed(monkeypatch):
+    row = _meaning_row()
+    table = {("Particles", "просто (particle)"): MEANING}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+
+    assert row.fields({})[-4:] == MEANING.fields()
+    assert row.fields({}, meanings={})[-4:] == ["", "", "", ""]
+
+
+def test_a_meaning_does_not_move_the_guid(monkeypatch):
+    row = _meaning_row()
+    before = row.guid
+    table = {("Particles", "просто (particle)"): MEANING}
+    monkeypatch.setattr(word_meanings, "default_meanings", lambda: table)
+
+    assert row.guid == before == guid_for_row("просто (particle)", "Particles")
+
+
+def test_every_source_row_carries_its_shipped_meaning_or_four_blanks(real_rows):
+    shipped = word_meanings.default_meanings()
+    for row in real_rows:
+        expected = shipped.get((row.pos, row.russian))
+        assert row.fields()[-4:] == (expected.fields() if expected else [""] * 4)
