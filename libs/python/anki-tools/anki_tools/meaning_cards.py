@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Put the meaning fields, templates and text on the live word and pair notes."""
+"""Put the meaning fields, templates and text on the live word and pair notes.
+
+Also writes the `Additional Info` changes listed in `--changes`.
+"""
 
 import argparse
 import copy
+import csv
 import os
 from dataclasses import dataclass
 from pathlib import Path
 
-from anki.collection import Collection
+from anki.collection import Collection, Config
 from anki.errors import AnkiException, DBError
 from anki.notes import Note
 
@@ -17,6 +21,8 @@ from anki_tools.immutable_words_plan import SourceDocumentError, parse_word_list
 
 SOURCE_PATH = Path(__file__).parent.parent / "tests" / "data" / "source-word-list.md"
 NOTE_TYPE_IDS = (immutable_words.NEW_NOTE_TYPE_ID, variant_pairs.NOTE_TYPE_ID)
+CHANGES_PATH = word_meanings.DATA_DIR / "approved-note-changes.tsv"
+INFO_FIELD = "Additional Info"
 
 
 class Refusal(Exception):
@@ -38,6 +44,19 @@ class Change:
     entry: Entry
     note: Note
     values: dict[str, str]
+
+
+@dataclass(frozen=True)
+class ListedChange:
+    section: str
+    russian: str
+    guid: str
+    old: str
+    new: str
+
+    @property
+    def label(self) -> str:
+        return f"{self.section}:{self.russian}"
 
 
 @dataclass(frozen=True)
@@ -83,8 +102,14 @@ def snapshot(col: Collection) -> Snapshot:
     return Snapshot(notes, cards, revlog)
 
 
-def compare(before: Snapshot, after: Snapshot) -> list[str]:
-    """Every difference outside the four meaning fields."""
+def compare(
+    before: Snapshot, after: Snapshot, allowed: dict[int, str] | None = None
+) -> list[str]:
+    """Every difference outside the four meaning fields.
+
+    `allowed` maps a note id to the one new `Additional Info` text it may take.
+    """
+    allowed = allowed or {}
     differences = []
     for kind, old, new in (
         ("note", before.notes, after.notes),
@@ -102,7 +127,13 @@ def compare(before: Snapshot, after: Snapshot) -> list[str]:
         differences += [
             f"note {note_id} field {name!r} changed"
             for name, value in fields.items()
-            if name not in word_meanings.FIELD_NAMES and new_fields.get(name) != value
+            if name not in word_meanings.FIELD_NAMES
+            and new_fields.get(name) != value
+            and not (
+                name == INFO_FIELD
+                and note_id in allowed
+                and new_fields.get(name) == allowed[note_id]
+            )
         ]
     for card_id, columns in before.cards.items():
         if card_id not in after.cards:
@@ -147,6 +178,34 @@ def _entries(source: str, tables: str) -> list[Entry]:
         for pair in variant_pairs.load_pairs()
     ]
     return entries
+
+
+def _listed_changes(path: str) -> list[ListedChange]:
+    with open(path, encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)
+        rows = [(reader.line_num, row) for row in reader]
+    if not rows:
+        return []
+    words = word_meanings._known_words()
+    listed: dict[tuple[str, str], ListedChange] = {}
+    for line, row in rows:
+        section, russian, old, new = (
+            row.get(column) or "" for column in ("Section", "Russian", "Old", "New")
+        )
+        key = (section, russian)
+        if key not in words:
+            problem = "unknown key"
+        elif key in listed:
+            problem = "duplicate key"
+        elif not old:
+            problem = "empty Old"
+        elif old == new:
+            problem = "Old equals New"
+        else:
+            listed[key] = ListedChange(section, russian, words[key].guid, old, new)
+            continue
+        raise Refusal(f"{Path(path).name}: row {line}: {section}:{russian}: {problem}")
+    return list(listed.values())
 
 
 def _resolve(word: str, entries: list[Entry]) -> Entry:
@@ -233,13 +292,47 @@ def _plan(
     return changes, absent
 
 
-def _report(entries: list[Entry], changes: list[Change], absent: list[Entry]) -> None:
+def _plan_listed(
+    col: Collection, listed: list[ListedChange]
+) -> tuple[dict[int, ListedChange], list[ListedChange], str]:
+    """The listed writes by note id, the words with no note, and the counts line;
+    prints hand edits."""
+    writes: dict[int, ListedChange] = {}
+    absent: list[ListedChange] = []
+    applied = edited = 0
+    for change in listed:
+        note_id = col.db.scalar(
+            "select id from notes where guid = ? and mid in (?, ?)",
+            change.guid,
+            *NOTE_TYPE_IDS,
+        )
+        if note_id is None:
+            absent.append(change)
+            continue
+        note = col.get_note(note_id)
+        if INFO_FIELD not in note:
+            raise Refusal(f"{change.label}: the note has no {INFO_FIELD} field")
+        current = note[INFO_FIELD]
+        if current == change.old:
+            writes[note_id] = change
+        elif current == change.new:
+            applied += 1
+        else:
+            edited += 1
+            print(f"edited in Anki, left alone: {change.label} holds: {current}")
+    counts = (
+        f"listed notes: {len(writes)} hold the old text, "
+        f"{applied} already the new text, {edited} edited in Anki"
+    )
+    return writes, absent, counts
+
+
+def _report(entries: list[Entry], updated: set[str], absent: list[Entry]) -> None:
     decks: dict[str, list[int]] = {}
     for entry in entries:
         counts = decks.setdefault(entry.deck, [0, 0])
         counts[0] += entry not in absent
-    for change in changes:
-        decks[change.entry.deck][1] += 1
+        counts[1] += entry.guid in updated
     for deck, (found, updates) in decks.items():
         print(f"{deck}: {found} notes, {updates} to update")
     for entry in absent:
@@ -247,12 +340,37 @@ def _report(entries: list[Entry], changes: list[Change], absent: list[Entry]) ->
         print(f"not in the collection: {entry.section}:{entry.russian}{text}")
 
 
+def _write_back(col: Collection, originals: dict[int, list[str]]) -> None:
+    """Restore field values byte for byte, with Anki's text normalising off."""
+    normalize = col.get_config_bool(Config.Bool.NORMALIZE_NOTE_TEXT)
+    col.set_config_bool(Config.Bool.NORMALIZE_NOTE_TEXT, False)
+    try:
+        for note_id, fields in originals.items():
+            note = col.get_note(note_id)
+            note.fields = fields
+            col.update_note(note)
+    finally:
+        col.set_config_bool(Config.Bool.NORMALIZE_NOTE_TEXT, normalize)
+
+
 def _apply(col: Collection, args: argparse.Namespace, collection_path: str) -> None:
+    listed = _listed_changes(args.changes)
     entries = _entries(args.source, args.tables)
     replaced = [_resolve(word, entries) for word in args.replace]
     note_types, missing = _layouts(col)
     changes, absent = _plan(col, entries, replaced)
-    _report(entries, changes, absent)
+    listed_writes, listed_absent, listed_counts = _plan_listed(col, listed)
+    writes = {change.note.id: dict(change.values) for change in changes}
+    for note_id, listed_change in listed_writes.items():
+        writes.setdefault(note_id, {})[INFO_FIELD] = listed_change.new
+    updated = {change.entry.guid for change in changes}
+    updated |= {change.guid for change in listed_writes.values()}
+    _report(entries, updated, absent)
+    reported = {f"{entry.section}:{entry.russian}" for entry in absent}
+    for listed_change in listed_absent:
+        if listed_change.label not in reported:
+            print(f"not in the collection: {listed_change.label}")
+    print(listed_counts)
     if args.dry_run:
         print(f"Full upload needed: {'yes' if missing else 'no'}")
         print("Dry run: nothing written.")
@@ -262,6 +380,7 @@ def _apply(col: Collection, args: argparse.Namespace, collection_path: str) -> N
             f"Adding fields ({'; '.join(missing)}) forces a full upload. "
             "Nothing written; pass --allow-full-upload to go ahead."
         )
+    backup_dir = None
     if not args.no_backup:
         backup_dir = os.path.join(os.path.dirname(collection_path), "backups")
         os.makedirs(backup_dir, exist_ok=True)
@@ -271,18 +390,24 @@ def _apply(col: Collection, args: argparse.Namespace, collection_path: str) -> N
     before = snapshot(col)
     for note_type in note_types:
         col.models.update_dict(note_type)
-    for change in changes:
-        note = col.get_note(change.note.id)
-        for name, value in change.values.items():
+    originals: dict[int, list[str]] = {}
+    for note_id, values in writes.items():
+        note = col.get_note(note_id)
+        originals[note_id] = list(note.fields)
+        for name, value in values.items():
             note[name] = value
         col.update_note(note)
-    differences = compare(before, snapshot(col))
+    allowed = {note_id: change.new for note_id, change in listed_writes.items()}
+    differences = compare(before, snapshot(col), allowed)
     if differences:
+        _write_back(col, originals)
+        backup = f" Backup folder: {backup_dir}" if backup_dir else ""
         raise Refusal(
-            "The collection changed outside the meaning fields:\n"
+            "The collection changed outside the allowed fields:\n"
             + "\n".join(differences)
+            + f"\nThe old values were written back.{backup}"
         )
-    print(f"note types saved: {len(note_types)}, notes updated: {len(changes)}")
+    print(f"note types saved: {len(note_types)}, notes updated: {len(writes)}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -294,6 +419,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--source", default=str(SOURCE_PATH), help="word list")
     parser.add_argument(
         "--tables", default=str(word_meanings.DATA_DIR), help="meaning tables folder"
+    )
+    parser.add_argument(
+        "--changes",
+        default=str(CHANGES_PATH),
+        help="approved Additional Info changes",
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--allow-full-upload", action="store_true")

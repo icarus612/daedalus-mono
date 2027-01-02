@@ -165,9 +165,10 @@ def test_the_screenshot_cases_pass_as_shipped(case, tmp_path):
 @pytest.mark.parametrize("case", sorted(SEEDED_CASES))
 def test_the_screenshot_cases_fail_when_their_old_duplicate_is_restored(case, tmp_path):
     spec = SEEDED_CASES[case]
+    seeded = {**dict.fromkeys(word_meanings.FIELD_NAMES, ""), **spec["overrides"]}
     bench = Bench(str(tmp_path))
     try:
-        bench.add_immutable(_rows_by_russian()[spec["row"]], spec["overrides"])
+        bench.add_immutable(_rows_by_russian()[spec["row"]], seeded)
         rules = _violation_rules(bench, strip_qualifier(spec["row"]))
     finally:
         bench.close()

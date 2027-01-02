@@ -14,6 +14,7 @@ VOCAB = DATA / "russian-vocabulary"
 SOURCE_LIST = PACKAGE_ROOT / "tests" / "data" / "source-word-list.md"
 BASELINE = PACKAGE_ROOT / "tests" / "data" / "meaning-freeze-baseline.tsv"
 IMMUTABLE_TYPE = "Russian - Immutable Words (Ellis Version)"
+APPROVED_NOTE_REMOVALS = {(IMMUTABLE_TYPE, "нет"): ""}
 
 PINNED_SO_GUID = "p[f.<aMxja"
 UNBUILT_BASELINE_GUIDS = {
@@ -281,8 +282,11 @@ def test_built_additional_info_equals_the_approved_result(
     _, by_guid = classification
     checked = 0
     for guid, note in notes.items():
-        routed = routing.get((note["note type"], note["headword"], "Additional Info"))
-        want = expected_info(note, by_guid.get(guid), routed)
+        key = (note["note type"], note["headword"])
+        routed = routing.get((*key, "Additional Info"))
+        want = APPROVED_NOTE_REMOVALS.get(
+            key, expected_info(note, by_guid.get(guid), routed)
+        )
         if want is None:
             continue
         checked += 1

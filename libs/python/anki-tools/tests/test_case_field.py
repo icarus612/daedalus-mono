@@ -353,9 +353,9 @@ def test_bare_case_cells_collapse_and_commentary_survives(real_rows):
     residual = {
         r.russian: case_field.residual_info_for_row(r.pos, r.info) for r in preps
     }
-    assert residual["для"] == "always"
+    assert residual["для"] == ""
     assert residual["насчёт"] == ""
-    assert sum(1 for v in residual.values() if v) == 17
+    assert sum(1 for v in residual.values() if v) == 16
     pairs = {p.headword: p for p in variant_pairs.load_pairs()}
     pair_residual = {
         head: case_field.residual_info_for_row("Prepositions", p.additional_info)
@@ -365,7 +365,7 @@ def test_bare_case_cells_collapse_and_commentary_survives(real_rows):
     assert pair_residual["о / об"] == "о́бо before мне / всём"
     assert pair_residual["из / изо"] == ""
     assert pair_residual["в / во"].startswith("во́ can also mean")
-    assert pair_residual["к / ко"] == "always"
+    assert pair_residual["к / ко"] == ""
 
 
 def test_additional_info_field_carries_the_residual(real_rows):

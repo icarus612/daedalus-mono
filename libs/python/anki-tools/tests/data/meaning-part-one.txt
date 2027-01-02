@@ -1,0 +1,143 @@
+Prepositions:в / во
+Prepositions:за
+Prepositions:до
+Prepositions:несмотря на
+Conjunctions:и
+Particles:ведь
+Particles:же / ж
+Particles:просто (particle)
+Base Adverbs:ещё
+Base Adverbs:уже
+Prepositions:на
+Prepositions:по
+Prepositions:у
+Prepositions:при
+Prepositions:через
+Prepositions:после
+Prepositions:между
+Prepositions:против
+Prepositions:вокруг
+Prepositions:из-за
+Prepositions:около
+Prepositions:сквозь
+Prepositions:среди
+Prepositions:мимо
+Prepositions:позади
+Prepositions:поверх
+Prepositions:для
+Prepositions:про
+Prepositions:напротив
+Prepositions:впереди
+Prepositions:с / со
+Prepositions:к / ко
+Prepositions:о / об
+Prepositions:без / безо
+Prepositions:из / изо
+Prepositions:от / ото
+Prepositions:под / подо
+Prepositions:над / надо
+Prepositions:перед / передо
+Conjunctions:что (conjunction)
+Conjunctions:а
+Conjunctions:но
+Conjunctions:как (conjunction)
+Conjunctions:если
+Conjunctions:когда (conjunction)
+Conjunctions:однако
+Conjunctions:зато
+Conjunctions:тоже
+Conjunctions:также
+Conjunctions:пока (conjunction)
+Conjunctions:чем (conjunction)
+Conjunctions:хоть (conjunction)
+Conjunctions:то (conjunction)
+Conjunctions:пусть / пускай
+Conjunctions:чтобы / чтоб
+Conjunctions:или / иль
+Particles:не
+Particles:вот
+Particles:только
+Particles:даже
+Particles:ни
+Particles:ну
+Particles:разве
+Particles:именно
+Particles:всё-таки
+Particles:вон
+Particles:уж
+Particles:да
+Particles:нет
+Particles:лишь
+Particles:всё (particle)
+Particles:таки
+Particles:пожалуй
+Particles:будто
+Particles:пожалуйста
+Particles:ладно
+Particles:ничего (particle)
+Particles:это (particle)
+Particles:так (particle)
+Particles:аж
+Particles:вообще-то
+Particles:хоть (particle)
+Particles:угодно
+Particles:небось
+Particles:пусть / пускай
+Particles:мол / дескать
+Particles:бы / б
+Particles:ли / ль
+Particles:неужели / неужто
+Particles:давай / давайте
+Base Adverbs:тут
+Base Adverbs:там
+Base Adverbs:назад
+Base Adverbs:тогда
+Base Adverbs:сейчас
+Base Adverbs:теперь
+Base Adverbs:потом
+Base Adverbs:пока (adverb)
+Base Adverbs:опять
+Base Adverbs:сразу
+Base Adverbs:наконец
+Base Adverbs:совсем
+Base Adverbs:вовсе
+Base Adverbs:зачем
+Base Adverbs:как (adverb)
+Base Adverbs:так (adverb)
+Base Adverbs:наоборот
+Base Adverbs:вообще
+Base Adverbs:вроде
+Base Adverbs:иначе
+Base Adverbs:можно
+Base Adverbs:надо (adverb)
+Base Adverbs:однажды
+Base Adverbs:правда (adverb)
+Base Adverbs:вполне
+Base Adverbs:впрочем
+Base Adverbs:где-то
+Base Adverbs:даром
+Base Adverbs:жаль
+Base Adverbs:заодно
+Base Adverbs:запросто
+Base Adverbs:как-нибудь
+Base Adverbs:как-то
+Base Adverbs:когда-нибудь
+Base Adverbs:когда-то
+Base Adverbs:кое-как
+Base Adverbs:кругом
+Base Adverbs:кстати
+Base Adverbs:несколько
+Base Adverbs:никак
+Base Adverbs:прежде (adverb)
+Base Adverbs:рядом
+Base Adverbs:сверху
+Base Adverbs:столько
+Base Adverbs:толком
+Base Adverbs:чуть
+Base Adverbs:значит
+Base Adverbs:давно
+Base Adverbs:всё равно
+Base Adverbs:скажем
+Base Adverbs:по-любому
+Base Adverbs:некогда
+Base Adverbs:наверное / наверно
