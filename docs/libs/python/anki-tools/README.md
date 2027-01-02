@@ -10,7 +10,7 @@ A grab-bag of small standalone scripts for working with the Anki spaced-repetiti
 - Python `>=3.11`, managed with [uv](https://docs.astral.sh/uv/) and built with hatchling (`pyproject.toml`, PEP 621 `[project]`). Dependencies resolve from the workspace-root `uv.lock`; there is no per-package lockfile.
 - Runtime dependency: `anki`, unpinned — the resolved version comes from the root `uv.lock`. The tool is not tied to a specific Anki release; the suite is verified against whatever version the lock resolves.
 - Runtime dependency: `requests` (`>=2.28.0`), for `elevenlabs_tts.py`'s HTTP calls.
-- Dev dependency: `playwright` (pinned `==1.61.0`, the release whose bundled WebKit revision 2311 matches the local browser cache), for the WebKit layout check (see [`card-cues.md`](card-cues.md#the-three-mechanical-checks)). Needs the host's WebKit system libraries; on a fresh machine run `playwright install-deps`.
+- Dev dependency: `playwright` (pinned `==1.61.0`, which wants WebKit revision 2311; where only 2405 is installed, its WebKit tests skip, and `uv run --offline --group dev --with playwright==1.66.0 python -m pytest <files>` runs them from the uv cache), for the WebKit layout check (see [`card-cues.md`](card-cues.md#the-three-mechanical-checks)). Needs the host's WebKit system libraries; on a fresh machine run `playwright install-deps`.
 - Dev dependency: `pytest`, declared in this package's `[dependency-groups] dev`. Declaring it there is load-bearing — without it the runner falls through to an ambient interpreter's pytest. Wired to `pnpm test` via `package.json`'s `"test": "py-test"`.
 
 ## Structure / entry points
@@ -23,6 +23,7 @@ A grab-bag of small standalone scripts for working with the Anki spaced-repetiti
 - `anki_tools/rebalance_due.py` — CLI that resolves a deck against a real Anki collection and applies `due_plan`'s result. See below.
 - `anki_tools/due_stats.py` — read-only CLI that reports `due_plan`'s feasibility/shape analysis for a deck without planning or writing anything. See below.
 - `anki_tools/immutable_words_plan.py` / `anki_tools/immutable_words.py` — pure core + CLI for the `Languages::Russian::3. Immutable Words` deck package. See [`anki-immutable-words`](#anki-immutable-words) below.
+- `anki_tools/word_meanings.py` / `anki_tools/meaning_block.py` / `anki_tools/meaning_cards.py` — the meaning text, its card layout, and the in-place update. See [`anki-meaning-cards`](#anki-meaning-cards) below.
 - `anki_tools/elevenlabs_tts.py` — standalone ElevenLabs text-to-speech CLI, Anki-agnostic. See [`anki-elevenlabs-tts`](#anki-elevenlabs-tts) below.
 - `anki_tools/audio_naming.py` — shared filename/spoken-text conventions (`build_filename`, `spoken_text_for`, `get_anki_media_dir`) used by both the immutable and mutable audio pipelines.
 - `anki_tools/anki_identity.py` — pure, `hashlib`-only deterministic Anki GUID/notetype-id helpers (`base91`, `guid_for_row`, `notetype_id_for_name`), hoisted out of `immutable_words*.py` so both the immutable and mutable decks share one implementation.
@@ -32,7 +33,7 @@ A grab-bag of small standalone scripts for working with the Anki spaced-repetiti
 - `anki_tools/grammar_deck.py` — installs the `Languages::Russian::2. Grammar` deck from `anki_tools/data/russian-grammar/case-endings.tsv`. See [`anki-grammar-deck`](#anki-grammar-deck).
 - `anki_tools/source_drift.py` / `anki_tools/source_drift_cli.py` — the source-drift tool. See [`anki-source-drift`](#anki-source-drift).
 - `anki_sync_and_restore.py` (package root) — the staged AnkiWeb sync. See [`anki_sync_and_restore.py`](#anki_sync_and_restorepy).
-- `package.json` `bin` entries: `anki-build-deck`, `anki-get-deck-info`, `anki-mp3-filename-update`, `anki-rebalance-due`, `anki-due-stats`, `anki-immutable-words`, `anki-elevenlabs-tts`, `anki-mutable-words`, `anki-mutable-words-audio`, `anki-renumber-russian-decks`, `anki-word-audio`, `anki-source-drift`, `anki-grammar-deck`.
+- `package.json` `bin` entries: `anki-build-deck`, `anki-get-deck-info`, `anki-mp3-filename-update`, `anki-rebalance-due`, `anki-due-stats`, `anki-immutable-words`, `anki-elevenlabs-tts`, `anki-mutable-words`, `anki-mutable-words-audio`, `anki-renumber-russian-decks`, `anki-word-audio`, `anki-source-drift`, `anki-grammar-deck`, `anki-meaning-cards`.
 - `tests/test_due_plan.py`, `tests/test_rebalance_due.py`, `tests/test_due_stats.py`, `tests/test_followup_fixes.py` — pytest suites, 192 tests total. See [`mutable-words.md`](mutable-words.md#testing) for the mutable/immutable-words test suites.
 - `anki_tools/stressed_field.py` — the plain/stressed headword split. See [Headword fields](#headword-fields-plain-and-stressed).
 
@@ -184,6 +185,50 @@ trailing space typo (`"Russian - Common Words (Ellis Version) "`). The audio-pic
 this deck's cards use lives in `anki_tools/card_audio.py` (shared with the Mutable Words deck); the
 GUID/notetype-id derivation lives in `anki_tools/anki_identity.py` (same).
 
+The built package carries the four meaning fields, their card layout and their text.
+
+## `anki-meaning-cards`
+
+Updates the word and pair notes already in the collection, matched by GUID (Anki must be closed).
+It has not been run on the real collection yet, so the cards in Anki still have the old layout.
+
+```
+anki-meaning-cards [--collection PATH] [--source PATH] [--tables DIR] [--changes TSV]
+                   [--replace WORD] [--dry-run] [--allow-full-upload] [--no-backup]
+```
+
+- Adds `Core Idea`, `Uses`, `Use Examples` and `Watch Out` to both note types, with the layout and
+  styles. It never adds, deletes or retypes a note. A source word with no note is listed and skipped.
+- Fills only empty meaning fields. A filled field that differs from the source is listed and left
+  alone. `--replace WORD` (or `Section:WORD`, repeatable) overwrites that word's four fields.
+- Writes the `Additional Info` changes listed in `approved-note-changes.tsv` (`--changes`), only
+  where the note still holds the listed old text. A note edited in Anki is reported and left alone.
+- Adding fields forces a full upload, so it stops without `--allow-full-upload`. A full upload
+  replaces the AnkiWeb copy: sync every device first.
+- Takes a backup, then compares older fields, GUIDs, cards and review history before and after.
+  `--dry-run` writes nothing.
+
+Use this tool, not `anki_sync_and_restore.py --stage rebuild`, for the meaning cards: a package
+import would add back words deleted from Anki. The steps for the first real run are under
+"Post-landing checks" in the `immutable-meaning-cards-12-29-26` plan. Known gaps are in
+[known issues](../../../known-issues.md).
+
+`approved-note-changes.tsv`, its tests and the code that reads it are a one-time aid, to be removed
+once the 63 notes are in Anki.
+
+### Meaning tables
+
+Both are in `anki_tools/data/russian-vocabulary/`, keyed by `Section` and `Russian`.
+
+| File | One row is | Columns after the key |
+|---|---|---|
+| `word-meanings.tsv` | a word | `Core Idea`, `Watch Out`, `Approved`, `Sources` |
+| `word-uses.tsv` | one use with one example | `Order`, `Use`, `English`, `Case`, `Example`, `Example English`, `Example Source` |
+
+Loading fails, naming the row, on an unknown key, a blank required cell, Cyrillic in an English
+cell, a case the word does not govern, or an example that lacks the word. Text is approved before it
+enters these files. Alternatives in a use's English are joined with " / ".
+
 ## Intentionally omitted words
 
 36 immutable words were removed on purpose: 26 Derived Adverbs and 10 Indeclinable Nouns that are rare in the Russian National Corpus frequency dictionary (Lyashevskaya & Sharoff 2009, dict.ruslang.ru; under 10 ipm) and were never studied. They are listed in `anki_tools/data/russian-vocabulary/omitted-words.tsv` and guarded by `tests/test_omitted_words.py`. When the decks differ from the original word list, check this file first: the gaps are intentional, including broken adjective-adverb pairs (e.g. безопасный stays, безопасно is gone). Regenerating `similarity-groups.tsv` dropped 9 one-member groups and left some groups mutable-only.
@@ -238,6 +283,8 @@ unchanged. It reports three things:
   the note GUID, note type, headword, field, collection value and source value;
 - **orphans** — collection notes with no source row (a GUID the source does not build);
 - **missing** — source rows with no note in the collection.
+
+The four meaning fields are compared only on a collection that has them.
 
 Zero drift, zero orphans, zero missing is the "collection and source agree" state. Run it after every
 pull, before editing sources: a value the user changed on a device shows up as drift and is adopted

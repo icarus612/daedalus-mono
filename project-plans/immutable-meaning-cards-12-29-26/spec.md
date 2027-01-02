@@ -70,22 +70,22 @@ Chosen: "Yes, save all three (Recommended)". The exact approved text is in asks/
 
 | ID | Spec | Status |
 |----|------|--------|
-| S1 | Each of the 143 words in the plan's batch table (142 flexible words and несмотря на), including its paired-word cards such as в / во, has a one-sentence core idea in plain English that says more than its gloss | `open` |
-| S2 | No card in Indeclinable Nouns, Derived Adverbs or any Mutable Words deck changes, except that Indeclinable Nouns share the lighter dark-mode colours of S13, and the 16 words the user deleted from Anki are not added back | `open` |
-| S3 | The English front of a word with more than one use shows the deck header, the list of uses (use, English, and the case label next to each use that takes a case, for every type of word) in place of the translation and cue, then the core idea as a small info line; a one-use word shows its translation, cue and case pills in that place | `open` |
-| S4 | The English side never shows the Russian word, any form of it, or any Russian text before the flip | `open` |
-| S5 | After the flip, both card directions have one order: audio and the Russian word, the uses list (translation, cue and case pills for a one-use word), the info section (core idea, then the old note), each use with one Russian example and its English translation, then Watch out; a one-use word shows one or two examples; the headword and the new example sentences show no stress marks, and old notes keep their stress marks; their text changes only as S16 says | `open` |
-| S6 | A "Watch out" note shows only on words that have one stored; other cards show no empty label or gap | `open` |
-| S7 | Every core idea, use, case and example has a recorded reference to a reputable source, and none rests on memory alone | `open` |
-| S8 | A preview of rendered real cards is approved by the user before the bulk text is written: flexible word, one-use word, preposition with cases, longest word; phone width; light and dark | `open` |
-| S9 | All new card text for part one is approved by the user in a before/after table before it enters the sources, starting with a pilot batch and then flexible words first | `open` |
-| S10 | Existing Translation glosses and cues are identical before and after the change | `open` |
-| S11 | Card identity, audio filenames, review history and due dates are identical before and after the change | `open` |
-| S12 | The live Anki collection is written only after the change is merged to main | `open` |
-| S13 | In dark mode every element that is coloured in light mode keeps its colour, only lighter, on both note types, and text has at least 4.5:1 contrast | `open` |
-| S14 | For each word with a uses list, the uses cover every meaning in its current Translation, and the English front tells it apart from look-alike words without the cue; any gap or ambiguous front is marked in the approval table and decided by the user | `open` |
-| S15 | When a use has alternatives in its English, they are joined with " / ", not commas, for all 143 words | `open` |
-| S16 | Exactly 63 old notes (Additional Info) differ from before the change, each with the text the user approved: 2 in batch 1, 13 in batch 2, 12 in batch 3, 22 in batch 4, 14 in batch 5. Every "can also mean" line stays, and no other older field of any note differs | `open` |
+| S1 | Each of the 143 words in the plan's batch table (142 flexible words and несмотря на), including its paired-word cards such as в / во, has a one-sentence core idea in plain English that says more than its gloss | `met` |
+| S2 | No card in Indeclinable Nouns, Derived Adverbs or any Mutable Words deck changes, except that Indeclinable Nouns share the lighter dark-mode colours of S13, and the 16 words the user deleted from Anki are not added back | `met` |
+| S3 | The English front of a word with more than one use shows the deck header, the list of uses (use, English, and the case label next to each use that takes a case, for every type of word) in place of the translation and cue, then the core idea as a small info line; a one-use word shows its translation, cue and case pills in that place | `met` |
+| S4 | The English side never shows the Russian word, any form of it, or any Russian text before the flip | `met` |
+| S5 | After the flip, both card directions have one order: audio and the Russian word, the uses list (translation, cue and case pills for a one-use word), the info section (core idea, then the old note), each use with one Russian example and its English translation, then Watch out; a one-use word shows one or two examples; the headword and the new example sentences show no stress marks, and old notes keep their stress marks; their text changes only as S16 says | `met` |
+| S6 | A "Watch out" note shows only on words that have one stored; other cards show no empty label or gap | `met` |
+| S7 | Every core idea, use, case and example has a recorded reference to a reputable source, and none rests on memory alone | `met` |
+| S8 | A preview of rendered real cards is approved by the user before the bulk text is written: flexible word, one-use word, preposition with cases, longest word; phone width; light and dark | `met` |
+| S9 | All new card text for part one is approved by the user in a before/after table before it enters the sources, starting with a pilot batch and then flexible words first | `met` |
+| S10 | Existing Translation glosses and cues are identical before and after the change | `met` |
+| S11 | Card identity, audio filenames, review history and due dates are identical before and after the change | `met` |
+| S12 | The live Anki collection is written only after the change is merged to main | `met` |
+| S13 | In dark mode every element that is coloured in light mode keeps its colour, only lighter, on both note types, and text has at least 4.5:1 contrast | `met` |
+| S14 | For each word with a uses list, the uses cover every meaning in its current Translation, and the English front tells it apart from look-alike words without the cue; any gap or ambiguous front is marked in the approval table and decided by the user | `met` |
+| S15 | When a use has alternatives in its English, they are joined with " / ", not commas, for all 143 words | `met` |
+| S16 | Exactly 63 old notes (Additional Info) differ from before the change, each with the text the user approved: 2 in batch 1, 13 in batch 2, 12 in batch 3, 22 in batch 4, 14 in batch 5. Every "can also mean" line stays, and no other older field of any note differs | `met` |
 
 ## Rounds
 
@@ -104,3 +104,5 @@ Chosen: "Yes, save all three (Recommended)". The exact approved text is in asks/
 | 01-01-27 | Plan only, no spec row changed: subphase 5.11 added so that the update tool also writes the 63 approved old notes of S16 into Anki. Orchestrator decision; the user had already approved the 63 changes | open |
 | 01-01-27 | Plan review round 3, plan only, no spec row changed: the go-live drift check now compares with a report taken just before the run; the 5.11 data file and its tests are a one-time aid, removed after go-live (orchestrator decision); the tool runs in 6.1 wait for the 5.11 commit | open |
 | 01-01-27 | S16, no row text changed: the user had the old note on толком removed. Old value: shortened to "Colloquial". Batch 5 is now 9 removed and 5 shortened (was 8 and 6); still 14 in batch 5 and 63 in total | open |
+| 01-01-27 | Record pass: S1-S10 and S13-S16 met on the sources, tests and copies of the collection. Nothing is in the user's Anki. S11 and S12 stay open until the live run after merge | S11, S12 open |
+| 01-01-27 | S11 and S12 set met: their subphases are ticked and the code gate passed. S11: proven on copies of the live collection (6.1 and code review round 1: GUIDs, cards, review history and due dates identical, a second run changes nothing). S12: no live write has happened in this run, and the tool's live run is listed only in Post-landing checks, after the merge. The live run itself is still to do and is checked by Post-landing checks | S11, S12 met |

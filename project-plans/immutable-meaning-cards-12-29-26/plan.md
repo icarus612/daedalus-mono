@@ -2,31 +2,31 @@
 
 ## Phase syllabus
 - [ ] Phase 1: Source data and fields
-  - [ ] 1.1: Meaning tables, loader and checks              (lane 1)
-  - [ ] 1.2: Four new fields on both note types             (lane 1, after: 1.1)
+  - [x] 1.1: Meaning tables, loader and checks              (lane 1)
+  - [x] 1.2: Four new fields on both note types             (lane 1, after: 1.1)
 - [ ] Phase 2: Card layout
-  - [ ] 2.1: Template and style blocks for the new layout   (lane 2)
+  - [x] 2.1: Template and style blocks for the new layout   (lane 2)
 - [ ] Phase 3: Integration
-  - [ ] 3.1: Wire the layout into both note types           (lane 3, after: 1.2, 2.1)
-  - [ ] 3.2: Tool that updates notes in place by GUID       (lane 3, after: 3.1)
-  - [ ] 3.3: Rendered preview of real cards for approval    (lane 3, after: 3.1)
+  - [x] 3.1: Wire the layout into both note types           (lane 3, after: 1.2, 2.1)
+  - [x] 3.2: Tool that updates notes in place by GUID       (lane 3, after: 3.1)
+  - [x] 3.3: Rendered preview of real cards for approval    (lane 3, after: 3.1)
 - [ ] Phase 4: Pilot text
-  - [ ] 4.1: Draft the 10-word pilot table                  (lane 4, after: 3.3)
-  - [ ] 4.2: Write the approved pilot                       (lane 4, after: 4.1)
+  - [x] 4.1: Draft the 10-word pilot table                  (lane 4, after: 3.3)
+  - [x] 4.2: Write the approved pilot                       (lane 4, after: 4.1)
 - [ ] Phase 5: Flexible words
-  - [ ] 5.1: Draft batch 1, prepositions                    (lane 4, after: 4.2)
-  - [ ] 5.2: Write approved batch 1                         (lane 4, after: 5.1)
-  - [ ] 5.3: Draft batch 2, conjunctions and particles      (lane 4, after: 5.2)
-  - [ ] 5.4: Write approved batch 2                         (lane 4, after: 5.3)
-  - [ ] 5.5: Draft batch 3, particles                       (lane 4, after: 5.4)
-  - [ ] 5.6: Write approved batch 3                         (lane 4, after: 5.5)
-  - [ ] 5.7: Draft batch 4, adverbs                         (lane 4, after: 5.6)
-  - [ ] 5.8: Write approved batch 4                         (lane 4, after: 5.7)
-  - [ ] 5.9: Draft batch 5, adverbs                         (lane 4, after: 5.8)
-  - [ ] 5.10: Write approved batch 5                        (lane 4, after: 5.9)
-  - [ ] 5.11: Tool also writes the 63 approved old notes   (lane 4, after: 5.10)
+  - [x] 5.1: Draft batch 1, prepositions                    (lane 4, after: 4.2)
+  - [x] 5.2: Write approved batch 1                         (lane 4, after: 5.1)
+  - [x] 5.3: Draft batch 2, conjunctions and particles      (lane 4, after: 5.2)
+  - [x] 5.4: Write approved batch 2                         (lane 4, after: 5.3)
+  - [x] 5.5: Draft batch 3, particles                       (lane 4, after: 5.4)
+  - [x] 5.6: Write approved batch 3                         (lane 4, after: 5.5)
+  - [x] 5.7: Draft batch 4, adverbs                         (lane 4, after: 5.6)
+  - [x] 5.8: Write approved batch 4                         (lane 4, after: 5.7)
+  - [x] 5.9: Draft batch 5, adverbs                         (lane 4, after: 5.8)
+  - [x] 5.10: Write approved batch 5                        (lane 4, after: 5.9)
+  - [x] 5.11: Tool also writes the 63 approved old notes   (lane 4, after: 5.10)
 - [ ] Phase 6: Whole-set checks
-  - [ ] 6.1: Prove nothing old changed and the set is complete (lane 4, after: 3.2, 5.11)
+  - [x] 6.1: Prove nothing old changed and the set is complete (lane 4, after: 3.2, 5.11)
 
 ## Goal & scope
 
@@ -216,6 +216,8 @@
   - At 390 px, nothing is wider than the screen and nothing overlaps. Existing centre and left alignments hold for old elements.
   - An Indeclinable Noun renders the same as at `e099266` in light mode. In dark mode only its colours differ, because it shares the note type's styles.
 - **Test oracle:** `new contract tests`, plus `existing suite` for the listed files.
+
+- **As shipped:** HTML comments are also removed from every front of both note types, Russian fronts included, and the front markers are empty `<template>` elements. A `{{FrontSide}}` inside a back's comment would otherwise end that comment early.
 
 ### 3.2 — Tool that updates notes in place by GUID
 - **File scope:** new `anki_tools/meaning_cards.py`; new `tests/test_meaning_cards.py`; `package.json` (`bin`); `tests/test_entry_point_bins.py`.

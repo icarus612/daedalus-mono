@@ -68,6 +68,32 @@ Case pills are on both sides for English-prompt cards and on the back only for R
 the English cue stays on the Russian-prompt back. The old `#prompt-case` cue and the labelled `Case`
 row are gone, and `CASE_CSS`/`CASE_ID` no longer exist.
 
+### Cards with meaning text
+
+A note with a filled `Core Idea` (Immutable Words and Variant Pairs) uses the layout below. A note
+without it renders as the table above. This is what the sources build; it is not in Anki until
+`anki-meaning-cards` has run (see [`README.md`](README.md#anki-meaning-cards)).
+
+| Side | Shows, in order |
+|---|---|
+| English front | deck header, meaning block, core idea |
+| Russian front | unchanged |
+| Both backs | deck header, play button, Russian word, meaning block, info section (core idea, then the old note), each use with its example and the English, Watch out |
+
+- **Meaning block.** A word with several uses shows the uses list, each use with its own case pill;
+  the translation, cue and pill row are hidden. A one-use word shows translation, cue and pills.
+- A one-use word has one or two examples. The old `Examples` block is hidden.
+- The English front shows no Russian. The headword and new examples show no stress marks; old notes
+  keep theirs.
+- An empty `Watch Out` shows nothing.
+- Variant pairs keep both Russian forms and audio on top, and the "Alternative Russian" line on the
+  Russian-prompt back.
+- In dark mode every coloured element keeps its colour, only lighter, including on notes without
+  meaning text.
+- The card checks cover the new blocks and Variant Pairs. Two repeats are allowed: the same case on
+  several uses, and a use's name and case in both the list and its example. A case name may appear
+  only in a use's pill.
+
 **Mutable** (Nouns, Verbs, Adjectives, Adverbs, Pronouns, Numerals; headword-front is Card 1, and
 Card 3 on Verbs; gloss-front is Card 2, and Card 4 on Verbs):
 

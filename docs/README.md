@@ -35,7 +35,8 @@ pnpm turbo build --filter='lib.golang.err'
 
 See [`installation.md`](./installation.md) for the exact, verified per-language commands (including
 the caveats each language currently carries), [`package-management-strategy.md`](./package-management-strategy.md)
-for why this three-workspace shape was chosen over the alternatives, and
+for why this three-workspace shape was chosen over the alternatives,
+[`known-issues.md`](./known-issues.md) for open defects, and
 [`development.md`](./development.md) for the day-to-day script table.
 
 ## Finding a package

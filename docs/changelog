@@ -1,5 +1,15 @@
 # Changelog
 
+## 2027-01-01 — anki-tools: immutable word cards that teach the meaning (part one)
+
+- New layout on `Russian - Immutable Words (Ellis Version)` and `Russian - Variant Pairs (Ellis Version)`: a core idea line, a list of uses in place of the single translation for words with several uses, an example for each use, a "Watch out" box, and the case label beside the use it belongs to. Dark mode keeps the colours, only lighter.
+- Four new fields, last on both note types: `Core Idea`, `Uses`, `Use Examples`, `Watch Out`. A note with an empty `Core Idea` looks as before.
+- Text for 143 words (prepositions, conjunctions, particles and base adverbs), every row approved, in `word-meanings.tsv` and `word-uses.tsv`. The other words are part two. Translations and cues are unchanged.
+- 63 old notes (`Additional Info`) changed as approved: 42 removed, 21 shortened.
+- New `anki-meaning-cards` updates the existing notes in place, including those 63. It writes an old note only where Anki still holds the listed old text.
+- HTML comments are removed from the card fronts of both note types.
+- Live: nothing is in Anki yet. The tool runs after this change is merged to `main`, and adding fields needs one full upload.
+
 ## 2026-12-30 — anki-tools: pronoun hints per form; form cards say me, us, him, her, them
 
 - `Russian Distinction` on a pronoun used to show one label on every form. Each form now shows its own hint, and only where another card is spelled the same: "singular" / "plural" on им and ним, "possessive" on the owner его, её and их, "pronoun" on что, чем, то, том, это, всё, всего and ничего, and "emphatic" / "superlative" on самого, самой, самому and самом. Every other pronoun form has no hint.
