@@ -213,7 +213,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 1 | где | where | Asks about a static place | — |
 | 2 | здесь | here | — | — |
 | 3 | тут | here / just then | Like здесь | — |
-| 4 | там | there | Static location | — |
+| 4 | там | there | — | — |
 | 5 | везде | everywhere | Static location | — |
 | 6 | нигде | nowhere | Requires a negative verb (не) | — |
 | 7 | дома | at home | — | — |
@@ -227,13 +227,13 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 15 | назад | backwards (direction)<br>ago (time past) | — | — |
 | 16 | вперёд | forwards | Motion forward | — |
 | 17 | когда (adverb) | when | когда́ can also mean when / while / as as a conjunction. | — |
-| 18 | тогда | then / in that case (at that time) | Pointing to past/future, or conditional | — |
+| 18 | тогда | then / in that case (at that time) | — | — |
 | 19 | сейчас | now / right now | — | — |
-| 20 | теперь | now / nowadays | Current reality contrasted with the past | — |
+| 20 | теперь | now / nowadays | — | — |
 | 21 | сегодня | today | — | — |
 | 22 | завтра | tomorrow | — | — |
 | 23 | вчера | yesterday | — | — |
-| 24 | потом | then / later | Sequencing events | — |
+| 24 | потом | then / later | — | — |
 | 25 | всегда | always | — | — |
 | 26 | иногда | sometimes | — | — |
 | 27 | никогда | never | Requires a negative verb (не) | — |
@@ -243,40 +243,40 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 31 | опять | again | — | — |
 | 32 | снова | again / anew | Repeating, often implying a fresh start | — |
 | 33 | вдруг | suddenly | — | — |
-| 34 | сразу | immediately / at once | Doing something without delay | — |
-| 35 | наконец | finally | Conclusion of a wait or sequence | — |
+| 34 | сразу | immediately / at once | — | — |
+| 35 | наконец | finally | — | — |
 | 36 | очень | very | Amplifies an adjective/adverb | — |
 | 37 | немного | a little bit / some / few | — | — |
 | 38 | слишком | too / too much | Exceeding a reasonable limit | — |
 | 39 | почти | almost | — | — |
-| 40 | совсем | completely / entirely | Often paired with не for "not at all" | — |
-| 41 | вовсе | at all | Used almost exclusively with не | — |
+| 40 | совсем | completely / entirely | — | — |
+| 41 | вовсе | at all | — | — |
 | 42 | едва | barely | — | — |
 | 43 | чуть-чуть | a tiny bit | Highly conversational | — |
 | 44 | вместе | together | — | — |
 | 45 | почему | why | Asking for the reason | — |
-| 46 | зачем | what for / why | Asking for the goal | — |
-| 47 | как (adverb) | how | Asking for the method<br>ка́к can also mean like / as as a conjunction. | — |
-| 48 | так (adverb) | so / like this | Demonstrating the method<br>та́к can also mean well then / alright as a particle. | — |
+| 46 | зачем | what for / why | — | — |
+| 47 | как (adverb) | how | ка́к can also mean like / as as a conjunction. | — |
+| 48 | так (adverb) | so / like this | та́к can also mean well then / alright as a particle. | — |
 | 49 | пешком | on foot | The method of travel (walking) | — |
 | 50 | зря | in vain / for nothing | Wasted effort | — |
-| 51 | наоборот | vice versa / backwards | The exact opposite of what was expected | — |
+| 51 | наоборот | vice versa / backwards | — | — |
 | 52 | наверняка | for sure / certainly | High degree of confidence | — |
 | 53 | нарочно | on purpose | Intentional action | — |
 | 54 | вслух | out loud | Spoken so others can hear | — |
 | 55 | наизусть | by heart | Memorized perfectly | — |
-| 56 | вообще | in general / at all (generally speaking) | Conversational filler word | — |
-| 57 | вроде | like / kind of / sort of | Colloquial hedge; also a loose preposition (вро́де того́) | — |
+| 56 | вообще | in general / at all (generally speaking) | — | — |
+| 57 | вроде | like / kind of / sort of | Colloquial; also a loose preposition (вро́де того́) | — |
 | 58 | затем | then / after that | Sequencing adverb, close synonym of пото́м | — |
-| 59 | иначе | otherwise / differently (or else) | Also used to mean "or else" (a conditional warning) | — |
+| 59 | иначе | otherwise / differently (or else) | — | — |
 | 60 | мало | little / few | — | ма́ло вре́мени |
 | 61 | много | many / much / a lot | — | мно́го люде́й |
-| 62 | можно | one may / it is possible/allowed to | Impersonal predicate word, not a true adverb of manner | Мне мо́жно войти́? |
-| 63 | надо (adverb) | it is necessary / one must/needs to | Impersonal predicate word; synonym ну́жно<br>на́до can also mean above / over as a preposition (a form of на́д). | Мне на́до идти́ |
-| 64 | однажды | once / one day | Introduces a narrative event, like English "once upon a time" | — |
+| 62 | можно | one may / it is possible/allowed to | — | Мне мо́жно войти́? |
+| 63 | надо (adverb) | it is necessary / one must/needs to | Synonym ну́жно<br>на́до can also mean above / over as a preposition (a form of на́д). | Мне на́до идти́ |
+| 64 | однажды | once / one day | — | — |
 | 65 | сколько | how much / how many | Also used in exclamations | ско́лько люде́й! |
 | 66 | сначала | at first / at the beginning | Contrast with сно́ва ("again") — do not confuse | — |
-| 67 | правда (adverb) | really / indeed / actually | Asserts the truth of the whole clause, not the manner of the verb<br>пра́вда can also mean truth / justice as a noun. | Он пра́вда пришёл |
+| 67 | правда (adverb) | really / indeed / actually | пра́вда can also mean truth / justice as a noun. | Он пра́вда пришёл |
 | 68 | поблизости | nearby / in the vicinity | Adverb of place; answers где, not куда́ | — |
 | 69 | более | more | Bookish; builds comparatives | Жда́ли бо́лее двух часо́в |
 | 70 | вверх | up / upwards | Answers куда́; opposite of вниз | Посмотри́ вверх |
@@ -294,17 +294,17 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 82 | вот-вот | any moment now / just about to | Usually with a perfective future verb | По́езд вот-во́т придёт |
 | 83 | впервые | for the first time | Answers когда́; a first-ever occurrence | Я впервы́е в Москве́ |
 | 84 | вплотную | right up close / in earnest | Before a noun it needs к | Подойди́ вплотну́ю к стене́ |
-| 85 | вполне | quite / fully / entirely | Intensifier, usually with adjectives and adverbs | Э́то вполне́ возмо́жно |
+| 85 | вполне | quite / fully / entirely | — | Э́то вполне́ возмо́жно |
 | 86 | вправе | be entitled (to) | Predicative: вы впра́ве отказа́ться | Он впра́ве знать пра́вду |
 | 87 | вправо | to the right | Answers куда́; contrast спра́ва | Поверни́ впра́во |
-| 88 | впрочем | however / then again | Parenthetical, set off by commas; softens what came before | Впро́чем, э́то нева́жно |
+| 88 | впрочем | however / then again | Set off by commas | Впро́чем, э́то нева́жно |
 | 89 | всерьёз | seriously / in earnest | Opposite of в шу́тку | Он говори́л всерьёз |
 | 90 | вскоре | soon after / before long | Bookish; neutral is ско́ро | Вско́ре он уе́хал |
 | 91 | всюду | everywhere | Answers где; synonym of везде́ | Всю́ду лежи́т снег |
 | 92 | в-третьих | thirdly | Parenthetical, set off by commas; follows во-вторы́х | В-тре́тьих, э́то до́рого |
 | 93 | втроём | the three of us / three together | Answers как; like вдвоём, for three people | Мы пошли́ втроём |
 | 94 | где-нибудь | somewhere / anywhere | Answers где; any place, often in suggestions | Дава́й поеди́м где́-нибудь |
-| 95 | где-то | somewhere<br>about / roughly | Answers где; colloquially also with approximate numbers | Ключи́ где́-то здесь |
+| 95 | где-то | somewhere<br>about / roughly | — | Ключи́ где́-то здесь |
 | 96 | гораздо | much / far | With comparatives: гора́здо лу́чше | Сего́дня гора́здо тепле́е |
 | 97 | даром | for free<br>in vain | Colloquial; contrast зря for the "in vain" sense | Мне э́то доста́лось да́ром |
 | 98 | дважды | twice | Bookish; neutral is два ра́за | Я звони́л два́жды |

@@ -100,12 +100,6 @@ ALLOWED = {
             ),
             _contained(
                 "Immutable Words",
-                "правда",
-                "asserts the whole clause",
-                "asserts the truth of the whole clause not the manner of the verb",
-            ),
-            _contained(
-                "Immutable Words",
                 "привет",
                 "informal",
                 "informal only do not use with strangers or superiors",
