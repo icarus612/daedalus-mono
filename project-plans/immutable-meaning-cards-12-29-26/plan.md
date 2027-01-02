@@ -24,8 +24,9 @@
   - [ ] 5.8: Write approved batch 4                         (lane 4, after: 5.7)
   - [ ] 5.9: Draft batch 5, adverbs                         (lane 4, after: 5.8)
   - [ ] 5.10: Write approved batch 5                        (lane 4, after: 5.9)
+  - [ ] 5.11: Tool also writes the 63 approved old notes   (lane 4, after: 5.10)
 - [ ] Phase 6: Whole-set checks
-  - [ ] 6.1: Prove nothing old changed and the set is complete (lane 4, after: 3.2, 5.10)
+  - [ ] 6.1: Prove nothing old changed and the set is complete (lane 4, after: 3.2, 5.11)
 
 ## Goal & scope
 
@@ -36,6 +37,7 @@
   - `Russian - Immutable Words (Ellis Version)`: 2 cards a note.
   - `Russian - Variant Pairs (Ellis Version)`: 3 cards a note, 21 notes, including в / во, с / со and о / об.
 - Text for 143 words: 142 flexible ones and `несмотря на`, a one-use word that tests that shape in the pilot.
+- Changes to 63 old notes (`Additional Info`), approved by the user on 01-01-27: 2 in batch 1, 13 in batch 2, 12 in batch 3, 22 in batch 4, 14 in batch 5. The sources change in 5.2 to 5.10. The tool learns to write them in 5.11, and Anki follows in Post-landing checks.
 - A tool that updates the live notes in place. This plan builds and tests it. Its live run is in Post-landing checks.
 
 **Out**
@@ -67,10 +69,11 @@
 - **After the flip** the English front's meaning block and core idea are hidden, and the back shows its own below the Russian word, so each appears once in the right place.
 - **Look.** Follow the approved pictures `.artifacts/asks/layout-approved-*.png`, with the user's one change: the English back has the play button and Russian word on top, as the Russian back does. Uses are left-aligned with thin dividers between them. The use name is small and grey with its case pill beside it. The use's English is bold; it shows in the uses list and not again beside the examples. Watch out is a tinted box with a purple left bar and its label in the same line as the text.
 - **Dark mode.** Every element that has a colour in light mode keeps that colour in dark mode, only lighter, on both note types. This covers old elements too, such as the deck path.
-- One-use words show one or two examples with no use label.
-- **Case pills.** With a uses list, each use has its own pill and the separate row of pills is hidden. Without one the row stays.
+- A one-use word shows one or two examples with no use label. In a word with several uses, each use has exactly one example.
+- **Alternatives** in the English of a use are joined with " / ", never with commas.
+- **Case pills.** With a uses list, each use that takes a case has its own pill and the separate row of pills is hidden. This holds for every type of word, not only prepositions: `нет`, `вроде`, `можно`, `надо (adverb)`, `жаль`, `рядом`, `столько` and `всё равно` have them too. A one-use word keeps the row.
 - **Old `Examples`.** Hidden once a note has text, because the old sentence is now inside the uses. The stored field is unchanged.
-- **Old notes** (`Additional Info`). Same text as today, stress marks included, below the core idea.
+- **Old notes** (`Additional Info`). Shown below the core idea, stress marks included. The text is as today, except for the 63 approved changes.
 
 ### Markup contract (lanes 1 and 2 both build to this)
 
@@ -118,8 +121,10 @@
 
 - **Base.** The parent branch is at `e099266` (PR #30), equal to `origin/main` on 12-30-26. No lane edits `distinction.py` or `mutable_words_plan.py`.
 - **Live wording leads.** Eight in-scope words have a different translation or cue in Anki than in the repo (read-only `anki-source-drift`, 12-30-26): `за`, `просто (particle)`, `будто`, `аж`, `давай / давайте`, `потом`, `вроде`, and `то есть` (part two). Tables, core ideas and the preview use the Anki wording, read from a copy of the collection. The repo wording is not changed here; the drift is saved in `project-plans/proposals/unfinished-items.md`.
-- **Frozen text.** `Translation`, `English Distinction`, `Russian Distinction`, `Additional Info` and `Examples` stay byte-identical for every note. A conflict goes to the user as a question.
+- **Frozen text.** `Translation`, `English Distinction`, `Russian Distinction`, `Additional Info` and `Examples` stay byte-identical for every note. The only exception is `Additional Info` on the 63 notes whose new text the user approved. Every "can also mean" line stays. A conflict goes to the user as a question.
 - **English fields hold no Cyrillic**: `Core Idea`, `Watch Out`, use name, use English, example English.
+- **Alternatives in the English of a use** are joined with " / " on all 143 words (user, 01-01-27).
+- **Approved text** is the tables in `.artifacts/asks/pilot-approved/` and `batch-1-approved/` to `batch-5-approved/`. An `extras/` folder replaces the earlier rows of its words. Commas between alternatives in the pilot and batch 1 tables are saved as " / "; no words change.
 - **Headwords and new example sentences show no stress marks.** The stored example has its marks; the card strips them on display. Old notes (`Additional Info`) keep their visible marks, because the user approved those lines that way. Pattern: `stressed_field.PLAIN_WORDS_SCRIPT`.
 - **Identity.** GUIDs, note type ids (`NEW_NOTE_TYPE_ID`, `variant_pairs.NOTE_TYPE_ID`), card order and audio filenames do not change.
 - **Approval first.** No drafted text enters `anki_tools/data/` before the user approves its table. Drafts stay in `.artifacts/notes/l4/`.
@@ -219,7 +224,7 @@
 - **Why not `anki_sync_and_restore.py --stage rebuild`:** it imports whole packages, which would add back the 16 deleted words, and it also sets some due dates (`set_due_date` in `rebuild`).
 - **Acceptance:**
   - Adds the four fields at the end and applies the 2.1 blocks and CSS to both existing note types, found by id. A second run with the same sources changes nothing.
-  - Writes only the four new fields, only on notes found by GUID. It never adds, deletes or retypes a note. A source word missing from the collection is listed and skipped.
+  - Writes only the four new fields, only on notes found by GUID. (5.11 adds one exception: the 63 approved old notes.) It never adds, deletes or retypes a note. A source word missing from the collection is listed and skipped.
   - A filled new field that differs from the source is listed and left alone, because the user may have edited it in Anki.
   - **Corrections.** `--replace <word>` (repeatable, `Section:word` when a word has two notes) overwrites the four new fields of that word only. The list with old and new text is shown to the user before it is used. A corrected layout needs no flag: a run replaces an older version of the blocks and CSS.
   - Adding fields forces a full upload. Without `--allow-full-upload` the tool stops before writing and says so. Without missing fields the flag is not needed.
@@ -275,8 +280,8 @@
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 4.2 — Write the approved pilot
-- **File scope:** `anki_tools/data/russian-vocabulary/word-meanings.tsv`, `anki_tools/data/russian-vocabulary/word-uses.tsv`, `tests/test_word_meanings.py`, `tests/test_card_dedup.py`.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** `anki_tools/data/russian-vocabulary/word-meanings.tsv`, `anki_tools/data/russian-vocabulary/word-uses.tsv`, `tests/test_word_meanings.py`, `tests/test_card_dedup.py`, `tests/card_bench.py` (only to delete allowed repeats that are gone).
+- **Specs:** S1, S5, S7, S9, S10, S15
 - **Pattern:** 1.1's table shapes.
 - **Acceptance:**
   - The written rows equal the approved table, with the user's own wording where given, and carry the approval date. Every meaning gap and ambiguous front marked in the table has the user's decision.
@@ -289,6 +294,10 @@
 
 Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is approved, so corrections carry forward.
 
+**Old notes.** A draft also lists each old note that repeats the new text, is grammar jargon, or is wrong for the new uses. The table shows the old and the new text, and the user decides. The write subphase makes exactly the approved changes, in the sources, and updates only the test values that follow from them.
+
+**Case labels.** A draft gives a case to each use that takes one, for every type of word.
+
 ### 5.1 — Draft batch 1, prepositions
 - **File scope:** none in the repo; `.artifacts/notes/l4/batch-1/`.
 - **Specs:** S1, S5, S6, S7, S9, S14
@@ -297,10 +306,10 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 5.2 — Write approved batch 1
-- **File scope:** as 4.2.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** as 4.2, plus the files an approved old-note change touches: `tests/data/source-word-list.md`, `anki_tools/data/russian-vocabulary/variant-pairs.tsv`, `anki_tools/data/russian-vocabulary/qualifier-classification.tsv`, and the tests that pin old notes or their counts: `tests/test_case_field.py`, `tests/test_examples_field.py`, `tests/test_immutable_words_plan.py`, `tests/test_qualifier_classification.py`.
+- **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 1.
+- **Acceptance:** as 4.2, for batch 1. The note "always" is removed from `для` and `к / ко` (2 note changes). The five words with extra uses use the text in `batch-1-approved/extras/`.
 - **Test oracle:** `existing suite`, the files named in 4.2.
 
 ### 5.3 — Draft batch 2, conjunctions and particles
@@ -311,10 +320,10 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 5.4 — Write approved batch 2
-- **File scope:** as 4.2.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** as 5.2.
+- **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 2.
+- **Acceptance:** as 4.2, for batch 2. 13 note changes, as the last table of `batch-2-approved/next-words-before-after.md` says.
 - **Test oracle:** `existing suite`, the files named in 4.2.
 
 ### 5.5 — Draft batch 3, particles
@@ -325,10 +334,10 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 5.6 — Write approved batch 3
-- **File scope:** as 4.2.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** as 5.2.
+- **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 3.
+- **Acceptance:** as 4.2, for batch 3. 12 note changes, as the last table of `batch-3-approved/particles-before-after.md` says.
 - **Test oracle:** `existing suite`, the files named in 4.2.
 
 ### 5.7 — Draft batch 4, adverbs
@@ -339,10 +348,10 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 5.8 — Write approved batch 4
-- **File scope:** as 4.2.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** as 5.2.
+- **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 4.
+- **Acceptance:** as 4.2, for batch 4. 22 note changes, as the old-notes table of `batch-4-approved/adverbs-before-after.md` says.
 - **Test oracle:** `existing suite`, the files named in 4.2.
 
 ### 5.9 — Draft batch 5, adverbs
@@ -353,24 +362,48 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **Test oracle:** `existing suite`: `tests/check_meaning_draft.py` on the draft.
 
 ### 5.10 — Write approved batch 5
-- **File scope:** as 4.2.
-- **Specs:** S1, S5, S7, S9, S10
+- **File scope:** as 5.2.
+- **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 5.
+- **Acceptance:** as 4.2, for batch 5. 14 note changes, as the old-notes table of `batch-5-approved/last-26-words.md` says. The case labels go back on four words saved earlier without them: `нет` use 2 Genitive, `вроде` use 2 Genitive, `можно` use 1 Dative, `надо (adverb)` uses 1 and 2 Dative. Nothing else on those four changes.
 - **Test oracle:** `existing suite`, the files named in 4.2.
+
+### 5.11 — Tool also writes the 63 approved old notes
+- **File scope:** `anki_tools/meaning_cards.py`; `tests/test_meaning_cards.py`; new `anki_tools/data/russian-vocabulary/approved-note-changes.tsv`.
+- **Specs:** S10, S11, S12, S16
+- **Pattern:** 3.2's own `_plan`, `_report` and `compare`, and the table loading in `word_meanings.py`.
+- **Why:** the 3.2 tool writes only the four new fields and fails when an older field differs, so without this the approved note changes never reach Anki. Added on 01-01-27; the user had already approved the 63 changes.
+- **Data file:** 63 rows with `Section`, `Russian`, `Old`, `New`. The key is the same as in `word-meanings.tsv`. `Old` and `New` hold the `Additional Info` value as stored on the note, not the source cell: for `для` the old value is `always`. An empty `New` clears the field; the Anki note itself stays. `Old` equals the value built from the sources at `e099266`, and `New` the value built from this branch.
+- **Acceptance:**
+  - Loading fails, naming the row, on an unknown or duplicate key, an empty `Old`, or an `Old` equal to its `New`. A test proves that the file has 63 rows and that each `New` equals the value built from the sources.
+  - A listed note that holds its `Old` text gets its `New` text in `Additional Info`.
+  - A listed note that already holds its `New` text is skipped.
+  - A listed note that holds anything else is left alone and reported by section and word, with the text it holds.
+  - A listed word missing from the collection is reported and skipped, as in 3.2.
+  - A note outside the list never has an older field written.
+  - `compare` allows `Additional Info` to change only on the notes this run wrote, and only to the listed `New` text. Any other change to an older field still fails: another field on a listed note, a different text on a listed note, or `Additional Info` on a note outside the list. Each has a seeded control.
+  - `--dry-run` writes nothing. It also prints how many listed notes hold the old text, how many already hold the new text, and the names of those edited in Anki.
+  - A second run changes nothing. Cards, schedules, review log, decks, templates, GUIDs, `--replace` and the full-upload rule behave as in 3.2.
+- **One-time aid:** the data file, its tests and the code in `meaning_cards.py` that reads it are needed only until the 63 notes are in Anki. Until then the test ties each `New` to the sources. They are then removed in the follow-up named in Post-landing checks.
+- **Test oracle:** `new contract tests` on a scratch collection, plus `existing suite`: the 3.2 tests in `tests/test_meaning_cards.py`.
 
 ## Phase 6: Whole-set checks
 
 ### 6.1 — Prove nothing old changed and the set is complete
 - **File scope:** `tests/test_word_meanings.py`, new `tests/data/meaning-part-one.txt` (the 143 keys of the batch table).
-- **Specs:** S1, S2, S4, S10, S11, S12
+- **Specs:** S1, S2, S3, S4, S10, S11, S12, S15, S16
 - **Pattern:** the seeded-edit control in `tests/test_qualifier_classification.py`.
 - **Acceptance:**
   - Every key in `meaning-part-one.txt` has approved text, and no other word does.
-  - Building all notes from the sources at `e099266` and from this branch gives the same GUIDs and the same value in every older field. This is a one-time comparison recorded in the exit report, not a permanent test. A seeded one-letter change must be reported.
+  - Building all notes from the sources at `e099266` and from this branch gives the same GUIDs and the same value in every older field, except `Additional Info` on exactly 63 notes. Those 63 are the words in the approved old-note tables, plus `для` and `к / ко`, and each new value equals the approved text. A missing change, an extra change or a different text fails. This is a one-time comparison recorded in the exit report, not a permanent test. A seeded one-letter change must be reported, both on one of the 63 and on another note.
+  - All "can also mean" lines in the old notes of the 143 words are the same as at `e099266`.
+  - No use of the 143 words joins alternatives in its English with a comma.
+  - The eight words named under "Case pills" in Goal & scope show their case label next to the approved use.
   - No rendered English front of the 143 words contains Cyrillic in visible text apart from the deck header, before the flip.
-  - The 3.2 tool, run on a scratch collection holding every source note except the 16, updates 143 notes, adds none, and keeps all schedules.
-- **Test oracle:** `new contract tests` for completeness and the fronts; `equivalence check` for the old fields.
+  - The next two checks run only after 5.11 is committed, and the exit report names that commit. A result from before it does not count. Both are one-time checks recorded in the exit report, not permanent tests.
+  - The tool, run on a scratch collection holding every source note except the 16, fills the new fields on 143 notes, changes `Additional Info` on exactly the 63 listed notes, adds none, and keeps all schedules. The scratch notes start with the old values from `e099266`.
+  - `anki-meaning-cards --dry-run` on a copy of the live collection reports how many of the 63 notes match the listed old text and names any that do not. The result goes in the exit report. A note edited in Anki does not fail 6.1; the user decides about it before going live.
+- **Test oracle:** `new contract tests` for completeness and the fronts; `equivalence check` for the old fields, with the 63 approved changes as the only allowed difference.
 
 ## Risks, open questions, decision points
 
@@ -378,16 +411,18 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 **Decided by the user on 12-31-26** (layout reviews, then "Use this layout"): the uses list takes the place of the translation line; the core idea is a small ⓘ line; both backs have the audio and Russian word on top; dark mode keeps the colours, lighter.
 
+**Decided by the user on 01-01-27** (answers to the approval prompts, quoted in `spec.md`): the text of all 143 words; extra uses on `же / ж`, `уже`, `на`, `по`, `через`, `от` and `между`; " / " between alternatives; 63 old-note changes; case labels back on `нет`, `вроде`, `можно` and `надо (adverb)`.
+
 **Settled by the user's standing rules, not asked again:** translations and cues unchanged; text approved before it is written.
 
 **Decided by the orchestrator on 12-30-26 from the user's standing rules** (not user answers):
 - Headwords and new examples show no stress marks. Old notes keep theirs, as the user approved.
-- One example per use, as S5 says.
+- One example per use, as S5 says. A word with one use may have two. The approved tables follow this.
 - The wording in Anki leads over the repo.
 
-**Defaults the user has not stated** (questions Q4 and Q6; neither blocks the build):
+**Defaults the user did not state** (questions Q4 and Q6). The user approved every table on 01-01-27 and moved no word, so both are closed for part one:
 - A pilot of 10, then 24 to 29 words a table.
-- Which words count as flexible. The batch table is this plan's proposal. The user can move a word at any table.
+- Which words count as flexible: the batch table.
 
 **Risks**
 - **Full upload.** It replaces the copy on AnkiWeb, so reviews that exist only on the phone would be lost. Post-landing checks therefore require the phone to be synced first and a separate yes.
@@ -415,12 +450,15 @@ Run after the PR is on `main`, from `main`, in this order. Any failure stops the
 - Ask the user to sync the phone. Confirm that it has finished.
 - Pull from AnkiWeb, then close Anki. Check that no Anki process is running.
 - Back up the collection.
-- Copy the collection and run `anki-meaning-cards --dry-run`, then a real run, on the copy. Expect 143 notes updated, 0 added, and no difference in older fields, cards or review log.
-- Run `anki-source-drift` on the copy. Expect the same drift as before the run and nothing new. On 12-30-26 that was 24 missing notes: the 16 deleted words, the Indeclinable Noun `купе` and 7 Derived Adverbs. It also showed the eight wording differences named in Conventions.
+- Copy the collection. Run `anki-source-drift` on the copy and save the report as the "before" report.
+- Run `anki-meaning-cards --dry-run` on the copy. It must list no old note as edited in Anki. If it lists any, show each one to the user, who decides about it before the next step.
+- Do a real run on the copy. Expect the four new fields on 143 notes, the approved `Additional Info` on exactly 63 of them (fewer only where the user decided to keep an edited note), 0 notes added, and no difference in any other older field, in cards or in the review log.
+- Run `anki-source-drift` on the copy again and compare with the "before" report. The only change expected is that the `Additional Info` differences on the 63 notes are gone, apart from any the user decided to keep. Every other line stays the same. That includes `Translation` and cue differences, also on notes among the 63, such as `потом`, `вроде` and `давай / давайте`: the tool never writes those fields.
 - Render the preview words from the copy and compare them with the approved preview.
 - Warn the user that Anki must now replace the whole copy on AnkiWeb, and ask for a separate yes. The earlier approval does not count for this step.
-- Run the tool on the live collection with `--allow-full-upload`.
+- Run the tool on the live collection with `--allow-full-upload`. The same run writes the 63 old notes.
 - Upload the full collection through the API with the saved login, not through the Anki dialog.
-- Verify that nothing is pending (`anki_sync.collection_pending` is 0), and that the review log, card count and due dates match the values taken before the run.
+- Verify that nothing is pending (`anki_sync.collection_pending` is 0), and that the review log, card count and due dates match the values taken before the run. Also check that the 63 old notes hold the approved text, apart from any the user decided to keep.
 - Tell the user the phone will ask once for a one-way sync and must take the download.
+- Once the 63 old notes are in Anki, remove the one-time aid of 5.11 in a small follow-up with its own PR: `approved-note-changes.tsv`, its tests, and the code in `meaning_cards.py` that reads it. The tool then writes only the four new fields again.
 - Start part two from its saved proposal. It adds no fields, so it needs no full upload.

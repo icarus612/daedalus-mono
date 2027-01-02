@@ -89,3 +89,85 @@ non-blocking: 3
 - `anki-source-drift` (reads its own copy of the collection): 24 missing (16 deleted, `купе`, 7 adverbs); eight immutable wording differences as named.
 - No in-scope part-one `Translation` or `English Distinction` in the repo holds Cyrillic, so 6.1's front check is achievable.
 - Guard-hook edits: none.
+
+## Round 3 — 01-01-27
+
+```
+verdict: rejected
+next: plan-wrong
+blocking: 1
+non-blocking: 3
+```
+
+Scope: the mid-run amendment of 01-01-27 (uncommitted `plan.md`, `spec.md`, `questions.md`).
+
+### Four questions
+
+- Do we understand the ask: yes — the read-back stands, and the 01-01-27 Ask of record entries match `.artifacts/asks/ask.md`.
+- Is this what was asked for: yes — S3, S5, S15, S16 and 5.11 follow the 01-01-27 answers.
+- Is there drift: no — the picks are the 63 note changes (the "clean them up" answers for batches 2 to 5, "Yes, remove it" for `для` and `к / ко`), " / " ("Yes, use /") and the case labels ("Yes, put them back", plus the batch 5 tables approved with labels on `жаль`, `рядом`, `столько`, `всё равно`). 5.11 is how to deliver S16.
+- Is anything asked for missing: no — S15 and S16 have proving subphases, and 5.11 covers the route to Anki.
+
+### Findings
+
+- [blocking] Post-landing check `anki-source-drift` expects something that cannot happen. The amended line says "Expect no difference on the 63 changed notes". `потом`, `вроде` and `давай / давайте` are among the 63 and have `Translation` drift that the tool never writes (Conventions, "Live wording leads"; reproduced by a read-only `source_drift_cli` run on 01-01-27). The check would fail and stop go-live. Fix: expect no `Additional Info` difference on the 63, and the `Translation` and cue drift unchanged.
+- [non-blocking] Same bullet: "otherwise the same drift as on 12-30-26" replaces "the same drift as before the run". Today's report also shows 100 `Rank` rows on Mutable Adverbs and `Additional Info` on `пальто`, which the bullet's 12-30-26 summary does not name. Compare with a report taken on the copy before the run.
+- [non-blocking] 5.11 requires each `New` to equal the value built from the sources, in a permanent test. A later edit to one of those 63 notes then fails it, while `Old` no longer matches Anki after go-live. Say whether the data file and its test are retired after go-live.
+- [non-blocking] Lane 4 has already started 6.1 (`tests/data/meaning-part-one.txt` is untracked and `test_word_meanings.py` modified in the `-l4` worktree), and 5.11 is not committed. 6.1 now runs after 5.11, so its scratch-tool run and dry-run must not be reported before 5.11 lands.
+
+### Open questions
+
+- None.
+
+### Verified
+
+- `validate-plan.sh`: OK, 20 subphases. `plan-lifecycle.sh check <plan dir>`: OK.
+- Built all 3366 notes from sources at `e099266` and at `50cc976b` (5.10): same GUIDs, and the only differing field is `Additional Info`, on exactly 63 notes. `для` goes from `always` to empty. Every "can also mean" line in the changed notes stays.
+- Batch counts 2 / 13 / 12 / 22 / 14 match the approved answers and tables.
+- Live collection (read-only copy): no `Additional Info` drift on any of the 63, so the listed `Old` values should match Anki.
+- `word-uses.tsv` at `50cc976b`: 143 words, no comma in a use's English, one example per use on multi-use words. Case labels outside prepositions are on exactly the eight words the plan names.
+- Lane 4's diff stays inside the file scopes of 4.2 and 5.2. 5.11's files belong to merged lane 3, so no concurrent lane collides.
+- `meaning_cards.py` writes only the four new fields and `compare` rejects any other change, so 5.11's stated reason holds.
+- Guard-hook edits: none.
+
+## Round 4 — 01-01-27
+
+```
+verdict: tentative
+next: proceed
+blocking: 0
+non-blocking: 2
+```
+
+Scope: the Round 3 fixes in the uncommitted `plan.md`, `spec.md` and `questions.md`, with lane 4's uncommitted 5.11 and 6.1 work as evidence.
+
+### Four questions
+
+- Do we understand the ask: yes — the read-back stands, and the 01-01-27 Ask of record entries match `.artifacts/asks/ask.md`.
+- Is this what was asked for: yes — S3, S5, S15, S16 and 5.11 follow the 01-01-27 answers.
+- Is there drift: no — the user-visible picks are the 63 note changes, " / " and the case labels, each settled by a 01-01-27 answer; 5.11 and removing it after go-live are how-to-build choices.
+- Is anything asked for missing: no — S15 and S16 keep their proving subphases.
+
+### Round 3 items
+
+- Post-landing drift check: fixed. Reproduced on a scratch copy of the live collection with lane 4's current code: 180 drift fields before the run, 117 after; the 63 removed lines are all `Additional Info`, none added, orphans and missing (24) unchanged.
+- "Before" report: fixed. Taken on the copy before the run; `anki-source-drift --collection` reads a given copy.
+- One-time aid: fixed. 5.11 names it, and Post-landing checks removes the data file, its tests and the reading code in `meaning_cards.py`.
+- 6.1 after 5.11: fixed in the syllabus and in 6.1's acceptance.
+
+### Findings
+
+- [non-blocking] 5.11's "One-time aid" bullet removes "the data file and its tests"; Post-landing checks also removes the code in `meaning_cards.py`. Post-landing is the complete list. Add the code to the 5.11 bullet.
+- [non-blocking] 6.1 does not say whether its two tool checks (scratch run, live-copy dry-run) are permanent tests. A permanent one needs the aid and would fail at the removal follow-up. State that both are one-time and recorded in the exit report, like the old-field comparison, or add such a test to the removal list. Lane 4's `test_word_meanings.py` holds no such test yet.
+
+### Open questions
+
+- None.
+
+### Verified
+
+- `validate-plan.sh`: OK, 20 subphases. `plan-lifecycle.sh check <plan dir>`: OK.
+- Same scratch copy: dry run reports 63 listed notes with the old text, 0 edited; the real run updates 143 notes and passes the tool's own `compare`.
+- Lane 4's uncommitted 5.11 code matches 5.11's acceptance on `compare`'s allowance, the edited-note report and the dry-run counts, by reading it; its tests were not run.
+- Live collection was only copied. The copy was deleted.
+- Guard-hook edits: none.

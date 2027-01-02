@@ -21,20 +21,7 @@ That answer was given to the orchestrator's shorter proposal, which covers these
 
 ## Open
 
-### Q4. How many words should each approval table hold? (not blocking)
-
-The user has not answered. The plan uses the default until they do.
-
-- **About 30 words.** (current guess) (recommended) Part one then has a first table of 10 and 5 more of 24 to 29.
-- **About 50 words.** Fewer, longer tables.
-- **About 15 words.** More, shorter tables.
-
-### Q6. Is this the right split between flexible and simple words? (not blocking)
-
-The plan lists 143 words for part one and 218 for part two.
-
-- **Use the planned split.** (current guess) (recommended) Words can still be moved at any table.
-- **Change it now.** The user names the words to move to the first part or the second.
+None.
 
 ## Answered
 
@@ -47,3 +34,13 @@ Each user answer below is the same 12-30-26 message quoted above, given to a pro
 - **Stress marks in old notes: kept, exactly as today.** The user's recorded rule, because they approved those lines that way. The orchestrator withdrew its own decision of 12-30-26 to hide them.
 - **Examples per use: one.** Orchestrator decision of 12-30-26, from the chosen design.
 - **Words whose text differs between Anki and the repo: Anki's wording is used.** Orchestrator decision of 12-30-26. Updating the repo is saved in `unfinished-items.md`.
+- **Q4, words per approval table: about 30.** Not answered directly. The tables held 10, 29, 27, 24, 27 and 26 words, and the user approved each one on 01-01-27.
+- **Q6, split between flexible and simple words: as planned.** Not answered directly. The user approved the text of all 143 words on 01-01-27 and moved none.
+
+User answers of 01-01-27. Each prompt and its chosen option is quoted in full in the Ask of record in `spec.md`.
+
+- **Pilot:** "Yes, plus 2 common extras", then "Yes, save all three (Recommended)" for `же / ж`, `уже` and `ещё`.
+- **Batch 1:** "Yes, save as shown (Recommended)". Old note "always" on `для` and `к / ко`: "Yes, remove it (Recommended)". Extra uses: "show me and explain better", then "Add all of them (Recommended)".
+- **"/" between choices instead of commas:** "Yes, use / (Recommended)".
+- **Batches 2, 3, 4 and 5:** "Yes, save as shown (Recommended)" for the text, and "Yes, clean them up (Recommended)" for 13, 12, 22 and 14 old notes. This changes the Q3 answer above for those notes only.
+- **Case labels back on `нет`, `вроде`, `можно` and `надо`:** "Yes, put them back (Recommended)".
