@@ -1,7 +1,9 @@
 """Contract tests for anki_tools.meaning_cards, written from contract l3 Packet D."""
 
+import csv
 import json
 import os
+import re
 import sqlite3
 from pathlib import Path
 
@@ -62,6 +64,8 @@ desc
 """
 
 ABSENT = {("Particles", "разве"), ("Base Adverbs", "где")}
+CHANGE_HEADER = ("Section", "Russian", "Old", "New")
+SHIPPED_WORD_LIST = PACKAGE_ROOT / "tests" / "data" / "source-word-list.md"
 PAIR_KEYS = [
     ("Prepositions", "в / во"),
     ("Particles", "пусть / пускай"),
@@ -288,6 +292,8 @@ class Scratch:
         Path(self.path).parent.mkdir()
         self.source.write_text(SOURCE_DOC, encoding="utf-8")
         _write_tables(self.tables)
+        self.changes = root / "changes.tsv"
+        self.list_changes()
         _build_collection(self.path)
         self.meanings = word_meanings.load_meanings(self.tables)
         pairs = {(p.deck_leaf, p.headword): p for p in variant_pairs.load_pairs()}
@@ -305,6 +311,8 @@ class Scratch:
             str(self.source),
             "--tables",
             str(self.tables),
+            "--changes",
+            str(self.changes),
             *flags,
         ]
         if not backup:
@@ -314,6 +322,28 @@ class Scratch:
         except SystemExit as exit_:
             return 0 if exit_.code is None else exit_.code
         return 0
+
+    def list_changes(self, *rows):
+        lines = ["\t".join(CHANGE_HEADER)]
+        lines += ["\t".join((*key, old, new)) for key, old, new in rows]
+        self.changes.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def info(self, key):
+        return self.fields(key)["Additional Info"]
+
+    def note_id(self, key):
+        col = Collection(self.path)
+        try:
+            return col.db.scalar("select id from notes where guid = ?", self.guids[key])
+        finally:
+            col.close()
+
+    def decks(self):
+        col = Collection(self.path)
+        try:
+            return sorted((d.id, d.name) for d in col.decks.all_names_and_ids())
+        finally:
+            col.close()
 
     def expected(self, key):
         return self.meanings.get(key, word_meanings.Meaning()).fields()
@@ -658,3 +688,360 @@ def test_compare_reports_a_seeded_change(scratch, sql):
 def test_the_module_is_executable():
     path = PACKAGE_ROOT / "anki_tools" / "meaning_cards.py"
     assert os.access(path, os.X_OK)
+
+
+WORD = ("Particles", "даже")
+OTHER = ("Particles", "ведь")
+THIRD = ("Conjunctions", "и")
+PAIR = ("Prepositions", "в / во")
+SECTION_PAIR = ("Conjunctions", "пусть / пускай")
+MISSING = ("Base Adverbs", "где")
+OLD = 'old "quoted" <br> text'
+NEW = '"new" text <b>kept</b> as stored'
+
+
+def _counts(old, new, edited):
+    return (
+        f"listed notes: {old} hold the old text, {new} already the new text, "
+        f"{edited} edited in Anki"
+    )
+
+
+def _label(key):
+    return f"{key[0]}:{key[1]}"
+
+
+def _older_fields(state):
+    return {row[0]: row[4].split("\x1f") for row in state["notes"]}
+
+
+def _assert_all_but_note_text_kept(before, after):
+    assert [row[:3] for row in after["notes"]] == [row[:3] for row in before["notes"]]
+    for name in ("cards", "revlog", "scm", "models"):
+        assert after[name] == before[name], name
+
+
+@pytest.mark.parametrize("key", [WORD, THIRD, PAIR, SECTION_PAIR])
+def test_a_listed_note_holding_old_gets_new(upgraded, capsys, key):
+    upgraded.edit(key, Additional_Info=OLD)
+    upgraded.list_changes((key, OLD, NEW))
+    before, decks = upgraded.state(), upgraded.decks()
+
+    assert upgraded.run() == 0
+
+    assert _counts(1, 0, 0) in _output(capsys)
+    assert upgraded.info(key) == NEW
+    after = upgraded.state()
+    _assert_all_but_note_text_kept(before, after)
+    assert upgraded.decks() == decks
+    note_id = upgraded.note_id(key)
+    old_fields, new_fields = _older_fields(before), _older_fields(after)
+    changed = [
+        (nid, a, b)
+        for nid in old_fields
+        for a, b in zip(old_fields[nid], new_fields[nid], strict=True)
+        if a != b
+    ]
+    assert changed == [(note_id, OLD, NEW)]
+
+
+def test_an_empty_new_clears_the_field_and_keeps_the_note(upgraded, capsys):
+    upgraded.edit(PAIR, Additional_Info=OLD)
+    upgraded.list_changes((PAIR, OLD, ""))
+    before = upgraded.state()
+
+    assert upgraded.run() == 0
+
+    assert upgraded.info(PAIR) == ""
+    _assert_all_but_note_text_kept(before, upgraded.state())
+    capsys.readouterr()
+    cleared = upgraded.state()
+    assert upgraded.run() == 0
+    assert _counts(0, 1, 0) in _output(capsys)
+    assert upgraded.state() == cleared
+
+
+def test_a_listed_note_already_holding_new_is_skipped(upgraded, capsys):
+    upgraded.edit(WORD, Additional_Info=NEW)
+    upgraded.list_changes((WORD, OLD, NEW))
+    before = upgraded.state()
+
+    assert upgraded.run() == 0
+
+    assert _counts(0, 1, 0) in _output(capsys)
+    assert upgraded.state() == before
+
+
+@pytest.mark.parametrize("key", [WORD, PAIR])
+def test_a_note_edited_in_anki_is_left_alone_and_reported(upgraded, capsys, key):
+    upgraded.edit(key, Additional_Info="what I typed myself")
+    upgraded.list_changes((key, OLD, NEW))
+    before = upgraded.state()
+
+    assert upgraded.run() == 0
+
+    out = _output(capsys)
+    assert (
+        f"edited in Anki, left alone: {_label(key)} holds: what I typed myself" in out
+    )
+    assert _counts(0, 0, 1) in out
+    assert upgraded.state() == before
+
+
+def test_a_listed_word_missing_from_the_collection_is_reported(upgraded, capsys):
+    upgraded.edit(WORD, Additional_Info=OLD)
+    upgraded.list_changes((MISSING, OLD, NEW), (WORD, OLD, NEW))
+
+    assert upgraded.run() == 0
+
+    out = _output(capsys)
+    assert f"not in the collection: {_label(MISSING)}" in out
+    assert _counts(1, 0, 0) in out
+    assert upgraded.info(WORD) == NEW
+
+
+@pytest.mark.parametrize("flags", [("--dry-run",), ()])
+def test_dry_and_real_runs_count_the_listed_notes(upgraded, capsys, flags):
+    upgraded.edit(WORD, Additional_Info=OLD)
+    upgraded.edit(PAIR, Additional_Info=OLD)
+    upgraded.edit(OTHER, Additional_Info=NEW)
+    upgraded.edit(THIRD, Additional_Info="mine")
+    upgraded.list_changes(
+        *((key, OLD, NEW) for key in (WORD, PAIR, OTHER, THIRD, MISSING))
+    )
+    before = upgraded.state()
+
+    assert upgraded.run(*flags) == 0
+
+    out = _output(capsys)
+    assert _counts(2, 1, 1) in out
+    assert f"edited in Anki, left alone: {_label(THIRD)} holds: mine" in out
+    if flags:
+        assert upgraded.state() == before
+    else:
+        assert [upgraded.info(k) for k in (WORD, PAIR, OTHER, THIRD)] == [
+            NEW,
+            NEW,
+            NEW,
+            "mine",
+        ]
+
+
+def test_a_second_run_after_a_change_changes_nothing(upgraded, capsys):
+    upgraded.edit(WORD, Additional_Info=OLD)
+    upgraded.list_changes((WORD, OLD, NEW))
+    assert upgraded.run() == 0
+    capsys.readouterr()
+    after_first = upgraded.state()
+
+    assert upgraded.run() == 0
+
+    assert _counts(0, 1, 0) in _output(capsys)
+    assert upgraded.state() == after_first
+
+
+def test_a_header_only_file_means_no_changes(upgraded):
+    upgraded.edit(WORD, Additional_Info=OLD)
+    before = upgraded.state()
+
+    assert upgraded.run() == 0
+
+    assert upgraded.state() == before
+
+
+def test_the_first_upload_run_also_writes_the_listed_change(scratch):
+    scratch.edit(WORD, Additional_Info=OLD)
+    scratch.list_changes((WORD, OLD, NEW))
+    before = scratch.state()
+
+    assert scratch.run() != 0
+    assert scratch.state() == before
+
+    assert scratch.run("--allow-full-upload") == 0
+    assert scratch.info(WORD) == NEW
+    assert scratch.new_fields(WORD) == scratch.expected(WORD)
+    after = scratch.state()
+    assert after["cards"] == before["cards"]
+    assert after["revlog"] == before["revlog"]
+
+
+def test_replace_does_not_overwrite_an_edited_additional_info(upgraded):
+    upgraded.edit(WORD, Core_Idea="My own words", Additional_Info="mine")
+    upgraded.list_changes((WORD, OLD, NEW))
+
+    assert upgraded.run("--replace", "даже") == 0
+
+    assert upgraded.info(WORD) == "mine"
+    assert upgraded.new_fields(WORD) == upgraded.expected(WORD)
+
+
+GOOD_ROWS = [(WORD, OLD, NEW), (OTHER, OLD, NEW), (THIRD, OLD, NEW)]
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        (("Particles", "несуществует"), OLD, NEW),
+        (("Conjunctions", "даже"), OLD, NEW),
+        (WORD, "another old", NEW),
+        (PAIR, "", NEW),
+        (PAIR, OLD, OLD),
+    ],
+    ids=["unknown", "wrong-section", "duplicate", "empty-old", "old-equals-new"],
+)
+def test_a_loading_error_names_the_row_and_writes_nothing(scratch, capsys, bad):
+    scratch.edit(WORD, Additional_Info=OLD)
+    scratch.list_changes(*GOOD_ROWS, bad)
+    before = scratch.state()
+
+    assert scratch.run("--allow-full-upload") == 1
+
+    out = _output(capsys)
+    assert re.search(r"(?i)\b(row|line)\D{0,3}[45]\b", out), out
+    assert bad[0][1] in out
+    assert scratch.state() == before
+
+
+@pytest.mark.parametrize("named", [True, False], ids=["with-backup", "no-backup"])
+def test_a_failed_comparison_restores_every_written_note(
+    upgraded, capsys, monkeypatch, named
+):
+    upgraded.edit(WORD, Additional_Info=OLD, Core_Idea="", Uses="")
+    upgraded.edit(PAIR, Additional_Info=OLD)
+    upgraded.edit(THIRD, Additional_Info="mine")
+    upgraded.list_changes(*((key, OLD, NEW) for key in (WORD, PAIR, THIRD)))
+    before = upgraded.state()
+    files_before = set(upgraded.root.rglob("*"))
+    monkeypatch.setattr(
+        meaning_cards, "compare", lambda *args, **kwargs: ["seeded difference"]
+    )
+
+    assert upgraded.run(backup=named) == 1
+
+    out = _output(capsys)
+    assert re.search(r"(?i)restor|put back|written back|wrote back", out), out
+    assert _older_fields(upgraded.state()) == _older_fields(before)
+    assert upgraded.state()["cards"] == before["cards"]
+    if named:
+        backups = [
+            path
+            for path in set(upgraded.root.rglob("*")) - files_before
+            if path.is_file() and path.suffix in (".colpkg", ".anki2", ".bak")
+        ]
+        assert backups
+        assert any(str(path.parent) in out for path in backups), out
+
+
+def _compare_allowing(scratch, change, allowed_keys):
+    allowed = {scratch.note_id(key): NEW for key in allowed_keys}
+    col = Collection(scratch.path)
+    try:
+        before = meaning_cards.snapshot(col)
+        change(col)
+        return meaning_cards.compare(
+            before, meaning_cards.snapshot(col), allowed=allowed
+        )
+    finally:
+        col.close()
+
+
+def _write(scratch, key, field, value):
+    note_id = scratch.note_id(key)
+
+    def change(col):
+        note = col.get_note(note_id)
+        note[field] = value
+        col.update_note(note)
+
+    return change
+
+
+@pytest.mark.parametrize("key", [WORD, PAIR])
+def test_compare_allows_the_listed_text_on_the_listed_note(upgraded, key):
+    change = _write(upgraded, key, "Additional Info", NEW)
+
+    assert _compare_allowing(upgraded, change, [key]) == []
+
+
+@pytest.mark.parametrize(
+    "key, field, value",
+    [
+        (WORD, "Translation", NEW),
+        (WORD, "Additional Info", "a different text"),
+        (OTHER, "Additional Info", NEW),
+        (PAIR, "Translation", NEW),
+        (PAIR, "Additional Info", "a different text"),
+        (SECTION_PAIR, "Additional Info", NEW),
+    ],
+    ids=[
+        "word-other-field",
+        "word-different-text",
+        "word-outside-list",
+        "pair-other-field",
+        "pair-different-text",
+        "pair-outside-list",
+    ],
+)
+def test_compare_rejects_an_unlisted_change(upgraded, key, field, value):
+    change = _write(upgraded, key, field, value)
+
+    assert _compare_allowing(upgraded, change, [WORD, PAIR])
+
+
+def test_compare_without_allowed_rejects_an_additional_info_change(upgraded):
+    change = _write(upgraded, WORD, "Additional Info", NEW)
+
+    assert _compare_after(upgraded.path, change)
+
+
+def _shipped_rows():
+    with open(meaning_cards.CHANGES_PATH, encoding="utf-8", newline="") as handle:
+        return list(csv.reader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def _built_additional_info():
+    built = {}
+    text = SHIPPED_WORD_LIST.read_text(encoding="utf-8")
+    for row in immutable_words_plan.parse_word_list(text):
+        values = dict(zip(immutable_words_plan.FIELD_NAMES, row.fields()))
+        built[row.pos, row.russian] = values["Additional Info"]
+    for pair in variant_pairs.load_pairs():
+        values = dict(zip(variant_pairs.FIELD_NAMES, pair.fields(), strict=True))
+        built[pair.deck_leaf, pair.headword] = values["Additional Info"]
+    return built
+
+
+def test_the_shipped_file_sits_with_the_vocabulary_data():
+    assert Path(meaning_cards.CHANGES_PATH) == (
+        PACKAGE_ROOT
+        / "anki_tools"
+        / "data"
+        / "russian-vocabulary"
+        / "approved-note-changes.tsv"
+    )
+
+
+def test_the_shipped_file_has_63_distinct_real_changes():
+    header, *rows = _shipped_rows()
+
+    assert tuple(header) == CHANGE_HEADER
+    assert len(rows) == 63
+    assert all(len(row) == 4 for row in rows)
+    assert len({(row[0], row[1]) for row in rows}) == 63
+    assert [row for row in rows if not row[2] or row[2] == row[3]] == []
+    assert [row[2] for row in rows if row[1] == "для"] == ["always"]
+    assert [row for row in rows if row[1] == "к / ко"]
+
+
+def test_each_shipped_new_equals_the_value_built_from_the_sources():
+    _, *rows = _shipped_rows()
+    built = _built_additional_info()
+
+    wrong = {
+        (section, russian): (new, built.get((section, russian)))
+        for section, russian, _, new in rows
+        if built.get((section, russian)) != new
+    }
+
+    assert rows
+    assert wrong == {}
