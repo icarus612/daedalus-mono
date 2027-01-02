@@ -3,11 +3,13 @@ import dataclasses
 import re
 import subprocess
 import sys
+from html import unescape
 from pathlib import Path
 
 import pytest
+from card_bench import Bench, current_immutable_rows
 
-from anki_tools import case_field, word_meanings
+from anki_tools import case_field, variant_pairs, word_meanings
 from anki_tools.audio_naming import strip_stress
 from anki_tools.word_meanings import Meaning, MeaningError
 
@@ -910,3 +912,186 @@ def test_removed_case_label_is_reported(section, russian):
         uses, known_guids(), case_field.default_government()
     )
     assert (section, russian) in offenders
+
+
+PART_ONE = PACKAGE_ROOT / "tests" / "data" / "meaning-part-one.txt"
+PART_ONE_SIZE = 143
+
+
+def part_one_keys():
+    lines = PART_ONE.read_text(encoding="utf-8").splitlines()
+    return [tuple(line.split(":", 1)) for line in lines]
+
+
+def shipped_rows(name):
+    path = word_meanings.DATA_DIR / name
+    with path.open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+
+
+def key_differences(expected, actual):
+    return sorted(set(expected) - set(actual)), sorted(set(actual) - set(expected))
+
+
+def test_part_one_list_holds_143_distinct_keys():
+    keys = part_one_keys()
+    assert len(keys) == PART_ONE_SIZE
+    assert len(set(keys)) == PART_ONE_SIZE
+
+
+def test_shipped_meanings_are_exactly_part_one():
+    rows = shipped_rows(MEANINGS)
+    keys = [(row["Section"], row["Russian"]) for row in rows]
+    assert key_differences(part_one_keys(), keys) == ([], [])
+    assert len(keys) == PART_ONE_SIZE
+    blank = [
+        (row["Section"], row["Russian"], column)
+        for row in rows
+        for column in ("Core Idea", "Approved", "Sources")
+        if not (row[column] or "").strip()
+    ]
+    assert blank == []
+
+
+def test_shipped_uses_are_exactly_part_one():
+    keys = [(row["Section"], row["Russian"]) for row in shipped_rows(USES)]
+    assert key_differences(part_one_keys(), keys) == ([], [])
+
+
+def test_dropped_and_extra_keys_are_reported():
+    keys = part_one_keys()
+    extra = ("Base Adverbs", "небывалое")
+    seeded = keys[1:] + [extra]
+    assert key_differences(keys, seeded) == ([keys[0]], [extra])
+
+
+VISIBLE_TEXT_JS = """
+() => {
+  const header = '#deck, #deck-header, #path';
+  const shown = (element) => element.checkVisibility(
+    {opacityProperty: true, visibilityProperty: true});
+  const found = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const parent = node.parentElement;
+    if (!node.textContent.trim() || parent.closest(header)) continue;
+    if (parent.closest('script, style') || !shown(parent)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    if (Array.from(range.getClientRects()).some(r => r.width > 0 && r.height > 0)) {
+      found.push(node.textContent);
+    }
+  }
+  for (const element of document.body.querySelectorAll('*')) {
+    if (element.closest(header) || !shown(element)) continue;
+    for (const pseudo of ['::before', '::after']) {
+      const content = getComputedStyle(element, pseudo).content;
+      if (content.startsWith('"')) found.push(content.slice(1, -1));
+    }
+  }
+  return found;
+}
+"""
+
+CYRILLIC = re.compile("[\u0400-\u052f]")
+
+
+@pytest.fixture(scope="module")
+def webkit_page():
+    sync_api = pytest.importorskip("playwright.sync_api")
+    try:
+        playwright = sync_api.sync_playwright().start()
+    except Exception as error:
+        pytest.skip(f"WebKit unavailable: playwright did not start: {error}")
+    try:
+        browser = playwright.webkit.launch()
+    except Exception as error:
+        playwright.stop()
+        pytest.skip(f"WebKit cannot launch: {error}")
+    yield browser.new_page(viewport={"width": 390, "height": 900})
+    browser.close()
+    playwright.stop()
+
+
+@pytest.fixture(scope="module")
+def english_fronts(tmp_path_factory):
+    """{key: (html, css, core idea, note type name)} for each English front."""
+    rows = {(row.pos, row.russian): row for row in current_immutable_rows()}
+    pairs = {
+        (pair.deck_leaf, pair.headword): pair for pair in variant_pairs.load_pairs()
+    }
+    bench = Bench(str(tmp_path_factory.mktemp("fronts")))
+    fronts = {}
+    try:
+        for key in part_one_keys():
+            assert key in pairs or key in rows, key
+            if key in pairs:
+                note = bench.add_pair(pairs[key])
+            else:
+                note = bench.add_immutable(rows[key])
+            note_type = note.note_type()
+            (card,) = [
+                card
+                for card in note.cards()
+                if 'id="translation"' in note_type["tmpls"][card.ord]["qfmt"]
+            ]
+            fronts[key] = (
+                card.render_output().question_text,
+                note_type["css"],
+                note["Core Idea"],
+                note_type["name"],
+            )
+    finally:
+        bench.close()
+    return fronts
+
+
+def visible_text(page, html, css):
+    errors = []
+    page.on("pageerror", errors.append)
+    page.set_content(
+        "<!doctype html><html><head>"
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<style>{css}</style></head><body class="card">{html}</body></html>'
+    )
+    page.wait_for_timeout(50)
+    found = page.evaluate(VISIBLE_TEXT_JS)
+    page.remove_listener("pageerror", errors.append)
+    assert errors == []
+    return found
+
+
+def cyrillic_text(texts):
+    return [" ".join(text.split()) for text in texts if CYRILLIC.search(text)]
+
+
+def test_english_fronts_show_no_cyrillic(webkit_page, english_fronts):
+    offenders = {}
+    checked = []
+    for key, (html, css, core_idea, _name) in english_fronts.items():
+        texts = visible_text(webkit_page, html, css)
+        assert core_idea.strip(), key
+        shown = " ".join(" ".join(texts).split())
+        assert " ".join(unescape(core_idea).split()) in shown, key
+        if found := cyrillic_text(texts):
+            offenders[":".join(key)] = found
+        checked.append(key)
+    assert len(checked) == PART_ONE_SIZE
+    assert {front[3] for front in english_fronts.values()} == {
+        "Russian - Immutable Words (Ellis Version)",
+        "Russian - Variant Pairs (Ellis Version)",
+    }
+    assert offenders == {}
+
+
+@pytest.mark.parametrize("key", [("Particles", "ведь"), ("Prepositions", "в / во")])
+def test_injected_cyrillic_on_a_front_is_reported(webkit_page, english_fronts, key):
+    html, css, core_idea, _name = english_fronts[key]
+    assert core_idea in html
+    clean = visible_text(webkit_page, html, css)
+    seeded = html.replace(core_idea, f"{core_idea} ж", 1)
+    hidden = f'{html}<div style="display: none">ж</div>'
+    found = cyrillic_text(visible_text(webkit_page, seeded, css))
+    assert len(found) == len(cyrillic_text(clean)) + 1
+    assert any(text.endswith(" ж") for text in found)
+    assert cyrillic_text(visible_text(webkit_page, hidden, css)) == cyrillic_text(clean)
