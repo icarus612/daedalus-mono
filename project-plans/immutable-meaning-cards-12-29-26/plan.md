@@ -447,20 +447,163 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 
 ## Post-landing checks
 
-Run after the PR is on `main`, from `main`, in this order. Any failure stops the sequence before the upload and becomes a new ask; the backup is restored if live data was changed.
+Run after the PR is on `main`, in this order. Any failure stops the sequence before the upload and becomes a new ask. If the live collection was already changed but not uploaded, copy `before-live.anki2` back over it with Anki closed.
 
+Rules for the whole sequence:
+
+- Never run `anki_sync_and_restore.py` here. `--stage rebuild` and the default `all` import old packages and can add back words the user deleted. `--stage push` refuses, because its saved review state is old.
+- Anki stays closed from the first sync to the last check. `pgrep -x anki` must print nothing before each step that opens the live collection.
+- Stop if `"$LIVE-wal"` is not empty when a copy is made: `test ! -s "$LIVE-wal"`.
+- Run the commands from `/home/icarus64/repos/daedalus-mono/libs/python/anki-tools`, on an up-to-date `main`, with these values set in the same shell:
+
+```bash
+KEEP="$HOME/anki-backups/immutable-meaning-cards"
+LIVE="$HOME/.local/share/Anki2/User 1/collection.anki2"
+COPY="$KEEP/rehearsal/collection.anki2"
+RUN="uv run --group dev python"
+```
+
+**Prepare**
+
+- Keep the files that cleanup deletes. From the run's worktree, `/home/icarus64/repos/daedalus-mono/.workflows/immutable-meaning-cards`: `mkdir -p "$KEEP/rehearsal"`, `cp -rT .artifacts/asks "$KEEP/asks"`, `cp -rT .artifacts/notes/l3/preview "$KEEP/preview"`.
+- Save the three scripts at the end of this section in `$KEEP`.
 - Ask the user to sync the phone. Confirm that it has finished.
-- Pull from AnkiWeb, then close Anki. Check that no Anki process is running.
-- Back up the collection.
-- Copy the collection. Run `anki-source-drift` on the copy and save the report as the "before" report.
-- Run `anki-meaning-cards --dry-run` on the copy. It must list no old note as edited in Anki. If it lists any, show each one to the user, who decides about it before the next step.
-- Do a real run on the copy. Expect the four new fields on 143 notes, the approved `Additional Info` on exactly 63 of them (fewer only where the user decided to keep an edited note), 0 notes added, and no difference in any other older field, in cards or in the review log.
-- Run `anki-source-drift` on the copy again and compare with the "before" report. The only change expected is that the `Additional Info` differences on the 63 notes are gone, apart from any the user decided to keep. Every other line stays the same. That includes `Translation` and cue differences, also on notes among the 63, such as `потом`, `вроде` and `давай / давайте`: the tool never writes those fields.
-- Render the preview words from the copy and compare them with the approved preview.
-- Warn the user that Anki must now replace the whole copy on AnkiWeb, and ask for a separate yes. The earlier approval does not count for this step.
-- Run the tool on the live collection with `--allow-full-upload`. The same run writes the 63 old notes.
-- Upload the full collection through the API with the saved login, not through the Anki dialog.
-- Verify that nothing is pending (`anki_sync.collection_pending` is 0), and that the review log, card count and due dates match the values taken before the run. Also check that the 63 old notes hold the approved text, apart from any the user decided to keep.
+- Close Anki, then pull with a normal sync: `$RUN "$KEEP/sync_step.py"`. It must end with `sync: NO_CHANGES`. It reads the saved login from `prefs21.db` and never prints it. It sends no media, because this change has none.
+
+**Rehearse on a copy**
+
+- Record the before values: `cp "$LIVE" "$KEEP/before-rehearsal.anki2"`. This file is not changed again. It holds every note, card and review count, GUID, due date and older field value.
+- Make the copy to work on: `cp "$LIVE" "$COPY"`.
+- Save the drift report: `$RUN -m anki_tools.source_drift_cli --collection "$COPY" > "$KEEP/drift-before.txt"`.
+- Dry run: `$RUN -m anki_tools.meaning_cards --collection "$COPY" --dry-run`. It must say `0 edited in Anki` and `Full upload needed: yes`. It exits 0 even when it lists edited notes, so read the output. Show each edited note to the user, who decides about it before the next step.
+- Real run: `$RUN -m anki_tools.meaning_cards --collection "$COPY" --allow-full-upload`. Expect `note types saved: 2, notes updated: 143`.
+- Compare: `$RUN "$KEEP/compare_live.py" "$KEEP/before-rehearsal.anki2" "$COPY"`. Expect 143 notes with a core idea, 63 of 63 old notes changed (fewer only where the user decided to keep an edited note), `no other difference`, and the same counts as before.
+- Save a second drift report from the copy as `"$KEEP/drift-after.txt"` and `diff` the two. The only change expected is that the `Additional Info` differences on the 63 notes are gone, apart from any the user decided to keep, and that the total in the first line drops by as many. Every other line stays the same. That includes `Translation` and cue differences, also on notes among the 63, such as `потом`, `вроде` and `давай / давайте`: the tool never writes those fields.
+- Render the preview words with their real text: `uv run --group dev --with playwright==1.66.0 python "$KEEP/render_live_text.py" "$COPY" "$KEEP/pictures"`. Do not run the kept `render.py` itself: it puts draft text on the cards and overwrites the kept pictures.
+- Compare those pictures with the approved ones in `$KEEP/asks`: `pilot-approved` for `ведь`, `за`, `несмотря на`, `просто (particle)` and `в / во`; `batch-3-approved` for `неужели / неужто`; `batch-5-approved` for `наверное / наверно`. The only text difference allowed is " / " in place of commas in the pilot pictures. Compare `метро` with its "after" pictures in `$KEEP/preview`. `перед тем, как` has no text until part two, so it must look as it does today, apart from lighter colours in dark mode.
+
+**Go live**
+
+- Warn the user before the live collection is touched: the next run makes a full upload unavoidable, Anki then replaces the whole copy on AnkiWeb, and reviews that are only on the phone would be lost. Ask for a separate yes. The earlier approval does not count for this step.
+- After the yes, ask the user to sync the phone once more and not to study until the phone has downloaded the new copy. Then run the normal sync again: `$RUN "$KEEP/sync_step.py"`. It must end with `sync: NO_CHANGES`. This is the last sync before the live run, so that no phone review is lost.
+- Record the before values again, because that sync may have brought reviews: `cp "$LIVE" "$KEEP/before-live.anki2"`. This is also the backup.
+- Run `$RUN -m anki_tools.meaning_cards --dry-run` on the live collection. The counts must equal the rehearsal's.
+- Live run: `$RUN -m anki_tools.meaning_cards --allow-full-upload`. Without `--collection` it uses the live collection. The same run writes the 63 old notes.
+- Check it before anything is sent: `$RUN "$KEEP/compare_live.py" "$KEEP/before-live.anki2" "$LIVE"`. Expect the same result as in the rehearsal.
+- Upload: `$RUN "$KEEP/sync_step.py" --upload`. It calls `sync_collection` first. Only if that reports `FULL_SYNC` or `FULL_UPLOAD` does it call `close_for_full_sync()` and `full_upload_or_download(auth=..., server_usn=None, upload=True)`. Then it reopens the collection and syncs normally once more. Expect `sync: FULL_SYNC`, then `sync: NO_CHANGES`. Any other answer stops it.
+- Last check: run the compare command again, with the same result, and `$RUN -c "from anki_tools import anki_sync as s; print(s.collection_pending(s.get_anki_collection_path()))"` must print 0.
 - Tell the user the phone will ask once for a one-way sync and must take the download.
+
+**Afterwards**
+
+- Run `cleanup-merged` only now, after the live run and upload are checked and `$KEEP` holds `asks` and `preview`.
 - Once the 63 old notes are in Anki, remove the one-time aid of 5.11 in a small follow-up with its own PR: `approved-note-changes.tsv`, its tests, and the code in `meaning_cards.py` that reads it. The tool then writes only the four new fields again.
 - Start part two from its saved proposal. It adds no fields, so it needs no full upload.
+
+**Scripts for these steps.** They were run on 01-01-27 on a copy of the collection against a local Anki sync server with anki 26.8.1, never against AnkiWeb. They are one-time helpers and do not go in the repo.
+
+`sync_step.py`:
+
+```python
+import pickle
+import sqlite3
+import sys
+from pathlib import Path
+
+from anki.collection import Collection
+from anki.sync_pb2 import SyncAuth, SyncCollectionResponse as R
+
+
+def normal(col, auth):
+    out = col.sync_collection(auth, False)
+    if out.new_endpoint:
+        auth.endpoint = out.new_endpoint
+    print("sync:", R.ChangesRequired.Name(out.required))
+    return out.required
+
+
+def run(path, auth, upload):
+    col = Collection(path)
+    try:
+        required = normal(col, auth)
+        if upload:
+            if required not in (R.FULL_SYNC, R.FULL_UPLOAD):
+                raise SystemExit("stop: no full upload was asked for")
+            col.close_for_full_sync()
+            col.full_upload_or_download(auth=auth, server_usn=None, upload=True)
+            col.reopen(after_full_sync=True)
+            required = normal(col, auth)
+        if required != R.NO_CHANGES:
+            raise SystemExit("stop: the server asks for a full sync")
+    finally:
+        if col.db:
+            col.close()
+
+
+if __name__ == "__main__":
+    base = Path.home() / ".local/share/Anki2"
+    prefs = sqlite3.connect(f"file:{base / 'prefs21.db'}?mode=ro", uri=True)
+    blob = prefs.execute("select data from profiles where name = 'User 1'").fetchone()[0]
+    profile = pickle.loads(blob)
+    auth = SyncAuth(hkey=profile["syncKey"], endpoint=profile.get("currentSyncUrl"))
+    run(str(base / "User 1/collection.anki2"), auth, sys.argv[1:] == ["--upload"])
+```
+
+`compare_live.py`:
+
+```python
+import sys
+
+from anki.collection import Collection
+from anki_tools import meaning_cards as m
+
+
+def read(path):
+    col = Collection(path)
+    try:
+        return m.snapshot(col)
+    finally:
+        col.close()
+
+
+before, after = read(sys.argv[1]), read(sys.argv[2])
+new = {c.guid: c.new for c in m._listed_changes(str(m.CHANGES_PATH))}
+allowed = {i: new[guid] for i, (guid, _) in before.notes.items() if guid in new}
+differences = m.compare(before, after, allowed)
+done = sum(after.notes[i][1][m.INFO_FIELD] == text for i, text in allowed.items())
+filled = sum(bool(fields.get("Core Idea")) for _, fields in after.notes.values())
+print(f"{len(after.notes)} notes, {len(after.cards)} cards, {len(after.revlog)} reviews")
+print(f"{filled} notes with a core idea, {done} of {len(allowed)} old notes changed")
+print("\n".join(differences) or "no other difference")
+raise SystemExit(bool(differences))
+```
+
+`render_live_text.py`:
+
+```python
+import sys
+from pathlib import Path
+from anki.collection import Collection
+from playwright.sync_api import sync_playwright
+sys.path.insert(0, str(Path(__file__).resolve().parent / "preview"))
+import render
+
+out = Path(sys.argv[2])
+out.mkdir(exist_ok=True)
+col = Collection(sys.argv[1])
+try:
+    with sync_playwright() as p:
+        page = p.webkit.launch().new_page(device_scale_factor=2)
+        for file, _, headword, section in render.WORDS:
+            if section == "Indeclinable Nouns":
+                note_id = render.find_note_metro(col)
+            else:
+                note_id = render.find_note(col, headword, section).id
+            for ord_, _, css, front, back in render.rendered(col, note_id):
+                for side, body in (("front", front), ("back", back)):
+                    for night in (False, True):
+                        name = f"{file}-{ord_ + 1}-{side}-{'dark' if night else 'light'}.png"
+                        render.shoot(page, css, body, ord_, night, out / name)
+finally:
+    col.close()
+```
