@@ -43,4 +43,5 @@ User answers of 01-01-27. Each prompt and its chosen option is quoted in full in
 - **Batch 1:** "Yes, save as shown (Recommended)". Old note "always" on `для` and `к / ко`: "Yes, remove it (Recommended)". Extra uses: "show me and explain better", then "Add all of them (Recommended)".
 - **"/" between choices instead of commas:** "Yes, use / (Recommended)".
 - **Batches 2, 3, 4 and 5:** "Yes, save as shown (Recommended)" for the text, and "Yes, clean them up (Recommended)" for 13, 12, 22 and 14 old notes. This changes the Q3 answer above for those notes only.
+- **Old note on `толком`:** "Yes, remove it (Recommended)". It is removed instead of shortened, so batch 5 has 9 notes removed and 5 shortened. The total stays 63.
 - **Case labels back on `нет`, `вроде`, `можно` and `надо`:** "Yes, put them back (Recommended)".

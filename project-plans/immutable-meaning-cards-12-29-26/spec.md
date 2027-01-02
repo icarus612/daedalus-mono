@@ -62,6 +62,10 @@ Chosen: "Yes, save all three (Recommended)". The exact approved text is in asks/
 2. "Put the colored case labels back on 4 words you already approved: нет, вроде, можно and надо?" Chosen: "Yes, put them back (Recommended)". нет 2 Genitive, вроде 2 Genitive, можно 1 Dative, надо 1 and 2 Dative.
 3. "Clean up the old gray notes on 14 of the last 26 words, like before?" Chosen: "Yes, clean them up (Recommended)". 8 removed (жаль, когда-нибудь, когда-то, кругом, кстати, несколько, никак, чуть), 6 shortened (как-нибудь, как-то, рядом, сверху, столько, толком). Exact old and new text: asks/batch-5-approved/last-26-words.md.
 
+**01-01-27, answer to the prompt on толком (shown with a picture of all four sides both ways)**
+
+"Remove the leftover gray note "Colloquial" from толком?" Chosen: "Yes, remove it (Recommended)". This replaces the shortening approved earlier the same day: batch 5 now has 9 notes removed and 5 shortened. The total stays 63.
+
 ## Specs
 
 | ID | Spec | Status |
@@ -99,3 +103,4 @@ Chosen: "Yes, save all three (Recommended)". The exact approved text is in asks/
 | 01-01-27 | S5 example rule checked against the approved tables of batches 1 to 5 and the saved pilot rows: one example for each use of a word with several uses, one or two for a one-use word. No change needed | open |
 | 01-01-27 | Plan only, no spec row changed: subphase 5.11 added so that the update tool also writes the 63 approved old notes of S16 into Anki. Orchestrator decision; the user had already approved the 63 changes | open |
 | 01-01-27 | Plan review round 3, plan only, no spec row changed: the go-live drift check now compares with a report taken just before the run; the 5.11 data file and its tests are a one-time aid, removed after go-live (orchestrator decision); the tool runs in 6.1 wait for the 5.11 commit | open |
+| 01-01-27 | S16, no row text changed: the user had the old note on толком removed. Old value: shortened to "Colloquial". Batch 5 is now 9 removed and 5 shortened (was 8 and 6); still 14 in batch 5 and 63 in total | open |

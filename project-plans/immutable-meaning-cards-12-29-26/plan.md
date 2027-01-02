@@ -124,7 +124,7 @@
 - **Frozen text.** `Translation`, `English Distinction`, `Russian Distinction`, `Additional Info` and `Examples` stay byte-identical for every note. The only exception is `Additional Info` on the 63 notes whose new text the user approved. Every "can also mean" line stays. A conflict goes to the user as a question.
 - **English fields hold no Cyrillic**: `Core Idea`, `Watch Out`, use name, use English, example English.
 - **Alternatives in the English of a use** are joined with " / " on all 143 words (user, 01-01-27).
-- **Approved text** is the tables in `.artifacts/asks/pilot-approved/` and `batch-1-approved/` to `batch-5-approved/`. An `extras/` folder replaces the earlier rows of its words. Commas between alternatives in the pilot and batch 1 tables are saved as " / "; no words change.
+- **Approved text** is the tables in `.artifacts/asks/pilot-approved/` and `batch-1-approved/` to `batch-5-approved/`. An `extras/` folder replaces the earlier rows of its words. Commas between alternatives in the pilot and batch 1 tables are saved as " / "; no words change. For the old note on `толком`, the later answer in `spec.md` (removed) replaces the batch 5 table.
 - **Headwords and new example sentences show no stress marks.** The stored example has its marks; the card strips them on display. Old notes (`Additional Info`) keep their visible marks, because the user approved those lines that way. Pattern: `stressed_field.PLAIN_WORDS_SCRIPT`.
 - **Identity.** GUIDs, note type ids (`NEW_NOTE_TYPE_ID`, `variant_pairs.NOTE_TYPE_ID`), card order and audio filenames do not change.
 - **Approval first.** No drafted text enters `anki_tools/data/` before the user approves its table. Drafts stay in `.artifacts/notes/l4/`.
@@ -365,7 +365,7 @@ Each batch repeats 4.1 and 4.2. The next draft starts after the last batch is ap
 - **File scope:** as 5.2.
 - **Specs:** S1, S3, S5, S7, S9, S10, S15, S16
 - **Pattern:** 4.2.
-- **Acceptance:** as 4.2, for batch 5. 14 note changes, as the old-notes table of `batch-5-approved/last-26-words.md` says. The case labels go back on four words saved earlier without them: `нет` use 2 Genitive, `вроде` use 2 Genitive, `можно` use 1 Dative, `надо (adverb)` uses 1 and 2 Dative. Nothing else on those four changes.
+- **Acceptance:** as 4.2, for batch 5. 14 note changes, as the old-notes table of `batch-5-approved/last-26-words.md` says, with one later change by the user: the note on `толком` is removed, not shortened to "Colloquial". That makes 9 removed and 5 shortened. The case labels go back on four words saved earlier without them: `нет` use 2 Genitive, `вроде` use 2 Genitive, `можно` use 1 Dative, `надо (adverb)` uses 1 and 2 Dative. Nothing else on those four changes.
 - **Test oracle:** `existing suite`, the files named in 4.2.
 
 ### 5.11 — Tool also writes the 63 approved old notes
