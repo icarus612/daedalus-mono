@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from anki_tools import word_meanings
+from anki_tools import case_field, word_meanings
 from anki_tools.audio_naming import strip_stress
 from anki_tools.word_meanings import Meaning, MeaningError
 
@@ -739,6 +739,32 @@ WORDS_NEEDING_USES = (
     ("Base Adverbs", "однажды"),
     ("Base Adverbs", "правда (adverb)"),
     ("Base Adverbs", "где-то"),
+    ("Base Adverbs", "даром"),
+    ("Base Adverbs", "жаль"),
+    ("Base Adverbs", "заодно"),
+    ("Base Adverbs", "запросто"),
+    ("Base Adverbs", "как-нибудь"),
+    ("Base Adverbs", "как-то"),
+    ("Base Adverbs", "когда-нибудь"),
+    ("Base Adverbs", "когда-то"),
+    ("Base Adverbs", "кое-как"),
+    ("Base Adverbs", "кругом"),
+    ("Base Adverbs", "кстати"),
+    ("Base Adverbs", "несколько"),
+    ("Base Adverbs", "никак"),
+    ("Base Adverbs", "прежде (adverb)"),
+    ("Base Adverbs", "рядом"),
+    ("Base Adverbs", "сверху"),
+    ("Base Adverbs", "столько"),
+    ("Base Adverbs", "толком"),
+    ("Base Adverbs", "чуть"),
+    ("Base Adverbs", "значит"),
+    ("Base Adverbs", "давно"),
+    ("Base Adverbs", "всё равно"),
+    ("Base Adverbs", "скажем"),
+    ("Base Adverbs", "по-любому"),
+    ("Base Adverbs", "некогда"),
+    ("Base Adverbs", "наверное / наверно"),
 )
 
 
@@ -832,3 +858,55 @@ def test_dropped_and_unlisted_words_are_not_reported():
 def test_shipped_uses_cover_the_word(section, russian):
     keys = {(row["Section"], row["Russian"]) for row in shipped_uses()}
     assert (section, russian) in keys
+
+
+def case_label_offenders(uses, guids, government):
+    words = {}
+    for row in uses:
+        key = (row["Section"], row["Russian"])
+        words.setdefault(key, []).append((row["Use"].strip(), row["Case"].strip()))
+    offenders = []
+    for key, rows in words.items():
+        entry = government.get(guids[key])
+        if entry is None or len({name for name, _ in rows}) < 2:
+            continue
+        labels = {case for _, case in rows if case}
+        if not labels or not labels <= set(entry.cases):
+            offenders.append(key)
+    return offenders
+
+
+def known_guids():
+    return {key: word.guid for key, word in word_meanings._known_words().items()}
+
+
+def test_shipped_several_use_words_keep_their_case_label():
+    offenders = case_label_offenders(
+        shipped_uses(), known_guids(), case_field.default_government()
+    )
+    assert offenders == []
+
+
+@pytest.mark.parametrize(
+    "section, russian",
+    [
+        ("Particles", "нет"),
+        ("Base Adverbs", "вроде"),
+        ("Base Adverbs", "можно"),
+        ("Base Adverbs", "надо (adverb)"),
+    ],
+)
+def test_removed_case_label_is_reported(section, russian):
+    uses = shipped_uses()
+    labelled = [
+        row
+        for row in uses
+        if (row["Section"], row["Russian"]) == (section, russian) and row["Case"]
+    ]
+    assert labelled
+    for row in labelled:
+        row["Case"] = ""
+    offenders = case_label_offenders(
+        uses, known_guids(), case_field.default_government()
+    )
+    assert (section, russian) in offenders

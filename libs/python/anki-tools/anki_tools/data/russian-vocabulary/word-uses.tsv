@@ -181,7 +181,7 @@ Particles	да	2	Checking, tacked on the end	yeah? / right?		Ты спра́ви
 Particles	да	3	Brushing something aside	oh (stop it)		Да переста́нь, ты меня́ смуща́ешь.	Oh stop it, you're embarrassing me.	https://en.wiktionary.org/wiki/да
 Particles	да	4	A gentle no, eased in	no / not really		Да нет, она́ неплоха́я.	No, no, she's not bad.	https://en.wiktionary.org/wiki/да (adapted: shortened)
 Particles	нет	1	Answering no	no		— Нет, благодарю́.	"No, thank you."	https://en.wiktionary.org/wiki/а_то
-Particles	нет	2	Something is missing	there is no / don't have		У нас нет вре́мени.	We have no time.	https://ru.wiktionary.org/wiki/нет
+Particles	нет	2	Something is missing	there is no / don't have	Genitive	У нас нет вре́мени.	We have no time.	https://ru.wiktionary.org/wiki/нет
 Particles	нет	3	The opposite of what was just said	not / didn't		Мы пришли́ во́время, а он — нет.	We arrived on time, but he didn't.	https://ru.wiktionary.org/wiki/нет
 Particles	лишь	1	Only this, in careful speech	only / merely		Остаётся лишь наде́яться.	All we can do is hope.	https://ru.wiktionary.org/wiki/надеяться
 Particles	лишь	2	The one thing that has to hold	as long as		Лишь бы не забыва́л своего́ де́ла.	As long as he doesn't neglect his work.	https://ru.wiktionary.org/wiki/бы (adapted: shortened)
@@ -272,14 +272,14 @@ Base Adverbs	наоборот	3	The two things swapped	vice versa / the other wa
 Base Adverbs	вообще	1	Taken as a whole	in general		Вообще́ э́то ве́рно, но в ча́стности быва́ют исключе́ния.	In general that's true, but there are particular exceptions.	https://ru.wiktionary.org/wiki/вообще
 Base Adverbs	вообще	2	Not in any respect	at all		Он здесь вообще́ ни при чём.	He has nothing at all to do with this.	https://ru.wiktionary.org/wiki/вообще
 Base Adverbs	вроде	1	Not quite sure it is so	seems to / kind of		Вро́де всё рабо́тает!	Everything seems to work!	https://en.wiktionary.org/wiki/вроде
-Base Adverbs	вроде	2	Someone or something of that sort	like / sort of		Тако́е сло́во ты услы́шишь ра́зве что от кого́-то вро́де моего́ отца́.	You'd only hear a word like that from someone like my father.	https://en.wiktionary.org/wiki/разве_что
+Base Adverbs	вроде	2	Someone or something of that sort	like / sort of	Genitive	Тако́е сло́во ты услы́шишь ра́зве что от кого́-то вро́де моего́ отца́.	You'd only hear a word like that from someone like my father.	https://en.wiktionary.org/wiki/разве_что
 Base Adverbs	иначе	1	In another way	differently		А вопро́с стои́т совсе́м ина́че.	But the matter stands quite differently.	https://ru.wiktionary.org/wiki/а
 Base Adverbs	иначе	2	What happens if you don't	otherwise / or else		На́до перемени́ть о́браз жи́зни, ина́че ты наживёшь себе́ уда́р.	You need to change how you live, or else you'll give yourself a stroke.	https://ru.wiktionary.org/wiki/иначе (adapted: shortened, words removed)
-Base Adverbs	можно	1	Asking or giving permission	may		Мне мо́жно войти́?	May I come in?	your card (stored example)
+Base Adverbs	можно	1	Asking or giving permission	may	Dative	Мне мо́жно войти́?	May I come in?	your card (stored example)
 Base Adverbs	можно	2	Saying it can be done	you can / it is possible		Их мо́жно найти́ в библиоте́ках.	You can find them in libraries.	https://ru.wiktionary.org/wiki/можно (adapted: shortened)
 Base Adverbs	можно	3	As far as it will go	as ... as possible		как мо́жно скоре́е	as soon as possible	https://en.wiktionary.org/wiki/можно
-Base Adverbs	надо (adverb)	1	Having to do something	need to / must		Мне на́до идти́	I need to go	your card (stored example)
-Base Adverbs	надо (adverb)	2	Wanting a thing	need / want		Что вам на́до?	What do you want?	https://en.wiktionary.org/wiki/надо
+Base Adverbs	надо (adverb)	1	Having to do something	need to / must	Dative	Мне на́до идти́	I need to go	your card (stored example)
+Base Adverbs	надо (adverb)	2	Wanting a thing	need / want	Dative	Что вам на́до?	What do you want?	https://en.wiktionary.org/wiki/надо
 Base Adverbs	надо (adverb)	3	Telling someone not to	don't / no need to		Не на́до печа́литься.	There's no need to be sad.	https://en.wiktionary.org/wiki/надо
 Base Adverbs	однажды	1	One single time	once		Живёшь то́лько одна́жды	You only live once	https://en.wiktionary.org/wiki/однажды
 Base Adverbs	однажды	2	Starting a story	one day		Одна́жды я стоя́л в гру́ппе зева́к.	One day I was standing in a crowd of onlookers.	https://ru.wiktionary.org/wiki/тренировка (adapted: shortened)
@@ -290,3 +290,53 @@ Base Adverbs	вполне	2	Enough to be fully satisfied	quite / fully / entirel
 Base Adverbs	впрочем	1	Second thoughts about what you just said	however / then again		Впро́чем, э́то нева́жно	Then again, it doesn't matter	your card (stored example)
 Base Adverbs	где-то	1	A place you can't name	somewhere		Ключи́ где́-то здесь	The keys are somewhere here	your card (stored example)
 Base Adverbs	где-то	2	Roughly, with a number or time	about / something like		Я его́ не ви́дел где́-то уже́ полго́да.	I haven't seen him for about half a year now.	https://en.wiktionary.org/wiki/где-то
+Base Adverbs	даром	1	Getting it without paying	for free		Мне э́то доста́лось да́ром	I got this for free	your card (stored example)
+Base Adverbs	даром	2	Used up with nothing to show	in vain		Что́бы вино́ да́ром не теря́лось	So that the wine wouldn't go to waste	https://ru.wiktionary.org/wiki/даром (adapted: shortened)
+Base Adverbs	жаль	1	Feeling for someone	sorry for	Accusative	Мне жаль тебя́	I feel sorry for you	your card (stored example)
+Base Adverbs	жаль	2	Calling it a shame	what a pity		как жаль!	what a pity!	https://en.wiktionary.org/wiki/жаль
+Base Adverbs	жаль	3	Not wanting to give it up	begrudge / hate to waste	Genitive	Ему́ жаль куска́ хле́ба.	He begrudges a crust of bread.	https://en.wiktionary.org/wiki/жаль
+Base Adverbs	заодно	1	Adding a second errand to the first	while you're at it / at the same time		Купи́ заодно́ хле́ба	Buy some bread while you're at it	your card (stored example)
+Base Adverbs	заодно	2	Taking the same side	in league / as one		Обвине́ние заодно́ с защи́той	The prosecution is in league with the defence	https://ru.wiktionary.org/wiki/заодно (adapted: shortened)
+Base Adverbs	запросто	1	With no trouble at all	easily		Я за́просто э́то сде́лаю	I can easily do that	your card (stored example)
+Base Adverbs	запросто	2	With no trouble at all	easily		Они́ за́просто мо́гут сказа́ть что́-то вро́де э́того.	They can easily say something like this.	https://en.wiktionary.org/wiki/запросто
+Base Adverbs	как-нибудь	1	In whatever way works	somehow		Я ка́к-нибудь спра́влюсь	I'll manage somehow.	https://en.wiktionary.org/wiki/как-нибудь
+Base Adverbs	как-нибудь	2	At a time left open	sometime / some day		Заходи́ ка́к-нибудь	Drop by sometime	your card (stored example)
+Base Adverbs	как-то	1	In a way that's not explained	somehow		Они́ ка́к-то ухитри́лись доста́ть ору́жие.	They somehow managed to get their weapons.	https://en.wiktionary.org/wiki/как-то
+Base Adverbs	как-то	2	To a degree that's hard to pin down	somewhat / rather		И вы́глядел он ка́к-то стра́нно.	He looked somewhat strange.	https://en.wiktionary.org/wiki/как-то
+Base Adverbs	как-то	3	Starting a story about one time	once / one time		Ка́к-то раз я опозда́л	One time I was late	your card (stored example)
+Base Adverbs	когда-нибудь	1	Even once, in a question about the past	ever		Ты когда́-нибудь был в Пари́же?	Have you ever been to Paris?	your card (stored example)
+Base Adverbs	когда-нибудь	2	At some point still to come	some day		И э́то когда́-нибудь для всех бу́дет я́сно.	And some day this will be clear to everyone.	https://ru.wiktionary.org/wiki/когда-нибудь
+Base Adverbs	когда-то	1	At an unnamed time long past	once / at one time		Когда́-то здесь был сад	There was once a garden here	your card (stored example)
+Base Adverbs	когда-то	2	At an unnamed time long past	once / at one time		Ло́ндон — го́род, где когда́-то жи́ли англича́не.	London is a city where Englishmen once lived.	https://ru.wiktionary.org/wiki/когда-то
+Base Adverbs	кое-как	1	Done with no care	carelessly / any old how		Он сде́лал всё ко́е-ка́к	He did everything any old how	your card (stored example)
+Base Adverbs	кое-как	2	Only just managing it	with difficulty		Сего́дня ко́е-ка́к спра́вилась с чу́вством го́лода	Today I managed, with difficulty, to cope with my hunger	https://ru.wiktionary.org/wiki/кое-как (adapted: shortened)
+Base Adverbs	кругом	1	On every side of you	all around		Круго́м тишина́	All around there is silence	your card (stored example)
+Base Adverbs	кстати	1	Slipping in something that just came to mind	by the way		Кста́ти, ты обе́дал?	By the way, have you had lunch?	your card (stored example)
+Base Adverbs	кстати	2	Turning up at a good moment	handy / just right		о́чень кста́ти	very handy	https://en.wiktionary.org/wiki/кстати
+Base Adverbs	несколько	1	To some degree	somewhat / slightly		Он не́сколько уста́л	He is somewhat tired	your card (stored example)
+Base Adverbs	несколько	2	To some degree	somewhat / slightly		Он был не́сколько удивлён	He was rather surprised.	https://en.wiktionary.org/wiki/несколько
+Base Adverbs	никак	1	Failing however you try	just can't		Я ника́к не могу́ усну́ть	I just can't fall asleep	your card (stored example)
+Base Adverbs	никак	2	Ruling it out entirely	by no means / no way		Э́то ника́к нельзя́ сде́лать.	There is no way this can be done.	https://ru.wiktionary.org/wiki/никак
+Base Adverbs	прежде (adverb)	1	In earlier times	before / formerly		Пре́жде здесь был лес	There used to be a forest here before	your card (stored example)
+Base Adverbs	рядом	1	Right at someone's side	next to / side by side	Instrumental	Он сиди́т ря́дом с ма́мой	He is sitting next to his mom	your card (stored example)
+Base Adverbs	рядом	2	Close by, with no one named	nearby		когда́ ря́дом никого́	when there's no one around	https://ru.wiktionary.org/wiki/положить (adapted: shortened)
+Base Adverbs	сверху	1	Coming or looking from higher up	from above		Све́рху всё ви́дно	You can see everything from above	your card (stored example)
+Base Adverbs	сверху	2	On the upper side of something	on top		Водоём, изоли́рованный све́рху покро́вом льда.	A body of water sealed off on top by a cover of ice.	https://ru.wiktionary.org/wiki/Европа (adapted: shortened)
+Base Adverbs	сверху	3	Coming from the bosses	from higher up		указа́ние све́рху	an instruction from higher up	https://ru.wiktionary.org/wiki/сверху
+Base Adverbs	столько	1	That large an amount	so much / so many	Genitive	У него́ сто́лько де́нег!	He has so much money!	your card (stored example)
+Base Adverbs	столько	2	Weighing one thing against another	not so much ... as		Я не сто́лько уста́л, ско́лько го́лоден	I'm not so much tired as I am hungry.	https://en.wiktionary.org/wiki/столько
+Base Adverbs	толком	1	In a way that makes real sense	properly / clearly		Я то́лком не по́нял	I didn't properly understand	your card (stored example)
+Base Adverbs	толком	2	In a way that makes real sense	properly / clearly		Нача́льство не уме́ет то́лком организова́ть рабо́ту.	The bosses don't know how to organise the work properly.	https://ru.wiktionary.org/wiki/ругаться (adapted: shortened)
+Base Adverbs	чуть	1	By a small amount	a bit / slightly		Камышо́вый кот чуть бо́льше на́шего дома́шнего мышело́ва.	The jungle cat is a bit bigger than our house mouser.	https://ru.wiktionary.org/wiki/кот (adapted: shortened)
+Base Adverbs	чуть	2	So little it nearly isn't there	barely		чуть слы́шный	barely audible	https://en.wiktionary.org/wiki/чуть
+Base Adverbs	чуть	3	Stopping just short of happening	almost / nearly		Я чуть не упа́л	I almost fell	your card (stored example)
+Base Adverbs	значит	1	Drawing the conclusion	so / that means		Зна́чит, на́до не опозда́ть, за́втра же сде́лать зая́вку.	So we mustn't be late, we need to put in the request no later than tomorrow.	https://ru.wiktionary.org/wiki/опоздать
+Base Adverbs	давно	1	Far back in the past	long ago		хотя́ уже́ давно́ просну́лся	although I woke up long ago	https://ru.wiktionary.org/wiki/давно (adapted: shortened)
+Base Adverbs	давно	2	Going on since far back	for a long time		Он давно́ уже́ боле́ет.	He has been ill for a long time now.	https://ru.wiktionary.org/wiki/болеть
+Base Adverbs	всё равно	1	It makes no difference to someone	all the same / I don't care / I don't mind	Dative	Мне всё равно́.	I don't mind.	https://en.wiktionary.org/wiki/всё_равно
+Base Adverbs	всё равно	2	Nothing will change the outcome	anyway / still		Я его́ всё равно́ найду́.	I'll find him anyway.	https://ru.wiktionary.org/wiki/всё_равно (adapted: shortened)
+Base Adverbs	скажем	1	Offering an example	let's say		таки́е, ска́жем, как Норве́гия	such as, let's say, Norway	https://ru.wiktionary.org/wiki/скажем (adapted: shortened)
+Base Adverbs	по-любому	1	Whatever happens	either way / in any case		По-любо́му придётся вызыва́ть их.	We'll have to call them either way.	https://en.wiktionary.org/wiki/по-любому
+Base Adverbs	по-любому	2	Betting that it's so	for sure / bound to		У неё по-любо́му оно́.	She's bound to have it.	https://en.wiktionary.org/wiki/по-любому
+Base Adverbs	некогда	1	Too busy for it	no time		Мне не́когда	I have no time.	https://en.wiktionary.org/wiki/некогда
+Base Adverbs	наверное / наверно	1	A likely guess	probably		Наве́рное, така́я стро́гость была́ необходи́ма	Such strictness was probably necessary	https://ru.wiktionary.org/wiki/наверное (adapted: shortened)

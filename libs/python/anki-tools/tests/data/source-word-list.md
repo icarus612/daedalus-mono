@@ -309,7 +309,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 97 | даром | for free<br>in vain | Colloquial; contrast зря for the "in vain" sense | Мне э́то доста́лось да́ром |
 | 98 | дважды | twice | Bookish; neutral is два ра́за | Я звони́л два́жды |
 | 99 | еле | barely / hardly | Colloquial; often doubled with a hyphen | Я е́ле успе́л |
-| 100 | жаль | it's a pity / sorry (to whom)<div>sorry for (whom)</div><div>a shame to waste (what)</div> | Predicative: мне жаль | Мне жаль тебя́ |
+| 100 | жаль | it's a pity / sorry (to whom)<div>sorry for (whom)</div><div>a shame to waste (what)</div> | — | Мне жаль тебя́ |
 | 101 | заново | anew / all over again | From the very beginning; contrast сно́ва | Начнём всё за́ново |
 | 102 | заодно | while you're at it / at the same time | Colloquial | Купи́ заодно́ хле́ба |
 | 103 | запросто | easily / just like that | Colloquial | Я за́просто э́то сде́лаю |
@@ -319,14 +319,14 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 107 | издалека | from afar / from far away | Answers отку́да; contrast вдали́ | Он прие́хал издалека́ |
 | 108 | изнутри | from inside / from within | Answers отку́да; contrast внутри́ | Дверь заперта́ изнутри́ |
 | 109 | изредка | occasionally / now and then | Less often than иногда́ | Мы и́зредка ви́димся |
-| 110 | как-нибудь | somehow / some day | Colloquial; vague manner or future time | Заходи́ ка́к-нибудь |
-| 111 | как-то | somehow<br>once (in the past)<br>somewhat | Colloquial; vague about manner, time or degree | Ка́к-то раз я опозда́л |
-| 112 | когда-нибудь | some day / ever | Common in questions | Ты когда́-нибудь был в Пари́же? |
-| 113 | когда-то | once / at one time | Answers когда́; usually the distant past | Когда́-то здесь был сад |
+| 110 | как-нибудь | somehow / some day | Colloquial | Заходи́ ка́к-нибудь |
+| 111 | как-то | somehow<br>once (in the past)<br>somewhat | Colloquial | Ка́к-то раз я опозда́л |
+| 112 | когда-нибудь | some day / ever | — | Ты когда́-нибудь был в Пари́же? |
+| 113 | когда-то | once / at one time | — | Когда́-то здесь был сад |
 | 114 | кое-где | here and there / in places | Answers где; scattered places | Ко́е-где́ ещё лежи́т снег |
 | 115 | кое-как | carelessly<br>with difficulty | Colloquial | Он сде́лал всё ко́е-ка́к |
-| 116 | кругом | around / all around | Answers где; colloquially also means everywhere | Круго́м тишина́ |
-| 117 | кстати | by the way<br>handy / just right | Parenthetical in the first sense, set off by commas | Кста́ти, ты обе́дал? |
+| 116 | кругом | around / all around | — | Круго́м тишина́ |
+| 117 | кстати | by the way<br>handy / just right | — | Кста́ти, ты обе́дал? |
 | 118 | куда-нибудь | somewhere / anywhere | Answers куда́ | Пойдём куда́-нибудь |
 | 119 | куда-то | somewhere | Answers куда́ | Он куда́-то ушёл |
 | 120 | менее | less | Bookish; builds comparatives | Оста́лось ме́нее десяти́ мину́т |
@@ -353,9 +353,9 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 141 | нельзя | it is forbidden / one cannot | Impersonal predicate; opposite of мо́жно | Тебе́ нельзя́ кури́ть |
 | 142 | ненадолго | for a short while | Answers на ско́лько; contrast надо́лго | Я ненадо́лго вы́йду |
 | 143 | неподалёку | not far away / nearby | Answers где; before a noun it needs от | Кафе́ неподалёку от до́ма |
-| 144 | несколько | somewhat / slightly | As "several" it's a numeral that declines | Он не́сколько уста́л |
+| 144 | несколько | somewhat / slightly | — | Он не́сколько уста́л |
 | 145 | нечего | there is nothing (to) | Predicative + infinitive: не́чего де́лать | Мне не́чего сказа́ть |
-| 146 | никак | no way / by no means | Needs не with the verb | Я ника́к не могу́ усну́ть |
+| 146 | никак | no way / by no means | — | Я ника́к не могу́ усну́ть |
 | 147 | никуда | nowhere | Answers куда́; needs не | Я никуда́ не пойду́ |
 | 148 | нисколько | not at all / not in the least | Usually with не; also a standalone denial | Я ниско́лько не уста́л |
 | 149 | ничуть | not a bit / not in the slightest | Usually with не; also a standalone denial | Э́то ничу́ть не ху́же |
@@ -377,20 +377,20 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 165 | прочь | away / off | Answers куда́; with motion verbs or alone as a command | Уходи́ прочь! |
 | 166 | разом | all at once / at the same time | Colloquial; everything simultaneously | Все ра́зом замолча́ли |
 | 167 | разумеется | of course / naturally | Parenthetical, set off by commas; slightly formal | Разуме́ется, я приду́ |
-| 168 | рядом | next to / nearby / side by side | Answers где; before a noun it needs с | Он сиди́т ря́дом с ма́мой |
+| 168 | рядом | next to / nearby / side by side | Before a noun it needs с | Он сиди́т ря́дом с ма́мой |
 | 169 | сбоку | from the side / on the side | Answers где or отку́да | Сбо́ку есть кно́пка |
-| 170 | сверху | from above / on top | Answers где or отку́да; opposite of сни́зу | Све́рху всё ви́дно |
+| 170 | сверху | from above / on top | Opposite of сни́зу | Све́рху всё ви́дно |
 | 171 | слегка | slightly / lightly | Neutral; with verbs and adjectives | Он слегка́ улыбну́лся |
 | 172 | следовательно | consequently / therefore | Bookish; introduces a logical conclusion | Он молчи́т, сле́довательно, согла́сен |
 | 173 | следом | right after / close behind | Before a noun it needs за | Он шёл сле́дом за мной |
 | 174 | снаружи | outside / from the outside | Answers где | Снару́жи хо́лодно |
 | 175 | снизу | from below / at the bottom | Answers где or отку́да; opposite of све́рху | Шум доно́сится сни́зу |
 | 176 | сплошь | completely / all over<br>nothing but | Colloquial | Тут сплошь оши́бки |
-| 177 | столько | so much / so many | Demonstrative partner of ско́лько | У него́ сто́лько де́нег! |
-| 178 | толком | properly / clearly | Colloquial; usually with не | Я то́лком не по́нял |
+| 177 | столько | so much / so many | Partner of ско́лько | У него́ сто́лько де́нег! |
+| 178 | толком | properly / clearly | Colloquial | Я то́лком не по́нял |
 | 179 | трижды | three times | Bookish; neutral is три ра́за | Я три́жды звони́л |
 | 180 | чересчур | too / too much | Colloquial; stronger than сли́шком | Э́то чересчу́р до́рого |
-| 181 | чуть | slightly / barely<br>almost | чуть не = almost | Я чуть не упа́л |
+| 181 | чуть | slightly / barely<br>almost | — | Я чуть не упа́л |
 | 182 | значит | so / that means | — | — |
 | 183 | нету | there isn't any (casual) | — | — |
 | 184 | давно | long ago / for a long time | — | — |
