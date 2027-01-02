@@ -387,7 +387,7 @@ A lone em dash there means "no extra info" and renders as nothing.
 | 175 | снизу | from below / at the bottom | Answers где or отку́да; opposite of све́рху | Шум доно́сится сни́зу |
 | 176 | сплошь | completely / all over<br>nothing but | Colloquial | Тут сплошь оши́бки |
 | 177 | столько | so much / so many | Partner of ско́лько | У него́ сто́лько де́нег! |
-| 178 | толком | properly / clearly | Colloquial | Я то́лком не по́нял |
+| 178 | толком | properly / clearly | — | Я то́лком не по́нял |
 | 179 | трижды | three times | Bookish; neutral is три ра́за | Я три́жды звони́л |
 | 180 | чересчур | too / too much | Colloquial; stronger than сли́шком | Э́то чересчу́р до́рого |
 | 181 | чуть | slightly / barely<br>almost | — | Я чуть не упа́л |
